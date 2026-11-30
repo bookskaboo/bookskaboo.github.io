@@ -161,7 +161,7 @@ function render(){
  root.querySelector('[data-status]').textContent=`${zone.name} · ${zone.faction} · mobs ${current.min}–${current.max} · map ${+area.value+1} of ${item.options.length}`;
  root.querySelector('[data-flight]').textContent=fp?`F · ${fp.hub} — ${fp.n} (${coord(fp.x,fp.y)}) · ${yard(fp.distance)} map proximity to A`:'No mapped __FACTION_NAME__-usable flight point inside this starter zone. Travel on foot.';
  const genericAccess='Use zone roads and ground-level entrances; approach the marked area on foot and avoid cliff shortcuts.';
- root.querySelector('[data-access]').textContent=`On-foot approach: ${data.faction==='horde'?(access[current.zone]||genericAccess):genericAccess}`;
+ root.querySelector('[data-access]').textContent=`On-foot approach: ${data.faction==='horde'&&!isCloth?(access[current.zone]||genericAccess):genericAccess}`;
  root.querySelector('[data-targets]').textContent='Targets: '+current.species.map(s=>`${s[1]} (${s[2]===s[3]?s[2]:s[2]+'–'+s[3]})`).join(' · ');
  const combat=root.querySelector('[data-combat]'),drops=root.querySelector('[data-cloth-drops]');combat.hidden=drops.hidden=!isCloth;
  if(isCloth){const r=current.risk;combat.textContent=`Target spawns: ${r.total-r.caster-r.unknown} melee-oriented · ${r.caster} caster/ranged · ${r.unknown} unverified. Nearby reference spawns: ${r.nearbyCaster} caster/ranged · ${r.nearbyUnknown} unverified.`;drops.textContent='Cloth: '+[...new Set(current.species.flatMap(s=>s[5].map(c=>c.n)))].join(' · ');}
