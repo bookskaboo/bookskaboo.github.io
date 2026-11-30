@@ -106,7 +106,8 @@ function draw(){
  svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.replaceChildren();
  const all=[...current.mobs.map(m=>[m[1],m[2]]),...current.nodes.map(n=>[n[1],n[2]]),[current.flight.x,current.flight.y]];
  const xs=all.map(p=>p[0]),ys=all.map(p=>p[1]);
- const span=Math.min(100,Math.max(18,Math.max(...xs)-Math.min(...xs),Math.max(...ys)-Math.min(...ys))+12);
+ const maxZoom=1.75;
+ const span=Math.min(100,Math.max(100/maxZoom,Math.max(18,Math.max(...xs)-Math.min(...xs),Math.max(...ys)-Math.min(...ys))+12));
  const minX=Math.max(0,Math.min(100-span,(Math.max(...xs)+Math.min(...xs)-span)/2));
  const minY=Math.max(0,Math.min(100-span,(Math.max(...ys)+Math.min(...ys)-span)/2));
  const image=root.querySelector('[data-basemap]');
