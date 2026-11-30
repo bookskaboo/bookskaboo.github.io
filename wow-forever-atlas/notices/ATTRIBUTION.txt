@@ -1,0 +1,6 @@
+Map artwork: © Blizzard Entertainment. Noncommercial World of Warcraft fan reference; not affiliated with or endorsed by Blizzard Entertainment.
+Map art and projection reference: https://wowforever.ninja/zones/
+NPC and object reference records: https://github.com/Questie/QuestieDB/tree/master/data/Forever
+Classic skinning eligibility and positional reference: https://github.com/cmangos/classic-db
+Data snapshot: 2026-11-29.
+Original source notices are retained alongside this file. Third-party material retains its original rights and licensing conditions.

@@ -1,0 +1,10 @@
+import { readFile, writeFile } from 'node:fs/promises';
+const source = new URL('../src/atlas.html', import.meta.url);
+const shell = new URL('../src/site-shell.html', import.meta.url);
+const fragment = await readFile(source, 'utf8');
+const template = await readFile(shell, 'utf8');
+const escaped = fragment.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#x27;');
+if (template.split('__ATLAS_FRAGMENT__').length !== 2) throw new Error('Invalid site shell placeholder');
+const html = template.replace('__ATLAS_FRAGMENT__', escaped);
+await writeFile(new URL('../index.html', import.meta.url), html);
+console.log(`Built index.html (${Buffer.byteLength(html)} bytes)`);
