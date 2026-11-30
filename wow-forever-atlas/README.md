@@ -1,6 +1,10 @@
 # WoW Forever Gathering Atlas
 
-A pair of self-contained static webpages for character levels 1–60. The Horde page contains 284 map views across 25 zones; the separate Alliance page contains 307 views across 28 zones. Each uses faction-usable flight points, skinnable targets within two levels of the character, and nearby mining spawn sites. Both pages show full-zone maps with a maximum zoom of 1×.
+Four self-contained static webpages for character levels 1–60, all capped at 1× zoom and a strict ±1 target-level range. The skinning/mining pages include 232 Horde views and 244 Alliance views. The cloth pages include 237 Horde views and 269 Alliance views. Navigation links at the top switch between all four pages.
+
+Cloth maps have no mining proximity requirement. They prefer melee-oriented targets, then fewer nearby caster/ranged or unknown spawn positions, then approximate flight proximity. Nearby caster/ranged positions are marked with amber crosses; unknown combat styles use grey crosses. Target composition and nearby risks are reported separately, so a melee target group is not presented as a caster-free area. Inference uses cMaNGOS spell lists, EventAI actions and spell records, including explicit ranged modes; unknown behavior stays unverified. Generic ranged-damage template values alone do not establish ranged behavior.
+
+Cloth drops come from unconditional corpse loot and resolved loot references, with at least 5% reference base chance to exclude tiny incidental drops. Quest-only drops and pickpocket loot are excluded. Cloth levels 1–4 have no verified qualifying group and show an explicit empty state with a button to the first available level (5). Rates and abilities remain community reference estimates rather than live-verified Forever behavior.
 
 Starter zones without a mapped in-zone flight point are labelled for ground travel. Some Alliance maps at levels 1–5 are explicitly labelled skinning-only because the targets lack a qualifying nearby mining cluster; Teldrassil has no mining veins in the reference data. No mining pins or proximity claims are invented for those maps. Profession training and tools are still needed to use the targets.
 
@@ -8,7 +12,7 @@ Maps are ordered by character level and then approximate map proximity to the fl
 
 ## Open or preview
 
-Open `index.html` (Horde) or `alliance.html` (Alliance) in a current browser, or use Node.js 18 or newer:
+Open `index.html` (Horde skinning), `alliance.html` (Alliance skinning), `cloth-horde.html`, or `cloth-alliance.html` in a current browser, or use Node.js 18 or newer:
 
 ```sh
 npm run dev
@@ -25,7 +29,7 @@ npm run build
 npm run check
 ```
 
-Commit the updated source and generated `index.html` and `alliance.html`. `src/site-shell.html` provides the faction navigation, standalone styles, sandbox wrapper, and local state bridge. Each faction remembers its own selection. Images and atlas data are embedded, so deployment does not depend on the original data servers or a build service.
+Commit the updated source and all four generated HTML pages. `src/site-shell.html` provides the navigation, standalone styles, sandbox wrapper, and local state bridge. Each page remembers its own selection. Images and atlas data are embedded, so deployment does not depend on the original data servers or a build service.
 
 ## GitHub Pages
 
@@ -35,11 +39,16 @@ https://bookskaboo.github.io/wow-forever-atlas/
 
 Alliance page: https://bookskaboo.github.io/wow-forever-atlas/alliance.html
 
+Horde cloth: https://bookskaboo.github.io/wow-forever-atlas/cloth-horde.html
+
+Alliance cloth: https://bookskaboo.github.io/wow-forever-atlas/cloth-alliance.html
+
 ## Sources and attribution
 
 - [QuestieDB Forever NPC records](https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua): levels, ranks, zone membership, and faction-friendly flight masters.
 - [QuestieDB Forever object records](https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverObjectDB.lua): mining spawn positions.
-- [cMaNGOS Classic database](https://github.com/cmangos/classic-db): reference skinning eligibility and positional calibration.
+- [cMaNGOS Classic database](https://github.com/cmangos/classic-db): corpse cloth loot, skinning eligibility, combat AI/spells, and positional calibration.
+- [cMaNGOS spell-list documentation](https://github.com/cmangos/mangos-classic/blob/master/doc/SpellLists.txt) and [EventAI definitions](https://github.com/cmangos/mangos-classic/blob/master/src/game/AI/EventAI/CreatureEventAI.h): ranged-action and explicit ranged-mode semantics used for combat inference.
 - [wowforever.ninja](https://wowforever.ninja/zones/): zone map artwork and public map projection reference. Map artwork is © Blizzard Entertainment and is used as noncommercial fan reference material.
 
 Data snapshot: 29 November 2026. The application does not claim that all spawn locations or walking approaches have been live-tested. New Forever-only zones without dependable skinning records are not included. Retained data-source notices are in `notices/`; no blanket licence is asserted over third-party data or artwork.

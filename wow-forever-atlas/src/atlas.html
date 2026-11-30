@@ -1,41 +1,51 @@
 <div id="forever-skinning-atlas">
-  <h2>WoW Forever · __FACTION_NAME__ · Levels 1–60</h2>
+  <h2>WoW Forever · __FACTION_NAME__ · __ATLAS_KIND__ · Levels 1–60</h2>
   <div class="viz-controls">
     <label class="form-label">Character level <select class="form-select" data-level aria-label="Character level"></select></label>
-    <label class="form-label">Maps, nearest flight path first <select class="form-select" data-area aria-label="Farming maps in flight-path proximity order"></select></label>
+    <label class="form-label"><span data-map-order>Maps, nearest flight path first</span> <select class="form-select" data-area aria-label="Farming maps"></select></label>
   </div>
   <div data-status aria-live="polite"></div>
+  <div class="atlas-note" data-empty hidden><p data-empty-reason></p><button class="btn btn-secondary" data-next-level>Show the next available level</button></div>
+  <div data-map-content>
   <div class="atlas-map" role="img" aria-label="Zone map with skinnable mobs, mining sites, and nearest in-zone __FACTION_NAME__-usable flight path">
     <img data-basemap alt="" width="620" height="413">
     <svg data-overlay aria-hidden="true"></svg>
   </div>
   <div class="viz-row atlas-legend text-small">
-    <span><span class="atlas-mob-key">●</span> Skinnable mobs</span>
-    <span><span class="atlas-node-key">◆</span> Mining spawn sites</span>
+    <span><span class="atlas-mob-key">●</span> <span data-target-label>Skinnable mobs</span></span>
+    <span data-mining-only><span class="atlas-node-key">◆</span> Mining spawn sites</span>
+    <span data-cloth-only hidden><span class="atlas-threat-key">×</span> Nearby caster/ranged</span>
+    <span data-cloth-only hidden><span class="atlas-unknown-key">×</span> Nearby unverified style</span>
     <span><span class="atlas-flight-key">F</span> __FACTION_NAME__ / neutral flight path</span>
     <span><span class="atlas-center-key">A</span> Farming area</span>
   </div>
   <div class="atlas-detail" data-flight></div>
   <div class="text-small" data-access></div>
   <div class="text-small" data-targets></div>
-  <div class="text-small" data-ores></div>
+  <div class="text-small atlas-note" data-combat hidden></div>
+  <div class="text-small" data-cloth-drops hidden></div>
+  <div class="text-small" data-ores data-mining-only></div>
   <div class="text-small atlas-note" data-starter-note hidden></div>
   <details><summary>Full zone context</summary><img class="atlas-context" data-context alt="" width="620" height="413"></details>
   <details>
     <summary>Coordinates, comparison, and source details</summary>
-    <div class="table-responsive"><table class="table table-sm"><thead><tr><th>Rank</th><th>Zone</th><th>Nearest in-zone flight path</th><th>Map proximity</th></tr></thead><tbody data-ranking></tbody></table></div>
-    <div class="table-responsive"><table class="table table-sm"><thead><tr><th>Skinnable mob</th><th>Level</th><th>Mapped coordinates</th></tr></thead><tbody data-mobs></tbody></table></div>
-    <div class="table-responsive"><table class="table table-sm"><thead><tr><th>Mining spawn</th><th>Mining skill</th><th>Mapped coordinates</th></tr></thead><tbody data-nodes></tbody></table></div>
-    <div class="text-small atlas-source">Community reference data, checked 29 Nov 2026. Normal mobs only, all template levels within ±2 of the selected character level. Combined farming maps show mob spawns within approximately 200 horizontal yards of a mining spawn; nodes may be inactive, at another elevation, or require a detour. Explicitly labelled skinning-only starter maps do not meet the mining proximity requirement. Each zone contributes a cluster of at least five mapped mob spawns. Maps with a usable in-zone flight point rank by approximate distance from F to A; starter maps without one use ground travel. Routes and Forever spawns have not been live-tested. New Forever-only areas without dependable skinning records are omitted.</div>
-    <div class="text-small atlas-source"><a href="https://github.com/Questie/QuestieDB/tree/master/data/Forever" target="_blank" rel="noopener noreferrer">QuestieDB Forever spawns, levels, and flight-master factions</a> · <a href="https://github.com/cmangos/classic-db" target="_blank" rel="noopener noreferrer">cMaNGOS Classic skinning reference</a> · <a data-zone-source target="_blank" rel="noopener noreferrer">Zone map source</a>. Map art © Blizzard Entertainment; map presentation source wowforever.ninja. Database licences retained with the build sources.</div>
+    <div class="table-responsive"><table class="table table-sm"><thead><tr><th>Rank</th><th>Zone</th><th>Nearest in-zone flight path</th><th>Map proximity</th><th data-cloth-only hidden>Target / nearby combat mix</th></tr></thead><tbody data-ranking></tbody></table></div>
+    <div class="table-responsive"><table class="table table-sm"><thead><tr><th data-target-label>Skinnable mob</th><th>Level</th><th data-cloth-only hidden>Combat style / cloth drops</th><th>Mapped coordinates</th></tr></thead><tbody data-mobs></tbody></table></div>
+    <div class="table-responsive" data-mining-only><table class="table table-sm"><thead><tr><th>Mining spawn</th><th>Mining skill</th><th>Mapped coordinates</th></tr></thead><tbody data-nodes></tbody></table></div>
+    <div class="text-small atlas-source" data-mining-only>Community reference data, checked 29 Nov 2026. Normal mobs only, all template levels within ±1 of the selected character level. Combined farming maps show mob spawns within approximately 200 horizontal yards of a mining spawn; nodes may be inactive, at another elevation, or require a detour. Explicitly labelled skinning-only starter maps do not meet the mining proximity requirement. Each zone contributes a cluster of at least five mapped mob spawns. Maps with a usable in-zone flight point rank by approximate distance from F to A; starter maps without one use ground travel.</div>
+    <div class="text-small atlas-source" data-cloth-only hidden>Cloth maps use normal enemies whose full reference level range stays within ±1 of your character. At least five target spawn positions are required. Repeatable corpse-loot cloth must have at least a 5% reference base chance; pickpocketing, quest-only drops and tiny incidental drops do not qualify. Mining proximity is not required. Maps prefer melee-oriented targets, then fewer nearby caster/ranged or unknown spawn positions, then flight proximity. Nearby warnings cover reference spawns within 100 horizontal yards of the target pins, including enemies outside your level range; they are not a complete live threat scan. Combat style is inferred from spell lists, AI and spell records; custom or incomplete behavior stays unknown. Reference drop rates and abilities can differ on Forever.</div>
+    <div class="text-small atlas-source"><a href="https://github.com/Questie/QuestieDB/tree/master/data/Forever" target="_blank" rel="noopener noreferrer">QuestieDB Forever spawns, levels, and flight-master factions</a> · <a href="https://github.com/cmangos/classic-db" target="_blank" rel="noopener noreferrer">cMaNGOS Classic loot, combat and skinning reference</a> · <a data-zone-source target="_blank" rel="noopener noreferrer">Zone map source</a>. Map art © Blizzard Entertainment; map presentation source wowforever.ninja. Database licences retained with the build sources. Routes and Forever spawns have not been live-tested; new areas without dependable records are omitted.</div>
   </details>
-  <div class="text-small text-muted atlas-source">Proximity order is map-based. On-foot routes are not measured or guaranteed by live pathfinding.</div>
+  <div class="text-small text-muted atlas-source">All targets stay within ±1 level. Maps use 1× maximum zoom. On-foot routes are not measured or guaranteed by live pathfinding.</div>
+  </div>
   <div data-error role="alert" hidden></div>
   <script type="application/json" data-map-images>__MAP_IMAGES__</script>
   <script type="application/octet-stream" data-atlas-gzip>__ATLAS_GZIP__</script>
 </div>
 <style>
 #forever-skinning-atlas{display:grid;gap:calc(var(--font-size-base)*.65);min-width:0}
+#forever-skinning-atlas [data-map-content]{display:grid;gap:calc(var(--font-size-base)*.65);min-width:0}
+#forever-skinning-atlas [hidden]{display:none!important}
 #forever-skinning-atlas .atlas-map{position:relative;width:100%;aspect-ratio:620/413;overflow:hidden}
 #forever-skinning-atlas .atlas-map img{display:block;position:absolute;object-fit:fill;max-width:none}
 #forever-skinning-atlas .atlas-context{display:block;width:100%;height:auto}
@@ -50,6 +60,12 @@
 #forever-skinning-atlas summary{margin-bottom:calc(var(--font-size-base)*.5)}
 #forever-skinning-atlas .atlas-mark{stroke:var(--background);stroke-width:1.4}
 #forever-skinning-atlas .atlas-mob{fill:var(--viz-series-1)}
+#forever-skinning-atlas .atlas-risk-target{fill:#d58d36}
+#forever-skinning-atlas .atlas-unknown-target{fill:#999}
+#forever-skinning-atlas .atlas-threat{fill:none;stroke:#d58d36;stroke-width:2}
+#forever-skinning-atlas .atlas-threat-key{color:#d58d36}
+#forever-skinning-atlas .atlas-unknown{stroke:#999}
+#forever-skinning-atlas .atlas-unknown-key{color:#999}
 #forever-skinning-atlas .atlas-node{fill:var(--viz-series-2)}
 #forever-skinning-atlas .atlas-flight{fill:var(--viz-series-3)}
 #forever-skinning-atlas .atlas-center{fill:var(--card);stroke:var(--foreground)}
@@ -64,6 +80,10 @@ const raw=atob(root.querySelector('[data-atlas-gzip]').textContent.trim());
 const bytes=Uint8Array.from(raw,c=>c.charCodeAt(0));
 const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
 const data=JSON.parse(await new Response(stream).text());
+const isCloth=data.mode==='cloth';
+root.querySelectorAll('[data-cloth-only]').forEach(el=>el.hidden=!isCloth);
+root.querySelectorAll('[data-mining-only]').forEach(el=>el.hidden=isCloth);
+if(isCloth){root.querySelector('[data-map-order]').textContent='Maps, melee preference first';root.querySelectorAll('[data-target-label]').forEach(el=>el.textContent='Cloth-dropping mobs');}
 const byZone=new Map(data.zones.map(z=>[z.slug,z]));
 const level=root.querySelector('[data-level]'),area=root.querySelector('[data-area]');
 const svg=root.querySelector('[data-overlay]'),map=root.querySelector('.atlas-map');
@@ -98,7 +118,7 @@ let current;
 const state=window.openai?.widgetState?.modelContent||{};
 for(const item of data.levels){const o=document.createElement('option');o.value=item.level;o.textContent=`Level ${item.level}`;level.append(o);}
 level.value=data.levels.some(l=>l.level===state.level)?state.level:1;
-function save(){window.openai?.setWidgetState?.({modelContent:{level:+level.value,map:current.zone},privateContent:null}).catch(()=>{});}
+function save(){window.openai?.setWidgetState?.({modelContent:{level:+level.value,map:current?.zone??null},privateContent:null}).catch(()=>{});}
 function mark(type,x,y,label){
  const ns='http://www.w3.org/2000/svg',el=document.createElementNS(ns,type);for(const [k,v]of Object.entries(x))el.setAttribute(k,v);if(label){const t=document.createElementNS(ns,'title');t.textContent=label;el.append(t);}svg.append(el);return el;
 }
@@ -119,7 +139,8 @@ function draw(){
  for(const n of current.nodes){const key=`${n[1].toFixed(1)}/${n[2].toFixed(1)}`;if(!nodeGroups.has(key))nodeGroups.set(key,[]);nodeGroups.get(key).push(n);}
  for(const group of nodeGroups.values()){const n=group[0],[x,y]=xy(n[1],n[2]);mark('polygon',{points:`${x},${y-5} ${x+5},${y} ${x},${y+5} ${x-5},${y}`,class:'atlas-mark atlas-node'},null,group.map(p=>`${p[0]} · Mining ${p[3]} · ${coord(p[1],p[2])}`).join('; '));}
  const species=new Map(current.species.map(s=>[s[0],s]));
- for(const m of current.mobs){const [x,y]=xy(m[1],m[2]),s=species.get(m[0]);mark('circle',{cx:x,cy:y,r:4,class:'atlas-mark atlas-mob'},null,`${s[1]} Lv ${s[2]}–${s[3]} · ${coord(m[1],m[2])}${m[3]===null?' · Skinning-only starter target':` · nearest ore ≈${m[3]} yd (horizontal)`}`);}
+ for(const hazard of current.hazards||[]){const [x,y]=xy(hazard[1],hazard[2]);mark('path',{d:`M${x-4},${y-4}l8,8m0,-8l-8,8`,class:`atlas-threat${hazard[3]==='unknown'?' atlas-unknown':''}`},null,`${hazard[4]} Lv ${hazard[5]}–${hazard[6]} · ${hazard[3]} · nearby reference spawn, not a selected target`);}
+ for(const m of current.mobs){const [x,y]=xy(m[1],m[2]),s=species.get(m[0]);mark('circle',{cx:x,cy:y,r:4,class:`atlas-mark atlas-mob${isCloth&&s[4]==='caster/ranged'?' atlas-risk-target':isCloth&&s[4]==='unknown'?' atlas-unknown-target':''}`},null,`${s[1]} Lv ${s[2]}–${s[3]} · ${coord(m[1],m[2])}${isCloth?' · '+s[4]:m[3]===null?' · Skinning-only starter target':` · nearest ore ≈${m[3]} yd (horizontal)`}`);}
  const landmarks=[['A',current.center,'atlas-center','Farming area']];
  if(current.flight)landmarks.push(['F',[current.flight.x,current.flight.y],'atlas-flight',current.flight.hub]);
  for(const [letter,coords,klass,title]of landmarks){
@@ -131,6 +152,8 @@ function draw(){
 }
 function render(){
  const item=data.levels.find(l=>l.level===+level.value);current=item.options[+area.value||0];
+ root.querySelector('[data-map-content]').hidden=!current;root.querySelector('[data-empty]').hidden=!!current;area.disabled=!current;
+ if(!current){root.querySelector('[data-status]').textContent=`Level ${level.value} · no qualifying ${isCloth?'cloth':'skinning'} map`;root.querySelector('[data-empty-reason]').textContent=item.emptyReason;const next=data.levels.find(l=>l.level>+level.value&&l.options.length);const button=root.querySelector('[data-next-level]');button.hidden=!next;if(next){button.textContent=`Show level ${next.level} maps`;button.onclick=()=>{level.value=next.level;chooseLevel();save();};}return;}
  const zone=byZone.get(current.zone),fp=current.flight;
  root.querySelector('[data-basemap]').src=images[current.zone];
  root.querySelector('[data-basemap]').alt=`${zone.name} terrain map`;
@@ -140,15 +163,17 @@ function render(){
  const genericAccess='Use zone roads and ground-level entrances; approach the marked area on foot and avoid cliff shortcuts.';
  root.querySelector('[data-access]').textContent=`On-foot approach: ${data.faction==='horde'?(access[current.zone]||genericAccess):genericAccess}`;
  root.querySelector('[data-targets]').textContent='Targets: '+current.species.map(s=>`${s[1]} (${s[2]===s[3]?s[2]:s[2]+'–'+s[3]})`).join(' · ');
+ const combat=root.querySelector('[data-combat]'),drops=root.querySelector('[data-cloth-drops]');combat.hidden=drops.hidden=!isCloth;
+ if(isCloth){const r=current.risk;combat.textContent=`Target spawns: ${r.total-r.caster-r.unknown} melee-oriented · ${r.caster} caster/ranged · ${r.unknown} unverified. Nearby reference spawns: ${r.nearbyCaster} caster/ranged · ${r.nearbyUnknown} unverified.`;drops.textContent='Cloth: '+[...new Set(current.species.flatMap(s=>s[5].map(c=>c.n)))].join(' · ');}
  const ores=[...new Map(current.nodes.map(n=>[n[0],n[3]])).entries()].sort((a,b)=>a[1]-b[1]);
  root.querySelector('[data-ores]').textContent=ores.length?'Mining: '+ores.map(([name,skill])=>`${name} (skill ${skill})`).join(' · '):'Mining: no nearby mining sites shown for this skinning-only starter map.';
  const starterNote=root.querySelector('[data-starter-note]');starterNote.hidden=!current.skinningOnly;
  starterNote.textContent=current.zone==='teldrassil'?'Skinning-only starter map: the reference data contains no mining veins in Teldrassil. Choose another zone for combined skinning and mining.':'Skinning-only starter map: no qualifying nearby ore cluster for these targets. Choose another map or level for combined skinning and mining.';
- root.querySelector('[data-ranking]').innerHTML=item.options.map((o,i)=>`<tr><td>${i+1}</td><td>${escape(byZone.get(o.zone).name)}${o.skinningOnly?' · skinning only':''}</td><td>${o.flight?escape(o.flight.hub):'None mapped · ground travel'}</td><td>${o.flight?yard(o.flight.distance):'—'}</td></tr>`).join('');
- root.querySelector('[data-mobs]').innerHTML=current.species.map(s=>`<tr><td><a href="https://www.wowhead.com/forever/npc=${s[0]}" target="_blank" rel="noopener noreferrer">${escape(s[1])}</a></td><td>${s[2]}–${s[3]}</td><td>${current.mobs.filter(m=>m[0]===s[0]).map(m=>coord(m[1],m[2])).join('; ')}</td></tr>`).join('');
+ root.querySelector('[data-ranking]').innerHTML=item.options.map((o,i)=>`<tr><td>${i+1}</td><td>${escape(byZone.get(o.zone).name)}${o.skinningOnly?' · skinning only':''}</td><td>${o.flight?escape(o.flight.hub):'None mapped · ground travel'}</td><td>${o.flight?yard(o.flight.distance):'—'}</td>${isCloth?`<td>${o.risk.caster} caster/ranged + ${o.risk.unknown} unknown / ${o.risk.total} targets; ${o.risk.nearbyCaster} caster/ranged + ${o.risk.nearbyUnknown} unknown nearby</td>`:''}</tr>`).join('');
+ root.querySelector('[data-mobs]').innerHTML=current.species.map(s=>`<tr><td><a href="https://www.wowhead.com/forever/npc=${s[0]}" target="_blank" rel="noopener noreferrer">${escape(s[1])}</a></td><td>${s[2]}–${s[3]}</td>${isCloth?`<td>${escape(s[4])}<br>${s[5].map(c=>`${escape(c.n)} · ≈${c.chance}% reference base chance`).join('<br>')}<details><summary>Combat evidence</summary>${s[6].map(escape).join('; ')}</details></td>`:''}<td>${current.mobs.filter(m=>m[0]===s[0]).map(m=>coord(m[1],m[2])).join('; ')}</td></tr>`).join('');
  root.querySelector('[data-nodes]').innerHTML=current.nodes.length?current.nodes.map(n=>`<tr><td>${escape(n[0])}</td><td>${n[3]}</td><td>${coord(n[1],n[2])}</td></tr>`).join(''):'<tr><td colspan="3">No nearby mining sites shown.</td></tr>';
  root.querySelector('[data-zone-source]').href=`https://wowforever.ninja/zones/${current.zone}/`;
- map.setAttribute('aria-label',`${zone.name}: ${current.mobs.length} mapped skinnable mob positions${current.skinningOnly?', skinning-only starter map':' near mining'}; ${fp?'nearest in-zone __FACTION_NAME__-usable flight point '+fp.hub:'no mapped in-zone flight point'}.`);
+ map.setAttribute('aria-label',`${zone.name}: ${current.mobs.length} mapped ${isCloth?'cloth-dropping':'skinnable'} mob positions${isCloth?'':current.skinningOnly?', skinning-only starter map':' near mining'}; ${fp?'nearest in-zone __FACTION_NAME__-usable flight point '+fp.hub:'no mapped in-zone flight point'}.`);
  draw();
 }
 function chooseLevel(preferred){
