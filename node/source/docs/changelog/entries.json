@@ -16,6 +16,14 @@
   },
   "releases": [
     {
+      "id": "3cdd533",
+      "date": "2026-12-02",
+      "title": "Tested recipe-production maintenance",
+      "commit": "3cdd533b8c3f25eb0c42c5e13c715595bd763e23",
+      "url": "https://github.com/bookskaboo/bookskaboo.github.io/commit/3cdd533b8c3f25eb0c42c5e13c715595bd763e23",
+      "notes": "NODE-only fast-forward; focused production refactor and verbatim archive preservation. Exact candidate passes 1,777 tests; workspace rerun passes 2,582 with one existing skip. Pages and all 32 build files verified by SHA-256; prior assets retained. Separate unpublished UI changes excluded."
+    },
+    {
       "id": "1045d70",
       "date": "2026-11-22",
       "title": "Normally gated hints and reviewed game updates",
@@ -29365,7 +29373,7 @@
       "dateBasis": "chat",
       "kind": "refactored",
       "state": "implemented",
-      "delivery": "local",
+      "delivery": "published",
       "title": "Give recipe production a focused owner with verified behavior preservation",
       "summary": "Move simple and committed recipe work into a readable simulation module, share production bookkeeping, and protect payment/output boundaries with regression and frozen-original comparisons.",
       "topics": [
@@ -29394,7 +29402,8 @@
         "outputs/production-maintenance-2026-12-02/README.md",
         "outputs/production-maintenance-2026-12-02/comparison.json"
       ],
-      "validation": "All six new boundary regressions pass before and after extraction. Focused checks: 106 tests pass. Full workspace: 2,582 tests pass, one existing skip, across 250 passing files and one skipped file. TypeScript and isolated production build pass; Vite reports its large-chunk advisory. Frozen-original comparison matches all 427 scenarios, 21,969 states and 20,643 publications. Six catalogs regenerated; freshness/local-link checks pass for 41 documentation files. Changelog generation/checks accompany this record. Synthetic engine/regression evidence only: no new browser playtest, performance gain, normal-play balance result, Git checkpoint or live publication claim."
+      "validation": "All six new boundary regressions pass before and after extraction. Focused checks: 106 tests pass. Full workspace: 2,582 tests pass, one existing skip, across 250 passing files and one skipped file. TypeScript and isolated production build pass; Vite reports its large-chunk advisory. Frozen-original comparison matches all 427 scenarios, 21,969 states and 20,643 publications. Six catalogs regenerated; freshness/local-link checks pass for 41 documentation files. Changelog generation/checks accompany this record. Synthetic engine/regression evidence only: no new browser playtest, performance gain, normal-play balance result, Git checkpoint or live publication claim.",
+      "publishedBy": "3cdd533"
     },
     {
       "id": "NODE-0880",
@@ -29440,7 +29449,7 @@
       "dateBasis": "chat",
       "kind": "fixed",
       "state": "implemented",
-      "delivery": "local",
+      "delivery": "published",
       "title": "Preserve archived compiler evidence across Git line-ending conversion",
       "summary": "Mark the four checksummed historical compiler/input files as verbatim Git content so checkout and staging retain their recorded byte lengths and hashes.",
       "topics": [
@@ -29456,7 +29465,47 @@
         "scripts/archive/progression-proposal/manifest.json",
         "scripts/compilerRetirement.test.ts"
       ],
-      "validation": "Release candidate test exposed checkout/staging line-ending conversion in archived historical evidence. Restore the four files from the original workspace only after exact manifest byte-length/SHA-256 checks, and disable text conversion for those precise patterns. Existing manifests, historical original contents and gameplay rules remain unchanged. The final candidate suite and staged-blob verification accompany the release."
+      "validation": "Release candidate test exposed checkout/staging line-ending conversion in archived historical evidence. Restore the four files from the original workspace only after exact manifest byte-length/SHA-256 checks, and disable text conversion for those precise patterns. Existing manifests, historical original contents and gameplay rules remain unchanged. The final candidate suite and staged-blob verification accompany the release.",
+      "publishedBy": "3cdd533"
+    },
+    {
+      "id": "NODE-0882",
+      "date": "2026-12-02",
+      "dateBasis": "chat",
+      "kind": "changed",
+      "state": "implemented",
+      "delivery": "published",
+      "publishedBy": "3cdd533",
+      "title": "Publish and verify the tested recipe-production maintenance release",
+      "summary": "Publish the focused recipe refactor and exact archive-byte preservation to live NODE, preserving the current live interface and previous assets.",
+      "topics": [
+        "Publishing",
+        "Production",
+        "Testing",
+        "Documentation"
+      ],
+      "sources": [
+        "local-code"
+      ],
+      "details": [
+        "Fast-forward bookskaboo/bookskaboo.github.io main from 92e99f209b27835b935b19c1a7bf6307660c899d to 3cdd533b8c3f25eb0c42c5e13c715595bd763e23; all 60 changed paths are under node/. Only the three declared simulation runtime files and their new regression suite change under src/. Matching /node/ build and source are included.",
+        "Separate unpublished workspace efficiency/interface changes are excluded. Build the production-maintenance overlay on current remote main, retaining its existing UI/package and unrelated website work.",
+        "Preserve four historical compiler/input files by their existing manifest bytes and explicit Git attributes. Repair checkout line-ending conversion without changing the historical manifest. Normalize the copied audio-credit text back to its committed source bytes before building.",
+        "Workspace rerun passes 2,582 tests with one existing skip; exact release candidate passes all 1,777 tests. Retain the initial two load-related workspace timeouts and the initial archive checksum failure in raw evidence; final reruns pass.",
+        "The exact /node/ candidate loads the isolated paid-work QA slot through normal Save/Load, completes the paid Coolant work, stops at the output limit and continues ordinary Charcoal/Plate production. Audio remains muted; no captured warnings/errors. Advanced supply/access is developer-assisted functional evidence.",
+        "GitHub Pages run 46986536651 succeeds. Normal live HTML and all 31 new-build assets match SHA-256, and 31 preceding-build assets also match. All 212 pre-existing node/assets files remain byte-identical in the commit. Record publication only after these checks."
+      ],
+      "evidence": [
+        "outputs/node-production-release-2026-12-02/publication-receipt.json",
+        "outputs/node-production-release-2026-12-02/preflight-report.json",
+        "outputs/node-production-release-2026-12-02/source-manifest.json",
+        "outputs/node-production-release-2026-12-02/build-manifest.json",
+        "outputs/node-production-release-2026-12-02/candidate-retest.json",
+        "outputs/node-production-release-2026-12-02/browser-smoke.json",
+        "outputs/production-maintenance-2026-12-02/comparison.json",
+        "docs/systems/testing-and-publishing.md"
+      ],
+      "validation": "Workspace: 2,582 passed, one existing skip; exact candidate: 1,777 passed, no failures/skips. TypeScript/site build, catalog freshness/local links, changelog checks, staged runtime/source-build hashes, exact archived manifest bytes and NODE-only scope pass. Exact candidate browser checks pass with mute retained and no captured warnings/errors. Pages succeeds; normal live HTML plus all 31 build assets and 31 prior assets match SHA-256. No full-campaign, normal-play balance or performance claim. Publication-history metadata is prepared only after confirmed runtime deployment."
     }
   ]
 }

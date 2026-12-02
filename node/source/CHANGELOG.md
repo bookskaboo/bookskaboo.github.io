@@ -2,18 +2,16 @@
 
 A searchable record of completed changes, design decisions, and relevant review findings. Stable NODE IDs can be cited in chats and searched in the repository.
 
-**868 records · 2026-10-12–2026-12-02 · America/Los_Angeles**
+**869 records · 2026-10-12–2026-12-02 · America/Los_Angeles**
 
 [Open searchable history](<docs/changelog/index.html>) · [How to review and maintain it](<docs/changelog/README.md>) · [Sources and coverage gaps](<docs/changelog/sources.md>)
 
 ## Local changes awaiting publication
 
-Latest confirmed game publication: [1045d70](https://github.com/bookskaboo/bookskaboo.github.io/commit/1045d70dfa339f95bdb446ef09c731bbdd507fad).
+Latest confirmed game publication: [3cdd533](https://github.com/bookskaboo/bookskaboo.github.io/commit/3cdd533b8c3f25eb0c42c5e13c715595bd763e23).
 
 | ID | Change | Topics |
 | --- | --- | --- |
-| [NODE-0881](<docs/changelog/2026-12.md#node-0881>) | Preserve archived compiler evidence across Git line-ending conversion | Testing, Documentation, Tooling |
-| [NODE-0879](<docs/changelog/2026-12.md#node-0879>) | Give recipe production a focused owner with verified behavior preservation | Architecture, Production, Testing, Documentation |
 | [NODE-0858](<docs/changelog/2026-11.md#node-0858>) | Give the piano action palette gentler phrasing against the cello | Audio, Interface, Testing, Documentation |
 | [NODE-0856](<docs/changelog/2026-11.md#node-0856>) | Avoid repeated words between preview hint titles and bodies | Interface, Prototypes, Documentation, Testing |
 | [NODE-0854](<docs/changelog/2026-11.md#node-0854>) | Draft more suggestive hint titles in the implementation preview | Interface, Prototypes, Tutorials, Documentation, Testing |
@@ -159,7 +157,7 @@ Latest confirmed game publication: [1045d70](https://github.com/bookskaboo/books
 
 ## Dated history
 
-- [2026-12](<docs/changelog/2026-12.md>) — 3 records
+- [2026-12](<docs/changelog/2026-12.md>) — 4 records
 - [2026-11](<docs/changelog/2026-11.md>) — 847 records
 - [2026-10](<docs/changelog/2026-10.md>) — 18 records
 
@@ -167,6 +165,7 @@ Latest confirmed game publication: [1045d70](https://github.com/bookskaboo/books
 
 ## Published releases
 
+- 2026-12-02 — [3cdd533: Tested recipe-production maintenance](https://github.com/bookskaboo/bookskaboo.github.io/commit/3cdd533b8c3f25eb0c42c5e13c715595bd763e23) — NODE-only fast-forward; focused production refactor and verbatim archive preservation. Exact candidate passes 1,777 tests; workspace rerun passes 2,582 with one existing skip. Pages and all 32 build files verified by SHA-256; prior assets retained. Separate unpublished UI changes excluded.
 - 2026-11-22 — [1045d70: Normally gated hints and reviewed game updates](https://github.com/bookskaboo/bookskaboo.github.io/commit/1045d70dfa339f95bdb446ef09c731bbdd507fad) — Only node/ changed. Both 1,771-test suites passed. Pages and all 32 runtime files verified by SHA-256; prior assets retained. Normal progression, no author full-unlock.
 - 2026-11-22 — [5f71c9c: Reviewed tutorial mechanics corrections](https://github.com/bookskaboo/bookskaboo.github.io/commit/5f71c9cef98479933c121ec6e1b8b8a09b9721b4) — Only node/ changed. Exact tested tutorial-only runtime over the previous verified live source; matching source included. Pages succeeded; normal live HTML, all eleven current build files and ten prior asset URLs matched SHA-256.
 - 2026-11-22 — [a8a8d12: Tested refactor and reliability update](https://github.com/bookskaboo/bookskaboo.github.io/commit/a8a8d12ba63dd13b9af95d049bb98c6f76442ed4) — Exact frozen candidate tree; only node/ changed. Pages succeeded and normal live HTML/all eleven build files plus ten previous assets matched SHA-256. Preserve saved data and prior runtime assets; audio auditions remain separate from gameplay.
@@ -227,7 +226,7 @@ A record marked “Published by” was known in that snapshot and may have appea
 - [Design](<docs/changelog/index.html?topic=Design>) (7)
 - [Developer tools](<docs/changelog/index.html?topic=Developer%20tools>) (1)
 - [Discovery](<docs/changelog/index.html?topic=Discovery>) (5)
-- [Documentation](<docs/changelog/index.html?topic=Documentation>) (458)
+- [Documentation](<docs/changelog/index.html?topic=Documentation>) (459)
 - [Efficiency](<docs/changelog/index.html?topic=Efficiency>) (1)
 - [Encounters](<docs/changelog/index.html?topic=Encounters>) (148)
 - [Endgame](<docs/changelog/index.html?topic=Endgame>) (8)
@@ -253,11 +252,11 @@ A record marked “Published by” was known in that snapshot and may have appea
 - [Planning](<docs/changelog/index.html?topic=Planning>) (240)
 - [Playtesting](<docs/changelog/index.html?topic=Playtesting>) (60)
 - [Power](<docs/changelog/index.html?topic=Power>) (2)
-- [Production](<docs/changelog/index.html?topic=Production>) (144)
+- [Production](<docs/changelog/index.html?topic=Production>) (145)
 - [Progression](<docs/changelog/index.html?topic=Progression>) (221)
 - [Prototypes](<docs/changelog/index.html?topic=Prototypes>) (30)
 - [Publication](<docs/changelog/index.html?topic=Publication>) (2)
-- [Publishing](<docs/changelog/index.html?topic=Publishing>) (27)
+- [Publishing](<docs/changelog/index.html?topic=Publishing>) (28)
 - [Recipes](<docs/changelog/index.html?topic=Recipes>) (123)
 - [Recovery](<docs/changelog/index.html?topic=Recovery>) (2)
 - [Recycling](<docs/changelog/index.html?topic=Recycling>) (3)
@@ -272,7 +271,7 @@ A record marked “Published by” was known in that snapshot and may have appea
 - [Simulation](<docs/changelog/index.html?topic=Simulation>) (8)
 - [Storage](<docs/changelog/index.html?topic=Storage>) (10)
 - [Sustainability](<docs/changelog/index.html?topic=Sustainability>) (1)
-- [Testing](<docs/changelog/index.html?topic=Testing>) (108)
+- [Testing](<docs/changelog/index.html?topic=Testing>) (109)
 - [Text](<docs/changelog/index.html?topic=Text>) (6)
 - [Tooling](<docs/changelog/index.html?topic=Tooling>) (42)
 - [Tutorials](<docs/changelog/index.html?topic=Tutorials>) (73)
