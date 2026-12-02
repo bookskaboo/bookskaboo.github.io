@@ -25,7 +25,7 @@ for (const page of pages) {
     images[zone.slug] = 'data:image/webp;base64,' + image.toString('base64');
   }
   const fragment = (page.mining ? routeSource
-    .replace('__ROUTE_DATA__', JSON.stringify(atlas.routes))
+    .replace('__ROUTE_DATA__', JSON.stringify(atlas))
     : source.replace('__ATLAS_GZIP__', gzipSync(data, { level: 9 }).toString('base64')))
     .replace('__MAP_IMAGES__', JSON.stringify(images))
     .replaceAll('__FACTION_NAME__', name).replaceAll('__ATLAS_KIND__', page.kind);
