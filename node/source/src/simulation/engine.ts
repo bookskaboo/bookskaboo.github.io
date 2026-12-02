@@ -7,13 +7,13 @@ import { roadTravelPair } from '../domain/roadNavigation';
 import { forestTerrainRate, generateMapTerrains, normalizeMapTerrains } from './mapTerrain';
 import { borderRoadPermissionsValid, generateBorderObstructions, normalizeBorderLayout } from './borderObstructions';
 import { firstSpottedDwarvenCamp, DWARVEN_DISCOVERY_PROMPT } from '../tutorials/dwarvenDiscovery';
-import { cornerDiscoveryPending, endgameRank, reconcileHole, worldRecipeAllowed, SEVEN_CORES } from '../content/endgame';
+import { cornerDiscoveryPending, endgameRank, reconcileHole, worldRecipeAllowed } from '../content/endgame';
 import { initializeEndgame, simulateCorner, syncCornerLayout } from './endgameRuntime';
 import { simulatePlanter } from '../content/forestry';
 import { activateMod } from '../mods/modContent';
 import { validateMod } from '../mods/modValidation';
 import { applyModNames, modCompatibilityError } from '../mods/modRuntime';
-import { modNode, modNodeTemplate, modRule, modWorldGridSize } from '../mods/modRules';
+import { modNode, modRule, modWorldGridSize } from '../mods/modRules';
 import { HOME_SECTOR_ID, mapNodePosition, worldGridBounds, worldGridSize } from '../domain/worldGrid';
 import { canPurchaseMap, mapPurchaseProtected } from './mapExpansion';
 import { usesNewWorldRules, syncGuardedResources, guardedResourceAccessible } from './worldRules';
@@ -67,7 +67,7 @@ import { queueOutputs, reconcileQueue, returnOutput } from './mixedOutput';
 import { getGoblinAttackRequirement, getMonsterSettlementDefinition, GOBLIN_CHECK_INTERVAL_MS } from '../content/goblinSettlements';
 import { createGoblinTribute, getTributeItems, isCampFullySuppressed, produceGoblinTribute, tributeMaterial, type TributeItem } from './goblinTribute';
 import { roadMaterialState } from './roadMaterials';
-import { initializeProgression, discoverActiveSector, simulateProgressionNode, simulateExtendedRecipe, attackPower, consumeCampBots } from './progression';
+import { initializeProgression, discoverActiveSector, simulateProgressionNode, attackPower, consumeCampBots } from './progression';
 
 const clone = <T,>(value: T): T => structuredClone(value);
 const makeId = (prefix: string) => `${prefix}-${crypto.randomUUID?.() ?? Math.random().toString(36).slice(2)}`;
@@ -84,6 +84,7 @@ const concreteOutputItem = (node: MachineNode, port: number) => {
 
 export { createInitialState } from './createInitialState';
 import { createInitialState } from './createInitialState';
+import { simulateExtendedRecipe, simulateSimpleRecipe } from './recipeProduction';
 
 export class GameEngine {
   private readonly connectionPlanner = new ConnectionPlanner(() => this.state, () => this.getSector());
@@ -568,21 +569,8 @@ export class GameEngine {
         }
         continue;
       }
-      const recipe = node.recipeId ? RECIPES[node.recipeId] : undefined;
-      if (!recipe || (SEVEN_CORES.includes(recipe.id as ItemId) && !isRecipeUnlocked(recipe.id, this.state.research.completed, this.state.research.legacyHalfRecipesUnlocked))) continue;
-      const hasInputs = Object.entries(recipe.inputs).every(([item, count]) => (node.input[item as ItemId] ?? 0) >= (count ?? 0));
-      const hasOutputRoom = sum(node.output) + sum(recipe.outputs) <= (modNode(node.kind)?.capacity ?? 5);
-      if (!hasInputs || !hasOutputRoom) { node.progressMs = 0; continue; }
-      node.progressMs += dt;
-      const duration = recipe.cycleMs * multiplier;
-      if (node.progressMs >= duration) {
-        node.progressMs %= duration;
-        Object.entries(recipe.inputs).forEach(([item, count]) => { node.input[item as ItemId] = (node.input[item as ItemId] ?? 0) - (count ?? 0); });
-        Object.entries(recipe.outputs).forEach(([item, count]) => { node.output[item as ItemId] = (node.output[item as ItemId] ?? 0) + (count ?? 0); });
-        Object.entries(recipe.outputs).forEach(([item, count]) => this.recordProduced(item as ItemId, count ?? 0));
-        if (modNodeTemplate(node.kind) === 'refiner' && sum(recipe.outputs) > 0) this.state.hasProducedWithRefiner = true;
-        this.event('ItemProduced', `${node.name} completed ${recipe.name}.`);
-      }
+      const completedRecipe = simulateSimpleRecipe(this.state, node, dt, multiplier);
+      if (completedRecipe) this.event('ItemProduced', `${node.name} completed ${completedRecipe.name}.`);
     }
     depleted.forEach((id) => {
       if (!this.state.mod && !this.state.isTraining && !this.state.research.completed.includes('exploration')) return;

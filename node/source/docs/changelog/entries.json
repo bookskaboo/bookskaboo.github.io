@@ -29358,6 +29358,105 @@
         "docs/systems/tutorials-and-discovery.md"
       ],
       "validation": "Workspace and frozen candidate each passed 1771 tests with no failures or skips. Main/site builds, source equality, staged blob hashes, catalogs/local links and changelog checks passed. Pages run 45114987826 succeeded. Normal live HTML and all 32 new build files matched SHA-256; 10 preceding asset URLs also matched. Source freeze covers 869 files; staged changes are restricted to node/. Earlier synthetic browser evidence verifies normal hint gates and practice/research paths; no new human comprehension or balance run."
+    },
+    {
+      "id": "NODE-0879",
+      "date": "2026-12-02",
+      "dateBasis": "chat",
+      "kind": "refactored",
+      "state": "implemented",
+      "delivery": "local",
+      "title": "Give recipe production a focused owner with verified behavior preservation",
+      "summary": "Move simple and committed recipe work into a readable simulation module, share production bookkeeping, and protect payment/output boundaries with regression and frozen-original comparisons.",
+      "topics": [
+        "Architecture",
+        "Production",
+        "Testing",
+        "Documentation"
+      ],
+      "sources": [
+        "local-code"
+      ],
+      "details": [
+        "RecipeProduction owns simple completion, paid batches, chance resolution and ordered Doubler drainage. Stock totals, production-ledger updates and Refiner milestone bookkeeping share helpers. The engine retains dispatch, Recycler material selection and event/publication order; the progression export remains compatible.",
+        "Preserve simple completion-time payment/remainder and committed upfront payment, capacity precedence, paid outputs/random results, Reclaimer water/timing, existing mod behavior and saved IDs. No recipe balance, interface or save-format change is intended.",
+        "Add six public-engine regressions and pass them against the original code before extraction. Freeze the original engine/catalog bundle and changed source files; compare the candidate across 427 synthetic scenarios, 21,969 complete-state digests and 20,643 publication digests, all identical.",
+        "Update current production/recipe ownership references and correct the stale architecture-plan status using the already completed NODE-0829/NODE-0831 records. Preserve the original evidence and identify synthetic landmark replacement separately from valid save-file normalization."
+      ],
+      "evidence": [
+        "src/simulation/recipeProduction.ts",
+        "src/simulation/recipeProduction.test.ts",
+        "src/simulation/engine.ts",
+        "src/simulation/progression.ts",
+        "docs/systems/recipes.md",
+        "docs/systems/production-nodes.md",
+        "docs/systems/architecture-and-simulation.md",
+        "outputs/production-maintenance-2026-12-02/README.md",
+        "outputs/production-maintenance-2026-12-02/comparison.json"
+      ],
+      "validation": "All six new boundary regressions pass before and after extraction. Focused checks: 106 tests pass. Full workspace: 2,582 tests pass, one existing skip, across 250 passing files and one skipped file. TypeScript and isolated production build pass; Vite reports its large-chunk advisory. Frozen-original comparison matches all 427 scenarios, 21,969 states and 20,643 publications. Six catalogs regenerated; freshness/local-link checks pass for 41 documentation files. Changelog generation/checks accompany this record. Synthetic engine/regression evidence only: no new browser playtest, performance gain, normal-play balance result, Git checkpoint or live publication claim."
+    },
+    {
+      "id": "NODE-0880",
+      "date": "2026-12-02",
+      "dateBasis": "chat",
+      "kind": "review",
+      "state": "recorded",
+      "delivery": "not-applicable",
+      "title": "Verify the recipe maintenance build through browser production, saves and Undo",
+      "summary": "The frozen NODE-0879 production build passes isolated browser checks for ordinary recipe production, output backpressure, paid-batch save restoration, decommission/Undo and continued output.",
+      "topics": [
+        "Testing",
+        "Production",
+        "Saves",
+        "Undo",
+        "Audio",
+        "Documentation"
+      ],
+      "sources": [
+        "local-code"
+      ],
+      "details": [
+        "Use a fresh isolated origin at http://127.0.0.1:4187/. Normal Forest/Copper wiring earns Kiln and Smelter access; Charcoal reaches five, stays blocked, and resumes after normal wiring to a Copper Smelter. Production reaches nine Charcoal and two Plates before developer access is used.",
+        "Explicit UI Unlock all nodes, Unlock all research and Dev Source prepare the advanced functional phase. Hydro Plant saves a paid Coolant batch, completes two batches and stops at four items because the next two cannot fit. Actual slot loading restores the exact paid node and 1,014.3 ms of progress.",
+        "Normal decommission removes the paid Hydro Plant and its two input cables; Ctrl+Z restores both exact records and original production totals. Resume completes the restored batch; final current-snapshot totals are 12 Charcoal, four Copper Plates and two Coolant at 80.690 seconds. The clock follows loaded/undone state rather than total session time.",
+        "Mute Music and Sound effects through Options on user request; both remain muted through load and Undo. Browser warning/error capture is empty. Preserve initially empty isolated manual slots 1/2 as test evidence; other-origin campaign saves remain untouched. Pause and close the temporary tab.",
+        "Bind the observed entry script to the frozen build; served HTML and all ten emitted JavaScript/CSS assets match SHA-256, and affected simulation/test source still matches the comparison record. Record browser evidence separately from automated-only chance/mod and Doubler/Reclaimer coverage."
+      ],
+      "evidence": [
+        "outputs/production-maintenance-2026-12-02/README.md",
+        "outputs/production-maintenance-2026-12-02/browser/verification.json",
+        "outputs/production-maintenance-2026-12-02/browser/build-identity.json",
+        "outputs/production-maintenance-2026-12-02/browser/advanced-loaded-partial.json",
+        "outputs/production-maintenance-2026-12-02/browser/paid-node-undo.json",
+        "outputs/production-maintenance-2026-12-02/browser/restored-batch-completed.json",
+        "docs/systems/testing-and-publishing.md"
+      ],
+      "validation": "All twelve recorded browser outcome checks pass; no captured warnings/errors. Served HTML and ten JavaScript/CSS assets match the frozen local build. Relevant source/test hashes match NODE-0879 comparison evidence. Documentation and changelog freshness/link checks accompany this record. No gameplay source change or fresh whole-suite/build rerun was required. Advanced access/supply is developer-assisted synthetic verification; no browser chance/mod or rare-landmark replay, full-campaign, balance, performance or live-publication claim."
+    },
+    {
+      "id": "NODE-0881",
+      "date": "2026-12-02",
+      "dateBasis": "chat",
+      "kind": "fixed",
+      "state": "implemented",
+      "delivery": "local",
+      "title": "Preserve archived compiler evidence across Git line-ending conversion",
+      "summary": "Mark the four checksummed historical compiler/input files as verbatim Git content so checkout and staging retain their recorded byte lengths and hashes.",
+      "topics": [
+        "Testing",
+        "Documentation",
+        "Tooling"
+      ],
+      "sources": [
+        "local-code"
+      ],
+      "evidence": [
+        ".gitattributes",
+        "scripts/archive/progression-proposal/manifest.json",
+        "scripts/compilerRetirement.test.ts"
+      ],
+      "validation": "Release candidate test exposed checkout/staging line-ending conversion in archived historical evidence. Restore the four files from the original workspace only after exact manifest byte-length/SHA-256 checks, and disable text conversion for those precise patterns. Existing manifests, historical original contents and gameplay rules remain unchanged. The final candidate suite and staged-blob verification accompany the release."
     }
   ]
 }

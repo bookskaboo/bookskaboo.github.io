@@ -1,2 +1,6 @@
 # Generated evidence is retained verbatim.
 outputs/** linguist-generated=true -whitespace
+# Historical compiler evidence must retain its manifest bytes on every platform.
+scripts/archive/progression-proposal/*.mjs.txt -text
+scripts/archive/progression-proposal/core-design.json -text
+scripts/archive/progression-proposal/waste-design.json -text

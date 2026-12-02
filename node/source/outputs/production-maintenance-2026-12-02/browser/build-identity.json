@@ -1,0 +1,52 @@
+{
+  "url": "http://127.0.0.1:4187/",
+  "allMatch": true,
+  "sourceComparisonMatches": true,
+  "files": [
+    {
+      "file": "index.html",
+      "sha256": "09c5e1a51869a89a458a3933c5acd7801bf9a5876e1b27da0ad92a7f83f6e920"
+    },
+    {
+      "file": "assets/browserAll-NCFbtddP.js",
+      "sha256": "0ccc6af23786f00f943e3614e73feb6a73a4efc0ba114815a8c38ed340157ec0"
+    },
+    {
+      "file": "assets/CanvasPool-O_8k9jVW.js",
+      "sha256": "9cf12a9f53a878bb8f9f46337b799031a6986b5f87dd775ef57b2902ae0dc9cd"
+    },
+    {
+      "file": "assets/canvasUtils-DHiBpmSz.js",
+      "sha256": "8843c3459529c72ffb9a82655454eff39f3458448dd2ae362764f3be4933288f"
+    },
+    {
+      "file": "assets/getTexelRangeRects-BhRlOlmi.js",
+      "sha256": "ca0b3e94399ce67c9dca1ec3021473e2542251d523bc93bd04a9b149070dd130"
+    },
+    {
+      "file": "assets/getTextureBatchBindGroup-CDnZS9mH.js",
+      "sha256": "2b2eff79ef557432774e0acd98963de65847a16840f0b738b07556ea37e21caa"
+    },
+    {
+      "file": "assets/index-BlZ1_NM2.js",
+      "sha256": "d4a91266f56b8757dfa9874330b3e03bc3e20420e4c089b4619c73f3111422de"
+    },
+    {
+      "file": "assets/index-DC7EYD7u.css",
+      "sha256": "1334300af1d0eb3bf0159419c2703a63d1f068d6f22daa14cf9c00e3d2f88c7b"
+    },
+    {
+      "file": "assets/init-BQIO4NLl.js",
+      "sha256": "e6308ac90ba916b701af9915567dd16d9c5e7df49b49bcefd2ca4a35270d3463"
+    },
+    {
+      "file": "assets/RenderTargetSystem-D85YXrAp.js",
+      "sha256": "20605afc2541d39cab4bebe036e73f8de687ac78d22cd48b5485993be0c8604f"
+    },
+    {
+      "file": "assets/webworkerAll-BgDCxD2b.js",
+      "sha256": "2c0c801b9a0e5ff0ac1ee5b2e202911f41b7d5328b54a84c6781ad79c673b5e7"
+    }
+  ],
+  "scope": "Observed browser entry script matches the frozen production build; served HTML and every emitted JavaScript/CSS asset match local SHA-256. Relevant simulation/test source matches the frozen comparison record. Not a live publication."
+}

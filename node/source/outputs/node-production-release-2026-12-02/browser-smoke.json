@@ -1,0 +1,16 @@
+{
+  "url": "http://127.0.0.1:4187/node/",
+  "scripts": [
+    "/node/assets/index-D9qx0SRm.js"
+  ],
+  "checks": {
+    "paidSaveLoaded": true,
+    "paidWorkCompletes": true,
+    "outputCapacityStops": true,
+    "simpleProductionContinues": true,
+    "muted": true,
+    "paused": true
+  },
+  "consoleEntries": [],
+  "scope": "Exact /node/ release build using existing isolated developer-assisted QA slot via normal Save/Load and real-time simulation; no other-origin saves accessed or written."
+}

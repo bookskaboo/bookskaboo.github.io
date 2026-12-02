@@ -1,0 +1,3052 @@
+{
+  "allMatch": true,
+  "originalBundleSha256": "0cfc1835bc9f535983b384b64697263ac487ab3b3cd64369d2cd3496ba0e704e",
+  "candidateBundleSha256": "183337a489ee7a2a00d4029d16e0d2e4257769d34e430dfdba7fe3ca29155cb4",
+  "sourceSha256": {
+    "engine.ts": "1e9d7bd00e04cadc20ce81d386600d1f25625481f76ce4ae5f450e7c0ce8b0b6",
+    "progression.ts": "64d52c77c4c1520f35e872faea94184405b7bf936632a54c7efa2b5fe98e6cde",
+    "recipeProduction.ts": "998ae298b470f45d9b6620f7cafdaf6b82d5cc23a1c6a25b7032ed33de570463",
+    "recipeProduction.test.ts": "9d88c49429d56a6a4a6a119a24e10da2fdf975497b8d53c1a28bc6aa3e03474d"
+  },
+  "scenarios": 427,
+  "statesCompared": 21969,
+  "publicationsCompared": 20643,
+  "scope": "Full GameEngine states after initialization, every tick and selected lifecycle commands; all publications; frozen original versus current candidate. Synthetic stocked factories, fixed clock/IDs, no campaign or performance claim. Includes catalog groups, blocked/starved work, Doubler recipes, Reclaimer, chance rolls and mod capacity/timing.",
+  "cases": [
+    {
+      "kind": "kiln",
+      "recipeId": "charcoal",
+      "mode": "supplied",
+      "statesCompared": 11,
+      "publicationsCompared": 8
+    },
+    {
+      "kind": "kiln",
+      "recipeId": "charcoal",
+      "mode": "missing-input",
+      "statesCompared": 11,
+      "publicationsCompared": 8
+    },
+    {
+      "kind": "kiln",
+      "recipeId": "charcoal",
+      "mode": "blocked",
+      "statesCompared": 11,
+      "publicationsCompared": 8
+    },
+    {
+      "kind": "smelter",
+      "recipeId": "smelt-iron",
+      "mode": "supplied",
+      "statesCompared": 16,
+      "publicationsCompared": 13
+    },
+    {
+      "kind": "smelter",
+      "recipeId": "smelt-iron",
+      "mode": "missing-input",
+      "statesCompared": 16,
+      "publicationsCompared": 13
+    },
+    {
+      "kind": "smelter",
+      "recipeId": "smelt-iron",
+      "mode": "blocked",
+      "statesCompared": 16,
+      "publicationsCompared": 13
+    },
+    {
+      "kind": "smelter",
+      "recipeId": "smelt-copper",
+      "mode": "supplied",
+      "statesCompared": 16,
+      "publicationsCompared": 13
+    },
+    {
+      "kind": "smelter",
+      "recipeId": "smelt-copper",
+      "mode": "missing-input",
+      "statesCompared": 16,
+      "publicationsCompared": 13
+    },
+    {
+      "kind": "smelter",
+      "recipeId": "smelt-copper",
+      "mode": "blocked",
+      "statesCompared": 16,
+      "publicationsCompared": 13
+    },
+    {
+      "kind": "smelter",
+      "recipeId": "smelt-mythril",
+      "mode": "supplied",
+      "statesCompared": 16,
+      "publicationsCompared": 13
+    },
+    {
+      "kind": "smelter",
+      "recipeId": "smelt-mythril",
+      "mode": "missing-input",
+      "statesCompared": 16,
+      "publicationsCompared": 13
+    },
+    {
+      "kind": "smelter",
+      "recipeId": "smelt-mythril",
+      "mode": "blocked",
+      "statesCompared": 16,
+      "publicationsCompared": 13
+    },
+    {
+      "kind": "refiner",
+      "recipeId": "iron-gear",
+      "mode": "supplied",
+      "statesCompared": 10,
+      "publicationsCompared": 7
+    },
+    {
+      "kind": "refiner",
+      "recipeId": "iron-gear",
+      "mode": "missing-input",
+      "statesCompared": 10,
+      "publicationsCompared": 7
+    },
+    {
+      "kind": "refiner",
+      "recipeId": "iron-gear",
+      "mode": "blocked",
+      "statesCompared": 10,
+      "publicationsCompared": 7
+    },
+    {
+      "kind": "refiner",
+      "recipeId": "copper-gear",
+      "mode": "supplied",
+      "statesCompared": 10,
+      "publicationsCompared": 7
+    },
+    {
+      "kind": "refiner",
+      "recipeId": "copper-gear",
+      "mode": "missing-input",
+      "statesCompared": 10,
+      "publicationsCompared": 7
+    },
+    {
+      "kind": "refiner",
+      "recipeId": "copper-gear",
+      "mode": "blocked",
+      "statesCompared": 10,
+      "publicationsCompared": 7
+    },
+    {
+      "kind": "refiner",
+      "recipeId": "mythril-gear",
+      "mode": "supplied",
+      "statesCompared": 10,
+      "publicationsCompared": 7
+    },
+    {
+      "kind": "refiner",
+      "recipeId": "mythril-gear",
+      "mode": "missing-input",
+      "statesCompared": 10,
+      "publicationsCompared": 7
+    },
+    {
+      "kind": "refiner",
+      "recipeId": "mythril-gear",
+      "mode": "blocked",
+      "statesCompared": 10,
+      "publicationsCompared": 7
+    },
+    {
+      "kind": "refiner",
+      "recipeId": "iron-wire",
+      "mode": "supplied",
+      "statesCompared": 10,
+      "publicationsCompared": 7
+    },
+    {
+      "kind": "refiner",
+      "recipeId": "iron-wire",
+      "mode": "missing-input",
+      "statesCompared": 10,
+      "publicationsCompared": 7
+    },
+    {
+      "kind": "refiner",
+      "recipeId": "iron-wire",
+      "mode": "blocked",
+      "statesCompared": 10,
+      "publicationsCompared": 7
+    },
+    {
+      "kind": "refiner",
+      "recipeId": "copper-wire",
+      "mode": "supplied",
+      "statesCompared": 10,
+      "publicationsCompared": 7
+    },
+    {
+      "kind": "refiner",
+      "recipeId": "copper-wire",
+      "mode": "missing-input",
+      "statesCompared": 10,
+      "publicationsCompared": 7
+    },
+    {
+      "kind": "refiner",
+      "recipeId": "copper-wire",
+      "mode": "blocked",
+      "statesCompared": 10,
+      "publicationsCompared": 7
+    },
+    {
+      "kind": "refiner",
+      "recipeId": "mythril-wire",
+      "mode": "supplied",
+      "statesCompared": 10,
+      "publicationsCompared": 7
+    },
+    {
+      "kind": "refiner",
+      "recipeId": "mythril-wire",
+      "mode": "missing-input",
+      "statesCompared": 10,
+      "publicationsCompared": 7
+    },
+    {
+      "kind": "refiner",
+      "recipeId": "mythril-wire",
+      "mode": "blocked",
+      "statesCompared": 10,
+      "publicationsCompared": 7
+    },
+    {
+      "kind": "refiner",
+      "recipeId": "brick",
+      "mode": "supplied",
+      "statesCompared": 12,
+      "publicationsCompared": 9
+    },
+    {
+      "kind": "refiner",
+      "recipeId": "brick",
+      "mode": "missing-input",
+      "statesCompared": 12,
+      "publicationsCompared": 9
+    },
+    {
+      "kind": "refiner",
+      "recipeId": "brick",
+      "mode": "blocked",
+      "statesCompared": 12,
+      "publicationsCompared": 9
+    },
+    {
+      "kind": "refiner",
+      "recipeId": "simple-core",
+      "mode": "supplied",
+      "statesCompared": 14,
+      "publicationsCompared": 11
+    },
+    {
+      "kind": "refiner",
+      "recipeId": "simple-core",
+      "mode": "missing-input",
+      "statesCompared": 14,
+      "publicationsCompared": 11
+    },
+    {
+      "kind": "refiner",
+      "recipeId": "simple-core",
+      "mode": "blocked",
+      "statesCompared": 14,
+      "publicationsCompared": 11
+    },
+    {
+      "kind": "assembler",
+      "recipeId": "core-half-a-0",
+      "mode": "supplied",
+      "statesCompared": 44,
+      "publicationsCompared": 41
+    },
+    {
+      "kind": "assembler",
+      "recipeId": "core-half-a-0",
+      "mode": "missing-input",
+      "statesCompared": 44,
+      "publicationsCompared": 41
+    },
+    {
+      "kind": "assembler",
+      "recipeId": "core-half-a-0",
+      "mode": "blocked",
+      "statesCompared": 44,
+      "publicationsCompared": 41
+    },
+    {
+      "kind": "assembler",
+      "recipeId": "core-half-b-0",
+      "mode": "supplied",
+      "statesCompared": 44,
+      "publicationsCompared": 41
+    },
+    {
+      "kind": "assembler",
+      "recipeId": "core-half-b-0",
+      "mode": "missing-input",
+      "statesCompared": 44,
+      "publicationsCompared": 41
+    },
+    {
+      "kind": "assembler",
+      "recipeId": "core-half-b-0",
+      "mode": "blocked",
+      "statesCompared": 44,
+      "publicationsCompared": 41
+    },
+    {
+      "kind": "assembler",
+      "recipeId": "core-half-a-1",
+      "mode": "supplied",
+      "statesCompared": 44,
+      "publicationsCompared": 41
+    },
+    {
+      "kind": "assembler",
+      "recipeId": "core-half-a-1",
+      "mode": "missing-input",
+      "statesCompared": 44,
+      "publicationsCompared": 41
+    },
+    {
+      "kind": "assembler",
+      "recipeId": "core-half-a-1",
+      "mode": "blocked",
+      "statesCompared": 44,
+      "publicationsCompared": 41
+    },
+    {
+      "kind": "assembler",
+      "recipeId": "core-half-b-1",
+      "mode": "supplied",
+      "statesCompared": 44,
+      "publicationsCompared": 41
+    },
+    {
+      "kind": "assembler",
+      "recipeId": "core-half-b-1",
+      "mode": "missing-input",
+      "statesCompared": 44,
+      "publicationsCompared": 41
+    },
+    {
+      "kind": "assembler",
+      "recipeId": "core-half-b-1",
+      "mode": "blocked",
+      "statesCompared": 44,
+      "publicationsCompared": 41
+    },
+    {
+      "kind": "assembler",
+      "recipeId": "core-half-a-2",
+      "mode": "supplied",
+      "statesCompared": 44,
+      "publicationsCompared": 41
+    },
+    {
+      "kind": "assembler",
+      "recipeId": "core-half-a-2",
+      "mode": "missing-input",
+      "statesCompared": 44,
+      "publicationsCompared": 41
+    },
+    {
+      "kind": "assembler",
+      "recipeId": "core-half-a-2",
+      "mode": "blocked",
+      "statesCompared": 44,
+      "publicationsCompared": 41
+    },
+    {
+      "kind": "assembler",
+      "recipeId": "core-half-b-2",
+      "mode": "supplied",
+      "statesCompared": 44,
+      "publicationsCompared": 41
+    },
+    {
+      "kind": "assembler",
+      "recipeId": "core-half-b-2",
+      "mode": "missing-input",
+      "statesCompared": 44,
+      "publicationsCompared": 41
+    },
+    {
+      "kind": "assembler",
+      "recipeId": "core-half-b-2",
+      "mode": "blocked",
+      "statesCompared": 44,
+      "publicationsCompared": 41
+    },
+    {
+      "kind": "assembler",
+      "recipeId": "final-core",
+      "mode": "supplied",
+      "statesCompared": 124,
+      "publicationsCompared": 121
+    },
+    {
+      "kind": "assembler",
+      "recipeId": "final-core",
+      "mode": "missing-input",
+      "statesCompared": 124,
+      "publicationsCompared": 121
+    },
+    {
+      "kind": "assembler",
+      "recipeId": "final-core",
+      "mode": "blocked",
+      "statesCompared": 124,
+      "publicationsCompared": 121
+    },
+    {
+      "kind": "assembler",
+      "recipeId": "motor",
+      "mode": "supplied",
+      "statesCompared": 17,
+      "publicationsCompared": 14
+    },
+    {
+      "kind": "assembler",
+      "recipeId": "motor",
+      "mode": "missing-input",
+      "statesCompared": 17,
+      "publicationsCompared": 14
+    },
+    {
+      "kind": "assembler",
+      "recipeId": "motor",
+      "mode": "blocked",
+      "statesCompared": 17,
+      "publicationsCompared": 14
+    },
+    {
+      "kind": "assembler",
+      "recipeId": "circuit-a",
+      "mode": "supplied",
+      "statesCompared": 14,
+      "publicationsCompared": 11
+    },
+    {
+      "kind": "assembler",
+      "recipeId": "circuit-a",
+      "mode": "missing-input",
+      "statesCompared": 14,
+      "publicationsCompared": 11
+    },
+    {
+      "kind": "assembler",
+      "recipeId": "circuit-a",
+      "mode": "blocked",
+      "statesCompared": 14,
+      "publicationsCompared": 11
+    },
+    {
+      "kind": "assembler",
+      "recipeId": "basic-core",
+      "mode": "supplied",
+      "statesCompared": 24,
+      "publicationsCompared": 21
+    },
+    {
+      "kind": "assembler",
+      "recipeId": "basic-core",
+      "mode": "missing-input",
+      "statesCompared": 24,
+      "publicationsCompared": 21
+    },
+    {
+      "kind": "assembler",
+      "recipeId": "basic-core",
+      "mode": "blocked",
+      "statesCompared": 24,
+      "publicationsCompared": 21
+    },
+    {
+      "kind": "assembler",
+      "recipeId": "automata-core",
+      "mode": "supplied",
+      "statesCompared": 34,
+      "publicationsCompared": 31
+    },
+    {
+      "kind": "assembler",
+      "recipeId": "automata-core",
+      "mode": "missing-input",
+      "statesCompared": 34,
+      "publicationsCompared": 31
+    },
+    {
+      "kind": "assembler",
+      "recipeId": "automata-core",
+      "mode": "blocked",
+      "statesCompared": 34,
+      "publicationsCompared": 31
+    },
+    {
+      "kind": "assembler",
+      "recipeId": "robot-frame",
+      "mode": "supplied",
+      "statesCompared": 64,
+      "publicationsCompared": 61
+    },
+    {
+      "kind": "assembler",
+      "recipeId": "robot-frame",
+      "mode": "missing-input",
+      "statesCompared": 64,
+      "publicationsCompared": 61
+    },
+    {
+      "kind": "assembler",
+      "recipeId": "robot-frame",
+      "mode": "blocked",
+      "statesCompared": 64,
+      "publicationsCompared": 61
+    },
+    {
+      "kind": "assembler",
+      "recipeId": "robot-gun",
+      "mode": "supplied",
+      "statesCompared": 64,
+      "publicationsCompared": 61
+    },
+    {
+      "kind": "assembler",
+      "recipeId": "robot-gun",
+      "mode": "missing-input",
+      "statesCompared": 64,
+      "publicationsCompared": 61
+    },
+    {
+      "kind": "assembler",
+      "recipeId": "robot-gun",
+      "mode": "blocked",
+      "statesCompared": 64,
+      "publicationsCompared": 61
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "hydraulic-actuator",
+      "mode": "supplied",
+      "statesCompared": 24,
+      "publicationsCompared": 21
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "hydraulic-actuator",
+      "mode": "missing-input",
+      "statesCompared": 24,
+      "publicationsCompared": 21
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "hydraulic-actuator",
+      "mode": "blocked",
+      "statesCompared": 24,
+      "publicationsCompared": 21
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "hydro-core",
+      "mode": "supplied",
+      "statesCompared": 44,
+      "publicationsCompared": 41
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "hydro-core",
+      "mode": "missing-input",
+      "statesCompared": 44,
+      "publicationsCompared": 41
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "hydro-core",
+      "mode": "blocked",
+      "statesCompared": 44,
+      "publicationsCompared": 41
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "shiny-core",
+      "mode": "supplied",
+      "statesCompared": 64,
+      "publicationsCompared": 61
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "shiny-core",
+      "mode": "missing-input",
+      "statesCompared": 64,
+      "publicationsCompared": 61
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "shiny-core",
+      "mode": "blocked",
+      "statesCompared": 64,
+      "publicationsCompared": 61
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "precision-controller",
+      "mode": "supplied",
+      "statesCompared": 76,
+      "publicationsCompared": 73
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "precision-controller",
+      "mode": "missing-input",
+      "statesCompared": 76,
+      "publicationsCompared": 73
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "precision-controller",
+      "mode": "blocked",
+      "statesCompared": 76,
+      "publicationsCompared": 73
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "advanced-actuator",
+      "mode": "supplied",
+      "statesCompared": 76,
+      "publicationsCompared": 73
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "advanced-actuator",
+      "mode": "missing-input",
+      "statesCompared": 76,
+      "publicationsCompared": 73
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "advanced-actuator",
+      "mode": "blocked",
+      "statesCompared": 76,
+      "publicationsCompared": 73
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "command-core",
+      "mode": "supplied",
+      "statesCompared": 94,
+      "publicationsCompared": 91
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "command-core",
+      "mode": "missing-input",
+      "statesCompared": 94,
+      "publicationsCompared": 91
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "command-core",
+      "mode": "blocked",
+      "statesCompared": 94,
+      "publicationsCompared": 91
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "ceramic-electrode",
+      "mode": "supplied",
+      "statesCompared": 24,
+      "publicationsCompared": 21
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "ceramic-electrode",
+      "mode": "missing-input",
+      "statesCompared": 24,
+      "publicationsCompared": 21
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "ceramic-electrode",
+      "mode": "blocked",
+      "statesCompared": 24,
+      "publicationsCompared": 21
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "logic-substrate",
+      "mode": "supplied",
+      "statesCompared": 76,
+      "publicationsCompared": 73
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "logic-substrate",
+      "mode": "missing-input",
+      "statesCompared": 76,
+      "publicationsCompared": 73
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "logic-substrate",
+      "mode": "blocked",
+      "statesCompared": 76,
+      "publicationsCompared": 73
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "sealed-frame",
+      "mode": "supplied",
+      "statesCompared": 124,
+      "publicationsCompared": 121
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "sealed-frame",
+      "mode": "missing-input",
+      "statesCompared": 124,
+      "publicationsCompared": 121
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "sealed-frame",
+      "mode": "blocked",
+      "statesCompared": 124,
+      "publicationsCompared": 121
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "cooled-gun",
+      "mode": "supplied",
+      "statesCompared": 104,
+      "publicationsCompared": 101
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "cooled-gun",
+      "mode": "missing-input",
+      "statesCompared": 104,
+      "publicationsCompared": 101
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "cooled-gun",
+      "mode": "blocked",
+      "statesCompared": 104,
+      "publicationsCompared": 101
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "mithril-frame",
+      "mode": "supplied",
+      "statesCompared": 153,
+      "publicationsCompared": 150
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "mithril-frame",
+      "mode": "missing-input",
+      "statesCompared": 153,
+      "publicationsCompared": 150
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "mithril-frame",
+      "mode": "blocked",
+      "statesCompared": 153,
+      "publicationsCompared": 150
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "focused-gun",
+      "mode": "supplied",
+      "statesCompared": 153,
+      "publicationsCompared": 150
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "focused-gun",
+      "mode": "missing-input",
+      "statesCompared": 153,
+      "publicationsCompared": 150
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "focused-gun",
+      "mode": "blocked",
+      "statesCompared": 153,
+      "publicationsCompared": 150
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "servo-frame",
+      "mode": "supplied",
+      "statesCompared": 153,
+      "publicationsCompared": 150
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "servo-frame",
+      "mode": "missing-input",
+      "statesCompared": 153,
+      "publicationsCompared": 150
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "servo-frame",
+      "mode": "blocked",
+      "statesCompared": 153,
+      "publicationsCompared": 150
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "pulse-cannon",
+      "mode": "supplied",
+      "statesCompared": 153,
+      "publicationsCompared": 150
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "pulse-cannon",
+      "mode": "missing-input",
+      "statesCompared": 153,
+      "publicationsCompared": 150
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "pulse-cannon",
+      "mode": "blocked",
+      "statesCompared": 153,
+      "publicationsCompared": 150
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "efficient-circuit-a",
+      "mode": "supplied",
+      "statesCompared": 13,
+      "publicationsCompared": 10
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "efficient-circuit-a",
+      "mode": "missing-input",
+      "statesCompared": 13,
+      "publicationsCompared": 10
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "efficient-circuit-a",
+      "mode": "blocked",
+      "statesCompared": 13,
+      "publicationsCompared": 10
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "efficient-motor",
+      "mode": "supplied",
+      "statesCompared": 16,
+      "publicationsCompared": 13
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "efficient-motor",
+      "mode": "missing-input",
+      "statesCompared": 16,
+      "publicationsCompared": 13
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "efficient-motor",
+      "mode": "blocked",
+      "statesCompared": 16,
+      "publicationsCompared": 13
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "efficient-bot-frame",
+      "mode": "supplied",
+      "statesCompared": 16,
+      "publicationsCompared": 13
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "efficient-bot-frame",
+      "mode": "missing-input",
+      "statesCompared": 16,
+      "publicationsCompared": 13
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "efficient-bot-frame",
+      "mode": "blocked",
+      "statesCompared": 16,
+      "publicationsCompared": 13
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "efficient-hydro-piston",
+      "mode": "supplied",
+      "statesCompared": 22,
+      "publicationsCompared": 19
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "efficient-hydro-piston",
+      "mode": "missing-input",
+      "statesCompared": 22,
+      "publicationsCompared": 19
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "efficient-hydro-piston",
+      "mode": "blocked",
+      "statesCompared": 22,
+      "publicationsCompared": 19
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "efficient-circuit-c",
+      "mode": "supplied",
+      "statesCompared": 58,
+      "publicationsCompared": 55
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "efficient-circuit-c",
+      "mode": "missing-input",
+      "statesCompared": 58,
+      "publicationsCompared": 55
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "efficient-circuit-c",
+      "mode": "blocked",
+      "statesCompared": 58,
+      "publicationsCompared": 55
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "final-frame",
+      "mode": "supplied",
+      "statesCompared": 153,
+      "publicationsCompared": 150
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "final-frame",
+      "mode": "missing-input",
+      "statesCompared": 153,
+      "publicationsCompared": 150
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "final-frame",
+      "mode": "blocked",
+      "statesCompared": 153,
+      "publicationsCompared": 150
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "final-cannon",
+      "mode": "supplied",
+      "statesCompared": 153,
+      "publicationsCompared": 150
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "final-cannon",
+      "mode": "missing-input",
+      "statesCompared": 153,
+      "publicationsCompared": 150
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "final-cannon",
+      "mode": "blocked",
+      "statesCompared": 153,
+      "publicationsCompared": 150
+    },
+    {
+      "kind": "hydroProcessor",
+      "recipeId": "coolant",
+      "mode": "supplied",
+      "statesCompared": 16,
+      "publicationsCompared": 13
+    },
+    {
+      "kind": "hydroProcessor",
+      "recipeId": "coolant",
+      "mode": "missing-input",
+      "statesCompared": 16,
+      "publicationsCompared": 13
+    },
+    {
+      "kind": "hydroProcessor",
+      "recipeId": "coolant",
+      "mode": "blocked",
+      "statesCompared": 16,
+      "publicationsCompared": 13
+    },
+    {
+      "kind": "hydroProcessor",
+      "recipeId": "conductive-slurry",
+      "mode": "supplied",
+      "statesCompared": 20,
+      "publicationsCompared": 17
+    },
+    {
+      "kind": "hydroProcessor",
+      "recipeId": "conductive-slurry",
+      "mode": "missing-input",
+      "statesCompared": 20,
+      "publicationsCompared": 17
+    },
+    {
+      "kind": "hydroProcessor",
+      "recipeId": "conductive-slurry",
+      "mode": "blocked",
+      "statesCompared": 20,
+      "publicationsCompared": 17
+    },
+    {
+      "kind": "separationFurnace",
+      "recipeId": "refined-mithril",
+      "mode": "supplied",
+      "statesCompared": 28,
+      "publicationsCompared": 25
+    },
+    {
+      "kind": "separationFurnace",
+      "recipeId": "refined-mithril",
+      "mode": "missing-input",
+      "statesCompared": 28,
+      "publicationsCompared": 25
+    },
+    {
+      "kind": "separationFurnace",
+      "recipeId": "refined-mithril",
+      "mode": "blocked",
+      "statesCompared": 28,
+      "publicationsCompared": 25
+    },
+    {
+      "kind": "separationFurnace",
+      "recipeId": "mithril-mesh",
+      "mode": "supplied",
+      "statesCompared": 40,
+      "publicationsCompared": 37
+    },
+    {
+      "kind": "separationFurnace",
+      "recipeId": "mithril-mesh",
+      "mode": "missing-input",
+      "statesCompared": 40,
+      "publicationsCompared": 37
+    },
+    {
+      "kind": "separationFurnace",
+      "recipeId": "mithril-mesh",
+      "mode": "blocked",
+      "statesCompared": 40,
+      "publicationsCompared": 37
+    },
+    {
+      "kind": "separationFurnace",
+      "recipeId": "efficient-mythril-mesh",
+      "mode": "supplied",
+      "statesCompared": 36,
+      "publicationsCompared": 33
+    },
+    {
+      "kind": "separationFurnace",
+      "recipeId": "efficient-mythril-mesh",
+      "mode": "missing-input",
+      "statesCompared": 36,
+      "publicationsCompared": 33
+    },
+    {
+      "kind": "separationFurnace",
+      "recipeId": "efficient-mythril-mesh",
+      "mode": "blocked",
+      "statesCompared": 36,
+      "publicationsCompared": 33
+    },
+    {
+      "kind": "separationFurnace",
+      "recipeId": "composite-mythril-gear",
+      "mode": "supplied",
+      "statesCompared": 28,
+      "publicationsCompared": 25
+    },
+    {
+      "kind": "separationFurnace",
+      "recipeId": "composite-mythril-gear",
+      "mode": "missing-input",
+      "statesCompared": 28,
+      "publicationsCompared": 25
+    },
+    {
+      "kind": "separationFurnace",
+      "recipeId": "composite-mythril-gear",
+      "mode": "blocked",
+      "statesCompared": 28,
+      "publicationsCompared": 25
+    },
+    {
+      "kind": "separationFurnace",
+      "recipeId": "composite-mythril-wire",
+      "mode": "supplied",
+      "statesCompared": 28,
+      "publicationsCompared": 25
+    },
+    {
+      "kind": "separationFurnace",
+      "recipeId": "composite-mythril-wire",
+      "mode": "missing-input",
+      "statesCompared": 28,
+      "publicationsCompared": 25
+    },
+    {
+      "kind": "separationFurnace",
+      "recipeId": "composite-mythril-wire",
+      "mode": "blocked",
+      "statesCompared": 28,
+      "publicationsCompared": 25
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recover-fines",
+      "mode": "supplied",
+      "statesCompared": 24,
+      "publicationsCompared": 21
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recover-fines",
+      "mode": "missing-input",
+      "statesCompared": 24,
+      "publicationsCompared": 21
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recover-fines",
+      "mode": "blocked",
+      "statesCompared": 24,
+      "publicationsCompared": 21
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recover-flux",
+      "mode": "supplied",
+      "statesCompared": 24,
+      "publicationsCompared": 21
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recover-flux",
+      "mode": "missing-input",
+      "statesCompared": 24,
+      "publicationsCompared": 21
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recover-flux",
+      "mode": "blocked",
+      "statesCompared": 24,
+      "publicationsCompared": 21
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recover-slag",
+      "mode": "supplied",
+      "statesCompared": 24,
+      "publicationsCompared": 21
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recover-slag",
+      "mode": "missing-input",
+      "statesCompared": 24,
+      "publicationsCompared": 21
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recover-slag",
+      "mode": "blocked",
+      "statesCompared": 24,
+      "publicationsCompared": 21
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recover-crust",
+      "mode": "supplied",
+      "statesCompared": 24,
+      "publicationsCompared": 21
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recover-crust",
+      "mode": "missing-input",
+      "statesCompared": 24,
+      "publicationsCompared": 21
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recover-crust",
+      "mode": "blocked",
+      "statesCompared": 24,
+      "publicationsCompared": 21
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-iron",
+      "mode": "supplied",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-iron",
+      "mode": "missing-input",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-iron",
+      "mode": "blocked",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-copper",
+      "mode": "supplied",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-copper",
+      "mode": "missing-input",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-copper",
+      "mode": "blocked",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-wood",
+      "mode": "supplied",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-wood",
+      "mode": "missing-input",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-wood",
+      "mode": "blocked",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-stone",
+      "mode": "supplied",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-stone",
+      "mode": "missing-input",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-stone",
+      "mode": "blocked",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-mythril",
+      "mode": "supplied",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-mythril",
+      "mode": "missing-input",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-mythril",
+      "mode": "blocked",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-charcoal",
+      "mode": "supplied",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-charcoal",
+      "mode": "missing-input",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-charcoal",
+      "mode": "blocked",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-iron-plate",
+      "mode": "supplied",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-iron-plate",
+      "mode": "missing-input",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-iron-plate",
+      "mode": "blocked",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-copper-plate",
+      "mode": "supplied",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-copper-plate",
+      "mode": "missing-input",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-copper-plate",
+      "mode": "blocked",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-mythril-plate",
+      "mode": "supplied",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-mythril-plate",
+      "mode": "missing-input",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-mythril-plate",
+      "mode": "blocked",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-iron-gear",
+      "mode": "supplied",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-iron-gear",
+      "mode": "missing-input",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-iron-gear",
+      "mode": "blocked",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-copper-gear",
+      "mode": "supplied",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-copper-gear",
+      "mode": "missing-input",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-copper-gear",
+      "mode": "blocked",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-mythril-gear",
+      "mode": "supplied",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-mythril-gear",
+      "mode": "missing-input",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-mythril-gear",
+      "mode": "blocked",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-iron-wire",
+      "mode": "supplied",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-iron-wire",
+      "mode": "missing-input",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-iron-wire",
+      "mode": "blocked",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-copper-wire",
+      "mode": "supplied",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-copper-wire",
+      "mode": "missing-input",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-copper-wire",
+      "mode": "blocked",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-mythril-wire",
+      "mode": "supplied",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-mythril-wire",
+      "mode": "missing-input",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-mythril-wire",
+      "mode": "blocked",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-brick",
+      "mode": "supplied",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-brick",
+      "mode": "missing-input",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-brick",
+      "mode": "blocked",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-simple-core",
+      "mode": "supplied",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-simple-core",
+      "mode": "missing-input",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-simple-core",
+      "mode": "blocked",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-motor",
+      "mode": "supplied",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-motor",
+      "mode": "missing-input",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-motor",
+      "mode": "blocked",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-circuit-a",
+      "mode": "supplied",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-circuit-a",
+      "mode": "missing-input",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-circuit-a",
+      "mode": "blocked",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-basic-core",
+      "mode": "supplied",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-basic-core",
+      "mode": "missing-input",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-basic-core",
+      "mode": "blocked",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-automata-core",
+      "mode": "supplied",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-automata-core",
+      "mode": "missing-input",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-automata-core",
+      "mode": "blocked",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-simple-robot-frame",
+      "mode": "supplied",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-simple-robot-frame",
+      "mode": "missing-input",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-simple-robot-frame",
+      "mode": "blocked",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-simple-robot-gun",
+      "mode": "supplied",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-simple-robot-gun",
+      "mode": "missing-input",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-simple-robot-gun",
+      "mode": "blocked",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-suppression-bot",
+      "mode": "supplied",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-suppression-bot",
+      "mode": "missing-input",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-suppression-bot",
+      "mode": "blocked",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-coolant",
+      "mode": "supplied",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-coolant",
+      "mode": "missing-input",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-coolant",
+      "mode": "blocked",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-conductive-slurry",
+      "mode": "supplied",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-conductive-slurry",
+      "mode": "missing-input",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-conductive-slurry",
+      "mode": "blocked",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-hydraulic-actuator",
+      "mode": "supplied",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-hydraulic-actuator",
+      "mode": "missing-input",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-hydraulic-actuator",
+      "mode": "blocked",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-hydro-core",
+      "mode": "supplied",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-hydro-core",
+      "mode": "missing-input",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-hydro-core",
+      "mode": "blocked",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-refined-mithril",
+      "mode": "supplied",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-refined-mithril",
+      "mode": "missing-input",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-refined-mithril",
+      "mode": "blocked",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-shiny-core",
+      "mode": "supplied",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-shiny-core",
+      "mode": "missing-input",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-shiny-core",
+      "mode": "blocked",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-precision-controller",
+      "mode": "supplied",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-precision-controller",
+      "mode": "missing-input",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-precision-controller",
+      "mode": "blocked",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-advanced-actuator",
+      "mode": "supplied",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-advanced-actuator",
+      "mode": "missing-input",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-advanced-actuator",
+      "mode": "blocked",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-command-core",
+      "mode": "supplied",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-command-core",
+      "mode": "missing-input",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-command-core",
+      "mode": "blocked",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-ceramic-electrode",
+      "mode": "supplied",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-ceramic-electrode",
+      "mode": "missing-input",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-ceramic-electrode",
+      "mode": "blocked",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-mithril-mesh",
+      "mode": "supplied",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-mithril-mesh",
+      "mode": "missing-input",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-mithril-mesh",
+      "mode": "blocked",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-logic-substrate",
+      "mode": "supplied",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-logic-substrate",
+      "mode": "missing-input",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-logic-substrate",
+      "mode": "blocked",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-sealed-frame",
+      "mode": "supplied",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-sealed-frame",
+      "mode": "missing-input",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-sealed-frame",
+      "mode": "blocked",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-cooled-gun",
+      "mode": "supplied",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-cooled-gun",
+      "mode": "missing-input",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-cooled-gun",
+      "mode": "blocked",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-mithril-frame",
+      "mode": "supplied",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-mithril-frame",
+      "mode": "missing-input",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-mithril-frame",
+      "mode": "blocked",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-focused-gun",
+      "mode": "supplied",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-focused-gun",
+      "mode": "missing-input",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-focused-gun",
+      "mode": "blocked",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-servo-frame",
+      "mode": "supplied",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-servo-frame",
+      "mode": "missing-input",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-servo-frame",
+      "mode": "blocked",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-pulse-cannon",
+      "mode": "supplied",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-pulse-cannon",
+      "mode": "missing-input",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-pulse-cannon",
+      "mode": "blocked",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-final-frame",
+      "mode": "supplied",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-final-frame",
+      "mode": "missing-input",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-final-frame",
+      "mode": "blocked",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-final-cannon",
+      "mode": "supplied",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-final-cannon",
+      "mode": "missing-input",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-final-cannon",
+      "mode": "blocked",
+      "statesCompared": 8,
+      "publicationsCompared": 5
+    },
+    {
+      "kind": "botPlant",
+      "recipeId": "assemble-bot-f1-g1",
+      "mode": "supplied",
+      "statesCompared": 44,
+      "publicationsCompared": 41
+    },
+    {
+      "kind": "botPlant",
+      "recipeId": "assemble-bot-f1-g1",
+      "mode": "missing-input",
+      "statesCompared": 44,
+      "publicationsCompared": 41
+    },
+    {
+      "kind": "botPlant",
+      "recipeId": "assemble-bot-f1-g1",
+      "mode": "blocked",
+      "statesCompared": 44,
+      "publicationsCompared": 41
+    },
+    {
+      "kind": "botPlant",
+      "recipeId": "assemble-bot-f1-g2",
+      "mode": "supplied",
+      "statesCompared": 84,
+      "publicationsCompared": 81
+    },
+    {
+      "kind": "botPlant",
+      "recipeId": "assemble-bot-f1-g2",
+      "mode": "missing-input",
+      "statesCompared": 84,
+      "publicationsCompared": 81
+    },
+    {
+      "kind": "botPlant",
+      "recipeId": "assemble-bot-f1-g2",
+      "mode": "blocked",
+      "statesCompared": 84,
+      "publicationsCompared": 81
+    },
+    {
+      "kind": "botPlant",
+      "recipeId": "assemble-bot-f1-g3",
+      "mode": "supplied",
+      "statesCompared": 124,
+      "publicationsCompared": 121
+    },
+    {
+      "kind": "botPlant",
+      "recipeId": "assemble-bot-f1-g3",
+      "mode": "missing-input",
+      "statesCompared": 124,
+      "publicationsCompared": 121
+    },
+    {
+      "kind": "botPlant",
+      "recipeId": "assemble-bot-f1-g3",
+      "mode": "blocked",
+      "statesCompared": 124,
+      "publicationsCompared": 121
+    },
+    {
+      "kind": "botPlant",
+      "recipeId": "assemble-bot-f1-g4",
+      "mode": "supplied",
+      "statesCompared": 144,
+      "publicationsCompared": 141
+    },
+    {
+      "kind": "botPlant",
+      "recipeId": "assemble-bot-f1-g4",
+      "mode": "missing-input",
+      "statesCompared": 144,
+      "publicationsCompared": 141
+    },
+    {
+      "kind": "botPlant",
+      "recipeId": "assemble-bot-f1-g4",
+      "mode": "blocked",
+      "statesCompared": 144,
+      "publicationsCompared": 141
+    },
+    {
+      "kind": "botPlant",
+      "recipeId": "assemble-bot-f1-g5",
+      "mode": "supplied",
+      "statesCompared": 153,
+      "publicationsCompared": 150
+    },
+    {
+      "kind": "botPlant",
+      "recipeId": "assemble-bot-f1-g5",
+      "mode": "missing-input",
+      "statesCompared": 153,
+      "publicationsCompared": 150
+    },
+    {
+      "kind": "botPlant",
+      "recipeId": "assemble-bot-f1-g5",
+      "mode": "blocked",
+      "statesCompared": 153,
+      "publicationsCompared": 150
+    },
+    {
+      "kind": "botPlant",
+      "recipeId": "assemble-bot-f2-g1",
+      "mode": "supplied",
+      "statesCompared": 84,
+      "publicationsCompared": 81
+    },
+    {
+      "kind": "botPlant",
+      "recipeId": "assemble-bot-f2-g1",
+      "mode": "missing-input",
+      "statesCompared": 84,
+      "publicationsCompared": 81
+    },
+    {
+      "kind": "botPlant",
+      "recipeId": "assemble-bot-f2-g1",
+      "mode": "blocked",
+      "statesCompared": 84,
+      "publicationsCompared": 81
+    },
+    {
+      "kind": "botPlant",
+      "recipeId": "assemble-bot-f2-g2",
+      "mode": "supplied",
+      "statesCompared": 84,
+      "publicationsCompared": 81
+    },
+    {
+      "kind": "botPlant",
+      "recipeId": "assemble-bot-f2-g2",
+      "mode": "missing-input",
+      "statesCompared": 84,
+      "publicationsCompared": 81
+    },
+    {
+      "kind": "botPlant",
+      "recipeId": "assemble-bot-f2-g2",
+      "mode": "blocked",
+      "statesCompared": 84,
+      "publicationsCompared": 81
+    },
+    {
+      "kind": "botPlant",
+      "recipeId": "assemble-bot-f2-g3",
+      "mode": "supplied",
+      "statesCompared": 124,
+      "publicationsCompared": 121
+    },
+    {
+      "kind": "botPlant",
+      "recipeId": "assemble-bot-f2-g3",
+      "mode": "missing-input",
+      "statesCompared": 124,
+      "publicationsCompared": 121
+    },
+    {
+      "kind": "botPlant",
+      "recipeId": "assemble-bot-f2-g3",
+      "mode": "blocked",
+      "statesCompared": 124,
+      "publicationsCompared": 121
+    },
+    {
+      "kind": "botPlant",
+      "recipeId": "assemble-bot-f2-g4",
+      "mode": "supplied",
+      "statesCompared": 144,
+      "publicationsCompared": 141
+    },
+    {
+      "kind": "botPlant",
+      "recipeId": "assemble-bot-f2-g4",
+      "mode": "missing-input",
+      "statesCompared": 144,
+      "publicationsCompared": 141
+    },
+    {
+      "kind": "botPlant",
+      "recipeId": "assemble-bot-f2-g4",
+      "mode": "blocked",
+      "statesCompared": 144,
+      "publicationsCompared": 141
+    },
+    {
+      "kind": "botPlant",
+      "recipeId": "assemble-bot-f2-g5",
+      "mode": "supplied",
+      "statesCompared": 153,
+      "publicationsCompared": 150
+    },
+    {
+      "kind": "botPlant",
+      "recipeId": "assemble-bot-f2-g5",
+      "mode": "missing-input",
+      "statesCompared": 153,
+      "publicationsCompared": 150
+    },
+    {
+      "kind": "botPlant",
+      "recipeId": "assemble-bot-f2-g5",
+      "mode": "blocked",
+      "statesCompared": 153,
+      "publicationsCompared": 150
+    },
+    {
+      "kind": "botPlant",
+      "recipeId": "assemble-bot-f3-g1",
+      "mode": "supplied",
+      "statesCompared": 124,
+      "publicationsCompared": 121
+    },
+    {
+      "kind": "botPlant",
+      "recipeId": "assemble-bot-f3-g1",
+      "mode": "missing-input",
+      "statesCompared": 124,
+      "publicationsCompared": 121
+    },
+    {
+      "kind": "botPlant",
+      "recipeId": "assemble-bot-f3-g1",
+      "mode": "blocked",
+      "statesCompared": 124,
+      "publicationsCompared": 121
+    },
+    {
+      "kind": "botPlant",
+      "recipeId": "assemble-bot-f3-g2",
+      "mode": "supplied",
+      "statesCompared": 124,
+      "publicationsCompared": 121
+    },
+    {
+      "kind": "botPlant",
+      "recipeId": "assemble-bot-f3-g2",
+      "mode": "missing-input",
+      "statesCompared": 124,
+      "publicationsCompared": 121
+    },
+    {
+      "kind": "botPlant",
+      "recipeId": "assemble-bot-f3-g2",
+      "mode": "blocked",
+      "statesCompared": 124,
+      "publicationsCompared": 121
+    },
+    {
+      "kind": "botPlant",
+      "recipeId": "assemble-bot-f3-g3",
+      "mode": "supplied",
+      "statesCompared": 124,
+      "publicationsCompared": 121
+    },
+    {
+      "kind": "botPlant",
+      "recipeId": "assemble-bot-f3-g3",
+      "mode": "missing-input",
+      "statesCompared": 124,
+      "publicationsCompared": 121
+    },
+    {
+      "kind": "botPlant",
+      "recipeId": "assemble-bot-f3-g3",
+      "mode": "blocked",
+      "statesCompared": 124,
+      "publicationsCompared": 121
+    },
+    {
+      "kind": "botPlant",
+      "recipeId": "assemble-bot-f3-g4",
+      "mode": "supplied",
+      "statesCompared": 144,
+      "publicationsCompared": 141
+    },
+    {
+      "kind": "botPlant",
+      "recipeId": "assemble-bot-f3-g4",
+      "mode": "missing-input",
+      "statesCompared": 144,
+      "publicationsCompared": 141
+    },
+    {
+      "kind": "botPlant",
+      "recipeId": "assemble-bot-f3-g4",
+      "mode": "blocked",
+      "statesCompared": 144,
+      "publicationsCompared": 141
+    },
+    {
+      "kind": "botPlant",
+      "recipeId": "assemble-bot-f3-g5",
+      "mode": "supplied",
+      "statesCompared": 153,
+      "publicationsCompared": 150
+    },
+    {
+      "kind": "botPlant",
+      "recipeId": "assemble-bot-f3-g5",
+      "mode": "missing-input",
+      "statesCompared": 153,
+      "publicationsCompared": 150
+    },
+    {
+      "kind": "botPlant",
+      "recipeId": "assemble-bot-f3-g5",
+      "mode": "blocked",
+      "statesCompared": 153,
+      "publicationsCompared": 150
+    },
+    {
+      "kind": "botPlant",
+      "recipeId": "assemble-bot-f4-g1",
+      "mode": "supplied",
+      "statesCompared": 144,
+      "publicationsCompared": 141
+    },
+    {
+      "kind": "botPlant",
+      "recipeId": "assemble-bot-f4-g1",
+      "mode": "missing-input",
+      "statesCompared": 144,
+      "publicationsCompared": 141
+    },
+    {
+      "kind": "botPlant",
+      "recipeId": "assemble-bot-f4-g1",
+      "mode": "blocked",
+      "statesCompared": 144,
+      "publicationsCompared": 141
+    },
+    {
+      "kind": "botPlant",
+      "recipeId": "assemble-bot-f4-g2",
+      "mode": "supplied",
+      "statesCompared": 144,
+      "publicationsCompared": 141
+    },
+    {
+      "kind": "botPlant",
+      "recipeId": "assemble-bot-f4-g2",
+      "mode": "missing-input",
+      "statesCompared": 144,
+      "publicationsCompared": 141
+    },
+    {
+      "kind": "botPlant",
+      "recipeId": "assemble-bot-f4-g2",
+      "mode": "blocked",
+      "statesCompared": 144,
+      "publicationsCompared": 141
+    },
+    {
+      "kind": "botPlant",
+      "recipeId": "assemble-bot-f4-g3",
+      "mode": "supplied",
+      "statesCompared": 144,
+      "publicationsCompared": 141
+    },
+    {
+      "kind": "botPlant",
+      "recipeId": "assemble-bot-f4-g3",
+      "mode": "missing-input",
+      "statesCompared": 144,
+      "publicationsCompared": 141
+    },
+    {
+      "kind": "botPlant",
+      "recipeId": "assemble-bot-f4-g3",
+      "mode": "blocked",
+      "statesCompared": 144,
+      "publicationsCompared": 141
+    },
+    {
+      "kind": "botPlant",
+      "recipeId": "assemble-bot-f4-g4",
+      "mode": "supplied",
+      "statesCompared": 144,
+      "publicationsCompared": 141
+    },
+    {
+      "kind": "botPlant",
+      "recipeId": "assemble-bot-f4-g4",
+      "mode": "missing-input",
+      "statesCompared": 144,
+      "publicationsCompared": 141
+    },
+    {
+      "kind": "botPlant",
+      "recipeId": "assemble-bot-f4-g4",
+      "mode": "blocked",
+      "statesCompared": 144,
+      "publicationsCompared": 141
+    },
+    {
+      "kind": "botPlant",
+      "recipeId": "assemble-bot-f4-g5",
+      "mode": "supplied",
+      "statesCompared": 153,
+      "publicationsCompared": 150
+    },
+    {
+      "kind": "botPlant",
+      "recipeId": "assemble-bot-f4-g5",
+      "mode": "missing-input",
+      "statesCompared": 153,
+      "publicationsCompared": 150
+    },
+    {
+      "kind": "botPlant",
+      "recipeId": "assemble-bot-f4-g5",
+      "mode": "blocked",
+      "statesCompared": 153,
+      "publicationsCompared": 150
+    },
+    {
+      "kind": "botPlant",
+      "recipeId": "assemble-bot-f5-g1",
+      "mode": "supplied",
+      "statesCompared": 153,
+      "publicationsCompared": 150
+    },
+    {
+      "kind": "botPlant",
+      "recipeId": "assemble-bot-f5-g1",
+      "mode": "missing-input",
+      "statesCompared": 153,
+      "publicationsCompared": 150
+    },
+    {
+      "kind": "botPlant",
+      "recipeId": "assemble-bot-f5-g1",
+      "mode": "blocked",
+      "statesCompared": 153,
+      "publicationsCompared": 150
+    },
+    {
+      "kind": "botPlant",
+      "recipeId": "assemble-bot-f5-g2",
+      "mode": "supplied",
+      "statesCompared": 153,
+      "publicationsCompared": 150
+    },
+    {
+      "kind": "botPlant",
+      "recipeId": "assemble-bot-f5-g2",
+      "mode": "missing-input",
+      "statesCompared": 153,
+      "publicationsCompared": 150
+    },
+    {
+      "kind": "botPlant",
+      "recipeId": "assemble-bot-f5-g2",
+      "mode": "blocked",
+      "statesCompared": 153,
+      "publicationsCompared": 150
+    },
+    {
+      "kind": "botPlant",
+      "recipeId": "assemble-bot-f5-g3",
+      "mode": "supplied",
+      "statesCompared": 153,
+      "publicationsCompared": 150
+    },
+    {
+      "kind": "botPlant",
+      "recipeId": "assemble-bot-f5-g3",
+      "mode": "missing-input",
+      "statesCompared": 153,
+      "publicationsCompared": 150
+    },
+    {
+      "kind": "botPlant",
+      "recipeId": "assemble-bot-f5-g3",
+      "mode": "blocked",
+      "statesCompared": 153,
+      "publicationsCompared": 150
+    },
+    {
+      "kind": "botPlant",
+      "recipeId": "assemble-bot-f5-g4",
+      "mode": "supplied",
+      "statesCompared": 153,
+      "publicationsCompared": 150
+    },
+    {
+      "kind": "botPlant",
+      "recipeId": "assemble-bot-f5-g4",
+      "mode": "missing-input",
+      "statesCompared": 153,
+      "publicationsCompared": 150
+    },
+    {
+      "kind": "botPlant",
+      "recipeId": "assemble-bot-f5-g4",
+      "mode": "blocked",
+      "statesCompared": 153,
+      "publicationsCompared": 150
+    },
+    {
+      "kind": "botPlant",
+      "recipeId": "assemble-bot-f5-g5",
+      "mode": "supplied",
+      "statesCompared": 153,
+      "publicationsCompared": 150
+    },
+    {
+      "kind": "botPlant",
+      "recipeId": "assemble-bot-f5-g5",
+      "mode": "missing-input",
+      "statesCompared": 153,
+      "publicationsCompared": 150
+    },
+    {
+      "kind": "botPlant",
+      "recipeId": "assemble-bot-f5-g5",
+      "mode": "blocked",
+      "statesCompared": 153,
+      "publicationsCompared": 150
+    },
+    {
+      "kind": "refiner",
+      "recipeId": "iron-gear",
+      "mode": "supplied",
+      "landmark": "doubler",
+      "statesCompared": 12,
+      "publicationsCompared": 8
+    },
+    {
+      "kind": "refiner",
+      "recipeId": "copper-gear",
+      "mode": "supplied",
+      "landmark": "doubler",
+      "statesCompared": 12,
+      "publicationsCompared": 8
+    },
+    {
+      "kind": "refiner",
+      "recipeId": "mythril-gear",
+      "mode": "supplied",
+      "landmark": "doubler",
+      "statesCompared": 12,
+      "publicationsCompared": 8
+    },
+    {
+      "kind": "refiner",
+      "recipeId": "iron-wire",
+      "mode": "supplied",
+      "landmark": "doubler",
+      "statesCompared": 12,
+      "publicationsCompared": 8
+    },
+    {
+      "kind": "refiner",
+      "recipeId": "copper-wire",
+      "mode": "supplied",
+      "landmark": "doubler",
+      "statesCompared": 12,
+      "publicationsCompared": 8
+    },
+    {
+      "kind": "refiner",
+      "recipeId": "mythril-wire",
+      "mode": "supplied",
+      "landmark": "doubler",
+      "statesCompared": 12,
+      "publicationsCompared": 8
+    },
+    {
+      "kind": "refiner",
+      "recipeId": "brick",
+      "mode": "supplied",
+      "landmark": "doubler",
+      "statesCompared": 14,
+      "publicationsCompared": 10
+    },
+    {
+      "kind": "refiner",
+      "recipeId": "simple-core",
+      "mode": "supplied",
+      "landmark": "doubler",
+      "statesCompared": 16,
+      "publicationsCompared": 12
+    },
+    {
+      "kind": "assembler",
+      "recipeId": "core-half-a-0",
+      "mode": "supplied",
+      "landmark": "doubler",
+      "statesCompared": 46,
+      "publicationsCompared": 42
+    },
+    {
+      "kind": "assembler",
+      "recipeId": "core-half-b-0",
+      "mode": "supplied",
+      "landmark": "doubler",
+      "statesCompared": 46,
+      "publicationsCompared": 42
+    },
+    {
+      "kind": "assembler",
+      "recipeId": "core-half-a-1",
+      "mode": "supplied",
+      "landmark": "doubler",
+      "statesCompared": 46,
+      "publicationsCompared": 42
+    },
+    {
+      "kind": "assembler",
+      "recipeId": "core-half-b-1",
+      "mode": "supplied",
+      "landmark": "doubler",
+      "statesCompared": 46,
+      "publicationsCompared": 42
+    },
+    {
+      "kind": "assembler",
+      "recipeId": "core-half-a-2",
+      "mode": "supplied",
+      "landmark": "doubler",
+      "statesCompared": 46,
+      "publicationsCompared": 42
+    },
+    {
+      "kind": "assembler",
+      "recipeId": "core-half-b-2",
+      "mode": "supplied",
+      "landmark": "doubler",
+      "statesCompared": 46,
+      "publicationsCompared": 42
+    },
+    {
+      "kind": "assembler",
+      "recipeId": "final-core",
+      "mode": "supplied",
+      "landmark": "doubler",
+      "statesCompared": 126,
+      "publicationsCompared": 122
+    },
+    {
+      "kind": "assembler",
+      "recipeId": "motor",
+      "mode": "supplied",
+      "landmark": "doubler",
+      "statesCompared": 19,
+      "publicationsCompared": 15
+    },
+    {
+      "kind": "assembler",
+      "recipeId": "circuit-a",
+      "mode": "supplied",
+      "landmark": "doubler",
+      "statesCompared": 16,
+      "publicationsCompared": 12
+    },
+    {
+      "kind": "assembler",
+      "recipeId": "basic-core",
+      "mode": "supplied",
+      "landmark": "doubler",
+      "statesCompared": 26,
+      "publicationsCompared": 22
+    },
+    {
+      "kind": "assembler",
+      "recipeId": "automata-core",
+      "mode": "supplied",
+      "landmark": "doubler",
+      "statesCompared": 36,
+      "publicationsCompared": 32
+    },
+    {
+      "kind": "assembler",
+      "recipeId": "robot-frame",
+      "mode": "supplied",
+      "landmark": "doubler",
+      "statesCompared": 66,
+      "publicationsCompared": 62
+    },
+    {
+      "kind": "assembler",
+      "recipeId": "robot-gun",
+      "mode": "supplied",
+      "landmark": "doubler",
+      "statesCompared": 66,
+      "publicationsCompared": 62
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "hydraulic-actuator",
+      "mode": "supplied",
+      "landmark": "doubler",
+      "statesCompared": 26,
+      "publicationsCompared": 22
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "hydro-core",
+      "mode": "supplied",
+      "landmark": "doubler",
+      "statesCompared": 46,
+      "publicationsCompared": 42
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "shiny-core",
+      "mode": "supplied",
+      "landmark": "doubler",
+      "statesCompared": 66,
+      "publicationsCompared": 62
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "precision-controller",
+      "mode": "supplied",
+      "landmark": "doubler",
+      "statesCompared": 78,
+      "publicationsCompared": 74
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "advanced-actuator",
+      "mode": "supplied",
+      "landmark": "doubler",
+      "statesCompared": 78,
+      "publicationsCompared": 74
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "command-core",
+      "mode": "supplied",
+      "landmark": "doubler",
+      "statesCompared": 96,
+      "publicationsCompared": 92
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "ceramic-electrode",
+      "mode": "supplied",
+      "landmark": "doubler",
+      "statesCompared": 26,
+      "publicationsCompared": 22
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "logic-substrate",
+      "mode": "supplied",
+      "landmark": "doubler",
+      "statesCompared": 78,
+      "publicationsCompared": 74
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "sealed-frame",
+      "mode": "supplied",
+      "landmark": "doubler",
+      "statesCompared": 126,
+      "publicationsCompared": 122
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "cooled-gun",
+      "mode": "supplied",
+      "landmark": "doubler",
+      "statesCompared": 106,
+      "publicationsCompared": 102
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "mithril-frame",
+      "mode": "supplied",
+      "landmark": "doubler",
+      "statesCompared": 155,
+      "publicationsCompared": 151
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "focused-gun",
+      "mode": "supplied",
+      "landmark": "doubler",
+      "statesCompared": 155,
+      "publicationsCompared": 151
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "servo-frame",
+      "mode": "supplied",
+      "landmark": "doubler",
+      "statesCompared": 155,
+      "publicationsCompared": 151
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "pulse-cannon",
+      "mode": "supplied",
+      "landmark": "doubler",
+      "statesCompared": 155,
+      "publicationsCompared": 151
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "efficient-circuit-a",
+      "mode": "supplied",
+      "landmark": "doubler",
+      "statesCompared": 15,
+      "publicationsCompared": 11
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "efficient-motor",
+      "mode": "supplied",
+      "landmark": "doubler",
+      "statesCompared": 18,
+      "publicationsCompared": 14
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "efficient-bot-frame",
+      "mode": "supplied",
+      "landmark": "doubler",
+      "statesCompared": 18,
+      "publicationsCompared": 14
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "efficient-hydro-piston",
+      "mode": "supplied",
+      "landmark": "doubler",
+      "statesCompared": 24,
+      "publicationsCompared": 20
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "efficient-circuit-c",
+      "mode": "supplied",
+      "landmark": "doubler",
+      "statesCompared": 60,
+      "publicationsCompared": 56
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "final-frame",
+      "mode": "supplied",
+      "landmark": "doubler",
+      "statesCompared": 155,
+      "publicationsCompared": 151
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "final-cannon",
+      "mode": "supplied",
+      "landmark": "doubler",
+      "statesCompared": 155,
+      "publicationsCompared": 151
+    },
+    {
+      "kind": "hydroProcessor",
+      "recipeId": "coolant",
+      "mode": "lifecycle",
+      "statesCompared": 20,
+      "publicationsCompared": 17
+    },
+    {
+      "kind": "advancedAssembler",
+      "recipeId": "efficient-hydro-piston",
+      "mode": "lifecycle",
+      "landmark": "doubler",
+      "statesCompared": 28,
+      "publicationsCompared": 24
+    },
+    {
+      "kind": "recycler",
+      "recipeId": "recycle-brick",
+      "mode": "lifecycle",
+      "landmark": "reclaimer",
+      "statesCompared": 12,
+      "publicationsCompared": 9
+    },
+    {
+      "kind": "kiln",
+      "recipeId": "charcoal",
+      "mode": "chance",
+      "blocked": false,
+      "statesCompared": 13,
+      "publicationsCompared": 9
+    },
+    {
+      "kind": "kiln",
+      "recipeId": "charcoal",
+      "mode": "chance",
+      "blocked": true,
+      "statesCompared": 13,
+      "publicationsCompared": 9
+    },
+    {
+      "kind": "kiln",
+      "recipeId": "charcoal",
+      "mode": "mod-capacity",
+      "statesCompared": 11,
+      "publicationsCompared": 8
+    },
+    {
+      "kind": "hydroProcessor",
+      "recipeId": "coolant",
+      "mode": "mod-capacity",
+      "statesCompared": 16,
+      "publicationsCompared": 13
+    }
+  ]
+}

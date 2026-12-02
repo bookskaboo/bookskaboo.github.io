@@ -2,7 +2,7 @@
 
 A searchable record of completed changes, design decisions, and relevant review findings. Stable NODE IDs can be cited in chats and searched in the repository.
 
-**865 records · 2026-10-12–2026-11-22 · America/Los_Angeles**
+**868 records · 2026-10-12–2026-12-02 · America/Los_Angeles**
 
 [Open searchable history](<docs/changelog/index.html>) · [How to review and maintain it](<docs/changelog/README.md>) · [Sources and coverage gaps](<docs/changelog/sources.md>)
 
@@ -12,6 +12,8 @@ Latest confirmed game publication: [1045d70](https://github.com/bookskaboo/books
 
 | ID | Change | Topics |
 | --- | --- | --- |
+| [NODE-0881](<docs/changelog/2026-12.md#node-0881>) | Preserve archived compiler evidence across Git line-ending conversion | Testing, Documentation, Tooling |
+| [NODE-0879](<docs/changelog/2026-12.md#node-0879>) | Give recipe production a focused owner with verified behavior preservation | Architecture, Production, Testing, Documentation |
 | [NODE-0858](<docs/changelog/2026-11.md#node-0858>) | Give the piano action palette gentler phrasing against the cello | Audio, Interface, Testing, Documentation |
 | [NODE-0856](<docs/changelog/2026-11.md#node-0856>) | Avoid repeated words between preview hint titles and bodies | Interface, Prototypes, Documentation, Testing |
 | [NODE-0854](<docs/changelog/2026-11.md#node-0854>) | Draft more suggestive hint titles in the implementation preview | Interface, Prototypes, Tutorials, Documentation, Testing |
@@ -157,6 +159,7 @@ Latest confirmed game publication: [1045d70](https://github.com/bookskaboo/books
 
 ## Dated history
 
+- [2026-12](<docs/changelog/2026-12.md>) — 3 records
 - [2026-11](<docs/changelog/2026-11.md>) — 847 records
 - [2026-10](<docs/changelog/2026-10.md>) — 18 records
 
@@ -207,9 +210,9 @@ A record marked “Published by” was known in that snapshot and may have appea
 
 - [Accessibility](<docs/changelog/index.html?topic=Accessibility>) (6)
 - [Animation](<docs/changelog/index.html?topic=Animation>) (6)
-- [Architecture](<docs/changelog/index.html?topic=Architecture>) (12)
+- [Architecture](<docs/changelog/index.html?topic=Architecture>) (13)
 - [Art](<docs/changelog/index.html?topic=Art>) (28)
-- [Audio](<docs/changelog/index.html?topic=Audio>) (31)
+- [Audio](<docs/changelog/index.html?topic=Audio>) (32)
 - [Balance](<docs/changelog/index.html?topic=Balance>) (128)
 - [Bots](<docs/changelog/index.html?topic=Bots>) (1)
 - [Building](<docs/changelog/index.html?topic=Building>) (1)
@@ -224,7 +227,7 @@ A record marked “Published by” was known in that snapshot and may have appea
 - [Design](<docs/changelog/index.html?topic=Design>) (7)
 - [Developer tools](<docs/changelog/index.html?topic=Developer%20tools>) (1)
 - [Discovery](<docs/changelog/index.html?topic=Discovery>) (5)
-- [Documentation](<docs/changelog/index.html?topic=Documentation>) (455)
+- [Documentation](<docs/changelog/index.html?topic=Documentation>) (458)
 - [Efficiency](<docs/changelog/index.html?topic=Efficiency>) (1)
 - [Encounters](<docs/changelog/index.html?topic=Encounters>) (148)
 - [Endgame](<docs/changelog/index.html?topic=Endgame>) (8)
@@ -250,7 +253,7 @@ A record marked “Published by” was known in that snapshot and may have appea
 - [Planning](<docs/changelog/index.html?topic=Planning>) (240)
 - [Playtesting](<docs/changelog/index.html?topic=Playtesting>) (60)
 - [Power](<docs/changelog/index.html?topic=Power>) (2)
-- [Production](<docs/changelog/index.html?topic=Production>) (142)
+- [Production](<docs/changelog/index.html?topic=Production>) (144)
 - [Progression](<docs/changelog/index.html?topic=Progression>) (221)
 - [Prototypes](<docs/changelog/index.html?topic=Prototypes>) (30)
 - [Publication](<docs/changelog/index.html?topic=Publication>) (2)
@@ -263,19 +266,19 @@ A record marked “Published by” was known in that snapshot and may have appea
 - [Responsive](<docs/changelog/index.html?topic=Responsive>) (2)
 - [Roads](<docs/changelog/index.html?topic=Roads>) (26)
 - [Save compatibility](<docs/changelog/index.html?topic=Save%20compatibility>) (3)
-- [Saves](<docs/changelog/index.html?topic=Saves>) (61)
+- [Saves](<docs/changelog/index.html?topic=Saves>) (62)
 - [Search](<docs/changelog/index.html?topic=Search>) (2)
 - [Shortcuts](<docs/changelog/index.html?topic=Shortcuts>) (12)
 - [Simulation](<docs/changelog/index.html?topic=Simulation>) (8)
 - [Storage](<docs/changelog/index.html?topic=Storage>) (10)
 - [Sustainability](<docs/changelog/index.html?topic=Sustainability>) (1)
-- [Testing](<docs/changelog/index.html?topic=Testing>) (105)
+- [Testing](<docs/changelog/index.html?topic=Testing>) (108)
 - [Text](<docs/changelog/index.html?topic=Text>) (6)
-- [Tooling](<docs/changelog/index.html?topic=Tooling>) (41)
+- [Tooling](<docs/changelog/index.html?topic=Tooling>) (42)
 - [Tutorials](<docs/changelog/index.html?topic=Tutorials>) (73)
 - [Typography](<docs/changelog/index.html?topic=Typography>) (3)
 - [UI](<docs/changelog/index.html?topic=UI>) (4)
-- [Undo](<docs/changelog/index.html?topic=Undo>) (4)
+- [Undo](<docs/changelog/index.html?topic=Undo>) (5)
 - [Waste](<docs/changelog/index.html?topic=Waste>) (21)
 - [Workflow](<docs/changelog/index.html?topic=Workflow>) (1)
 - [World](<docs/changelog/index.html?topic=World>) (126)

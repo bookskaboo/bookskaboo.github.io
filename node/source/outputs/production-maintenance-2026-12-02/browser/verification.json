@@ -1,0 +1,23 @@
+{
+  "url": "http://127.0.0.1:4187/",
+  "scripts": [
+    "/assets/index-BlZ1_NM2.js"
+  ],
+  "checkedAt": "2026-12-02T21:18:28.393Z",
+  "checks": {
+    "normalCharcoal": true,
+    "fullOutputStops": true,
+    "downstreamRestarts": true,
+    "advancedPaidBatch": true,
+    "advancedCapacityStops": true,
+    "savedBatchRestored": true,
+    "deletedNodeRemoved": true,
+    "undoRestoresNode": true,
+    "undoRestoresCables": true,
+    "restoredBatchCompletes": true,
+    "testPaused": true,
+    "muted": true
+  },
+  "consoleEntries": [],
+  "scope": "Fresh isolated production-build origin. Early extraction/Kiln/Smelter through ordinary UI. Advanced work uses UI Unlock all nodes, Unlock all research and Dev Source; normal clock, no script state mutation or save injection. Real manual slots 1 and 2 started empty. No full-campaign, rare-landmark, normal-play balance or live-publication claim."
+}

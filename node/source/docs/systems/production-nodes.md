@@ -44,7 +44,7 @@ A depleted reserve cannot be replaced by feeding ordinary manufactured stock int
 
 Node definitions own names, categories and base sockets; capabilities own behavior, capacities and efficiency families; node modules own appearance and embedded controls. A new recipe-driven machine generally needs entries in all three and in recipe groups. A new behavior also needs simulation and validation support.
 
-Sources: [definitions](../../src/content/nodes.ts), [capabilities](../../src/content/nodeCapabilities.ts), [modules](../../src/content/nodeModules.ts), [simulation](../../src/simulation/engine.ts), [extended processing](../../src/simulation/progression.ts).
+Sources: [definitions](../../src/content/nodes.ts), [capabilities](../../src/content/nodeCapabilities.ts), [modules](../../src/content/nodeModules.ts), [node simulation](../../src/simulation/engine.ts), [recipe processing](../../src/simulation/recipeProduction.ts), [other progression behaviors](../../src/simulation/progression.ts).
 
 Relevant regression coverage: [recipe selection](../../src/simulation/recipeSelection.test.ts), [Extractor storage](../../src/simulation/engine.extractorStorage.test.ts), [reviewed production](../../src/simulation/reviewedProduction.test.ts), [efficiency](../../src/simulation/engine.efficiency.test.ts). See [recipes](recipes.md), [fluids](fluids.md) and [efficiency](efficiency.md).
 

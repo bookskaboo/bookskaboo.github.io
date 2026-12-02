@@ -1,0 +1,18 @@
+{
+  "base": "92e99f209b27835b935b19c1a7bf6307660c899d",
+  "repository": "bookskaboo/bookskaboo.github.io",
+  "destination": "refs/heads/main",
+  "changedRuntime": [
+    "src/simulation/engine.ts",
+    "src/simulation/progression.ts",
+    "src/simulation/recipeProduction.ts"
+  ],
+  "changedTest": "src/simulation/recipeProduction.test.ts",
+  "scope": "Current remote main plus only NODE-0879 production refactor/test and targeted NODE-0879/NODE-0880 docs/evidence. Existing live UI/package and other website paths retained; separate unpublished workspace interface changes excluded. Include NODE-0881 verbatim archive Git attributes and original checksummed bytes; no historical manifest rewrite.",
+  "sourceSha256": {
+    "src/simulation/engine.ts": "1e9d7bd00e04cadc20ce81d386600d1f25625481f76ce4ae5f450e7c0ce8b0b6",
+    "src/simulation/progression.ts": "64d52c77c4c1520f35e872faea94184405b7bf936632a54c7efa2b5fe98e6cde",
+    "src/simulation/recipeProduction.ts": "998ae298b470f45d9b6620f7cafdaf6b82d5cc23a1c6a25b7032ed33de570463",
+    "src/simulation/recipeProduction.test.ts": "9d88c49429d56a6a4a6a119a24e10da2fdf975497b8d53c1a28bc6aa3e03474d"
+  }
+}
