@@ -1,6 +1,12 @@
 # WoW Forever Gathering Atlas
 
-Six self-contained static webpages for character levels 1–60, all capped at 1× zoom and a strict ±1 target-level range. The skinning/mining pages include 232 Horde views and 244 Alliance views. The cloth pages include 237 Horde views and 269 Alliance views. The combined cloth/herb/ore pages include 223 Horde views and 250 Alliance views. Navigation links at the top switch between all six pages.
+Eight self-contained static webpages. The six leveling pages cover character levels 1–60, cap zoom at 1×, and enforce a strict ±1 target-level range. The skinning/mining pages include 232 Horde views and 244 Alliance views. The cloth pages include 237 Horde views and 269 Alliance views. The combined cloth/herb/ore pages include 223 Horde views and 250 Alliance views. Two additional faction pages show outdoor ore-specific mining loops for all ten classic ore tiers.
+
+## Mining routes
+
+`mining-horde.html` and `mining-alliance.html` let you select Copper, Tin, Silver, Iron, Gold, Mithril, Dark Iron, Truesilver, Small Thorium, or Rich Thorium. The page draws a suggested outdoor loop, its numbered checkpoints, mapped candidate veins, coarse avoid areas, and the nearest faction flight master. For rare Silver, Gold, and Truesilver, the recommended loop follows Tin, Iron, and Mithril routes respectively; common deposits are shown as supporting finds.
+
+Candidate circuits rank by distinct potential spawn sites within 300 horizontal yards of the route, followed by site coverage per route distance. The route map remains at 1× full-zone scale. Spawn positions are from QuestieDB Forever and may not match active nodes. The suggested loops use Classic surface-farming guidance and coarse exclusions; terrain, elevation, caves, guards, and competition can require detours or skips. These are evidence-ranked planning routes, not live pathfinding or guaranteed yields.
 
 ## Combined gathering clusters
 
@@ -20,7 +26,7 @@ Maps are ordered by character level and then approximate map proximity to the fl
 
 ## Open or preview
 
-Open `index.html` (Horde skinning), `alliance.html` (Alliance skinning), `cloth-horde.html`, `cloth-alliance.html`, `clusters-horde.html`, or `clusters-alliance.html` in a current browser, or use Node.js 18 or newer:
+Open `index.html` (Horde skinning), `alliance.html` (Alliance skinning), either faction cloth or cluster page, or `mining-horde.html` / `mining-alliance.html` in a current browser, or use Node.js 18 or newer:
 
 ```sh
 npm run dev
@@ -30,14 +36,15 @@ Then open `http://127.0.0.1:4173/`. No dependency installation is required. Leve
 
 ## Edit and rebuild
 
-Edit the shared `src/atlas.html` template, faction datasets in `src/data/`, or embedded map artwork in `src/maps/`, then run:
+Edit `src/atlas.html`, `src/mining-routes.html`, faction datasets in `src/data/`, or embedded map artwork in `src/maps/`, then regenerate and build:
 
 ```sh
 npm run build
-npm run check
 ```
 
-Commit the updated source and all six generated HTML pages. `src/site-shell.html` provides the navigation, standalone styles, sandbox wrapper, and local state bridge. Each page remembers its own selection. Images and atlas data are embedded, so deployment does not depend on the original data servers or a build service.
+Mining data is regenerated from the retained QuestieDB Forever object snapshot and route plans with `node ../wow-forever-maps/build-mining-routes.cjs`.
+
+Commit the updated source and all eight generated HTML pages. `src/site-shell.html` provides the navigation, standalone styles, sandbox wrapper, and local state bridge. Images and data are embedded, so deployment does not depend on the original data servers or a build service.
 
 ## GitHub Pages
 

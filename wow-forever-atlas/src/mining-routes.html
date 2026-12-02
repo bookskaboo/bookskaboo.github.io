@@ -1,0 +1,65 @@
+<main id="wow-mining-routes">
+  <h2>WoW Forever · __FACTION_NAME__ · Outdoor mining routes</h2>
+  <div class="controls">
+    <label>Ore <select data-ore aria-label="Ore"></select></label>
+    <label>Route map <select data-route aria-label="Route map"></select></label>
+  </div>
+  <p data-status aria-live="polite"></p>
+  <div class="route-layout">
+    <div>
+      <div class="map" role="img" aria-label="Zone map with mining route and potential ore spawns">
+        <img data-map alt="" width="620" height="413"><svg data-overlay viewBox="0 0 620 413" aria-hidden="true"></svg>
+      </div>
+      <div class="legend"><span><i class="route-line"></i> Suggested riding loop</span><span><i class="site-pin"></i> Target ore positions</span><span><i class="support-pin"></i> Common ore on rare-ore loops</span><span><i class="danger-pin"></i> Avoid area</span><span><b>F</b> Nearest faction flight master</span></div>
+    </div>
+    <section class="details">
+      <h3 data-route-title></h3>
+      <p data-access></p>
+      <div class="stats" data-stats></div>
+      <p data-ore-note></p>
+      <ul data-notes></ul>
+      <p class="fine" data-source></p>
+    </section>
+  </div>
+  <details><summary>Route waypoints and mapped spawn positions</summary>
+    <h3>Loop checkpoints</h3><ol data-checkpoints></ol>
+    <h3>Potential spawn sites along the circuit</h3><p>Each coordinate is one mapped site; overlapping deposit types share a position. Sites within 300 horizontal yards of the drawn loop count toward route coverage.</p>
+    <div class="scroll"><table><thead><tr><th>Closest checkpoint</th><th>Possible deposit</th><th>Mining skill</th><th>Distance from loop</th><th>Map coordinate</th></tr></thead><tbody data-sites></tbody></table></div>
+  </details>
+  <details><summary>Full zone context</summary><img class="context" data-context alt=""></details>
+  <p class="fine">Full-zone view at 1× maximum. Route loops rank by distinct mapped ore positions within 300 horizontal yards, then positions covered per loop distance. Mineable positions are community reference spawns, not live active nodes; terrain, elevation, caves, faction guards and competition can require detours or skips. Silver, Gold, and Truesilver are rare replacement spawns; their routes follow Tin, Iron, and Mithril respectively. The suggested loops are surface-oriented and were not tested through live pathfinding.</p>
+</main>
+<script type="application/json" data-route-data>__ROUTE_DATA__</script>
+<script type="application/json" data-map-images>__MAP_IMAGES__</script>
+<style>
+#wow-mining-routes{display:grid;gap:.8rem;min-width:0;font:14px/1.45 system-ui,sans-serif;color:var(--foreground,#222)}
+#wow-mining-routes [hidden]{display:none!important}#wow-mining-routes h2{font-size:1.35rem;margin:.2rem 0}
+#wow-mining-routes .controls{display:flex;flex-wrap:wrap;gap:.8rem 1.4rem}.controls label{display:grid;gap:.25rem;font-weight:600}.controls select{font:inherit;padding:.4rem;min-width:14rem}
+#wow-mining-routes .route-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(250px,1fr);gap:1rem;align-items:start}
+#wow-mining-routes .map{position:relative;width:100%;aspect-ratio:620/413;overflow:hidden;border-radius:.4rem;background:#343b41}
+#wow-mining-routes .map img,#wow-mining-routes .map svg{position:absolute;inset:0;width:100%;height:100%}#wow-mining-routes .map img{object-fit:fill}#wow-mining-routes .map svg{overflow:visible}
+#wow-mining-routes .legend{display:flex;flex-wrap:wrap;gap:.4rem .9rem;margin-top:.55rem;font-size:.85rem}.legend span{display:inline-flex;align-items:center;gap:.3rem}.route-line{width:22px;border-top:3px solid #00ccff}.site-pin,.support-pin,.danger-pin{width:10px;height:10px;border:1px solid #111;border-radius:50%;display:inline-block;background:#ffcf33}.support-pin{background:#b3efc1}.danger-pin{background:#ed554d}.legend b{border-radius:50%;padding:0 .3rem;background:#37465c;color:white}
+#wow-mining-routes .details{border:1px solid #8885;border-radius:.5rem;padding:.8rem;background:#8881}.details h3{margin:.2rem 0 .6rem}.stats{display:grid;grid-template-columns:1fr 1fr;gap:.4rem}.stats span{padding:.45rem;border-radius:.3rem;background:#8882}.fine{font-size:.82rem;opacity:.82}.context{display:block;max-width:100%;height:auto}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{text-align:left;padding:.35rem .55rem;border-bottom:1px solid #8885}.site{fill:#ffd24a;stroke:#222;stroke-width:1}.support{fill:#b2edb7;stroke:#222;stroke-width:1}.off-route{opacity:.3}.route{fill:none;stroke:#02cfff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:10 5;filter:drop-shadow(0 1px 1px #111)}.checkpoint{fill:#143e53;stroke:white;stroke-width:1}.checkpoint-label{fill:white;font: bold 9px system-ui;text-anchor:middle;dominant-baseline:central}.danger{fill:#e3443c;fill-opacity:.13;stroke:#ef6a5e;stroke-opacity:.45;stroke-width:1;stroke-dasharray:4 3}.flight{fill:#3b516b;stroke:white;stroke-width:2}.flight-label{fill:white;font:bold 11px system-ui;text-anchor:middle;dominant-baseline:central}
+@media(max-width:760px){#wow-mining-routes .route-layout{grid-template-columns:1fr}.controls select{min-width:min(14rem,84vw)}}
+</style>
+<script>
+(()=>{const root=document.querySelector('#wow-mining-routes');try{
+const data=JSON.parse(root.parentElement.querySelector('[data-route-data]').textContent),images=JSON.parse(root.parentElement.querySelector('[data-map-images]').textContent),oreSel=root.querySelector('[data-ore]'),routeSel=root.querySelector('[data-route]'),svg=root.querySelector('[data-overlay]');
+for(const r of data.routes){const o=document.createElement('option');o.value=r.ore.id;o.textContent=`${r.ore.name} · skill ${r.ore.skill}${r.ore.rare?' · rare':''}`;oreSel.append(o);}
+function add(name,attrs,title){const el=document.createElementNS('http://www.w3.org/2000/svg',name);for(const [k,v]of Object.entries(attrs))el.setAttribute(k,v);if(title){const t=document.createElementNS('http://www.w3.org/2000/svg','title');t.textContent=title;el.append(t);}svg.append(el);return el;}
+function current(){return data.routes.find(r=>r.ore.id===oreSel.value)}
+function render(){const item=current(),options=item.candidates;routeSel.replaceChildren();for(let i=0;i<options.length;i++){const c=options[i],o=document.createElement('option');o.value=i;o.textContent=`${i+1}. ${data.zones.find(z=>z.slug===c.zone).name} · ${c.onRoute} sites along route`;routeSel.append(o);}routeSel.value=0;draw();}
+function draw(){const item=current(),route=item.candidates[+routeSel.value||0],zone=data.zones.find(z=>z.slug===route.zone);if(!route){root.querySelector('.route-layout').hidden=true;root.querySelector('[data-status]').textContent='No outdoor route is available in the current spawn reference.';return;}root.querySelector('.route-layout').hidden=false;const img=images[route.zone];root.querySelector('[data-map]').src=img;root.querySelector('[data-map]').alt=`Full-zone ${zone.name} map, suggested ${item.ore.name} mining circuit`;root.querySelector('[data-context]').src=img;
+svg.replaceChildren();svg.setAttribute('viewBox','0 0 620 413');const xy=p=>[p[0]*6.2,p[1]*4.13];
+for(const ex of route.exclusionZones){const [x,y]=xy([ex.x,ex.y]);add('ellipse',{cx:x,cy:y,rx:ex.r/(zone.width/100)*6.2,ry:ex.r/(zone.height/100)*4.13,class:'danger'},ex.name+' · coarse avoid-area reference');}
+const line=route.points.map(p=>xy(p).join(',')).join(' ');add('polyline',{points:line,class:'route'},`${route.name} suggested riding loop`);
+for(let i=0;i<route.points.length-1;i++){const p=xy(route.points[i]);add('circle',{cx:p[0],cy:p[1],r:7,class:'checkpoint'},`Checkpoint ${i+1}`);const t=add('text',{x:p[0],y:p[1],class:'checkpoint-label'});t.textContent=i+1;}
+const groups=new Map();for(const n of route.nodes){const key=`${n.x}/${n.y}`;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(n);}for(const group of groups.values()){const n=group[0],[x,y]=xy([n.x,n.y]),target=group.some(g=>g.target),cls=target?'site':'support';add('circle',{cx:x,cy:y,r:3.2,class:`${cls}${n.distance>300?' off-route':''}`},group.map(g=>`${g.name} · mining ${g.skill}${g.target?' · target ore':' · common loop ore'}`).join('; '));}
+if(route.flight){const [x,y]=xy([route.flight.x,route.flight.y]);add('circle',{cx:x,cy:y,r:10,class:'flight'},route.flight.name);const t=add('text',{x,y:y+1,class:'flight-label'});t.textContent='F';}
+const nodeRows=route.nodes.slice().sort((a,b)=>a.distance-b.distance||a.name.localeCompare(b.name));root.querySelector('[data-sites]').innerHTML=nodeRows.map(n=>`<tr><td>${n.checkpoint}</td><td>${n.name}${n.target?'':' · common'}</td><td>${n.skill}</td><td>${n.distance} yd</td><td>${n.x.toFixed(1)}, ${n.y.toFixed(1)}</td></tr>`).join('')||'<tr><td colspan="5">No mapped sites for this ore in the available reference.</td></tr>';
+root.querySelector('[data-route-title]').textContent=route.name;root.querySelector('[data-access]').textContent=(route.access||'Approach from the nearest road; no faction route note is available.')+(route.flight?` Nearest faction flight master: ${route.flight.name} (${route.flight.distance} map yards from route start).`:'' );root.querySelector('[data-stats]').innerHTML=`<span><b>${route.onRoute}</b> potential spawn sites near loop</span><span><b>${route.targetSites}</b> target-ore sites in zone</span><span><b>${route.loopYards.toLocaleString()}</b> yd loop length</span><span><b>${route.coveragePerKm}</b> sites per 1,000 yd</span>`;root.querySelector('[data-ore-note]').textContent=item.ore.note;root.querySelector('[data-notes]').innerHTML=route.notes.map(n=>`<li>${n}</li>`).join('');root.querySelector('[data-checkpoints]').innerHTML=route.checkpoints.slice(0,-1).map((p,i)=>`<li>Point ${i+1}: ${p[0].toFixed(1)}, ${p[1].toFixed(1)}</li>`).join('')+'<li>Return to point 1 to close the loop.</li>';root.querySelector('[data-source]').innerHTML=`Route loop candidates rank by potential distinct nodes near the circuit and route distance. Map data: <a href="https://github.com/Questie/QuestieDB/tree/master/data/Forever" target="_blank" rel="noopener">QuestieDB Forever object spawns</a>. Suggested circuit reference: <a href="${route.source}" target="_blank" rel="noopener">${route.source}</a>.`;
+root.querySelector('[data-status]').textContent=`${item.ore.name} · mining skill ${item.ore.skill} · ${data.faction[0].toUpperCase()+data.faction.slice(1)} · ${options.length} surface-oriented route${options.length===1?'':'s'} ranked by mapped node coverage`;
+}
+oreSel.addEventListener('change',render);routeSel.addEventListener('change',draw);render();root.dataset.ready='true';
+}catch(e){const p=document.createElement('p');p.setAttribute('role','alert');p.textContent='Route map loading failed: '+e.message;root.append(p);}})();
+</script>
