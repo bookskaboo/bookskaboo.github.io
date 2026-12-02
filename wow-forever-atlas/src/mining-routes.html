@@ -10,11 +10,12 @@
       <div class="map" role="img" aria-label="Zone map with mining route and potential ore spawns">
         <img data-map alt="" width="620" height="413"><svg data-overlay viewBox="0 0 620 413" aria-hidden="true"></svg>
       </div>
-      <div class="legend"><span><i class="route-line"></i> Suggested riding loop</span><span><i class="site-pin"></i> Target ore positions</span><span><i class="support-pin"></i> Common ore on rare-ore loops</span><span><i class="danger-pin"></i> Avoid area</span><span><b>F</b> Nearest faction flight master</span></div>
+      <div class="legend"><span><i class="route-line"></i> Terrain-routed ground loop</span><span><i class="site-pin"></i> Target ore positions</span><span><i class="support-pin"></i> Common ore on rare-ore loops</span><span><i class="danger-pin"></i> Avoid area</span><span><b>F</b> Nearest faction flight master</span></div>
     </div>
     <section class="details">
       <h3 data-route-title></h3>
       <p data-access></p>
+      <p data-flight></p>
       <div class="stats" data-stats></div>
       <p data-ore-note></p>
       <ul data-notes></ul>
@@ -27,7 +28,7 @@
     <div class="scroll"><table><thead><tr><th>Closest checkpoint</th><th>Possible deposit</th><th>Mining skill</th><th>Distance from loop</th><th>Map coordinate</th></tr></thead><tbody data-sites></tbody></table></div>
   </details>
   <details><summary>Full zone context</summary><img class="context" data-context alt=""></details>
-  <p class="fine">Full-zone view at 1× maximum. Route loops rank by distinct mapped ore positions within 300 horizontal yards, then positions covered per loop distance. Mineable positions are community reference spawns, not live active nodes; terrain, elevation, caves, faction guards and competition can require detours or skips. Silver, Gold, and Truesilver are rare replacement spawns; their routes follow Tin, Iron, and Mithril respectively. The suggested loops are surface-oriented and were not tested through live pathfinding.</p>
+  <p class="fine">Full-zone view at 1× maximum. Ground loops follow paths returned by the Shortest Path Forever terrain mesh; unreachable checkpoints were removed, and each displayed leg was checked. Flight connections link ranked zone circuits and assume every flight point listed in the chain has been discovered. Terrain, elevations, caves, guards, server differences, or competition may still require detours or skips. Ore pins are possible spawn sites, not live active nodes. Silver, Gold, and Truesilver are rare replacement spawns; their circuits follow Tin, Iron, and Mithril respectively.</p>
 </main>
 <script type="application/json" data-route-data>__ROUTE_DATA__</script>
 <script type="application/json" data-map-images>__MAP_IMAGES__</script>
@@ -52,12 +53,20 @@ function render(){const item=current(),options=item.candidates;routeSel.replaceC
 function draw(){const item=current(),options=item.candidates,route=options[+routeSel.value||0],zone=data.zones.find(z=>z.slug===route.zone);if(!route){root.querySelector('.route-layout').hidden=true;root.querySelector('[data-status]').textContent='No outdoor route is available in the current spawn reference.';return;}root.querySelector('.route-layout').hidden=false;const img=images[route.zone];root.querySelector('[data-map]').src=img;root.querySelector('[data-map]').alt=`Full-zone ${zone.name} map, suggested ${item.ore.name} mining circuit`;root.querySelector('[data-context]').src=img;
 svg.replaceChildren();svg.setAttribute('viewBox','0 0 620 413');const xy=p=>[p[0]*6.2,p[1]*4.13];
 for(const ex of route.exclusionZones){const [x,y]=xy([ex.x,ex.y]);add('ellipse',{cx:x,cy:y,rx:ex.r/(zone.width/100)*6.2,ry:ex.r/(zone.height/100)*4.13,class:'danger'},ex.name+' · coarse avoid-area reference');}
-const line=route.points.map(p=>xy(p).join(',')).join(' ');add('polyline',{points:line,class:'route'},`${route.name} suggested riding loop`);
-for(let i=0;i<route.points.length-1;i++){const p=xy(route.points[i]);add('circle',{cx:p[0],cy:p[1],r:7,class:'checkpoint'},`Checkpoint ${i+1}`);const t=add('text',{x:p[0],y:p[1],class:'checkpoint-label'});t.textContent=i+1;}
+const line=(route.routePath||route.points).map(p=>xy(p).join(',')).join(' ');add('polyline',{points:line,class:'route'},`${route.name} terrain-routed ground loop`);
+for(let i=0;i<route.points.length;i++){const p=xy(route.points[i]);add('circle',{cx:p[0],cy:p[1],r:7,class:'checkpoint'},`Checkpoint ${i+1}`);const t=add('text',{x:p[0],y:p[1],class:'checkpoint-label'});t.textContent=i+1;}
 const groups=new Map();for(const n of route.nodes){const key=`${n.x}/${n.y}`;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(n);}for(const group of groups.values()){const n=group[0],[x,y]=xy([n.x,n.y]),target=group.some(g=>g.target),cls=target?'site':'support';add('circle',{cx:x,cy:y,r:3.2,class:`${cls}${n.distance>300?' off-route':''}`},group.map(g=>`${g.name} · mining ${g.skill}${g.target?' · target ore':' · common loop ore'}`).join('; '));}
 if(route.flight){const [x,y]=xy([route.flight.x,route.flight.y]);add('circle',{cx:x,cy:y,r:10,class:'flight'},route.flight.name);const t=add('text',{x,y:y+1,class:'flight-label'});t.textContent='F';}
 const nodeRows=route.nodes.slice().sort((a,b)=>a.distance-b.distance||a.name.localeCompare(b.name));root.querySelector('[data-sites]').innerHTML=nodeRows.map(n=>`<tr><td>${n.checkpoint}</td><td>${n.name}${n.target?'':' · common'}</td><td>${n.skill}</td><td>${n.distance} yd</td><td>${n.x.toFixed(1)}, ${n.y.toFixed(1)}</td></tr>`).join('')||'<tr><td colspan="5">No mapped sites for this ore in the available reference.</td></tr>';
-root.querySelector('[data-route-title]').textContent=route.name;root.querySelector('[data-access]').textContent=(route.access||'Approach from the nearest road; no faction route note is available.')+(route.flight?` Nearest faction flight master: ${route.flight.name} (${route.flight.distance} map yards from route start).`:'' );root.querySelector('[data-stats]').innerHTML=`<span><b>${route.onRoute}</b> potential spawn sites near loop</span><span><b>${route.targetSites}</b> target-ore sites in zone</span><span><b>${route.loopYards.toLocaleString()}</b> yd loop length</span><span><b>${route.coveragePerKm}</b> sites per 1,000 yd</span>`;root.querySelector('[data-ore-note]').textContent=item.ore.note;root.querySelector('[data-notes]').innerHTML=route.notes.map(n=>`<li>${n}</li>`).join('');root.querySelector('[data-checkpoints]').innerHTML=route.checkpoints.slice(0,-1).map((p,i)=>`<li>Point ${i+1}: ${p[0].toFixed(1)}, ${p[1].toFixed(1)}</li>`).join('')+'<li>Return to point 1 to close the loop.</li>';root.querySelector('[data-source]').innerHTML=`Route loop candidates rank by potential distinct nodes near the circuit and route distance. Map data: <a href="https://github.com/Questie/QuestieDB/tree/master/data/Forever" target="_blank" rel="noopener">QuestieDB Forever object spawns</a>. Suggested circuit reference: <a href="${route.source}" target="_blank" rel="noopener">${route.source}</a>.`;
+root.querySelector('[data-route-title]').textContent=route.name;
+root.querySelector('[data-access]').textContent=(route.access||'Approach from the nearest road; no faction route note is available.')+(route.flight?` Nearest faction flight master: ${route.flight.name} (${route.flight.distance} map yards from route start).`:'' );
+const trip=route.flightTrip;
+root.querySelector('[data-flight]').textContent=trip?.available?`Connected transfer from ${trip.from}: ${trip.steps.join(' → ')}. ${trip.flightSeconds?`Estimated flight time ${Math.round(trip.flightSeconds/60)} min; `:''}${trip.otherTransportSeconds?`other transport ${Math.round(trip.otherTransportSeconds/60)} min; `:''}assumes the listed faction flight points are learned.`:'No connected faction flight-path transfer is available for this circuit.';
+root.querySelector('[data-stats]').innerHTML=`<span><b>${route.onRoute}</b> potential spawn sites near loop</span><span><b>${route.targetSites}</b> target-ore sites in zone</span><span><b>${route.loopYards.toLocaleString()}</b> yd terrain-path loop</span><span><b>${route.coveragePerKm}</b> sites per 1,000 yd</span>`;
+root.querySelector('[data-ore-note]').textContent=item.ore.note;
+root.querySelector('[data-notes]').innerHTML=route.notes.map(n=>`<li>${n}</li>`).join('');
+root.querySelector('[data-checkpoints]').innerHTML=route.checkpoints.map((p,i)=>`<li>Point ${i+1}: ${p[0].toFixed(1)}, ${p[1].toFixed(1)}</li>`).join('')+'<li>Follow the terrain-routed loop back to point 1.</li>';
+root.querySelector('[data-source]').innerHTML=`Route loop candidates rank by potential distinct nodes near the terrain route and route distance. Map data: <a href="https://github.com/Questie/QuestieDB/tree/master/data/Forever" target="_blank" rel="noopener">QuestieDB Forever object spawns</a>. Suggested circuit reference: <a href="${route.source}" target="_blank" rel="noopener">${route.source}</a>.`;
 root.querySelector('[data-status]').textContent=`${item.ore.name} · mining skill ${item.ore.skill} · ${data.faction[0].toUpperCase()+data.faction.slice(1)} · ${options.length} surface-oriented route${options.length===1?'':'s'} ranked by mapped node coverage`;
 }
 oreSel.addEventListener('change',render);routeSel.addEventListener('change',draw);render();root.dataset.ready='true';

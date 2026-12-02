@@ -4,9 +4,9 @@ Eight self-contained static webpages. The six leveling pages cover character lev
 
 ## Mining routes
 
-`mining-horde.html` and `mining-alliance.html` let you select Copper, Tin, Silver, Iron, Gold, Mithril, Dark Iron, Truesilver, Small Thorium, or Rich Thorium. The page draws a suggested outdoor loop, its numbered checkpoints, mapped candidate veins, coarse avoid areas, and the nearest faction flight master. For rare Silver, Gold, and Truesilver, the recommended loop follows Tin, Iron, and Mithril routes respectively; common deposits are shown as supporting finds.
+`mining-horde.html` and `mining-alliance.html` let you select Copper, Tin, Silver, Iron, Gold, Mithril, Dark Iron, Truesilver, Small Thorium, or Rich Thorium. The page draws terrain-routed outdoor ground loops, numbered checkpoints, mapped candidate veins, coarse avoid areas, and the nearest faction flight master. Connected flight paths link the ranked zone circuits; each transfer assumes the listed faction flight points are already learned. For rare Silver, Gold, and Truesilver, the recommended loop follows Tin, Iron, and Mithril routes respectively; common deposits are shown as supporting finds.
 
-Candidate circuits rank by distinct potential spawn sites within 300 horizontal yards of the route, followed by site coverage per route distance. The route map remains at 1× full-zone scale. Spawn positions are from QuestieDB Forever and may not match active nodes. The suggested loops use Classic surface-farming guidance and coarse exclusions; terrain, elevation, caves, guards, and competition can require detours or skips. These are evidence-ranked planning routes, not live pathfinding or guaranteed yields.
+Candidate circuits rank by distinct potential spawn sites within 300 horizontal yards of the terrain route, followed by site coverage per route distance. The route map remains at 1× full-zone scale. Ground paths follow the Shortest Path Forever terrain mesh; inaccessible checkpoints were removed, and every displayed leg resolves in that mesh. Flight/transport transfers use connected faction routes. QuestieDB Forever spawn positions are possible sites, not currently active nodes. The terrain, route graph, and spawn snapshots can differ from live servers; caves, guards, elevation, and competition may still require skips. Rankings are evidence-based heuristics, not proof of a global yield optimum.
 
 ## Combined gathering clusters
 
@@ -42,7 +42,7 @@ Edit `src/atlas.html`, `src/mining-routes.html`, faction datasets in `src/data/`
 npm run build
 ```
 
-Mining data is regenerated from the retained QuestieDB Forever object snapshot and route plans with `node ../wow-forever-maps/build-mining-routes.cjs`.
+Mining data is regenerated from the retained QuestieDB Forever object snapshot and route plans with `node ../wow-forever-maps/build-mining-routes.cjs`. It uses the terrain-checked loops in `../wow-forever-maps/mining-route-paths.json` and connected transfers in `../wow-forever-maps/mining-flight-trips.json`; regenerate those when route plans or candidate ordering changes.
 
 Commit the updated source and all eight generated HTML pages. `src/site-shell.html` provides the navigation, standalone styles, sandbox wrapper, and local state bridge. Images and data are embedded, so deployment does not depend on the original data servers or a build service.
 
