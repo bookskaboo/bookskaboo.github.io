@@ -16,6 +16,14 @@
   },
   "releases": [
     {
+      "id": "d7df3e4",
+      "date": "2026-12-02",
+      "title": "Upgrade comparisons and hundredth-second recipe times",
+      "commit": "d7df3e4b74726534df749a6604c961276b39c514",
+      "url": "https://github.com/bookskaboo/bookskaboo.github.io/commit/d7df3e4b74726534df749a6604c961276b39c514",
+      "notes": "NODE-only interface release. Muted browser desktop/narrow and real research-payment display checks pass; all 1,786 candidate tests pass. Normal live HTML and all 31 build assets verified by SHA-256; previous assets retained. Simulation rules unchanged."
+    },
+    {
       "id": "3cdd533",
       "date": "2026-12-02",
       "title": "Tested recipe-production maintenance",
@@ -29513,7 +29521,7 @@
       "dateBasis": "chat",
       "kind": "changed",
       "state": "implemented",
-      "delivery": "local",
+      "delivery": "published",
       "title": "Show upgrade gains and current crafting times",
       "summary": "Compare Node upgrades against the owned rank and show consistent upgraded recipe times in cards, hover text and the node inspector.",
       "details": [
@@ -29549,7 +29557,8 @@
         "docs/typography-style-review.md",
         "docs/reviews/system-review-temporary.md"
       ],
-      "validation": "97 focused tests across 12 files passed, including a synthetic isolated actual research-payment completion followed by rerendered recipe picker/inspector times, all Refiner recipe timing calculations, relative gains and state immutability, fixed landmark exceptions, legacy/new Lake caps and historical/mod fallbacks. Main TypeScript/Vite build passed with its chunk-size advisory. Regenerated six system catalogs and passed freshness/local-link checks. Changelog generation/checks cover this record. No fresh browser/layout review, participant comprehension result, ordinary-play balance run or publication."
+      "validation": "97 focused tests across 12 files passed, including a synthetic isolated actual research-payment completion followed by rerendered recipe picker/inspector times, all Refiner recipe timing calculations, relative gains and state immutability, fixed landmark exceptions, legacy/new Lake caps and historical/mod fallbacks. Main TypeScript/Vite build passed with its chunk-size advisory. Regenerated six system catalogs and passed freshness/local-link checks. Changelog generation/checks cover this record. No fresh browser/layout review, participant comprehension result, ordinary-play balance run or publication.",
+      "publishedBy": "d7df3e4"
     },
     {
       "id": "NODE-0884",
@@ -29557,7 +29566,7 @@
       "dateBasis": "chat",
       "kind": "changed",
       "state": "implemented",
-      "delivery": "local",
+      "delivery": "published",
       "title": "Round displayed seconds to hundredths and verify upgrade interface changes",
       "summary": "Cap recipe and upgrade-comparison seconds at two decimals, trim trailing zeros and verify the pending NODE-0867 interface in a muted browser.",
       "topics": [
@@ -29588,7 +29597,45 @@
         "docs/typography-style-review.md",
         "docs/systems/testing-and-publishing.md"
       ],
-      "validation": "36 focused tests, 2,587 workspace tests (one existing skip), and all 1,786 exact release-candidate tests pass. TypeScript/site and author builds pass. Actual-component and full-game browser checks pass, sound off, desktop/narrow; no captured warnings/errors. Publication is recorded only after live verification. Internal recipe-row scrolling remains necessary at narrow width; no balance/comprehension/performance claim."
+      "validation": "36 focused tests, 2,587 workspace tests (one existing skip), and all 1,786 exact release-candidate tests pass. TypeScript/site and author builds pass. Actual-component and full-game browser checks pass, sound off, desktop/narrow; no captured warnings/errors. Publication is recorded only after live verification. Internal recipe-row scrolling remains necessary at narrow width; no balance/comprehension/performance claim.",
+      "publishedBy": "d7df3e4"
+    },
+    {
+      "id": "NODE-0885",
+      "date": "2026-12-02",
+      "dateBasis": "chat",
+      "kind": "changed",
+      "state": "implemented",
+      "delivery": "published",
+      "publishedBy": "d7df3e4",
+      "title": "Publish and verify upgrade comparisons and hundredth-second recipe times",
+      "summary": "Publish the muted-browser-tested NODE-0867/NODE-0884 interface and matching source/build; verify Pages, live HTML and every build asset.",
+      "topics": [
+        "Publishing",
+        "Interface",
+        "Testing",
+        "Documentation"
+      ],
+      "sources": [
+        "local-code"
+      ],
+      "details": [
+        "Fast-forward bookskaboo/bookskaboo.github.io main from 23d765f17bc218e48442eee6ce3bb9fce6d6a8a1 to d7df3e4b74726534df749a6604c961276b39c514. All 62 changed paths are under node/. The nine declared UI/test files are the only source runtime changes; simulation/content, unrelated website work and concurrent local Mods changes are excluded.",
+        "Show actual owned-rank upgrade gains and consistent current recipe times in cards, tooltips, accessible labels and inspector. Display seconds at at most two decimal places with trailing zeros trimmed, as requested. NODE-0884 replaces the original four-place precision detail of NODE-0867.",
+        "Exact /node/ candidate browser checks keep music/effects muted and use isolated QA slots. Actual shared-component fixture verifies normal-speed research payment updates picker and inspector from 2.55 to 2.25 sec; Planter comparison displays 0.16 s to 0.13 s. Desktop/narrow views and keyboard tooltips are checked; recipe-guide rows retain internal horizontal scrolling. No captured warnings/errors.",
+        "All 36 focused tests, 2587 workspace tests (1 existing skip) and 1786 exact candidate tests pass. TypeScript/site build, catalogs/local links and changelog checks pass. All 216 existing runtime assets remain byte-identical.",
+        "Pages run 46994327144 succeeds for the exact commit. The normal live HTML and all 31 build assets match SHA-256; all 31 preceding-build assets also match. Record delivery only after these checks. No normal-play balance, comprehension, whole-campaign or performance claim."
+      ],
+      "evidence": [
+        "outputs/node-interface-release-2026-12-02/publication-receipt.json",
+        "outputs/node-interface-release-2026-12-02/preflight-report.json",
+        "outputs/node-interface-release-2026-12-02/build-manifest.json",
+        "outputs/node-interface-release-2026-12-02/source-manifest.json",
+        "outputs/node-interface-release-2026-12-02/fixture-verification.json",
+        "outputs/node-interface-release-2026-12-02/game-verification.json",
+        "docs/systems/testing-and-publishing.md"
+      ],
+      "validation": "36 focused checks, 2,587 workspace tests with one existing skip, and all 1,786 candidate tests pass. Exact production build and actual-component muted browser checks pass. Pages succeeds; normal live HTML and all 31 build assets plus 31 preceding assets match SHA-256. All 216 prior runtime assets retained. Publication history is updated after verified runtime delivery; a final metadata deployment check follows."
     }
   ]
 }
