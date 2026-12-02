@@ -1,0 +1,22 @@
+{
+  "Alliance": {
+    "Gnomeregan": [
+      {"stages":[{"ids":[2922]}],"leadIns":[2923]},
+      {"stages":[{"ids":[2926]},{"ids":[2962]}],"leadIns":[2927]},
+      {"stages":[{"ids":[2924]}],"leadIns":[2925]},
+      {"stages":[{"ids":[2930]}],"leadIns":[2931]},
+      {"stages":[{"ids":[2951,4601,4602]},{"ids":[2952,4605,4606]},{"ids":[2953,4603,4604],"label":"Repeatable follow-up"}],"note":"The three Sparklematic machines have alternative quest IDs for the same steps. Use the version offered by your machine."},
+      {"stages":[{"ids":[2945]},{"ids":[2947]},{"ids":[2948],"label":"Optional ring upgrade"}]}
+    ]
+  },
+  "Horde": {
+    "Ruins of Lordaeron": [
+      {"stages":[{"ids":[97288]},{"ids":[97289]},{"ids":[97290]},{"ids":[97291]},{"ids":[97292]}]}
+    ],
+    "Gnomeregan": [
+      {"stages":[{"ids":[2842]},{"ids":[2843]}]},
+      {"stages":[{"ids":[2951,4601,4602]},{"ids":[2952,4605,4606]},{"ids":[2953,4603,4604],"label":"Repeatable follow-up"}],"note":"The three Sparklematic machines have alternative quest IDs for the same steps. Use the version offered by your machine."},
+      {"stages":[{"ids":[2945]},{"ids":[2949]},{"ids":[2950],"label":"Optional ring upgrade"}]}
+    ]
+  }
+}

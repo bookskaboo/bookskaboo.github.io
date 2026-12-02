@@ -2,6 +2,8 @@
 
 Static quest guides for all 28 dungeon instances, with separate Alliance and Horde pages. Both include shared quests, minimum and suggested levels, NPC pickup and delivery locations, and nested prerequisite threads. Each coordinate opens a local zone map with the NPC's position marked. Dark mode is the default, with a saved light/dark preference.
 
+Unending Torment and the connected Gnomeregan quests use one card per chain, with expandable follow-up steps. Alternative Sparklematic IDs are grouped by stage. Optional breadcrumb quests appear as optional lead-ins, separate from required prerequisites. Group definitions live in `quest-groups.json`; search includes every grouped step and variant ID.
+
 - [Alliance](https://bookskaboo.github.io/wow-forever-dungeon-quests/alliance.html)
 - [Horde](https://bookskaboo.github.io/wow-forever-dungeon-quests/horde.html)
 
