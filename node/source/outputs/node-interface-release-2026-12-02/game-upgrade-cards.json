@@ -1,0 +1,14 @@
+[
+  {
+    "description": "Requires Exploration\nSimple Core · 0/5\n\nSubsequent Map Points cost more Cores.",
+    "id": "mapNode",
+    "label": "Extra Map Point",
+    "tooltip": "Requires Exploration\nSimple Core · 0/5\n\nSubsequent Map Points cost more Cores."
+  },
+  {
+    "description": "Available research\nSimple Core · 0/10\n\nAll Research Centers: payment cycle 5 s → 4.5 s when supplied.",
+    "id": "researchCenter1",
+    "label": "Research Center 1",
+    "tooltip": "Available research\nSimple Core · 0/10\n\nAll Research Centers: payment cycle 5 s → 4.5 s when supplied."
+  }
+]

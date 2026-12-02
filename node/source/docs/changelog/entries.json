@@ -29506,6 +29506,89 @@
         "docs/systems/testing-and-publishing.md"
       ],
       "validation": "Workspace: 2,582 passed, one existing skip; exact candidate: 1,777 passed, no failures/skips. TypeScript/site build, catalog freshness/local links, changelog checks, staged runtime/source-build hashes, exact archived manifest bytes and NODE-only scope pass. Exact candidate browser checks pass with mute retained and no captured warnings/errors. Pages succeeds; normal live HTML plus all 31 build assets and 31 prior assets match SHA-256. No full-campaign, normal-play balance or performance claim. Publication-history metadata is prepared only after confirmed runtime deployment."
+    },
+    {
+      "id": "NODE-0867",
+      "date": "2026-11-22",
+      "dateBasis": "chat",
+      "kind": "changed",
+      "state": "implemented",
+      "delivery": "local",
+      "title": "Show upgrade gains and current crafting times",
+      "summary": "Compare Node upgrades against the owned rank and show consistent upgraded recipe times in cards, hover text and the node inspector.",
+      "details": [
+        "Implement the user-approved E02 tooltip proposal from NODE-0866. Keep compact effect text, visible Core costs and actual progression. Compare actual highest owned rank to the target; use seconds for fixed cycles and relative savings plus a named recipe example for varying families.",
+        "Preserve family scope, compatible Doublers, fixed Rapid/Reclaimer exceptions, saved-world Lake intake caps and Tree Planter buffer/transfer benefits. Completed/historical ranks and applied mods retain catalog/authored descriptions. Static catalogs continue to describe base effects.",
+        "The user additionally requested current crafting times for every recipe after upgrades. The picker already recalculated current timing; unify card/hover/accessibility precision to four meaningful decimal places without trailing zeros and add the active recipe crafting time to the node inspector. Committed batches and automatic Bot Plant builds use the current instance timing.",
+        "Update efficiency, recipe and research system references, both style guides and the E02 review. No prices, ingredients, multipliers, simulation rules, save schema, unlocks or author-only grants change. The approved normal-play machine-versus-upgrade comparison remains pending."
+      ],
+      "topics": [
+        "Research",
+        "Production",
+        "Interface",
+        "Testing",
+        "Documentation"
+      ],
+      "sources": [
+        "chat-current",
+        "local-code"
+      ],
+      "evidence": [
+        "src/ui/efficiencyUpgradeDescription.ts",
+        "src/ui/efficiencyPresentation.test.tsx",
+        "src/ui/researchPresentation.ts",
+        "src/ui/recipeGuide.ts",
+        "src/ui/recipePresentation.ts",
+        "src/ui/NodeRecipePicker.tsx",
+        "src/ui/NodeInspector.tsx",
+        "src/ui/RecipesPanel.tsx",
+        "docs/systems/efficiency.md",
+        "docs/systems/recipes.md",
+        "docs/systems/research.md",
+        "docs/node-ui-style-guide.md",
+        "docs/typography-style-review.md",
+        "docs/reviews/system-review-temporary.md"
+      ],
+      "validation": "97 focused tests across 12 files passed, including a synthetic isolated actual research-payment completion followed by rerendered recipe picker/inspector times, all Refiner recipe timing calculations, relative gains and state immutability, fixed landmark exceptions, legacy/new Lake caps and historical/mod fallbacks. Main TypeScript/Vite build passed with its chunk-size advisory. Regenerated six system catalogs and passed freshness/local-link checks. Changelog generation/checks cover this record. No fresh browser/layout review, participant comprehension result, ordinary-play balance run or publication."
+    },
+    {
+      "id": "NODE-0884",
+      "date": "2026-12-02",
+      "dateBasis": "chat",
+      "kind": "changed",
+      "state": "implemented",
+      "delivery": "local",
+      "title": "Round displayed seconds to hundredths and verify upgrade interface changes",
+      "summary": "Cap recipe and upgrade-comparison seconds at two decimals, trim trailing zeros and verify the pending NODE-0867 interface in a muted browser.",
+      "topics": [
+        "Interface",
+        "Research",
+        "Production",
+        "Testing",
+        "Documentation"
+      ],
+      "sources": [
+        "local-code"
+      ],
+      "details": [
+        "Apply the user-requested 0.01-second display precision through the shared recipe formatter, including upgrade comparisons, picker/guide cards and accessible labels, and inspector crafting times. Preserve full simulation precision and existing rules. This replaces only the four-decimal formatting detail in NODE-0867; the rest of that implementation remains current.",
+        "Browser-check the exact /node/ candidate with both audio channels muted, loading isolated existing QA slots through the normal UI. Check the owned-rank Research Center comparison, upgraded Smelter picker and full recipe guide, including Charcoal at 1.23 sec. No campaign from the live origin is touched.",
+        "Use actual shared components in a separate synthetic author fixture for all four representative upgrade families, keyboard tooltips and a real normal-speed research payment. Confirm the recipe picker and inspector update from 2.55 to 2.25 sec after payment, and the Tree Planter comparison displays 0.16 s to 0.13 s.",
+        "Inspect desktop 1280 by 720 and narrow 390 by 844 layouts. No page horizontal overflow; recipe guide retains its existing horizontally scrollable rows, so long ingredients and their time require row scrolling. Inspector help remains regular 12 px UI sans. Captured browser warnings/errors are empty.",
+        "All 36 focused tests pass; workspace 2587 pass with 1 existing skip; exact candidate 1786 pass with no skips. No full-campaign balance, participant comprehension or performance claim."
+      ],
+      "evidence": [
+        "src/ui/recipePresentation.ts",
+        "src/ui/efficiencyUpgradeDescription.ts",
+        "src/ui/efficiencyPresentation.test.tsx",
+        "previews/efficiency-info/README.md",
+        "outputs/node-interface-release-2026-12-02/fixture-verification.json",
+        "outputs/node-interface-release-2026-12-02/game-verification.json",
+        "outputs/node-interface-release-2026-12-02/candidate-tests.json",
+        "docs/typography-style-review.md",
+        "docs/systems/testing-and-publishing.md"
+      ],
+      "validation": "36 focused tests, 2,587 workspace tests (one existing skip), and all 1,786 exact release-candidate tests pass. TypeScript/site and author builds pass. Actual-component and full-game browser checks pass, sound off, desktop/narrow; no captured warnings/errors. Publication is recorded only after live verification. Internal recipe-row scrolling remains necessary at narrow width; no balance/comprehension/performance claim."
     }
   ]
 }

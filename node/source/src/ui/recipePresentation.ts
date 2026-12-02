@@ -1,7 +1,8 @@
 import { ITEM_NAMES, materialTypeName } from '../content/items';
 import type { ItemId, Recipe } from '../domain/types';
 
-export const recipeDuration = (ms: number) => ms % 1000 === 0 ? `${ms / 1000}s` : `${(ms / 1000).toFixed(1)}s`;
+export const recipeSeconds = (ms: number) => Number((ms / 1000).toFixed(2));
+export const recipeDuration = (ms: number) => `${recipeSeconds(ms)}s`;
 
 export const recipeIngredientName = (recipe: Recipe, item: ItemId) =>
   recipe.id.startsWith('recycle-') ? materialTypeName(item) : ITEM_NAMES[item];

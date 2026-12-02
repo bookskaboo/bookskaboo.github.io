@@ -1,0 +1,80 @@
+{
+  "url": "http://127.0.0.1:4189/previews/efficiency-info/index.html",
+  "before": [
+    {
+      "description": "Available research\nSimple Core + Basic Core + Automata Core · 0/60\n\nAll Research Centers: payment cycle 4 s → 3.5 s when supplied.",
+      "id": "researchCenter3",
+      "name": "Research Center 3",
+      "tooltip": "Available research\nSimple Core + Basic Core + Automata Core · 0/60\n\nAll Research Centers: payment cycle 4 s → 3.5 s when supplied."
+    },
+    {
+      "description": "Available research\nSimple Core + Basic Core + Automata Core + Hydro Core · 96/100\n\nOrdinary Refiner machines and Doublers: each recipe takes 11.8% less time than now when supplied and unblocked. For example, Iron Gear: 2.55 s → 2.25 s.",
+      "id": "refiner4",
+      "name": "Refiner 2",
+      "tooltip": "Available research\nSimple Core + Basic Core + Automata Core + Hydro Core · 96/100\n\nOrdinary Refiner machines and Doublers: each recipe takes 11.8% less time than now when supplied and unblocked. For example, Iron Gear: 2.55 s → 2.25 s."
+    },
+    {
+      "description": "Requires Hydro upgrade\nSimple Core + Basic Core + Automata Core + Hydro Core + Shiny Core · 0/150\n\nEach Lake Intake: Water draw up to 5 → 6 per second. Intakes per Lake: 2 → 3.",
+      "id": "fluidLink5",
+      "name": "Pump 2",
+      "tooltip": "Requires Hydro upgrade\nSimple Core + Basic Core + Automata Core + Hydro Core + Shiny Core · 0/150\n\nEach Lake Intake: Water draw up to 5 → 6 per second. Intakes per Lake: 2 → 3."
+    },
+    {
+      "description": "Requires Shiny upgrade\nSimple Core + Basic Core + Automata Core + Hydro Core + Shiny Core + Complex Core · 0/210\n\nAll Tree Planters: growth unit interval 0.16 s → 0.13 s when supplied and unblocked. Growth buffers: 5 → 20; units per transfer: 1 → 10.",
+      "id": "treePlanter6",
+      "name": "Tree Planter 3",
+      "tooltip": "Requires Shiny upgrade\nSimple Core + Basic Core + Automata Core + Hydro Core + Shiny Core + Complex Core · 0/210\n\nAll Tree Planters: growth unit interval 0.16 s → 0.13 s when supplied and unblocked. Growth buffers: 5 → 20; units per transfer: 1 → 10."
+    }
+  ],
+  "after": {
+    "crafting": "Crafting time: 2.25 sec per batch when supplied and unblocked.",
+    "craftingFont": {
+      "family": "\"Segoe UI Variable Text\", \"Segoe UI\", Inter, Arial, sans-serif",
+      "size": "12px",
+      "weight": "400"
+    },
+    "documentWidth": 375,
+    "guideTimes": [
+      {
+        "label": "2.25 seconds per batch",
+        "text": "2.25 sec"
+      },
+      {
+        "label": "2.25 seconds per batch",
+        "text": "2.25 sec"
+      },
+      {
+        "label": "2.25 seconds per batch",
+        "text": "2.25 sec"
+      },
+      {
+        "label": "2.25 seconds per batch",
+        "text": "2.25 sec"
+      },
+      {
+        "label": "3 seconds per batch",
+        "text": "3 sec"
+      },
+      {
+        "label": "3.75 seconds per batch",
+        "text": "3.75 sec"
+      }
+    ],
+    "mediaElements": 0,
+    "overPrecision": [],
+    "width": 390
+  },
+  "consoleEntries": [],
+  "checks": {
+    "ownedRankComparison": true,
+    "relativeRecipeGain": true,
+    "planterHundredths": true,
+    "paymentUpdatesInspector": true,
+    "paymentUpdatesGuide": true,
+    "narrowNoHorizontalOverflow": true,
+    "noOverPreciseTime": true,
+    "regularInspectorText": true,
+    "noMediaElements": true
+  },
+  "scope": "Synthetic actual-component browser fixture; real normal-speed lab payment; no browser-save writes or audio consumer. Desktop and 390x844 layout/focus inspection, not campaign pacing."
+}

@@ -1,0 +1,17 @@
+{
+  "base": "23d765f17bc218e48442eee6ce3bb9fce6d6a8a1",
+  "repository": "bookskaboo/bookskaboo.github.io",
+  "destination": "refs/heads/main",
+  "scope": "NODE-0867 interface implementation, requested hundredth-second display precision, actual-component author browser fixture and targeted documentation; existing production/runtime rules retained.",
+  "files": {
+    "src/ui/efficiencyUpgradeDescription.ts": "68e5cd7e93bc653bc9260222b5b7994abdd894fa5b67cd0d2b26157a81be0278",
+    "src/ui/NodeInspector.tsx": "d785f25a1b6f8e08a1fe6924baecb90836e9ae41b9e06964f58bb74d32ad946e",
+    "src/ui/NodeRecipePicker.tsx": "a79973ab714b2f0e5e54ce2f2a9076b7a838d53bb1641f609fee8173cad36535",
+    "src/ui/recipeGuide.ts": "699658c69c60543bf69513960ae205beaf507c283746da0bd448a47f04e78a02",
+    "src/ui/recipePresentation.ts": "3b85707f6bd43f5da230727fa92f06a4ff5b82479e2aea4af97dc163469673aa",
+    "src/ui/RecipesPanel.tsx": "bf9456354ea28909ff77311d6ad24d10461d96e2693af25ef233490abfa84e98",
+    "src/ui/researchPresentation.ts": "3d1d16996e4ac56bcfc52f859f5e0b3571c54abcbf79167dc1b809e0190030f5",
+    "src/ui/ResearchProjectDetail.tsx": "79f95dac9839c9c4103851e6fefcac93f4b00dbb3ac3df26ed3d2c2f06ed2d04",
+    "src/ui/efficiencyPresentation.test.tsx": "704a557c41387ae9983a909fc07bc524289b91980b2271535b0e309f75b37be9"
+  }
+}

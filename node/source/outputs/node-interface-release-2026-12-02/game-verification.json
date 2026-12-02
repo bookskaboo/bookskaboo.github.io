@@ -1,0 +1,475 @@
+{
+  "date": "2026-12-02",
+  "scope": "Exact /node/ production build; isolated existing QA slots loaded through normal UI. Display verification, not a balance run. Synthetic all-upgrade slot used for late recipe coverage.",
+  "muted": [
+    {
+      "label": "Mute music",
+      "pressed": "true"
+    },
+    {
+      "label": "Mute sound effects",
+      "pressed": "true"
+    }
+  ],
+  "upgradeCards": [
+    {
+      "description": "Requires Exploration\nSimple Core · 0/5\n\nSubsequent Map Points cost more Cores.",
+      "id": "mapNode",
+      "label": "Extra Map Point",
+      "tooltip": "Requires Exploration\nSimple Core · 0/5\n\nSubsequent Map Points cost more Cores."
+    },
+    {
+      "description": "Available research\nSimple Core · 0/10\n\nAll Research Centers: payment cycle 5 s → 4.5 s when supplied.",
+      "id": "researchCenter1",
+      "label": "Research Center 1",
+      "tooltip": "Available research\nSimple Core · 0/10\n\nAll Research Centers: payment cycle 5 s → 4.5 s when supplied."
+    }
+  ],
+  "picker": {
+    "text": "Smelter recipes×▦IconsIron Plate2.1 sec2 Iron + 1 Charcoal → 1 Iron PlateCopper Plate2.1 sec2 Copper + 1 Charcoal → 1 Copper PlateMythril Plate2.1 sec2 Mythril + 1 Charcoal → 1 Mythril Plate",
+    "times": [
+      {
+        "label": "2.1 seconds per batch",
+        "text": "2.1 sec"
+      },
+      {
+        "label": "2.1 seconds per batch",
+        "text": "2.1 sec"
+      },
+      {
+        "label": "2.1 seconds per batch",
+        "text": "2.1 sec"
+      }
+    ]
+  },
+  "guide": {
+    "overPrecision": [],
+    "rows": [
+      "Charcoal1Wood→1Charcoal1.23 sec",
+      "Iron Plate2Iron1Charcoal→1Iron Plate2.1 sec",
+      "Copper Plate2Copper1Charcoal→1Copper Plate2.1 sec",
+      "Mythril Plate2Mythril1Charcoal→1Mythril Plate2.1 sec",
+      "Coolant4Water1Iron Plate→2Coolant2.1 sec",
+      "Copper Slurry2Water1Copper Wire1Charcoal→2Copper Slurry2.8 sec",
+      "Hydro Piston1Iron Gear1Motor2Coolant→1Hydro Piston3.5 sec",
+      "Hydro Core1Hydro Piston2Circuit B2Coolant→1Hydro Core7 sec",
+      "Shiny Core1Mythril Mesh1Hydro Piston3Circuit A→1Shiny Core10.5 sec",
+      "Controller2Circuit A1Mythril Gear3Copper Slurry→1Controller1Metallic Fines12.6 sec",
+      "Servo Piston1Hydro Piston1Mythril Mesh3Coolant→1Servo Piston12.6 sec",
+      "Complex Core1Circuit C1Controller1Servo Piston→1Complex Core15.75 sec",
+      "Circuit B1Brick1Copper Wire1Copper Slurry→1Circuit B3.5 sec",
+      "Circuit C2Circuit A1Circuit B1Mythril Wire→1Circuit C12.6 sec",
+      "Sealed Frame1Basic Frame1Hydro Piston2Brick→1Sealed Frame21 sec"
+    ],
+    "scripts": [
+      "http://127.0.0.1:4187/node/assets/index-CvkIA46P.js"
+    ],
+    "times": [
+      {
+        "label": "1.23 seconds per batch",
+        "text": "1.23 sec"
+      },
+      {
+        "label": "2.1 seconds per batch",
+        "text": "2.1 sec"
+      },
+      {
+        "label": "2.1 seconds per batch",
+        "text": "2.1 sec"
+      },
+      {
+        "label": "2.1 seconds per batch",
+        "text": "2.1 sec"
+      },
+      {
+        "label": "2.1 seconds per batch",
+        "text": "2.1 sec"
+      },
+      {
+        "label": "2.8 seconds per batch",
+        "text": "2.8 sec"
+      },
+      {
+        "label": "3.5 seconds per batch",
+        "text": "3.5 sec"
+      },
+      {
+        "label": "7 seconds per batch",
+        "text": "7 sec"
+      },
+      {
+        "label": "10.5 seconds per batch",
+        "text": "10.5 sec"
+      },
+      {
+        "label": "12.6 seconds per batch",
+        "text": "12.6 sec"
+      },
+      {
+        "label": "12.6 seconds per batch",
+        "text": "12.6 sec"
+      },
+      {
+        "label": "15.75 seconds per batch",
+        "text": "15.75 sec"
+      },
+      {
+        "label": "3.5 seconds per batch",
+        "text": "3.5 sec"
+      },
+      {
+        "label": "12.6 seconds per batch",
+        "text": "12.6 sec"
+      },
+      {
+        "label": "21 seconds per batch",
+        "text": "21 sec"
+      },
+      {
+        "label": "17.5 seconds per batch",
+        "text": "17.5 sec"
+      },
+      {
+        "label": "38.5 seconds per batch",
+        "text": "38.5 sec"
+      },
+      {
+        "label": "35 seconds per batch",
+        "text": "35 sec"
+      },
+      {
+        "label": "42 seconds per batch",
+        "text": "42 sec"
+      },
+      {
+        "label": "38.5 seconds per batch",
+        "text": "38.5 sec"
+      },
+      {
+        "label": "1.57 seconds per batch",
+        "text": "1.57 sec"
+      },
+      {
+        "label": "2.1 seconds per batch",
+        "text": "2.1 sec"
+      },
+      {
+        "label": "2.1 seconds per batch",
+        "text": "2.1 sec"
+      },
+      {
+        "label": "3.15 seconds per batch",
+        "text": "3.15 sec"
+      },
+      {
+        "label": "9.45 seconds per batch",
+        "text": "9.45 sec"
+      },
+      {
+        "label": "49 seconds per batch",
+        "text": "49 sec"
+      },
+      {
+        "label": "45.5 seconds per batch",
+        "text": "45.5 sec"
+      },
+      {
+        "label": "4.2 seconds per batch",
+        "text": "4.2 sec"
+      },
+      {
+        "label": "6.3 seconds per batch",
+        "text": "6.3 sec"
+      },
+      {
+        "label": "5.6 seconds per batch",
+        "text": "5.6 sec"
+      },
+      {
+        "label": "4.2 seconds per batch",
+        "text": "4.2 sec"
+      },
+      {
+        "label": "4.2 seconds per batch",
+        "text": "4.2 sec"
+      },
+      {
+        "label": "1.05 seconds per batch",
+        "text": "1.05 sec"
+      },
+      {
+        "label": "1.05 seconds per batch",
+        "text": "1.05 sec"
+      },
+      {
+        "label": "1.05 seconds per batch",
+        "text": "1.05 sec"
+      },
+      {
+        "label": "1.05 seconds per batch",
+        "text": "1.05 sec"
+      },
+      {
+        "label": "1.05 seconds per batch",
+        "text": "1.05 sec"
+      },
+      {
+        "label": "1.05 seconds per batch",
+        "text": "1.05 sec"
+      },
+      {
+        "label": "1.4 seconds per batch",
+        "text": "1.4 sec"
+      },
+      {
+        "label": "1.75 seconds per batch",
+        "text": "1.75 sec"
+      },
+      {
+        "label": "7 seconds per batch",
+        "text": "7 sec"
+      },
+      {
+        "label": "3.5 seconds per batch",
+        "text": "3.5 sec"
+      },
+      {
+        "label": "3.5 seconds per batch",
+        "text": "3.5 sec"
+      },
+      {
+        "label": "3.5 seconds per batch",
+        "text": "3.5 sec"
+      },
+      {
+        "label": "3.5 seconds per batch",
+        "text": "3.5 sec"
+      },
+      {
+        "label": "0.7 seconds per batch",
+        "text": "0.7 sec"
+      },
+      {
+        "label": "0.7 seconds per batch",
+        "text": "0.7 sec"
+      },
+      {
+        "label": "0.7 seconds per batch",
+        "text": "0.7 sec"
+      },
+      {
+        "label": "0.7 seconds per batch",
+        "text": "0.7 sec"
+      },
+      {
+        "label": "0.7 seconds per batch",
+        "text": "0.7 sec"
+      },
+      {
+        "label": "0.7 seconds per batch",
+        "text": "0.7 sec"
+      },
+      {
+        "label": "0.7 seconds per batch",
+        "text": "0.7 sec"
+      },
+      {
+        "label": "0.7 seconds per batch",
+        "text": "0.7 sec"
+      },
+      {
+        "label": "0.7 seconds per batch",
+        "text": "0.7 sec"
+      },
+      {
+        "label": "0.7 seconds per batch",
+        "text": "0.7 sec"
+      },
+      {
+        "label": "0.7 seconds per batch",
+        "text": "0.7 sec"
+      },
+      {
+        "label": "0.7 seconds per batch",
+        "text": "0.7 sec"
+      },
+      {
+        "label": "0.7 seconds per batch",
+        "text": "0.7 sec"
+      },
+      {
+        "label": "0.7 seconds per batch",
+        "text": "0.7 sec"
+      },
+      {
+        "label": "0.7 seconds per batch",
+        "text": "0.7 sec"
+      },
+      {
+        "label": "0.7 seconds per batch",
+        "text": "0.7 sec"
+      },
+      {
+        "label": "0.7 seconds per batch",
+        "text": "0.7 sec"
+      },
+      {
+        "label": "0.7 seconds per batch",
+        "text": "0.7 sec"
+      },
+      {
+        "label": "0.7 seconds per batch",
+        "text": "0.7 sec"
+      },
+      {
+        "label": "0.7 seconds per batch",
+        "text": "0.7 sec"
+      },
+      {
+        "label": "0.7 seconds per batch",
+        "text": "0.7 sec"
+      },
+      {
+        "label": "0.7 seconds per batch",
+        "text": "0.7 sec"
+      },
+      {
+        "label": "0.7 seconds per batch",
+        "text": "0.7 sec"
+      },
+      {
+        "label": "0.7 seconds per batch",
+        "text": "0.7 sec"
+      },
+      {
+        "label": "0.7 seconds per batch",
+        "text": "0.7 sec"
+      },
+      {
+        "label": "0.7 seconds per batch",
+        "text": "0.7 sec"
+      },
+      {
+        "label": "0.7 seconds per batch",
+        "text": "0.7 sec"
+      },
+      {
+        "label": "0.7 seconds per batch",
+        "text": "0.7 sec"
+      },
+      {
+        "label": "0.7 seconds per batch",
+        "text": "0.7 sec"
+      },
+      {
+        "label": "0.7 seconds per batch",
+        "text": "0.7 sec"
+      },
+      {
+        "label": "0.7 seconds per batch",
+        "text": "0.7 sec"
+      },
+      {
+        "label": "0.7 seconds per batch",
+        "text": "0.7 sec"
+      },
+      {
+        "label": "0.7 seconds per batch",
+        "text": "0.7 sec"
+      },
+      {
+        "label": "0.7 seconds per batch",
+        "text": "0.7 sec"
+      },
+      {
+        "label": "0.7 seconds per batch",
+        "text": "0.7 sec"
+      },
+      {
+        "label": "0.7 seconds per batch",
+        "text": "0.7 sec"
+      },
+      {
+        "label": "0.7 seconds per batch",
+        "text": "0.7 sec"
+      },
+      {
+        "label": "0.7 seconds per batch",
+        "text": "0.7 sec"
+      },
+      {
+        "label": "0.7 seconds per batch",
+        "text": "0.7 sec"
+      },
+      {
+        "label": "0.7 seconds per batch",
+        "text": "0.7 sec"
+      },
+      {
+        "label": "0.7 seconds per batch",
+        "text": "0.7 sec"
+      },
+      {
+        "label": "0.7 seconds per batch",
+        "text": "0.7 sec"
+      },
+      {
+        "label": "0.7 seconds per batch",
+        "text": "0.7 sec"
+      },
+      {
+        "label": "0.7 seconds per batch",
+        "text": "0.7 sec"
+      },
+      {
+        "label": "7 seconds per batch",
+        "text": "7 sec"
+      },
+      {
+        "label": "7 seconds per batch",
+        "text": "7 sec"
+      },
+      {
+        "label": "21 seconds per batch",
+        "text": "21 sec"
+      },
+      {
+        "label": "2.27 seconds per batch",
+        "text": "2.27 sec"
+      },
+      {
+        "label": "1.75 seconds per batch",
+        "text": "1.75 sec"
+      },
+      {
+        "label": "3.5 seconds per batch",
+        "text": "3.5 sec"
+      },
+      {
+        "label": "5.25 seconds per batch",
+        "text": "5.25 sec"
+      },
+      {
+        "label": "10.5 seconds per batch",
+        "text": "10.5 sec"
+      },
+      {
+        "label": "10.5 seconds per batch",
+        "text": "10.5 sec"
+      }
+    ]
+  },
+  "narrow": {
+    "width": 390,
+    "documentWidth": 390,
+    "limitation": "Recipe guide retains internally horizontally scrollable rows; long rows and their time require scrolling."
+  },
+  "checks": {
+    "musicMuted": true,
+    "effectsMuted": true,
+    "pickerUpdated": true,
+    "kilnRounded": true,
+    "noExcessDecimals": true
+  },
+  "consoleEntries": []
+}

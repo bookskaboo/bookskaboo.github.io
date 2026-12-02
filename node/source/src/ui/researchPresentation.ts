@@ -6,6 +6,7 @@ import type { GameState, ItemId, ResearchProject } from '../domain/types';
 import type { RequirementFilter } from './researchUiConfig';
 import { mapResearchNeedsDestination } from '../simulation/mapExpansion';
 import { researchTriggerCopy } from '../content/researchGuidance';
+import { efficiencyUpgradeDescription } from './efficiencyUpgradeDescription';
 
 export type ResearchSection = 'active' | 'milestones' | 'available' | 'future' | 'completed';
 export const researchPrerequisiteName = (id: string) =>
@@ -116,7 +117,7 @@ export function researchCardDetails(project: ResearchProject, game: GameState) {
   return {
     section, active, complete, milestone, requirement, status, totalRequired, totalPaid,
     selectable: available && section !== 'future' && !milestone && !complete,
-    tooltip: [requirements, selectDestination ? '' : project.description || project.unlock].filter(Boolean).join('\n\n'),
+    tooltip: [requirements, selectDestination ? '' : efficiencyUpgradeDescription(project, game) ?? (project.description || project.unlock)].filter(Boolean).join('\n\n'),
     tooltipTone: complete ? '#77b5e6' : active ? '#74c9a2' : '#d5b666',
   };
 }

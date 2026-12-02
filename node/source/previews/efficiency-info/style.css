@@ -1,0 +1,14 @@
+html, body, #root { height: auto; min-height: 100%; overflow: auto; }
+body { margin: 0; color: #eee; background: #171c20; }
+.qa-workbench { width: min(1020px, 100%); margin: 0 auto; padding: 20px; box-sizing: border-box; }
+.qa-workbench header p, .qa-workbench > p, .qa-workbench section > p { font: 400 12px/1.45 'Segoe UI',sans-serif; }
+.qa-workbench h1 { font: 600 20px/1.2 'Segoe UI',sans-serif; }
+.qa-workbench h2 { font: 600 15px/1.25 'Segoe UI',sans-serif; }
+.qa-workbench nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.qa-cards { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+.qa-detail { position: relative; margin: 16px 0; }
+.qa-columns { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+.qa-pane { min-width: 0; position: relative; }
+.qa-pane .inspector, .qa-pane .recipe-picker-panel { position: relative; inset: auto; width: 100%; max-height: none; }
+.qa-workbench .research-details { position: relative; width: 100%; }
+@media(max-width:650px) { .qa-workbench { padding: 12px; } .qa-columns,.qa-cards { grid-template-columns: minmax(0,1fr); } }

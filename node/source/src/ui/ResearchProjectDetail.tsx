@@ -11,6 +11,7 @@ import { researchProgress } from './researchProgress';
 import { RESEARCH_FILTER_OPTIONS } from './researchUiConfig';
 import { mapResearchNeedsDestination, canPurchaseMap } from '../simulation/mapExpansion';
 import { mapNodePosition } from '../domain/worldGrid';
+import { efficiencyUpgradeDescription } from './efficiencyUpgradeDescription';
 
 export function ResearchProjectDetail({ project, game, engine, canInspect, guided, onPrerequisite, onOpenRecipe, onOpenMap }: { project: ResearchProject; game: GameState; engine: GameEngine; canInspect?(id: string): boolean; guided?: boolean; onPrerequisite(id: string): void; onOpenRecipe(recipeId: string): void; onOpenMap?(): void }) {
   const trigger = researchTriggerCopy(project, game);
@@ -22,7 +23,7 @@ export function ResearchProjectDetail({ project, game, engine, canInspect, guide
   const destination = project.id === 'mapNode' ? game.research.mapNodeQuote?.destination : undefined;
   const [x, y] = destination?.split(',').map(Number) ?? [];
   const description = game.worldRulesVersion===2 && project.id==='lakeRelocation' ? 'Move Lakes and all directly connected Lake Intakes together within their map.'
-    : game.worldRulesVersion===2 && project.id==='campRelocation' ? 'Move a Monster Camp and its guarded deposit together within their map.' : project.description || project.unlock;
+    : game.worldRulesVersion===2 && project.id==='campRelocation' ? 'Move a Monster Camp and its guarded deposit together within their map.' : efficiencyUpgradeDescription(project, game) ?? (project.description || project.unlock);
   const current = getResearchProject(game.research.selected);
   const total = rows.reduce((sum, row) => sum + row.required, 0);
   const paid = rows.reduce((sum, row) => sum + row.researched, 0);

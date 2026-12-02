@@ -14,7 +14,7 @@ import { MaterialIcon } from './MaterialIcon';
 import { recipeOutputArtItem } from '../art/recipeArt';
 import { RecipeIcon } from './RecipeIcon';
 import { RecipeViewToggle, useRecipeIconView } from './RecipeViewToggle';
-import { recipeIngredientName, recipeTooltip } from './recipePresentation';
+import { recipeIngredientName, recipeSeconds, recipeTooltip } from './recipePresentation';
 
 const ALL_FILTER = 'all';
 
@@ -186,7 +186,7 @@ export function RecipesPanel({ game, onClose, initialRecipeId, initialNode, back
                     {recipe.chanceOutputs?.map((output, index) => <span className="recipe-guide-material chance-output" key={output.item + index} title="Independent chance per batch"><MaterialIcon item={output.item} /><b>{output.amount}</b>{ITEM_NAMES[output.item]}<small>{Number((output.probability * 100).toFixed(2))}% chance</small></span>)}
                   </span>
                 </div>
-                <span className="recipe-card-time" aria-label={`${cycleMs / 1000} seconds per batch`}>{Number((cycleMs / 1000).toFixed(2))} sec</span>
+                <span className="recipe-card-time" aria-label={`${recipeSeconds(cycleMs)} seconds per batch`}>{recipeSeconds(cycleMs)} sec</span>
               </div>
             </article>;
           })}

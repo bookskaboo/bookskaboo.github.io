@@ -10,9 +10,9 @@ import { permitsTutorialChoice, type TutorialChoice } from '../tutorials/tutoria
 import { NodeIcon } from './NodeIcon';
 import { RecipeIcon } from './RecipeIcon';
 import { RecipeViewToggle, useRecipeIconView } from './RecipeViewToggle';
-import { recipeIngredientName, recipeTooltip } from './recipePresentation';
-import { recipeGuideCycle } from './recipeGuide';
-import { landmarkMultiplier, landmarkRecipe, landmarkRecipeAllowed } from '../content/landmarks';
+import { recipeIngredientName, recipeSeconds, recipeTooltip } from './recipePresentation';
+import { nodeRecipeCycle } from './recipeGuide';
+import { landmarkRecipe, landmarkRecipeAllowed } from '../content/landmarks';
 
 export function NodeRecipePicker({ game, engine, node, requiredRecipeId, skipWarnings, onSkipWarnings, onClose, persistView = true }: {
   game: GameState;
@@ -80,7 +80,7 @@ export function NodeRecipePicker({ game, engine, node, requiredRecipeId, skipWar
             const formula = `${inputs.join(' + ')} → ${Object.entries(recipe.outputs).map(([item, amount]) => `${amount} ${ITEM_NAMES[item as ItemId]}`).join(' + ') || 'No output'}`;
             const displayItem = (Object.keys(recipe.outputs)[0] ?? Object.keys(recipe.inputs)[0]) as ItemId | undefined;
             const color = displayItem ? itemColorCss(displayItem) : NODE_DEFINITIONS[node.kind].accentCss;
-            const cycleMs = node.landmark === 'rapid' || node.landmark === 'reclaimer' ? recipe.cycleMs * landmarkMultiplier(node,game,1) : recipeGuideCycle(recipe, node.kind, game);
+            const cycleMs = nodeRecipeCycle(recipe, node, game);
             return <Card
               {...(recycler ? { tabIndex: 0 } : { type: 'button' as const, disabled: !permitsTutorialChoice(requiredRecipeId, recipeId), onClick: () => choose(recipeId) })}
               role="option"
@@ -94,7 +94,7 @@ export function NodeRecipePicker({ game, engine, node, requiredRecipeId, skipWar
               style={{ '--recipe-color': color } as CSSProperties}
             >
               <span className="recipe-picker-icon"><RecipeIcon recipe={recipe} node={node.kind} /></span>
-              <span className="recipe-picker-copy"><span className="recipe-card-title"><strong>{recipe.name}</strong><span className="recipe-card-time" aria-label={`${cycleMs / 1000} seconds per batch`}>{Number((cycleMs / 1000).toFixed(2))} sec</span></span><small>{formula}</small>{recipe.chanceOutputs?.map(o=><small key={o.item}>+ {o.amount} {ITEM_NAMES[o.item]} · {o.probability*100}% independent chance</small>)}</span>
+              <span className="recipe-picker-copy"><span className="recipe-card-title"><strong>{recipe.name}</strong><span className="recipe-card-time" aria-label={`${recipeSeconds(cycleMs)} seconds per batch`}>{recipeSeconds(cycleMs)} sec</span></span><small>{formula}</small>{recipe.chanceOutputs?.map(o=><small key={o.item}>+ {o.amount} {ITEM_NAMES[o.item]} · {o.probability*100}% independent chance</small>)}</span>
             </Card>;
           })}</div></div>)}
           </div>

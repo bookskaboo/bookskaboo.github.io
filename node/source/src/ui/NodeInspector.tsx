@@ -21,6 +21,8 @@ import { isStorageNode } from '../renderer/bufferSlots';
 import type { InteractionFailure } from './InteractionNotice';
 import { nodeCycleDuration } from '../renderer/playfieldNodeState';
 import { landmarkRecipe } from '../content/landmarks';
+import { nodeRecipeCycle } from './recipeGuide';
+import { recipeSeconds } from './recipePresentation';
 const MINING_TARGETS: Array<NonNullable<MachineNode['miningTarget']>> = ['iron', 'copper', 'stone'];
 function Buffer({ title, values }: { title: string; values: Partial<Record<ItemId, number>> }) {
   const entries = (Object.entries(values) as Array<[ItemId, number]>).filter(([, amount]) => amount > 0);
@@ -63,6 +65,7 @@ export function NodeInspector({ node, game, engine, onClose, onConfigureRecipe, 
       {node.kind === 'lake' && game.worldRulesVersion === 2 && <p className="field-help">Connect Production Lake Intakes for Water. Intake limit: {game.research.completed.some(r=>['fluidLink6','fluidLink7'].includes(r))?4:game.research.completed.includes('fluidLink5')?3:2}. Moving this Lake also moves every directly connected Intake.</p>}
       {configuration === 'recipe' && <button className="inspector-configure" onClick={onConfigureRecipe}><span>Production recipe</span><b>{recipe?.name ?? 'Choose recipe'}</b></button>}
       {configuration === 'recipe-preview' && <button className="inspector-configure" onClick={onConfigureRecipe}>View build</button>}
+      {production.recipe && <p className="field-help" aria-label="Crafting time">Crafting time: {recipeSeconds(nodeRecipeCycle(production.recipe, node, game))} sec per batch when supplied and unblocked.</p>}
       {production.summary && <p className="production-status" role="status">{production.summary}</p>}
       {recipe && <section className="ingredient-status" aria-label="Production requirements"><span className="field-label">Ingredients · Available / required</span>{production.ingredients.map(input => <p key={input.item}><span>{ITEM_NAMES[input.item]}</span><b>{input.available}/{input.required}</b><small>stored {input.available}/{input.capacity}</small></p>)}<p className="field-help">Output and waste share {production.capacity} spaces: {production.used} used. {production.committed ? node.landmark === 'doubler' ? 'Batch paid; completed outputs enter the shared buffer as space opens.' : 'Current batch has reserved its output room.' : `Next batch needs ${production.requiredRoom} spaces for all outputs.`}</p></section>}
       {configuration === 'mining-target' && <label className="field-label">Deposit material<select value={node.miningTarget ?? 'iron'} disabled={(node.miningProgress ?? 0) > 0} onChange={(event) => engine.setMiningTarget(node.id, event.target.value as NonNullable<MachineNode['miningTarget']>)}>{MINING_TARGETS.map((item) => <option value={item} key={item}>{ITEM_NAMES[item]}</option>)}</select><small className="field-help">The target locks after the first Motor is consumed.</small></label>}

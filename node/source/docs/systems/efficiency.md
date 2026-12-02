@@ -20,6 +20,16 @@ Ideal throughput scales by `1 / multiplier` only while fully supplied and unbloc
 
 Recipe alternatives use the machine's multiplier. Recovery does not receive a separate stacking efficiency factor. Vehicle upgrades, Road payload research, storage limits, mineral regeneration and area expansion have separate rules.
 
+## Upgrade comparisons and displayed times
+
+Unmodded Node upgrade hover/focus descriptions compare the selected rank against the family's actual highest completed rank. Research Centers show payment-cycle seconds; Extractors show extraction-cycle seconds; uniform recipe families show cycle seconds. Families with different recipe durations show the incremental percentage reduction from the current rank and a named unlocked recipe example. The example is not a universal recipe duration. Scope is explicit, supply/output constraints remain visible, and ingredient bills and Core costs are unchanged. Historical/completed ranks retain their catalog description rather than advertising a downgrade. Applied mods keep their authored descriptions. The generated research catalog retains cumulative effects from base as a static reference.
+
+Pump comparisons use rounded Water draw and include a two/three/four intake-cap increase only when the saved world's rules actually grant it. Tree Planter comparisons show growth-unit intervals and the capacity rank's buffer/transfer increase. These are one effect paragraph, with no additional behavior paragraph.
+
+The node recipe picker, recipe-guide cards and hover text use current completed upgrades and seconds rounded to hundredths, with at most two decimal places and no unnecessary trailing zeros. The inspector also shows the active recipe's current crafting time per batch, including a committed batch or automatic Bot Plant build. Fixed Rapid/Reclaimer timing remains independent of ordinary research; Doublers retain their ordinary family timing. Waiting, blocking and simulation tick rounding can lengthen observed delivery. Catalog base recipe times are not rewritten on research completion.
+
+Presentation: [upgrade comparisons](../../src/ui/efficiencyUpgradeDescription.ts), [node recipe timing](../../src/ui/recipeGuide.ts), [formatting](../../src/ui/recipePresentation.ts), [UI/payment regression](../../src/ui/efficiencyPresentation.test.tsx).
+
 ## Implementation and checks
 
 [Family definitions and formula](../../src/content/machineEfficiency.ts), [multiplier lookup](../../src/content/efficiency.ts), [generated research](../../src/content/research.ts), [save migration](../../src/simulation/machineEfficiencyMigration.ts).

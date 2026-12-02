@@ -2,7 +2,7 @@
 
 A searchable record of completed changes, design decisions, and relevant review findings. Stable NODE IDs can be cited in chats and searched in the repository.
 
-**869 records · 2026-10-12–2026-12-02 · America/Los_Angeles**
+**871 records · 2026-10-12–2026-12-02 · America/Los_Angeles**
 
 [Open searchable history](<docs/changelog/index.html>) · [How to review and maintain it](<docs/changelog/README.md>) · [Sources and coverage gaps](<docs/changelog/sources.md>)
 
@@ -12,6 +12,8 @@ Latest confirmed game publication: [3cdd533](https://github.com/bookskaboo/books
 
 | ID | Change | Topics |
 | --- | --- | --- |
+| [NODE-0884](<docs/changelog/2026-12.md#node-0884>) | Round displayed seconds to hundredths and verify upgrade interface changes | Interface, Research, Production, Testing, Documentation |
+| [NODE-0867](<docs/changelog/2026-11.md#node-0867>) | Show upgrade gains and current crafting times | Research, Production, Interface, Testing, Documentation |
 | [NODE-0858](<docs/changelog/2026-11.md#node-0858>) | Give the piano action palette gentler phrasing against the cello | Audio, Interface, Testing, Documentation |
 | [NODE-0856](<docs/changelog/2026-11.md#node-0856>) | Avoid repeated words between preview hint titles and bodies | Interface, Prototypes, Documentation, Testing |
 | [NODE-0854](<docs/changelog/2026-11.md#node-0854>) | Draft more suggestive hint titles in the implementation preview | Interface, Prototypes, Tutorials, Documentation, Testing |
@@ -157,8 +159,8 @@ Latest confirmed game publication: [3cdd533](https://github.com/bookskaboo/books
 
 ## Dated history
 
-- [2026-12](<docs/changelog/2026-12.md>) — 4 records
-- [2026-11](<docs/changelog/2026-11.md>) — 847 records
+- [2026-12](<docs/changelog/2026-12.md>) — 5 records
+- [2026-11](<docs/changelog/2026-11.md>) — 848 records
 - [2026-10](<docs/changelog/2026-10.md>) — 18 records
 
 “Known by” dates are implementation/publication bounds, not exact change dates. “Backfilled” dates mark records with uncertain original dates. Supersession links explain reversals. Original-game records do not certify current rebuild behavior.
@@ -226,13 +228,13 @@ A record marked “Published by” was known in that snapshot and may have appea
 - [Design](<docs/changelog/index.html?topic=Design>) (7)
 - [Developer tools](<docs/changelog/index.html?topic=Developer%20tools>) (1)
 - [Discovery](<docs/changelog/index.html?topic=Discovery>) (5)
-- [Documentation](<docs/changelog/index.html?topic=Documentation>) (459)
+- [Documentation](<docs/changelog/index.html?topic=Documentation>) (461)
 - [Efficiency](<docs/changelog/index.html?topic=Efficiency>) (1)
 - [Encounters](<docs/changelog/index.html?topic=Encounters>) (148)
 - [Endgame](<docs/changelog/index.html?topic=Endgame>) (8)
 - [Exploration](<docs/changelog/index.html?topic=Exploration>) (54)
 - [Extraction](<docs/changelog/index.html?topic=Extraction>) (1)
-- [Interface](<docs/changelog/index.html?topic=Interface>) (387)
+- [Interface](<docs/changelog/index.html?topic=Interface>) (389)
 - [Landmarks](<docs/changelog/index.html?topic=Landmarks>) (14)
 - [Logistics](<docs/changelog/index.html?topic=Logistics>) (124)
 - [Map](<docs/changelog/index.html?topic=Map>) (8)
@@ -252,7 +254,7 @@ A record marked “Published by” was known in that snapshot and may have appea
 - [Planning](<docs/changelog/index.html?topic=Planning>) (240)
 - [Playtesting](<docs/changelog/index.html?topic=Playtesting>) (60)
 - [Power](<docs/changelog/index.html?topic=Power>) (2)
-- [Production](<docs/changelog/index.html?topic=Production>) (145)
+- [Production](<docs/changelog/index.html?topic=Production>) (147)
 - [Progression](<docs/changelog/index.html?topic=Progression>) (221)
 - [Prototypes](<docs/changelog/index.html?topic=Prototypes>) (30)
 - [Publication](<docs/changelog/index.html?topic=Publication>) (2)
@@ -260,7 +262,7 @@ A record marked “Published by” was known in that snapshot and may have appea
 - [Recipes](<docs/changelog/index.html?topic=Recipes>) (123)
 - [Recovery](<docs/changelog/index.html?topic=Recovery>) (2)
 - [Recycling](<docs/changelog/index.html?topic=Recycling>) (3)
-- [Research](<docs/changelog/index.html?topic=Research>) (324)
+- [Research](<docs/changelog/index.html?topic=Research>) (326)
 - [Resources](<docs/changelog/index.html?topic=Resources>) (120)
 - [Responsive](<docs/changelog/index.html?topic=Responsive>) (2)
 - [Roads](<docs/changelog/index.html?topic=Roads>) (26)
@@ -271,7 +273,7 @@ A record marked “Published by” was known in that snapshot and may have appea
 - [Simulation](<docs/changelog/index.html?topic=Simulation>) (8)
 - [Storage](<docs/changelog/index.html?topic=Storage>) (10)
 - [Sustainability](<docs/changelog/index.html?topic=Sustainability>) (1)
-- [Testing](<docs/changelog/index.html?topic=Testing>) (109)
+- [Testing](<docs/changelog/index.html?topic=Testing>) (111)
 - [Text](<docs/changelog/index.html?topic=Text>) (6)
 - [Tooling](<docs/changelog/index.html?topic=Tooling>) (42)
 - [Tutorials](<docs/changelog/index.html?topic=Tutorials>) (73)

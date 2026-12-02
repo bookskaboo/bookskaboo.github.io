@@ -24,6 +24,8 @@ Simple recipe processing and advanced committed batches have separate runtime pa
 
 Mixed product and waste outputs share the production stream. The output queue preserves dispatch order, so a waste blockage can halt further production. A recipe with no outputs is disposal. Recovery and composite alternatives must be compared by actual ingredients, yield, processing work and destination capacity.
 
+Recipe cards and their hover text display current upgraded processing seconds, using the same hundredth-second precision (at most two decimals) without trailing zeros. A node's picker applies its own instance timing; the inspector shows the active recipe's crafting time per batch and refreshes with completed upgrades. Rapid machines and Reclaimers retain fixed timing, while Doublers use ordinary family research. Bot Plant/committed-batch readouts follow the recipe actually being processed. See [efficiency](efficiency.md#upgrade-comparisons-and-displayed-times).
+
 The catalog's seconds are base processing times. Machine efficiency changes the cycle multiplier; it does not rewrite the ingredient bill. Starvation, full output, construction and logistics add delays. Chance percentages are per batch and must not be treated as a guarantee of a rare item.
 
 ## Maintaining recipes
