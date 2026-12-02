@@ -8,6 +8,8 @@ const pages = [
   { key: 'alliance', faction: 'alliance', kind: 'Skinning & Mining', file: 'alliance.html', href: 'alliance.html' },
   { key: 'cloth-horde', faction: 'horde', kind: 'Cloth', file: 'cloth-horde.html', href: 'cloth-horde.html' },
   { key: 'cloth-alliance', faction: 'alliance', kind: 'Cloth', file: 'cloth-alliance.html', href: 'cloth-alliance.html' },
+  { key: 'clusters-horde', faction: 'horde', kind: 'Cloth, Herbs & Ore', file: 'clusters-horde.html', href: 'clusters-horde.html' },
+  { key: 'clusters-alliance', faction: 'alliance', kind: 'Cloth, Herbs & Ore', file: 'clusters-alliance.html', href: 'clusters-alliance.html' },
 ];
 for (const page of pages) {
   const { faction } = page;
@@ -26,7 +28,7 @@ for (const page of pages) {
   const html = template.replace('__ATLAS_FRAGMENT__', escaped)
     .replaceAll('__FACTION_NAME__', name)
     .replaceAll('__ATLAS_KIND__', page.kind)
-    .replace('__NAV_LINKS__', pages.map(p => `<a href="${p.href}"${p.key === page.key ? ' aria-current="page"' : ''}>${p.faction === 'horde' ? 'Horde' : 'Alliance'} · ${p.key.startsWith('cloth-') ? 'Cloth' : 'Skinning'}</a>`).join(''));
+    .replace('__NAV_LINKS__', pages.map(p => `<a href="${p.href}"${p.key === page.key ? ' aria-current="page"' : ''}>${p.faction === 'horde' ? 'Horde' : 'Alliance'} · ${p.key.startsWith('clusters-') ? 'Clusters' : p.key.startsWith('cloth-') ? 'Cloth' : 'Skinning'}</a>`).join(''));
   if (/__(?:ATLAS|MAP_IMAGES|FACTION|HORDE_CURRENT|ALLIANCE_CURRENT)/.test(html)) throw new Error('Unfilled build placeholder');
   const filename = page.file;
   await writeFile(new URL(`../${filename}`, import.meta.url), html);

@@ -1,6 +1,14 @@
 # WoW Forever Gathering Atlas
 
-Four self-contained static webpages for character levels 1–60, all capped at 1× zoom and a strict ±1 target-level range. The skinning/mining pages include 232 Horde views and 244 Alliance views. The cloth pages include 237 Horde views and 269 Alliance views. Navigation links at the top switch between all four pages.
+Six self-contained static webpages for character levels 1–60, all capped at 1× zoom and a strict ±1 target-level range. The skinning/mining pages include 232 Horde views and 244 Alliance views. The cloth pages include 237 Horde views and 269 Alliance views. The combined cloth/herb/ore pages include 223 Horde views and 250 Alliance views. Navigation links at the top switch between all six pages.
+
+## Combined gathering clusters
+
+`clusters-horde.html` and `clusters-alliance.html` add cloth-farming groups with at least three distinct herb sites and three distinct ore sites within 400 horizontal yards of farming-area A. Target mobs stay within a 300-yard cluster and ±1 character level. Melee preference and nearby combat warnings are retained, followed by balanced gathering density and flight proximity in the ranking.
+
+The new pages cover every level from 5–60; levels 1–4 explicitly show no qualifying cloth group. Blue circles identify cloth targets, green triangles herbs, amber diamonds ore, and crosses nearby caster/ranged or unknown combat styles. A dashed ring shows the gathering radius. Layer toggles hide or show targets, herbs, ore and warnings; each page remembers its settings.
+
+Herb and ore counts are distinct potential spawn positions, not concurrently active nodes. Deposit variants can share a position. Each gathering type lists its profession skill requirement separately from character level. Positions use the retained 29 November reference snapshot; herbalism skill requirements were checked against the baseline profession reference on 2 December 2026. Vertical separation, caves and obstacles can require detours.
 
 Cloth maps have no mining proximity requirement. They prefer melee-oriented targets, then fewer nearby caster/ranged or unknown spawn positions, then approximate flight proximity. Nearby caster/ranged positions are marked with amber crosses; unknown combat styles use grey crosses. Target composition and nearby risks are reported separately, so a melee target group is not presented as a caster-free area. Inference uses cMaNGOS spell lists, EventAI actions and spell records, including explicit ranged modes; unknown behavior stays unverified. Generic ranged-damage template values alone do not establish ranged behavior.
 
@@ -12,7 +20,7 @@ Maps are ordered by character level and then approximate map proximity to the fl
 
 ## Open or preview
 
-Open `index.html` (Horde skinning), `alliance.html` (Alliance skinning), `cloth-horde.html`, or `cloth-alliance.html` in a current browser, or use Node.js 18 or newer:
+Open `index.html` (Horde skinning), `alliance.html` (Alliance skinning), `cloth-horde.html`, `cloth-alliance.html`, `clusters-horde.html`, or `clusters-alliance.html` in a current browser, or use Node.js 18 or newer:
 
 ```sh
 npm run dev
@@ -29,7 +37,7 @@ npm run build
 npm run check
 ```
 
-Commit the updated source and all four generated HTML pages. `src/site-shell.html` provides the navigation, standalone styles, sandbox wrapper, and local state bridge. Each page remembers its own selection. Images and atlas data are embedded, so deployment does not depend on the original data servers or a build service.
+Commit the updated source and all six generated HTML pages. `src/site-shell.html` provides the navigation, standalone styles, sandbox wrapper, and local state bridge. Each page remembers its own selection. Images and atlas data are embedded, so deployment does not depend on the original data servers or a build service.
 
 ## GitHub Pages
 
@@ -43,6 +51,10 @@ Horde cloth: https://bookskaboo.github.io/wow-forever-atlas/cloth-horde.html
 
 Alliance cloth: https://bookskaboo.github.io/wow-forever-atlas/cloth-alliance.html
 
+Horde cloth/herb/ore clusters: https://bookskaboo.github.io/wow-forever-atlas/clusters-horde.html
+
+Alliance cloth/herb/ore clusters: https://bookskaboo.github.io/wow-forever-atlas/clusters-alliance.html
+
 ## Sources and attribution
 
 - [QuestieDB Forever NPC records](https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua): levels, ranks, zone membership, and faction-friendly flight masters.
@@ -50,5 +62,6 @@ Alliance cloth: https://bookskaboo.github.io/wow-forever-atlas/cloth-alliance.ht
 - [cMaNGOS Classic database](https://github.com/cmangos/classic-db): corpse cloth loot, skinning eligibility, combat AI/spells, and positional calibration.
 - [cMaNGOS spell-list documentation](https://github.com/cmangos/mangos-classic/blob/master/doc/SpellLists.txt) and [EventAI definitions](https://github.com/cmangos/mangos-classic/blob/master/src/game/AI/EventAI/CreatureEventAI.h): ranged-action and explicit ranged-mode semantics used for combat inference.
 - [wowforever.ninja](https://wowforever.ninja/zones/): zone map artwork and public map projection reference. Map artwork is © Blizzard Entertainment and is used as noncommercial fan reference material.
+- [Herbalism baseline reference](https://wowforever.ninja/professions/herbalism/): gathering skill requirements. Herb positions are from the retained QuestieDB Forever object records; quest-only and unverified custom herb types are excluded.
 
 Data snapshot: 29 November 2026. The application does not claim that all spawn locations or walking approaches have been live-tested. New Forever-only zones without dependable skinning records are not included. Retained data-source notices are in `notices/`; no blanket licence is asserted over third-party data or artwork.
