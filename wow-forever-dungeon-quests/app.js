@@ -40,8 +40,8 @@ function groupedEntries(dungeon){
   const memberIds=[...group.stages.flatMap(stage=>stage.ids),...(group.leadIns??[])];
   if(!dungeon.quests.some(entry=>memberIds.includes(entry.id)))continue;
   for(const id of memberIds)claimed.add(id);
-  const id=group.stages[0].ids[0],original=dungeon.quests.find(entry=>entry.id===id);
-  const stages=group.stages.map(stage=>({...stage,recommended:dungeon.quests.find(entry=>stage.ids.includes(entry.id))?.recommended??q(stage.ids[0]).recommended}));
+  const id=group.stages[0].ids[0],original=dungeon.quests.find(entry=>group.stages[0].ids.includes(entry.id));
+  const stages=group.stages.map(stage=>({...stage,recommended:dungeon.quests.find(entry=>stage.ids.includes(entry.id))?.recommended??q(stage.ids[0]).recommended,wing:dungeon.quests.find(entry=>stage.ids.includes(entry.id))?.wing??''}));
   entries.push({...original,id,recommended:original?.recommended??q(id).recommended,group:{...group,stages},memberIds});
  }
  for(const entry of dungeon.quests)if(!claimed.has(entry.id))entries.push(entry);
@@ -49,6 +49,32 @@ function groupedEntries(dungeon){
 }
 function questIdsHTML(ids){return ids.map(id=>`<a class="quest-id" href="${q(id).url}" target="_blank" rel="noopener noreferrer">#${id}</a>`).join(' · ');}
 function stepFields(item){return `<div class="thread-fields"><div><b>Acquire:</b> ${formatLocations(item.pickup)}</div><div><b>Goal:</b> ${formatLocations(item.goal)}</div><div><b>Deliver to:</b> ${formatLocations(item.delivery)}</div>${item.restrictions?`<div><b>Requirements:</b> ${formatLocations(item.restrictions)}</div>`:''}${item.note?`<div>${formatLocations(item.note)}</div>`:''}</div>`;}
+function chainReference(id){return `<button type="button" class="chain-reference" data-chain-target="${id}">${E(q(id).name)} <span class="quest-id">#${id}</span></button>`;}
+function stageValue(stage,field){const values=[...new Set(stage.ids.map(id=>q(id)[field]??''))];return values.length===1?formatLocations(values[0]):'See quest versions below.';}
+function stageRequirements(stage){const values=[...new Set(stage.ids.map(id=>q(id).restrictions).filter(Boolean))];return values.length?`<p class="quest-note">${values.length>1?'Requirements by version: ':''}${values.map(E).join(' · ')}</p>`:'';}
+function hasVersionDifferences(stage){return stage.ids.length>1&&['pickup','delivery','restrictions','note','faction','dependencies'].some(field=>new Set(stage.ids.map(id=>JSON.stringify(q(id)[field]))).size>1);}
+function versionDetails(entry,stage){
+ if(!hasVersionDifferences(stage))return '';
+ return `<details class="prerequisite-section quest-versions"><summary>Quest versions <span class="quest-id">${stage.ids.length} options</span></summary><div class="thread">${stage.ids.map(id=>{const item=q(id);return `<details class="thread-node variant-node" data-variant="${id}"><summary><span class="step-name">${E(item.faction==='Both'?'Shared':item.faction)} · ${E(item.pickup.split(' - ')[0])}${item.restrictions?' · '+E(item.restrictions):''} · #${id}</span><span class="step-level">Lvl ${item.minimum} minimum, ${stage.recommended??item.recommended} suggested</span></summary><div class="thread-body">${stepFields(item)}<div class="step-source">${questIdsHTML([id])}</div>${groupRequirementsHTML(item,entry)}</div></details>`;}).join('')}</div></details>`;
+}
+function groupRequirementsHTML(item,entry){
+ const members=new Set(entry.memberIds),internal=item.dependencies.filter(g=>g.ids.some(id=>members.has(id)));
+ const inline=internal.map(g=>`<div class="chain-requirements"><b>${E(g.requirement)}:</b> ${g.ids.map(id=>members.has(id)?chainReference(id):`<a href="${q(id).url}" target="_blank" rel="noopener noreferrer">${E(q(id).name)} #${id}</a>`).join(' · ')}</div>`).join('');
+ const external=item.dependencies.filter(g=>g.ids.some(id=>!members.has(id)));
+ return inline+prerequisiteHTML({...item,dependencies:external},members,internal.length?'Prerequisite details':'Prerequisites');
+}
+function graphIsLinear(group){return group.stages.every((s,i)=>i===0?s.parent===undefined:s.parent===group.stages[i-1].ids[0]);}
+function otherContinuations(entry,stage){
+ const ids=[...new Set((entry.group.links??[]).filter(link=>link.from===stage.ids[0]).map(link=>link.to))].filter(id=>entry.group.stages.find(s=>s.ids[0]===id)?.parent!==stage.ids[0]);
+ return ids.length?`<div class="chain-requirements"><b>Other continuations:</b> ${ids.map(chainReference).join(' · ')}</div>`:'';
+}
+function graphThread(entry,stage,index,depth=0){
+ const item=q(stage.ids[0]),linear=graphIsLinear(entry.group),label=stage.label||(linear?`Step ${index+1} of ${entry.group.stages.length}`:stage.parent===undefined?'Other starting branch':'Follow-up');
+ const children=entry.group.stages.filter(s=>s.parent===item.id);
+ const descendants=children.map(child=>graphThread(entry,child,entry.group.stages.indexOf(child),depth+1)).join('');
+ const childHTML=children.length&&depth<3?`<div class="requirement">${children.length>1?'Follow-up branches':'Follow-up'}</div><div class="thread">${descendants}</div>`:'';
+ return `<details class="thread-node chain-step" data-step="${item.id}" data-step-ids="${stage.ids.join(' ')}"><summary><span class="step-name"><span class="chain-label">${E(label)} · </span>${E(item.name)} <span class="quest-id">#${item.id}</span>${stage.wing?` <span class="chain-label">· ${E(stage.wing)}</span>`:''}</span><span class="step-level">Lvl ${item.minimum} minimum, ${stage.recommended??item.recommended} suggested</span></summary><div class="thread-body"><div class="thread-fields"><div><b>Acquire:</b> ${stageValue(stage,'pickup')}</div><div><b>Goal:</b> ${stageValue(stage,'goal')}</div><div><b>Deliver to:</b> ${stageValue(stage,'delivery')}</div></div>${stageRequirements(stage)}${item.note?`<p class="quest-note">${formatLocations(item.note)}</p>`:''}<div class="step-source">${stage.ids.length>1?'Quest versions: ':''}${questIdsHTML(stage.ids)}</div>${groupRequirementsHTML(item,entry)}${versionDetails(entry,stage)}${otherContinuations(entry,stage)}${childHTML}</div></details>${depth>=3?descendants:''}`;
+}
 function followUpThread(entry,index){
  const stages=entry.group.stages,stage=stages[index],item=q(stage.ids[0]);
  const label=stage.label||`Step ${index+1} of ${stages.length}`;
@@ -58,32 +84,44 @@ function followUpThread(entry,index){
 function groupedDetails(entry){
  if(!entry.group)return '';
  const {stages,leadIns=[]}=entry.group;
- const lead=leadIns.length?`<details class="prerequisite-section optional-lead-in"><summary>Optional lead-in <span class="quest-id">${leadIns.length} ${leadIns.length===1?'quest':'quests'}</span></summary><div class="requirement">Optional introduction; not required to pick up the dungeon quest</div><div class="thread">${leadIns.map(id=>thread(id,0,new Set(),new Set())).join('')}</div></details>`:'';
+ const lead=leadIns.length?`<details class="prerequisite-section optional-lead-in"><summary>Optional lead-in${leadIns.length>1?'s':''} <span class="quest-id">${leadIns.length} ${leadIns.length===1?'quest':'quests'}</span></summary><div class="requirement">Optional introduction; not required to pick up the dungeon quest</div><div class="thread">${leadIns.map(id=>(entry.group.leadInTargets?.[id]?`<div class="chain-requirements">Leads to ${chainReference(entry.group.leadInTargets[id])}</div>`:'')+thread(id,0,new Set(),new Set(),new Set(entry.group.stages.flatMap(s=>s.ids)))).join('')}</div></details>`:'';
+ if(entry.group.graph){
+  const first=stages[0],next=stages.filter(s=>s!==first&&(s.parent===undefined||s.parent===first.ids[0]));
+  return versionDetails(entry,first)+lead+(next.length?`<details class="prerequisite-section follow-up-section"><summary>${graphIsLinear(entry.group)?'Follow-up quests':'Chain quests'} <span class="quest-id">${stages.length-1} ${stages.length===2?'step':'steps'}</span></summary><div class="thread">${next.map(stage=>graphThread(entry,stage,stages.indexOf(stage))).join('')}</div></details>`:'');
+ }
  const follow=stages.length>1?`<details class="prerequisite-section follow-up-section"><summary>Follow-up quests <span class="quest-id">${stages.length-1} ${stages.length===2?'step':'steps'}</span></summary><div class="thread">${followUpThread(entry,1)}</div></details>`:'';
  return lead+follow;
 }
 function chainIds(id,seen=new Set()) {if(seen.has(id))return seen;seen.add(id);for(const group of q(id)?.dependencies??[])for(const child of group.ids)chainIds(child,seen);return seen;}
-function thread(id,depth,seen,path){
+function thread(id,depth,seen,path,excluded=new Set()){
  const item=q(id);if(!item)return '';
+ if(excluded.has(id))return `<div class="repeat-reference">In this chain: ${chainReference(id)}</div>`;
  if(path.has(id))return `<p class="repeat-reference">Quest #${id}: this chain refers back to an earlier step.</p>`;
  if(seen.has(id))return `<p class="repeat-reference">${E(item.name)} · Quest #${id} — already detailed above in this chain.</p>`;
  seen.add(id);const next=new Set(path);next.add(id);
- const childHTML=item.dependencies.map(group=>`<div class="requirement">${E(group.requirement)}</div><div class="thread">${group.ids.map(child=>thread(child,depth+1,seen,next)).join('')}</div>`).join('');
+ const childHTML=item.dependencies.map(group=>`<div class="requirement">${E(group.requirement)}</div><div class="thread">${group.ids.map(child=>thread(child,depth+1,seen,next,excluded)).join('')}</div>`).join('');
  return `<details class="thread-node" data-step="${id}"><summary><span class="step-name">${E(item.name)}</span><span class="step-level">Lvl ${item.minimum} minimum, ${item.recommended} suggested</span></summary><div class="thread-body"><div class="thread-fields"><div><b>Acquire:</b> ${formatLocations(item.pickup)}</div><div><b>Goal:</b> ${formatLocations(item.goal)}</div><div><b>Deliver to:</b> ${formatLocations(item.delivery)}</div>${item.restrictions?`<div><b>Requirements:</b> ${formatLocations(item.restrictions)}</div>`:''}${item.note?`<div>${formatLocations(item.note)}</div>`:''}</div><a class="step-source" href="${item.url}" target="_blank" rel="noopener noreferrer">Quest #${id} ↗</a>${childHTML}</div></details>`;
 }
-function prerequisiteHTML(item){
+function prerequisiteHTML(item,excluded=new Set(),title='Prerequisites'){
  if(!item.dependencies.length)return '';
- const seen=new Set(),path=new Set([item.id]),all=chainIds(item.id);all.delete(item.id);
- return `<details class="prerequisite-section"><summary>Prerequisites <span class="quest-id">${all.size} ${all.size===1?'step':'steps'}</span></summary>${item.dependencies.map(group=>`<div class="requirement">${E(group.requirement)}</div><div class="thread">${group.ids.map(id=>thread(id,0,seen,path)).join('')}</div>`).join('')}</details>`;
+ const seen=new Set(),path=new Set([item.id]),all=new Set();
+ function visit(id){if(all.has(id)||excluded.has(id))return;all.add(id);for(const g of q(id)?.dependencies??[])for(const child of g.ids)visit(child);}
+ for(const g of item.dependencies)for(const id of g.ids)visit(id);
+ return `<details class="prerequisite-section"><summary>${E(title)} <span class="quest-id">${all.size} ${all.size===1?'step':'steps'}</span></summary>${item.dependencies.map(group=>`<div class="requirement">${E(group.requirement)}</div><div class="thread">${group.ids.map(id=>thread(id,0,seen,path,excluded)).join('')}</div>`).join('')}</details>`;
+}
+function factionLabel(entry){
+ const factions=new Set((entry.memberIds??[entry.id]).map(id=>q(id).faction));
+ return factions.size>1?E(side)+' / shared quests':factions.has('Both')?'Shared quest':E([...factions][0])+' quest';
 }
 function card(entry){
- const item=q(entry.id),stages=entry.group?.stages,ids=stages?.[0].ids??[item.id];
- const chainBadge=stages?.length>1?`<span class="chain-label">Step 1 of ${stages.length}</span>`:'';
- return `<article class="quest" id="quest-${entry.id}"><div class="quest-head"><div><h3><a href="${item.url}" target="_blank" rel="noopener noreferrer">${E(item.name)}</a></h3><div class="meta"><span class="pill ${item.faction==='Both'?'shared':''}">${item.faction==='Both'?'Shared quest':E(item.faction)+' quest'}</span><span class="quest-id">${questIdsHTML(ids)}</span>${chainBadge}${entry.wing?`<span>· ${E(entry.wing)}</span>`:''}</div></div><div class="quest-levels">Lvl ${item.minimum} minimum, ${entry.recommended} suggested</div></div><div class="quest-fields"><div class="field"><span class="field-label">Acquire from</span>${formatLocations(item.pickup)}</div><div class="field"><span class="field-label">Deliver to</span>${formatLocations(item.delivery)}</div><div class="field goal"><span class="field-label">Quest goal</span>${formatLocations(item.goal)}</div></div>${item.restrictions?`<p class="quest-note">${formatLocations(item.restrictions)}</p>`:''}${item.note?`<p class="quest-note">${formatLocations(item.note)}</p>`:''}${entry.group?.note?`<p class="quest-note">${E(entry.group.note)}</p>`:''}${prerequisiteHTML(item)}${groupedDetails(entry)}</article>`;
+ const item=q(entry.id),stages=entry.group?.stages,stage=stages?.[0]??{ids:[item.id]},ids=stage.ids;
+ const badge=stages?.length>1?(entry.group.graph&&!graphIsLinear(entry.group)?`${stages.length} quests in chain`:`Step 1 of ${stages.length}`):ids.length>1?`${ids.length} versions`:'';
+ const chainBadge=badge?`<span class="chain-label">${badge}</span>`:'';
+ return `<article class="quest" id="quest-${entry.id}" data-step-ids="${ids.join(' ')}"><div class="quest-head"><div><h3><a href="${item.url}" target="_blank" rel="noopener noreferrer">${E(item.name)}</a></h3><div class="meta"><span class="pill ${item.faction==='Both'?'shared':''}">${factionLabel(entry)}</span><span class="quest-id">${questIdsHTML(ids)}</span>${chainBadge}${entry.wing?`<span>· ${E(entry.wing)}</span>`:''}</div></div><div class="quest-levels">Lvl ${item.minimum} minimum, ${entry.recommended} suggested</div></div><div class="quest-fields"><div class="field"><span class="field-label">Acquire from</span>${stageValue(stage,'pickup')}</div><div class="field"><span class="field-label">Deliver to</span>${stageValue(stage,'delivery')}</div><div class="field goal"><span class="field-label">Quest goal</span>${stageValue(stage,'goal')}</div></div>${stageRequirements(stage)}${item.note?`<p class="quest-note">${formatLocations(item.note)}</p>`:''}${entry.group?.note?`<p class="quest-note">${E(entry.group.note)}</p>`:''}${entry.group?.graph?groupRequirementsHTML(item,entry)+otherContinuations(entry,stage):prerequisiteHTML(item)}${groupedDetails(entry)}</article>`;
 }
 const searchCache=new Map();
 function searchable(dungeon,entry){const key=dungeon.key+entry.id;if(!searchCache.has(key)){const words=[dungeon.name,dungeon.zone];const ids=new Set();for(const member of entry.memberIds??[entry.id])chainIds(member,ids);for(const id of ids){const a=q(id);words.push(a.name,a.id,a.pickup,a.delivery,a.goal,a.restrictions,a.note);}searchCache.set(key,words.join(' ').toLowerCase());}return searchCache.get(key);}
-function matches(dungeon,entry){const item=q(entry.id);return item.minimum<=level&&(kind==='all'||kind==='shared'&&item.faction==='Both'||kind==='exclusive'&&item.faction!=='Both')&&(!query||searchable(dungeon,entry).includes(query));}
+function matches(dungeon,entry){const items=(entry.memberIds??[entry.id]).map(q);return items.some(item=>item.minimum<=level&&(kind==='all'||kind==='shared'&&item.faction==='Both'||kind==='exclusive'&&item.faction!=='Both'))&&(!query||searchable(dungeon,entry).includes(query));}
 function render(){
  const ds=query?data.dungeons:selected==='all'?data.dungeons:data.dungeons.filter(d=>d.key===selected);
  locations.clear();let count=0,sections=[];
@@ -99,6 +137,13 @@ function render(){
 }
 function choose(value){selected=value;query='';document.querySelector('#search').value='';history.replaceState(null,'',value==='all'?'#all':'#dungeon='+encodeURIComponent(value));render();window.scrollTo({top:0,behavior:'instant'});}
 function init(){
+ document.addEventListener('click',event=>{
+  const button=event.target.closest('.chain-reference');if(!button)return;
+  const article=button.closest('.quest'),id=Number(button.dataset.chainTarget);if(!article||!Number.isInteger(id))return;
+  const target=article.querySelector(`[data-variant="${id}"]`)??article.querySelector(`[data-step-ids~="${id}"]`)??article.querySelector(`[data-step="${id}"]`)??(article.matches(`[data-step-ids~="${id}"]`)?article:null);
+  if(!target)return;for(let node=target;node&&node!==article;node=node.parentElement)if(node.tagName==='DETAILS')node.open=true;
+  target.scrollIntoView({block:'center',behavior:'instant'});target.querySelector('summary')?.focus({preventScroll:true});
+ });
  const mainCount=document.querySelector('#main-count');if(mainCount)mainCount.textContent=data.mainCount;
  const total=data.dungeons.reduce((sum,d)=>sum+groupedEntries(d).length,0);
  const all=`<button class="dungeon-link" data-dungeon="all"><span>All dungeons<small>Complete ${E(side)} quest list</small></span><span class="count">${total}</span></button>`;
@@ -113,4 +158,4 @@ function init(){
  selected=data.dungeons.some(d=>d.key===hash)?hash:data.dungeons.find(d=>d.quests.length)?.key??'all';
  if(location.hash==='#all')selected='all';render();
 }
-Promise.all([`data-${side.toLowerCase()}.json?v=6`,'map-registry.json','quest-groups.json'].map(url=>fetch(url).then(r=>{if(!r.ok)throw Error('Unable to load guide records');return r.json();}))).then(([records,registry,groups])=>{data=records;maps=registry;questGroups=groups;initMaps();init();}).catch(()=>{content.innerHTML='<div class="empty"><h3>The quest records could not load</h3>Reload this page to try again.</div>';status.textContent='Data unavailable';});
+Promise.all([`data-${side.toLowerCase()}.json?v=7`,'map-registry.json','quest-groups.json?v=7'].map(url=>fetch(url).then(r=>{if(!r.ok)throw Error('Unable to load guide records');return r.json();}))).then(([records,registry,groups])=>{data=records;maps=registry;questGroups=groups;initMaps();init();}).catch(()=>{content.innerHTML='<div class="empty"><h3>The quest records could not load</h3>Reload this page to try again.</div>';status.textContent='Data unavailable';});

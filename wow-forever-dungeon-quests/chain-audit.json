@@ -1,0 +1,1797 @@
+{
+  "Alliance": [
+    {
+      "dungeon": "Ragefire Chasm",
+      "records": 0,
+      "groups": 0,
+      "entries": 0,
+      "chains": [],
+      "unresolvedDuplicateTitles": {}
+    },
+    {
+      "dungeon": "The Hall of Thanes",
+      "records": 5,
+      "groups": 0,
+      "entries": 5,
+      "chains": [],
+      "unresolvedDuplicateTitles": {}
+    },
+    {
+      "dungeon": "Ruins of Lordaeron",
+      "records": 4,
+      "groups": 0,
+      "entries": 4,
+      "chains": [],
+      "unresolvedDuplicateTitles": {}
+    },
+    {
+      "dungeon": "Wailing Caverns",
+      "records": 6,
+      "groups": 0,
+      "entries": 6,
+      "chains": [],
+      "unresolvedDuplicateTitles": {}
+    },
+    {
+      "dungeon": "The Deadmines",
+      "records": 9,
+      "groups": 0,
+      "entries": 9,
+      "chains": [],
+      "unresolvedDuplicateTitles": {}
+    },
+    {
+      "dungeon": "Shadowfang Keep",
+      "records": 2,
+      "groups": 0,
+      "entries": 2,
+      "chains": [],
+      "unresolvedDuplicateTitles": {}
+    },
+    {
+      "dungeon": "Blackfathom Deeps",
+      "records": 7,
+      "groups": 1,
+      "entries": 6,
+      "chains": [
+        {
+          "title": "In Search of Thaelrid",
+          "stages": 2,
+          "ids": [
+            1198,
+            1200
+          ],
+          "optionalLeadIns": []
+        }
+      ],
+      "unresolvedDuplicateTitles": {}
+    },
+    {
+      "dungeon": "The Stockade",
+      "records": 7,
+      "groups": 1,
+      "entries": 6,
+      "chains": [
+        {
+          "title": "Bazil Thredd",
+          "stages": 2,
+          "ids": [
+            389,
+            391
+          ],
+          "optionalLeadIns": []
+        }
+      ],
+      "unresolvedDuplicateTitles": {}
+    },
+    {
+      "dungeon": "Excavation Site Wetlands",
+      "records": 9,
+      "groups": 3,
+      "entries": 5,
+      "chains": [
+        {
+          "title": "Lost in the Thicket Things",
+          "stages": 2,
+          "ids": [
+            95647,
+            95809
+          ],
+          "optionalLeadIns": [
+            95737
+          ]
+        },
+        {
+          "title": "Lost Relic Carry",
+          "stages": 2,
+          "ids": [
+            95810,
+            98824
+          ],
+          "optionalLeadIns": []
+        },
+        {
+          "title": "Songblade Search",
+          "stages": 2,
+          "ids": [
+            95772,
+            95795
+          ],
+          "optionalLeadIns": []
+        }
+      ],
+      "unresolvedDuplicateTitles": {}
+    },
+    {
+      "dungeon": "City of Dalaran",
+      "records": 4,
+      "groups": 0,
+      "entries": 4,
+      "chains": [],
+      "unresolvedDuplicateTitles": {}
+    },
+    {
+      "dungeon": "Gnomeregan",
+      "records": 23,
+      "groups": 6,
+      "entries": 9,
+      "chains": [
+        {
+          "title": "Grime-Encrusted Ring",
+          "stages": 3,
+          "ids": [
+            2945,
+            2947,
+            2948
+          ],
+          "optionalLeadIns": []
+        },
+        {
+          "title": "The Sparklematic 5200!",
+          "stages": 3,
+          "ids": [
+            2951,
+            4601,
+            4602,
+            2952,
+            4605,
+            4606,
+            2953,
+            4603,
+            4604
+          ],
+          "optionalLeadIns": []
+        },
+        {
+          "title": "Save Techbot's Brain!",
+          "stages": 1,
+          "ids": [
+            2922
+          ],
+          "optionalLeadIns": [
+            2923
+          ]
+        },
+        {
+          "title": "Essential Artificials",
+          "stages": 1,
+          "ids": [
+            2924
+          ],
+          "optionalLeadIns": [
+            2925
+          ]
+        },
+        {
+          "title": "Gnogaine",
+          "stages": 2,
+          "ids": [
+            2926,
+            2962
+          ],
+          "optionalLeadIns": [
+            2927
+          ]
+        },
+        {
+          "title": "Data Rescue",
+          "stages": 1,
+          "ids": [
+            2930
+          ],
+          "optionalLeadIns": [
+            2931
+          ]
+        }
+      ],
+      "unresolvedDuplicateTitles": {}
+    },
+    {
+      "dungeon": "Razorfen Kraul",
+      "records": 6,
+      "groups": 0,
+      "entries": 6,
+      "chains": [],
+      "unresolvedDuplicateTitles": {}
+    },
+    {
+      "dungeon": "Scarlet Monastery",
+      "records": 4,
+      "groups": 0,
+      "entries": 4,
+      "chains": [],
+      "unresolvedDuplicateTitles": {}
+    },
+    {
+      "dungeon": "The Drowned City",
+      "records": 5,
+      "groups": 0,
+      "entries": 5,
+      "chains": [],
+      "unresolvedDuplicateTitles": {}
+    },
+    {
+      "dungeon": "Razorfen Downs",
+      "records": 6,
+      "groups": 1,
+      "entries": 5,
+      "chains": [
+        {
+          "title": "Scourge of the Downs",
+          "stages": 2,
+          "ids": [
+            3523,
+            3525
+          ],
+          "optionalLeadIns": []
+        }
+      ],
+      "unresolvedDuplicateTitles": {}
+    },
+    {
+      "dungeon": "Kroldok Stronghold",
+      "records": 8,
+      "groups": 2,
+      "entries": 5,
+      "chains": [
+        {
+          "title": "Krol'dok Moulding",
+          "stages": 2,
+          "ids": [
+            94980,
+            94981
+          ],
+          "optionalLeadIns": []
+        },
+        {
+          "title": "Twilight Mementos",
+          "stages": 3,
+          "ids": [
+            94983,
+            94997,
+            94998
+          ],
+          "optionalLeadIns": []
+        }
+      ],
+      "unresolvedDuplicateTitles": {}
+    },
+    {
+      "dungeon": "Uldaman",
+      "records": 20,
+      "groups": 4,
+      "entries": 10,
+      "chains": [
+        {
+          "title": "The Shattered Necklace",
+          "stages": 7,
+          "ids": [
+            2198,
+            2199,
+            2200,
+            2201,
+            3375,
+            2204,
+            2361
+          ],
+          "optionalLeadIns": []
+        },
+        {
+          "title": "The Hidden Chamber",
+          "stages": 1,
+          "ids": [
+            2240
+          ],
+          "optionalLeadIns": [
+            2398
+          ]
+        },
+        {
+          "title": "A Sign of Hope",
+          "stages": 8,
+          "ids": [
+            721,
+            722,
+            723,
+            724,
+            725,
+            726,
+            762,
+            1139
+          ],
+          "optionalLeadIns": []
+        },
+        {
+          "title": "The Platinum Discs",
+          "stages": 2,
+          "ids": [
+            2278,
+            2279
+          ],
+          "optionalLeadIns": []
+        }
+      ],
+      "unresolvedDuplicateTitles": {}
+    },
+    {
+      "dungeon": "ZulFarrak",
+      "records": 11,
+      "groups": 2,
+      "entries": 9,
+      "chains": [
+        {
+          "title": "Tiara of the Deep",
+          "stages": 1,
+          "ids": [
+            2846
+          ],
+          "optionalLeadIns": [
+            2861
+          ]
+        },
+        {
+          "title": "Scarab Shells",
+          "stages": 1,
+          "ids": [
+            2865
+          ],
+          "optionalLeadIns": [
+            2864
+          ]
+        }
+      ],
+      "unresolvedDuplicateTitles": {}
+    },
+    {
+      "dungeon": "Maraudon",
+      "records": 10,
+      "groups": 1,
+      "entries": 9,
+      "chains": [
+        {
+          "title": "Legends of Maraudon",
+          "stages": 2,
+          "ids": [
+            7044,
+            7046
+          ],
+          "optionalLeadIns": []
+        }
+      ],
+      "unresolvedDuplicateTitles": {}
+    },
+    {
+      "dungeon": "Alcaz Prison",
+      "records": 8,
+      "groups": 2,
+      "entries": 4,
+      "chains": [
+        {
+          "title": "The Man in the Iron Chains",
+          "stages": 4,
+          "ids": [
+            96335,
+            96337,
+            96377,
+            96379
+          ],
+          "optionalLeadIns": []
+        },
+        {
+          "title": "The Secret Prison",
+          "stages": 2,
+          "ids": [
+            95262,
+            95263
+          ],
+          "optionalLeadIns": []
+        }
+      ],
+      "unresolvedDuplicateTitles": {}
+    },
+    {
+      "dungeon": "Sunken Temple",
+      "records": 15,
+      "groups": 0,
+      "entries": 15,
+      "chains": [],
+      "unresolvedDuplicateTitles": {}
+    },
+    {
+      "dungeon": "Blackrock Depths",
+      "records": 28,
+      "groups": 6,
+      "entries": 16,
+      "chains": [
+        {
+          "title": "The Challenge",
+          "stages": 11,
+          "ids": [
+            9015,
+            8951,
+            8952,
+            8953,
+            8954,
+            8955,
+            8956,
+            8958,
+            8959,
+            8960,
+            8961
+          ],
+          "optionalLeadIns": []
+        },
+        {
+          "title": "Kharan Mighthammer",
+          "stages": 5,
+          "ids": [
+            4341,
+            4342,
+            4361,
+            4362,
+            4363
+          ],
+          "optionalLeadIns": []
+        },
+        {
+          "title": "Marshal Windsor",
+          "stages": 5,
+          "ids": [
+            4241,
+            4242,
+            4264,
+            4282,
+            4322
+          ],
+          "optionalLeadIns": []
+        },
+        {
+          "title": "Hurley Blackbreath",
+          "stages": 1,
+          "ids": [
+            4126
+          ],
+          "optionalLeadIns": [
+            4128
+          ]
+        },
+        {
+          "title": "Ribbly Screwspigot",
+          "stages": 1,
+          "ids": [
+            4136
+          ],
+          "optionalLeadIns": [
+            4324
+          ]
+        },
+        {
+          "title": "Dark Iron Legacy",
+          "stages": 2,
+          "ids": [
+            3801,
+            3802
+          ],
+          "optionalLeadIns": []
+        }
+      ],
+      "unresolvedDuplicateTitles": {}
+    },
+    {
+      "dungeon": "Dire Maul",
+      "records": 41,
+      "groups": 7,
+      "entries": 27,
+      "chains": [
+        {
+          "title": "Anthion's Old Friend",
+          "stages": 28,
+          "ids": [
+            8948,
+            8949,
+            8950,
+            9015,
+            8951,
+            8952,
+            8953,
+            8954,
+            8955,
+            8956,
+            8958,
+            8959,
+            8960,
+            8961,
+            8962,
+            8963,
+            8964,
+            8965,
+            8966,
+            8967,
+            8968,
+            8969,
+            8970,
+            8985,
+            8986,
+            8987,
+            8988,
+            8990
+          ],
+          "optionalLeadIns": []
+        },
+        {
+          "title": "The Madness Within",
+          "stages": 2,
+          "ids": [
+            7461,
+            7462,
+            7877
+          ],
+          "optionalLeadIns": []
+        },
+        {
+          "title": "Unfinished Gordok Business",
+          "stages": 1,
+          "ids": [
+            1318,
+            7703
+          ],
+          "optionalLeadIns": []
+        },
+        {
+          "title": "Elven Legends",
+          "stages": 4,
+          "ids": [
+            7482,
+            7484,
+            7485,
+            7483
+          ],
+          "optionalLeadIns": []
+        },
+        {
+          "title": "Lethtendris's Web",
+          "stages": 1,
+          "ids": [
+            7488
+          ],
+          "optionalLeadIns": [
+            7494
+          ]
+        },
+        {
+          "title": "Nostro's Compendium",
+          "stages": 3,
+          "ids": [
+            7507,
+            7508,
+            7509
+          ],
+          "optionalLeadIns": []
+        },
+        {
+          "title": "Ancient Equine Spirit",
+          "stages": 2,
+          "ids": [
+            7643,
+            7644
+          ],
+          "optionalLeadIns": []
+        }
+      ],
+      "unresolvedDuplicateTitles": {}
+    },
+    {
+      "dungeon": "Blackmaw Hold",
+      "records": 10,
+      "groups": 1,
+      "entries": 9,
+      "chains": [
+        {
+          "title": "Blackmaw Pouches",
+          "stages": 2,
+          "ids": [
+            97327,
+            96246
+          ],
+          "optionalLeadIns": []
+        }
+      ],
+      "unresolvedDuplicateTitles": {}
+    },
+    {
+      "dungeon": "Blackrock Spire",
+      "records": 37,
+      "groups": 7,
+      "entries": 22,
+      "chains": [
+        {
+          "title": "Falrin's Vendetta",
+          "stages": 32,
+          "ids": [
+            8949,
+            8950,
+            9015,
+            8951,
+            8952,
+            8953,
+            8954,
+            8955,
+            8956,
+            8958,
+            8959,
+            8960,
+            8961,
+            8962,
+            8963,
+            8964,
+            8965,
+            8966,
+            8967,
+            8968,
+            8969,
+            8970,
+            8985,
+            8986,
+            8987,
+            8988,
+            8989,
+            8990,
+            8991,
+            8992,
+            8994,
+            8995
+          ],
+          "optionalLeadIns": []
+        },
+        {
+          "title": "Hot Fiery Death",
+          "stages": 2,
+          "ids": [
+            5103,
+            5124
+          ],
+          "optionalLeadIns": []
+        },
+        {
+          "title": "Seal of Ascension",
+          "stages": 2,
+          "ids": [
+            4742,
+            4743
+          ],
+          "optionalLeadIns": []
+        },
+        {
+          "title": "Bijou's Belongings",
+          "stages": 3,
+          "ids": [
+            5001,
+            5002,
+            5081
+          ],
+          "optionalLeadIns": []
+        },
+        {
+          "title": "Doomrigger's Clasp",
+          "stages": 2,
+          "ids": [
+            4764,
+            4765
+          ],
+          "optionalLeadIns": [
+            4766
+          ]
+        },
+        {
+          "title": "Egg Freezing",
+          "stages": 2,
+          "ids": [
+            4734,
+            4735
+          ],
+          "optionalLeadIns": [
+            4907
+          ]
+        },
+        {
+          "title": "General Drakkisath's Command",
+          "stages": 2,
+          "ids": [
+            5089,
+            5102
+          ],
+          "optionalLeadIns": []
+        }
+      ],
+      "unresolvedDuplicateTitles": {}
+    },
+    {
+      "dungeon": "Scholomance",
+      "records": 16,
+      "groups": 4,
+      "entries": 10,
+      "chains": [
+        {
+          "title": "The Left Piece of Lord Valthalak's Amulet",
+          "stages": 7,
+          "ids": [
+            8969,
+            8970,
+            8985,
+            8986,
+            8987,
+            8988,
+            8992
+          ],
+          "optionalLeadIns": []
+        },
+        {
+          "title": "Betina Bigglezink",
+          "stages": 2,
+          "ids": [
+            5531,
+            4771
+          ],
+          "optionalLeadIns": []
+        },
+        {
+          "title": "Doctor Theolen Krastinov, the Butcher",
+          "stages": 9,
+          "ids": [
+            5382,
+            5515,
+            5384,
+            5461,
+            5462,
+            5463,
+            5464,
+            5465,
+            5466
+          ],
+          "optionalLeadIns": []
+        },
+        {
+          "title": "Plagued Hatchlings",
+          "stages": 2,
+          "ids": [
+            5529,
+            5582
+          ],
+          "optionalLeadIns": []
+        }
+      ],
+      "unresolvedDuplicateTitles": {}
+    },
+    {
+      "dungeon": "The Shapers Terrace",
+      "records": 4,
+      "groups": 0,
+      "entries": 4,
+      "chains": [],
+      "unresolvedDuplicateTitles": {}
+    },
+    {
+      "dungeon": "Stratholme",
+      "records": 31,
+      "groups": 8,
+      "entries": 18,
+      "chains": [
+        {
+          "title": "The Medallion of Faith",
+          "stages": 2,
+          "ids": [
+            5122,
+            5125
+          ],
+          "optionalLeadIns": []
+        },
+        {
+          "title": "The Archivist",
+          "stages": 3,
+          "ids": [
+            5251,
+            5262,
+            5263
+          ],
+          "optionalLeadIns": []
+        },
+        {
+          "title": "In Search of Anthion",
+          "stages": 32,
+          "ids": [
+            8929,
+            8945,
+            8946,
+            8947,
+            8948,
+            8949,
+            8950,
+            9015,
+            8951,
+            8952,
+            8953,
+            8954,
+            8955,
+            8956,
+            8958,
+            8959,
+            8960,
+            8961,
+            8962,
+            8963,
+            8964,
+            8965,
+            8966,
+            8967,
+            8968,
+            8969,
+            8970,
+            8985,
+            8986,
+            8987,
+            8988,
+            8991
+          ],
+          "optionalLeadIns": []
+        },
+        {
+          "title": "Corruptor's Scourgestones",
+          "stages": 1,
+          "ids": [
+            5404,
+            5508
+          ],
+          "optionalLeadIns": []
+        },
+        {
+          "title": "The Restless Souls",
+          "stages": 2,
+          "ids": [
+            5281,
+            5282
+          ],
+          "optionalLeadIns": []
+        },
+        {
+          "title": "Atiesh, Greatstaff of the Guardian",
+          "stages": 1,
+          "ids": [
+            9257,
+            9269,
+            9270,
+            9271
+          ],
+          "optionalLeadIns": []
+        },
+        {
+          "title": "Menethil's Gift",
+          "stages": 2,
+          "ids": [
+            5463,
+            5464
+          ],
+          "optionalLeadIns": []
+        },
+        {
+          "title": "The Flesh Does Not Lie",
+          "stages": 2,
+          "ids": [
+            5212,
+            5213
+          ],
+          "optionalLeadIns": []
+        }
+      ],
+      "unresolvedDuplicateTitles": {}
+    }
+  ],
+  "Horde": [
+    {
+      "dungeon": "Ragefire Chasm",
+      "records": 6,
+      "groups": 1,
+      "entries": 5,
+      "chains": [
+        {
+          "title": "Searching for the Lost Satchel",
+          "stages": 2,
+          "ids": [
+            5722,
+            5724
+          ],
+          "optionalLeadIns": []
+        }
+      ],
+      "unresolvedDuplicateTitles": {}
+    },
+    {
+      "dungeon": "The Hall of Thanes",
+      "records": 2,
+      "groups": 0,
+      "entries": 2,
+      "chains": [],
+      "unresolvedDuplicateTitles": {}
+    },
+    {
+      "dungeon": "Ruins of Lordaeron",
+      "records": 9,
+      "groups": 1,
+      "entries": 6,
+      "chains": [
+        {
+          "title": "Unending Torment",
+          "stages": 5,
+          "ids": [
+            97288,
+            97289,
+            97290,
+            97291,
+            97292
+          ],
+          "optionalLeadIns": []
+        }
+      ],
+      "unresolvedDuplicateTitles": {}
+    },
+    {
+      "dungeon": "Wailing Caverns",
+      "records": 10,
+      "groups": 1,
+      "entries": 8,
+      "chains": [
+        {
+          "title": "Hamuul Runetotem",
+          "stages": 3,
+          "ids": [
+            1489,
+            1490,
+            914
+          ],
+          "optionalLeadIns": []
+        }
+      ],
+      "unresolvedDuplicateTitles": {}
+    },
+    {
+      "dungeon": "The Deadmines",
+      "records": 2,
+      "groups": 0,
+      "entries": 2,
+      "chains": [],
+      "unresolvedDuplicateTitles": {}
+    },
+    {
+      "dungeon": "Shadowfang Keep",
+      "records": 4,
+      "groups": 0,
+      "entries": 4,
+      "chains": [],
+      "unresolvedDuplicateTitles": {}
+    },
+    {
+      "dungeon": "Blackfathom Deeps",
+      "records": 9,
+      "groups": 2,
+      "entries": 5,
+      "chains": [
+        {
+          "title": "The Essence of Aku'Mai",
+          "stages": 3,
+          "ids": [
+            6563,
+            6564,
+            6565
+          ],
+          "optionalLeadIns": [
+            6562
+          ]
+        },
+        {
+          "title": "Amongst the Ruins",
+          "stages": 2,
+          "ids": [
+            6921,
+            6922
+          ],
+          "optionalLeadIns": []
+        }
+      ],
+      "unresolvedDuplicateTitles": {}
+    },
+    {
+      "dungeon": "The Stockade",
+      "records": 0,
+      "groups": 0,
+      "entries": 0,
+      "chains": [],
+      "unresolvedDuplicateTitles": {}
+    },
+    {
+      "dungeon": "Excavation Site Wetlands",
+      "records": 5,
+      "groups": 2,
+      "entries": 3,
+      "chains": [
+        {
+          "title": "Dragonmaw Rumors",
+          "stages": 2,
+          "ids": [
+            95663,
+            95682
+          ],
+          "optionalLeadIns": []
+        },
+        {
+          "title": "Elder Knowledge",
+          "stages": 2,
+          "ids": [
+            95664,
+            98823
+          ],
+          "optionalLeadIns": []
+        }
+      ],
+      "unresolvedDuplicateTitles": {}
+    },
+    {
+      "dungeon": "City of Dalaran",
+      "records": 4,
+      "groups": 0,
+      "entries": 4,
+      "chains": [],
+      "unresolvedDuplicateTitles": {}
+    },
+    {
+      "dungeon": "Gnomeregan",
+      "records": 15,
+      "groups": 3,
+      "entries": 5,
+      "chains": [
+        {
+          "title": "Grime-Encrusted Ring",
+          "stages": 3,
+          "ids": [
+            2945,
+            2949,
+            2950
+          ],
+          "optionalLeadIns": []
+        },
+        {
+          "title": "The Sparklematic 5200!",
+          "stages": 3,
+          "ids": [
+            2951,
+            4601,
+            4602,
+            2952,
+            4605,
+            4606,
+            2953,
+            4603,
+            4604
+          ],
+          "optionalLeadIns": []
+        },
+        {
+          "title": "Chief Engineer Scooty",
+          "stages": 2,
+          "ids": [
+            2842,
+            2843
+          ],
+          "optionalLeadIns": []
+        }
+      ],
+      "unresolvedDuplicateTitles": {}
+    },
+    {
+      "dungeon": "Razorfen Kraul",
+      "records": 5,
+      "groups": 0,
+      "entries": 5,
+      "chains": [],
+      "unresolvedDuplicateTitles": {}
+    },
+    {
+      "dungeon": "Scarlet Monastery",
+      "records": 6,
+      "groups": 0,
+      "entries": 6,
+      "chains": [],
+      "unresolvedDuplicateTitles": {}
+    },
+    {
+      "dungeon": "The Drowned City",
+      "records": 5,
+      "groups": 0,
+      "entries": 5,
+      "chains": [],
+      "unresolvedDuplicateTitles": {}
+    },
+    {
+      "dungeon": "Razorfen Downs",
+      "records": 8,
+      "groups": 2,
+      "entries": 6,
+      "chains": [
+        {
+          "title": "Scourge of the Downs",
+          "stages": 2,
+          "ids": [
+            3523,
+            3525
+          ],
+          "optionalLeadIns": []
+        },
+        {
+          "title": "An Unholy Alliance",
+          "stages": 2,
+          "ids": [
+            6522,
+            6521
+          ],
+          "optionalLeadIns": []
+        }
+      ],
+      "unresolvedDuplicateTitles": {}
+    },
+    {
+      "dungeon": "Kroldok Stronghold",
+      "records": 5,
+      "groups": 1,
+      "entries": 4,
+      "chains": [
+        {
+          "title": "Krol'dok Moulding",
+          "stages": 2,
+          "ids": [
+            94973,
+            94974
+          ],
+          "optionalLeadIns": []
+        }
+      ],
+      "unresolvedDuplicateTitles": {}
+    },
+    {
+      "dungeon": "Uldaman",
+      "records": 14,
+      "groups": 2,
+      "entries": 7,
+      "chains": [
+        {
+          "title": "Necklace Recovery",
+          "stages": 7,
+          "ids": [
+            2283,
+            2284,
+            2318,
+            2338,
+            2339,
+            2340,
+            2341
+          ],
+          "optionalLeadIns": []
+        },
+        {
+          "title": "The Platinum Discs",
+          "stages": 2,
+          "ids": [
+            2278,
+            2280
+          ],
+          "optionalLeadIns": []
+        }
+      ],
+      "unresolvedDuplicateTitles": {}
+    },
+    {
+      "dungeon": "ZulFarrak",
+      "records": 11,
+      "groups": 2,
+      "entries": 9,
+      "chains": [
+        {
+          "title": "Tiara of the Deep",
+          "stages": 1,
+          "ids": [
+            2846
+          ],
+          "optionalLeadIns": [
+            2861
+          ]
+        },
+        {
+          "title": "Scarab Shells",
+          "stages": 1,
+          "ids": [
+            2865
+          ],
+          "optionalLeadIns": [
+            2864
+          ]
+        }
+      ],
+      "unresolvedDuplicateTitles": {}
+    },
+    {
+      "dungeon": "Maraudon",
+      "records": 12,
+      "groups": 1,
+      "entries": 11,
+      "chains": [
+        {
+          "title": "Legends of Maraudon",
+          "stages": 2,
+          "ids": [
+            7044,
+            7046
+          ],
+          "optionalLeadIns": []
+        }
+      ],
+      "unresolvedDuplicateTitles": {}
+    },
+    {
+      "dungeon": "Alcaz Prison",
+      "records": 10,
+      "groups": 2,
+      "entries": 4,
+      "chains": [
+        {
+          "title": "The Man in the Iron Chains",
+          "stages": 4,
+          "ids": [
+            96335,
+            96337,
+            96376,
+            96379
+          ],
+          "optionalLeadIns": []
+        },
+        {
+          "title": "No Orc Left Behind",
+          "stages": 4,
+          "ids": [
+            95309,
+            95454,
+            96369,
+            95483
+          ],
+          "optionalLeadIns": []
+        }
+      ],
+      "unresolvedDuplicateTitles": {}
+    },
+    {
+      "dungeon": "Sunken Temple",
+      "records": 16,
+      "groups": 1,
+      "entries": 14,
+      "chains": [
+        {
+          "title": "The Sunken Temple",
+          "stages": 4,
+          "ids": [
+            3380,
+            3444,
+            3446,
+            3447
+          ],
+          "optionalLeadIns": []
+        }
+      ],
+      "unresolvedDuplicateTitles": {}
+    },
+    {
+      "dungeon": "Blackrock Depths",
+      "records": 31,
+      "groups": 6,
+      "entries": 18,
+      "chains": [
+        {
+          "title": "The Challenge",
+          "stages": 11,
+          "ids": [
+            9015,
+            8957,
+            9016,
+            9017,
+            9018,
+            9019,
+            9020,
+            9021,
+            9022,
+            9032,
+            8961
+          ],
+          "optionalLeadIns": []
+        },
+        {
+          "title": "Commander Gor'shak",
+          "stages": 6,
+          "ids": [
+            3981,
+            3982,
+            4001,
+            4002,
+            4003,
+            4004
+          ],
+          "optionalLeadIns": []
+        },
+        {
+          "title": "KILL ON SIGHT: Dark Iron Dwarves",
+          "stages": 5,
+          "ids": [
+            4081,
+            4082,
+            4122,
+            4121,
+            4132
+          ],
+          "optionalLeadIns": []
+        },
+        {
+          "title": "Lost Thunderbrew Recipe",
+          "stages": 1,
+          "ids": [
+            4134
+          ],
+          "optionalLeadIns": [
+            4133
+          ]
+        },
+        {
+          "title": "Ribbly Screwspigot",
+          "stages": 1,
+          "ids": [
+            4136
+          ],
+          "optionalLeadIns": [
+            4324
+          ]
+        },
+        {
+          "title": "Dark Iron Legacy",
+          "stages": 2,
+          "ids": [
+            3801,
+            3802
+          ],
+          "optionalLeadIns": []
+        }
+      ],
+      "unresolvedDuplicateTitles": {}
+    },
+    {
+      "dungeon": "Dire Maul",
+      "records": 39,
+      "groups": 6,
+      "entries": 27,
+      "chains": [
+        {
+          "title": "Anthion's Old Friend",
+          "stages": 28,
+          "ids": [
+            8948,
+            8949,
+            8950,
+            9015,
+            8957,
+            9016,
+            9017,
+            9018,
+            9019,
+            9020,
+            9021,
+            9022,
+            9032,
+            8961,
+            8962,
+            8963,
+            8964,
+            8965,
+            8966,
+            8967,
+            8968,
+            8969,
+            8970,
+            8985,
+            8986,
+            8987,
+            8988,
+            8990
+          ],
+          "optionalLeadIns": []
+        },
+        {
+          "title": "The Madness Within",
+          "stages": 2,
+          "ids": [
+            7461,
+            7877
+          ],
+          "optionalLeadIns": []
+        },
+        {
+          "title": "Unfinished Gordok Business",
+          "stages": 1,
+          "ids": [
+            1318,
+            7703
+          ],
+          "optionalLeadIns": []
+        },
+        {
+          "title": "Elven Legends",
+          "stages": 4,
+          "ids": [
+            7481,
+            7484,
+            7485,
+            7483
+          ],
+          "optionalLeadIns": []
+        },
+        {
+          "title": "Lethtendris's Web",
+          "stages": 1,
+          "ids": [
+            7489
+          ],
+          "optionalLeadIns": [
+            7492
+          ]
+        },
+        {
+          "title": "Nostro's Compendium",
+          "stages": 3,
+          "ids": [
+            7507,
+            7508,
+            7509
+          ],
+          "optionalLeadIns": []
+        }
+      ],
+      "unresolvedDuplicateTitles": {}
+    },
+    {
+      "dungeon": "Blackmaw Hold",
+      "records": 11,
+      "groups": 1,
+      "entries": 10,
+      "chains": [
+        {
+          "title": "Blackmaw Pouches",
+          "stages": 2,
+          "ids": [
+            97327,
+            96246
+          ],
+          "optionalLeadIns": []
+        }
+      ],
+      "unresolvedDuplicateTitles": {}
+    },
+    {
+      "dungeon": "Blackrock Spire",
+      "records": 39,
+      "groups": 7,
+      "entries": 22,
+      "chains": [
+        {
+          "title": "Falrin's Vendetta",
+          "stages": 32,
+          "ids": [
+            8949,
+            8950,
+            9015,
+            8957,
+            9016,
+            9017,
+            9018,
+            9019,
+            9020,
+            9021,
+            9022,
+            9032,
+            8961,
+            8962,
+            8963,
+            8964,
+            8965,
+            8966,
+            8967,
+            8968,
+            8969,
+            8970,
+            8985,
+            8986,
+            8987,
+            8988,
+            8989,
+            8990,
+            8991,
+            8992,
+            8994,
+            8995
+          ],
+          "optionalLeadIns": []
+        },
+        {
+          "title": "Hot Fiery Death",
+          "stages": 2,
+          "ids": [
+            5103,
+            5124
+          ],
+          "optionalLeadIns": []
+        },
+        {
+          "title": "Seal of Ascension",
+          "stages": 2,
+          "ids": [
+            4742,
+            4743
+          ],
+          "optionalLeadIns": []
+        },
+        {
+          "title": "The Darkstone Tablet",
+          "stages": 1,
+          "ids": [
+            4768
+          ],
+          "optionalLeadIns": [
+            4769
+          ]
+        },
+        {
+          "title": "Warlord's Command",
+          "stages": 14,
+          "ids": [
+            4903,
+            4941,
+            4974,
+            6566,
+            6567,
+            6568,
+            6569,
+            6570,
+            6584,
+            6582,
+            6583,
+            6585,
+            6601,
+            6602
+          ],
+          "optionalLeadIns": []
+        },
+        {
+          "title": "Egg Freezing",
+          "stages": 2,
+          "ids": [
+            4734,
+            4735
+          ],
+          "optionalLeadIns": [
+            4907
+          ]
+        },
+        {
+          "title": "Operative Bijou",
+          "stages": 3,
+          "ids": [
+            4981,
+            4982,
+            4983
+          ],
+          "optionalLeadIns": []
+        }
+      ],
+      "unresolvedDuplicateTitles": {}
+    },
+    {
+      "dungeon": "Scholomance",
+      "records": 16,
+      "groups": 4,
+      "entries": 10,
+      "chains": [
+        {
+          "title": "The Left Piece of Lord Valthalak's Amulet",
+          "stages": 7,
+          "ids": [
+            8969,
+            8970,
+            8985,
+            8986,
+            8987,
+            8988,
+            8992
+          ],
+          "optionalLeadIns": []
+        },
+        {
+          "title": "Betina Bigglezink",
+          "stages": 2,
+          "ids": [
+            5531,
+            4771
+          ],
+          "optionalLeadIns": []
+        },
+        {
+          "title": "Doctor Theolen Krastinov, the Butcher",
+          "stages": 9,
+          "ids": [
+            5382,
+            5515,
+            5384,
+            5461,
+            5462,
+            5463,
+            5464,
+            5465,
+            5466
+          ],
+          "optionalLeadIns": []
+        },
+        {
+          "title": "Plagued Hatchlings",
+          "stages": 2,
+          "ids": [
+            5529,
+            5582
+          ],
+          "optionalLeadIns": []
+        }
+      ],
+      "unresolvedDuplicateTitles": {}
+    },
+    {
+      "dungeon": "The Shapers Terrace",
+      "records": 4,
+      "groups": 0,
+      "entries": 4,
+      "chains": [],
+      "unresolvedDuplicateTitles": {}
+    },
+    {
+      "dungeon": "Stratholme",
+      "records": 33,
+      "groups": 8,
+      "entries": 20,
+      "chains": [
+        {
+          "title": "The Medallion of Faith",
+          "stages": 2,
+          "ids": [
+            5122,
+            5125
+          ],
+          "optionalLeadIns": []
+        },
+        {
+          "title": "The Archivist",
+          "stages": 3,
+          "ids": [
+            5251,
+            5262,
+            5263
+          ],
+          "optionalLeadIns": []
+        },
+        {
+          "title": "In Search of Anthion",
+          "stages": 32,
+          "ids": [
+            8930,
+            8945,
+            8946,
+            8947,
+            8948,
+            8949,
+            8950,
+            9015,
+            8957,
+            9016,
+            9017,
+            9018,
+            9019,
+            9020,
+            9021,
+            9022,
+            9032,
+            8961,
+            8962,
+            8963,
+            8964,
+            8965,
+            8966,
+            8967,
+            8968,
+            8969,
+            8970,
+            8985,
+            8986,
+            8987,
+            8988,
+            8991
+          ],
+          "optionalLeadIns": []
+        },
+        {
+          "title": "Corruptor's Scourgestones",
+          "stages": 1,
+          "ids": [
+            5404,
+            5508
+          ],
+          "optionalLeadIns": []
+        },
+        {
+          "title": "The Restless Souls",
+          "stages": 2,
+          "ids": [
+            5281,
+            5282
+          ],
+          "optionalLeadIns": []
+        },
+        {
+          "title": "Atiesh, Greatstaff of the Guardian",
+          "stages": 1,
+          "ids": [
+            9257,
+            9269,
+            9270,
+            9271
+          ],
+          "optionalLeadIns": []
+        },
+        {
+          "title": "Menethil's Gift",
+          "stages": 2,
+          "ids": [
+            5463,
+            5464
+          ],
+          "optionalLeadIns": []
+        },
+        {
+          "title": "The Flesh Does Not Lie",
+          "stages": 2,
+          "ids": [
+            5212,
+            5213
+          ],
+          "optionalLeadIns": []
+        }
+      ],
+      "unresolvedDuplicateTitles": {}
+    }
+  ]
+}

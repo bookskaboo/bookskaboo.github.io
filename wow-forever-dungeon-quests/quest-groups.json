@@ -1,22 +1,8031 @@
 {
   "Alliance": {
+    "Blackfathom Deeps": [
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              1198
+            ]
+          },
+          {
+            "ids": [
+              1200
+            ],
+            "parent": 1198
+          }
+        ],
+        "links": [
+          {
+            "from": 1198,
+            "to": 1200,
+            "types": [
+              "Follow-up"
+            ]
+          }
+        ]
+      }
+    ],
+    "The Stockade": [
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              389
+            ]
+          },
+          {
+            "ids": [
+              391
+            ],
+            "parent": 389
+          }
+        ],
+        "links": [
+          {
+            "from": 389,
+            "to": 391,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          }
+        ]
+      }
+    ],
+    "Excavation Site Wetlands": [
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              95647
+            ]
+          },
+          {
+            "ids": [
+              95809
+            ],
+            "parent": 95647
+          }
+        ],
+        "leadIns": [
+          95737
+        ],
+        "leadInTargets": {
+          "95737": 95647
+        },
+        "links": [
+          {
+            "from": 95647,
+            "to": 95809,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          }
+        ]
+      },
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              95810
+            ]
+          },
+          {
+            "ids": [
+              98824
+            ],
+            "parent": 95810
+          }
+        ],
+        "links": [
+          {
+            "from": 95810,
+            "to": 98824,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          }
+        ]
+      },
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              95772
+            ]
+          },
+          {
+            "ids": [
+              95795
+            ],
+            "parent": 95772
+          }
+        ],
+        "links": [
+          {
+            "from": 95772,
+            "to": 95795,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          }
+        ]
+      }
+    ],
     "Gnomeregan": [
-      {"stages":[{"ids":[2922]}],"leadIns":[2923]},
-      {"stages":[{"ids":[2926]},{"ids":[2962]}],"leadIns":[2927]},
-      {"stages":[{"ids":[2924]}],"leadIns":[2925]},
-      {"stages":[{"ids":[2930]}],"leadIns":[2931]},
-      {"stages":[{"ids":[2951,4601,4602]},{"ids":[2952,4605,4606]},{"ids":[2953,4603,4604],"label":"Repeatable follow-up"}],"note":"The three Sparklematic machines have alternative quest IDs for the same steps. Use the version offered by your machine."},
-      {"stages":[{"ids":[2945]},{"ids":[2947]},{"ids":[2948],"label":"Optional ring upgrade"}]}
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              2945
+            ]
+          },
+          {
+            "ids": [
+              2947
+            ],
+            "parent": 2945
+          },
+          {
+            "ids": [
+              2948
+            ],
+            "parent": 2947,
+            "label": "Optional ring upgrade"
+          }
+        ],
+        "links": [
+          {
+            "from": 2945,
+            "to": 2947,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 2947,
+            "to": 2948,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          }
+        ]
+      },
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              2951,
+              4601,
+              4602
+            ]
+          },
+          {
+            "ids": [
+              2952,
+              4605,
+              4606
+            ],
+            "parent": 2951
+          },
+          {
+            "ids": [
+              2953,
+              4603,
+              4604
+            ],
+            "parent": 2952,
+            "label": "Repeatable follow-up"
+          }
+        ],
+        "links": [
+          {
+            "from": 2951,
+            "to": 2952,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 2952,
+            "to": 2953,
+            "types": [
+              "Complete any one"
+            ]
+          }
+        ],
+        "note": "The three Sparklematic machines have alternative quest IDs for the same steps. Use the version offered by your machine."
+      },
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              2922
+            ]
+          }
+        ],
+        "leadIns": [
+          2923
+        ],
+        "leadInTargets": {
+          "2923": 2922
+        }
+      },
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              2924
+            ]
+          }
+        ],
+        "leadIns": [
+          2925
+        ],
+        "leadInTargets": {
+          "2925": 2924
+        }
+      },
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              2926
+            ]
+          },
+          {
+            "ids": [
+              2962
+            ],
+            "parent": 2926
+          }
+        ],
+        "leadIns": [
+          2927
+        ],
+        "leadInTargets": {
+          "2927": 2926
+        },
+        "links": [
+          {
+            "from": 2926,
+            "to": 2962,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          }
+        ]
+      },
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              2930
+            ]
+          }
+        ],
+        "leadIns": [
+          2931
+        ],
+        "leadInTargets": {
+          "2931": 2930
+        }
+      }
+    ],
+    "Razorfen Downs": [
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              3523
+            ]
+          },
+          {
+            "ids": [
+              3525
+            ],
+            "parent": 3523
+          }
+        ],
+        "links": [
+          {
+            "from": 3523,
+            "to": 3525,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          }
+        ]
+      }
+    ],
+    "Kroldok Stronghold": [
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              94980
+            ]
+          },
+          {
+            "ids": [
+              94981
+            ],
+            "parent": 94980
+          }
+        ],
+        "links": [
+          {
+            "from": 94980,
+            "to": 94981,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          }
+        ]
+      },
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              94983
+            ]
+          },
+          {
+            "ids": [
+              94997
+            ],
+            "parent": 94983
+          },
+          {
+            "ids": [
+              94998
+            ],
+            "parent": 94997
+          }
+        ],
+        "links": [
+          {
+            "from": 94983,
+            "to": 94997,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 94997,
+            "to": 94998,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          }
+        ]
+      }
+    ],
+    "Uldaman": [
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              2198
+            ]
+          },
+          {
+            "ids": [
+              2199
+            ],
+            "parent": 2198
+          },
+          {
+            "ids": [
+              2200
+            ],
+            "parent": 2199
+          },
+          {
+            "ids": [
+              2201
+            ],
+            "parent": 2200
+          },
+          {
+            "ids": [
+              3375
+            ],
+            "parent": 2201,
+            "label": "Repeatable option"
+          },
+          {
+            "ids": [
+              2204
+            ],
+            "parent": 2201
+          },
+          {
+            "ids": [
+              2361
+            ],
+            "parent": 2204
+          }
+        ],
+        "links": [
+          {
+            "from": 2198,
+            "to": 2199,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 2199,
+            "to": 2200,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 2200,
+            "to": 2201,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 2201,
+            "to": 2204,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 2201,
+            "to": 3375,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 2204,
+            "to": 2361,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          }
+        ]
+      },
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              2240
+            ]
+          }
+        ],
+        "leadIns": [
+          2398
+        ],
+        "leadInTargets": {
+          "2398": 2240
+        }
+      },
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              721
+            ]
+          },
+          {
+            "ids": [
+              722
+            ],
+            "parent": 721
+          },
+          {
+            "ids": [
+              723
+            ],
+            "parent": 722
+          },
+          {
+            "ids": [
+              724
+            ],
+            "parent": 723
+          },
+          {
+            "ids": [
+              725
+            ],
+            "parent": 724
+          },
+          {
+            "ids": [
+              726
+            ],
+            "parent": 725
+          },
+          {
+            "ids": [
+              762
+            ],
+            "parent": 726
+          },
+          {
+            "ids": [
+              1139
+            ],
+            "parent": 762
+          }
+        ],
+        "links": [
+          {
+            "from": 721,
+            "to": 722,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 722,
+            "to": 723,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 723,
+            "to": 724,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 724,
+            "to": 725,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 725,
+            "to": 726,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 726,
+            "to": 762,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 762,
+            "to": 1139,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          }
+        ]
+      },
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              2278
+            ]
+          },
+          {
+            "ids": [
+              2279
+            ],
+            "parent": 2278
+          }
+        ],
+        "links": [
+          {
+            "from": 2278,
+            "to": 2279,
+            "types": [
+              "Complete"
+            ]
+          }
+        ]
+      }
+    ],
+    "ZulFarrak": [
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              2846
+            ]
+          }
+        ],
+        "leadIns": [
+          2861
+        ],
+        "leadInTargets": {
+          "2861": 2846
+        }
+      },
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              2865
+            ]
+          }
+        ],
+        "leadIns": [
+          2864
+        ],
+        "leadInTargets": {
+          "2864": 2865
+        }
+      }
+    ],
+    "Maraudon": [
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              7044
+            ]
+          },
+          {
+            "ids": [
+              7046
+            ],
+            "parent": 7044
+          }
+        ],
+        "links": [
+          {
+            "from": 7044,
+            "to": 7046,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          }
+        ]
+      }
+    ],
+    "Alcaz Prison": [
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              96335
+            ]
+          },
+          {
+            "ids": [
+              96337
+            ],
+            "parent": 96335
+          },
+          {
+            "ids": [
+              96377
+            ],
+            "parent": 96337,
+            "label": "Alternative ending"
+          },
+          {
+            "ids": [
+              96379
+            ],
+            "parent": 96337,
+            "label": "Alternative ending"
+          }
+        ],
+        "links": [
+          {
+            "from": 96335,
+            "to": 96337,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 96337,
+            "to": 96377,
+            "types": [
+              "Alternative ending"
+            ]
+          },
+          {
+            "from": 96337,
+            "to": 96379,
+            "types": [
+              "Alternative ending"
+            ]
+          }
+        ]
+      },
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              95262
+            ]
+          },
+          {
+            "ids": [
+              95263
+            ],
+            "parent": 95262
+          }
+        ],
+        "links": [
+          {
+            "from": 95262,
+            "to": 95263,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          }
+        ]
+      }
+    ],
+    "Blackrock Depths": [
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              9015
+            ]
+          },
+          {
+            "ids": [
+              8951
+            ],
+            "parent": 9015
+          },
+          {
+            "ids": [
+              8952
+            ],
+            "parent": 9015
+          },
+          {
+            "ids": [
+              8953
+            ],
+            "parent": 9015
+          },
+          {
+            "ids": [
+              8954
+            ],
+            "parent": 9015
+          },
+          {
+            "ids": [
+              8955
+            ],
+            "parent": 9015
+          },
+          {
+            "ids": [
+              8956
+            ],
+            "parent": 9015
+          },
+          {
+            "ids": [
+              8958
+            ],
+            "parent": 9015
+          },
+          {
+            "ids": [
+              8959
+            ],
+            "parent": 9015
+          },
+          {
+            "ids": [
+              8960
+            ],
+            "parent": 8959
+          },
+          {
+            "ids": [
+              8961
+            ],
+            "parent": 8960
+          }
+        ],
+        "links": [
+          {
+            "from": 8951,
+            "to": 8960,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8952,
+            "to": 8960,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8953,
+            "to": 8960,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8954,
+            "to": 8960,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8955,
+            "to": 8960,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8956,
+            "to": 8960,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8958,
+            "to": 8960,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8959,
+            "to": 8960,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8960,
+            "to": 8961,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 9015,
+            "to": 8951,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 9015,
+            "to": 8952,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 9015,
+            "to": 8953,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 9015,
+            "to": 8954,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 9015,
+            "to": 8955,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 9015,
+            "to": 8956,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 9015,
+            "to": 8958,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 9015,
+            "to": 8959,
+            "types": [
+              "Complete"
+            ]
+          }
+        ]
+      },
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              4341
+            ]
+          },
+          {
+            "ids": [
+              4342
+            ],
+            "parent": 4341
+          },
+          {
+            "ids": [
+              4361
+            ],
+            "parent": 4342
+          },
+          {
+            "ids": [
+              4362
+            ],
+            "parent": 4361
+          },
+          {
+            "ids": [
+              4363
+            ],
+            "parent": 4362
+          }
+        ],
+        "links": [
+          {
+            "from": 4341,
+            "to": 4342,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 4342,
+            "to": 4361,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 4361,
+            "to": 4362,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 4362,
+            "to": 4363,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          }
+        ]
+      },
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              4241
+            ]
+          },
+          {
+            "ids": [
+              4242
+            ],
+            "parent": 4241
+          },
+          {
+            "ids": [
+              4264
+            ],
+            "parent": 4242
+          },
+          {
+            "ids": [
+              4282
+            ],
+            "parent": 4264
+          },
+          {
+            "ids": [
+              4322
+            ],
+            "parent": 4282
+          }
+        ],
+        "links": [
+          {
+            "from": 4241,
+            "to": 4242,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 4242,
+            "to": 4264,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 4264,
+            "to": 4282,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 4282,
+            "to": 4322,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          }
+        ]
+      },
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              4126
+            ]
+          }
+        ],
+        "leadIns": [
+          4128
+        ],
+        "leadInTargets": {
+          "4128": 4126
+        }
+      },
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              4136
+            ]
+          }
+        ],
+        "leadIns": [
+          4324
+        ],
+        "leadInTargets": {
+          "4324": 4136
+        }
+      },
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              3801
+            ]
+          },
+          {
+            "ids": [
+              3802
+            ],
+            "parent": 3801
+          }
+        ],
+        "links": [
+          {
+            "from": 3801,
+            "to": 3802,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          }
+        ]
+      }
+    ],
+    "Dire Maul": [
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              8948
+            ]
+          },
+          {
+            "ids": [
+              8949
+            ],
+            "parent": 8948
+          },
+          {
+            "ids": [
+              8950
+            ],
+            "parent": 8949
+          },
+          {
+            "ids": [
+              9015
+            ],
+            "parent": 8950
+          },
+          {
+            "ids": [
+              8951
+            ],
+            "parent": 9015
+          },
+          {
+            "ids": [
+              8952
+            ],
+            "parent": 9015
+          },
+          {
+            "ids": [
+              8953
+            ],
+            "parent": 9015
+          },
+          {
+            "ids": [
+              8954
+            ],
+            "parent": 9015
+          },
+          {
+            "ids": [
+              8955
+            ],
+            "parent": 9015
+          },
+          {
+            "ids": [
+              8956
+            ],
+            "parent": 9015
+          },
+          {
+            "ids": [
+              8958
+            ],
+            "parent": 9015
+          },
+          {
+            "ids": [
+              8959
+            ],
+            "parent": 9015
+          },
+          {
+            "ids": [
+              8960
+            ],
+            "parent": 8959
+          },
+          {
+            "ids": [
+              8961
+            ],
+            "parent": 8960
+          },
+          {
+            "ids": [
+              8962
+            ],
+            "parent": 8961
+          },
+          {
+            "ids": [
+              8963
+            ],
+            "parent": 8961
+          },
+          {
+            "ids": [
+              8964
+            ],
+            "parent": 8961
+          },
+          {
+            "ids": [
+              8965
+            ],
+            "parent": 8961
+          },
+          {
+            "ids": [
+              8966
+            ],
+            "parent": 8965
+          },
+          {
+            "ids": [
+              8967
+            ],
+            "parent": 8965
+          },
+          {
+            "ids": [
+              8968
+            ],
+            "parent": 8965
+          },
+          {
+            "ids": [
+              8969
+            ],
+            "parent": 8965
+          },
+          {
+            "ids": [
+              8970
+            ],
+            "parent": 8969
+          },
+          {
+            "ids": [
+              8985
+            ],
+            "parent": 8970
+          },
+          {
+            "ids": [
+              8986
+            ],
+            "parent": 8970
+          },
+          {
+            "ids": [
+              8987
+            ],
+            "parent": 8970
+          },
+          {
+            "ids": [
+              8988
+            ],
+            "parent": 8970
+          },
+          {
+            "ids": [
+              8990
+            ],
+            "parent": 8988
+          }
+        ],
+        "links": [
+          {
+            "from": 8948,
+            "to": 8949,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8949,
+            "to": 8950,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8950,
+            "to": 9015,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8951,
+            "to": 8960,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8952,
+            "to": 8960,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8953,
+            "to": 8960,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8954,
+            "to": 8960,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8955,
+            "to": 8960,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8956,
+            "to": 8960,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8958,
+            "to": 8960,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8959,
+            "to": 8960,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8960,
+            "to": 8961,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8961,
+            "to": 8962,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8961,
+            "to": 8963,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 8961,
+            "to": 8964,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 8961,
+            "to": 8965,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 8962,
+            "to": 8966,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8962,
+            "to": 8967,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8962,
+            "to": 8968,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8962,
+            "to": 8969,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8963,
+            "to": 8966,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8963,
+            "to": 8967,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8963,
+            "to": 8968,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8963,
+            "to": 8969,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8964,
+            "to": 8966,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8964,
+            "to": 8967,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8964,
+            "to": 8968,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8964,
+            "to": 8969,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8965,
+            "to": 8966,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8965,
+            "to": 8967,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8965,
+            "to": 8968,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8965,
+            "to": 8969,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8966,
+            "to": 8970,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8967,
+            "to": 8970,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8968,
+            "to": 8970,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8969,
+            "to": 8970,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8970,
+            "to": 8985,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8970,
+            "to": 8986,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 8970,
+            "to": 8987,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 8970,
+            "to": 8988,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 8985,
+            "to": 8990,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8986,
+            "to": 8990,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8987,
+            "to": 8990,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8988,
+            "to": 8990,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 9015,
+            "to": 8951,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 9015,
+            "to": 8952,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 9015,
+            "to": 8953,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 9015,
+            "to": 8954,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 9015,
+            "to": 8955,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 9015,
+            "to": 8956,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 9015,
+            "to": 8958,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 9015,
+            "to": 8959,
+            "types": [
+              "Complete"
+            ]
+          }
+        ]
+      },
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              7461
+            ]
+          },
+          {
+            "ids": [
+              7462,
+              7877
+            ],
+            "parent": 7461
+          }
+        ],
+        "links": [
+          {
+            "from": 7461,
+            "to": 7462,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          }
+        ],
+        "note": "Quest versions are grouped by objective; their individual sources and requirements are preserved below."
+      },
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              1318,
+              7703
+            ]
+          }
+        ],
+        "mode": "versions",
+        "note": "Quest versions are grouped by objective; their individual sources and requirements are preserved below."
+      },
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              7482
+            ]
+          },
+          {
+            "ids": [
+              7484
+            ],
+            "parent": 7482,
+            "label": "Repeatable option"
+          },
+          {
+            "ids": [
+              7485
+            ],
+            "parent": 7482,
+            "label": "Repeatable option"
+          },
+          {
+            "ids": [
+              7483
+            ],
+            "parent": 7482,
+            "label": "Repeatable option"
+          }
+        ],
+        "links": [
+          {
+            "from": 7482,
+            "to": 7483,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 7482,
+            "to": 7484,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 7482,
+            "to": 7485,
+            "types": [
+              "Complete"
+            ]
+          }
+        ]
+      },
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              7488
+            ]
+          }
+        ],
+        "leadIns": [
+          7494
+        ],
+        "leadInTargets": {
+          "7494": 7488
+        }
+      },
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              7507
+            ]
+          },
+          {
+            "ids": [
+              7508
+            ],
+            "parent": 7507
+          },
+          {
+            "ids": [
+              7509
+            ],
+            "parent": 7508
+          }
+        ],
+        "links": [
+          {
+            "from": 7507,
+            "to": 7508,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 7508,
+            "to": 7509,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          }
+        ]
+      },
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              7643
+            ]
+          },
+          {
+            "ids": [
+              7644
+            ],
+            "parent": 7643
+          }
+        ],
+        "links": [
+          {
+            "from": 7643,
+            "to": 7644,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          }
+        ]
+      }
+    ],
+    "Blackmaw Hold": [
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              97327
+            ]
+          },
+          {
+            "ids": [
+              96246
+            ],
+            "parent": 97327
+          }
+        ],
+        "links": [
+          {
+            "from": 97327,
+            "to": 96246,
+            "types": [
+              "Complete"
+            ]
+          }
+        ]
+      }
+    ],
+    "Blackrock Spire": [
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              8949
+            ]
+          },
+          {
+            "ids": [
+              8950
+            ],
+            "parent": 8949
+          },
+          {
+            "ids": [
+              9015
+            ],
+            "parent": 8950
+          },
+          {
+            "ids": [
+              8951
+            ],
+            "parent": 9015
+          },
+          {
+            "ids": [
+              8952
+            ],
+            "parent": 9015
+          },
+          {
+            "ids": [
+              8953
+            ],
+            "parent": 9015
+          },
+          {
+            "ids": [
+              8954
+            ],
+            "parent": 9015
+          },
+          {
+            "ids": [
+              8955
+            ],
+            "parent": 9015
+          },
+          {
+            "ids": [
+              8956
+            ],
+            "parent": 9015
+          },
+          {
+            "ids": [
+              8958
+            ],
+            "parent": 9015
+          },
+          {
+            "ids": [
+              8959
+            ],
+            "parent": 9015
+          },
+          {
+            "ids": [
+              8960
+            ],
+            "parent": 8959
+          },
+          {
+            "ids": [
+              8961
+            ],
+            "parent": 8960
+          },
+          {
+            "ids": [
+              8962
+            ],
+            "parent": 8961
+          },
+          {
+            "ids": [
+              8963
+            ],
+            "parent": 8961
+          },
+          {
+            "ids": [
+              8964
+            ],
+            "parent": 8961
+          },
+          {
+            "ids": [
+              8965
+            ],
+            "parent": 8961
+          },
+          {
+            "ids": [
+              8966
+            ],
+            "parent": 8965
+          },
+          {
+            "ids": [
+              8967
+            ],
+            "parent": 8965
+          },
+          {
+            "ids": [
+              8968
+            ],
+            "parent": 8965
+          },
+          {
+            "ids": [
+              8969
+            ],
+            "parent": 8965
+          },
+          {
+            "ids": [
+              8970
+            ],
+            "parent": 8969
+          },
+          {
+            "ids": [
+              8985
+            ],
+            "parent": 8970
+          },
+          {
+            "ids": [
+              8986
+            ],
+            "parent": 8970
+          },
+          {
+            "ids": [
+              8987
+            ],
+            "parent": 8970
+          },
+          {
+            "ids": [
+              8988
+            ],
+            "parent": 8970
+          },
+          {
+            "ids": [
+              8989
+            ],
+            "parent": 8988
+          },
+          {
+            "ids": [
+              8990
+            ],
+            "parent": 8988
+          },
+          {
+            "ids": [
+              8991
+            ],
+            "parent": 8988
+          },
+          {
+            "ids": [
+              8992
+            ],
+            "parent": 8988
+          },
+          {
+            "ids": [
+              8994
+            ],
+            "parent": 8992
+          },
+          {
+            "ids": [
+              8995
+            ],
+            "parent": 8994
+          }
+        ],
+        "links": [
+          {
+            "from": 8949,
+            "to": 8950,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8950,
+            "to": 9015,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8951,
+            "to": 8960,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8952,
+            "to": 8960,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8953,
+            "to": 8960,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8954,
+            "to": 8960,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8955,
+            "to": 8960,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8956,
+            "to": 8960,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8958,
+            "to": 8960,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8959,
+            "to": 8960,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8960,
+            "to": 8961,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8961,
+            "to": 8962,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8961,
+            "to": 8963,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 8961,
+            "to": 8964,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 8961,
+            "to": 8965,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 8962,
+            "to": 8966,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8962,
+            "to": 8967,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8962,
+            "to": 8968,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8962,
+            "to": 8969,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8963,
+            "to": 8966,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8963,
+            "to": 8967,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8963,
+            "to": 8968,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8963,
+            "to": 8969,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8964,
+            "to": 8966,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8964,
+            "to": 8967,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8964,
+            "to": 8968,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8964,
+            "to": 8969,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8965,
+            "to": 8966,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8965,
+            "to": 8967,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8965,
+            "to": 8968,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8965,
+            "to": 8969,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8966,
+            "to": 8970,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8967,
+            "to": 8970,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8968,
+            "to": 8970,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8969,
+            "to": 8970,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8970,
+            "to": 8985,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8970,
+            "to": 8986,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 8970,
+            "to": 8987,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 8970,
+            "to": 8988,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 8985,
+            "to": 8989,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8985,
+            "to": 8990,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8985,
+            "to": 8991,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8985,
+            "to": 8992,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8986,
+            "to": 8989,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8986,
+            "to": 8990,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8986,
+            "to": 8991,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8986,
+            "to": 8992,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8987,
+            "to": 8989,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8987,
+            "to": 8990,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8987,
+            "to": 8991,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8987,
+            "to": 8992,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8988,
+            "to": 8989,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8988,
+            "to": 8990,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8988,
+            "to": 8991,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8988,
+            "to": 8992,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8989,
+            "to": 8994,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8990,
+            "to": 8994,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8991,
+            "to": 8994,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8992,
+            "to": 8994,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8994,
+            "to": 8995,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 9015,
+            "to": 8951,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 9015,
+            "to": 8952,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 9015,
+            "to": 8953,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 9015,
+            "to": 8954,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 9015,
+            "to": 8955,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 9015,
+            "to": 8956,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 9015,
+            "to": 8958,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 9015,
+            "to": 8959,
+            "types": [
+              "Complete"
+            ]
+          }
+        ]
+      },
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              5103
+            ]
+          },
+          {
+            "ids": [
+              5124
+            ],
+            "parent": 5103
+          }
+        ],
+        "links": [
+          {
+            "from": 5103,
+            "to": 5124,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          }
+        ]
+      },
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              4742
+            ]
+          },
+          {
+            "ids": [
+              4743
+            ],
+            "parent": 4742
+          }
+        ],
+        "links": [
+          {
+            "from": 4742,
+            "to": 4743,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          }
+        ]
+      },
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              5001
+            ]
+          },
+          {
+            "ids": [
+              5002
+            ],
+            "parent": 5001
+          },
+          {
+            "ids": [
+              5081
+            ],
+            "parent": 5002
+          }
+        ],
+        "links": [
+          {
+            "from": 5001,
+            "to": 5002,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 5002,
+            "to": 5081,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          }
+        ]
+      },
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              4764
+            ]
+          },
+          {
+            "ids": [
+              4765
+            ],
+            "parent": 4764
+          }
+        ],
+        "leadIns": [
+          4766
+        ],
+        "leadInTargets": {
+          "4766": 4764
+        },
+        "links": [
+          {
+            "from": 4764,
+            "to": 4765,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          }
+        ]
+      },
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              4734
+            ]
+          },
+          {
+            "ids": [
+              4735
+            ],
+            "parent": 4734
+          }
+        ],
+        "leadIns": [
+          4907
+        ],
+        "leadInTargets": {
+          "4907": 4734
+        },
+        "links": [
+          {
+            "from": 4734,
+            "to": 4735,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          }
+        ]
+      },
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              5089
+            ]
+          },
+          {
+            "ids": [
+              5102
+            ],
+            "parent": 5089
+          }
+        ],
+        "links": [
+          {
+            "from": 5089,
+            "to": 5102,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          }
+        ]
+      }
+    ],
+    "Scholomance": [
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              8969
+            ]
+          },
+          {
+            "ids": [
+              8970
+            ],
+            "parent": 8969
+          },
+          {
+            "ids": [
+              8985
+            ],
+            "parent": 8970
+          },
+          {
+            "ids": [
+              8986
+            ],
+            "parent": 8970
+          },
+          {
+            "ids": [
+              8987
+            ],
+            "parent": 8970
+          },
+          {
+            "ids": [
+              8988
+            ],
+            "parent": 8970
+          },
+          {
+            "ids": [
+              8992
+            ],
+            "parent": 8988
+          }
+        ],
+        "links": [
+          {
+            "from": 8969,
+            "to": 8970,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8970,
+            "to": 8985,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8970,
+            "to": 8986,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 8970,
+            "to": 8987,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 8970,
+            "to": 8988,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 8985,
+            "to": 8992,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8986,
+            "to": 8992,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8987,
+            "to": 8992,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8988,
+            "to": 8992,
+            "types": [
+              "Complete any one"
+            ]
+          }
+        ]
+      },
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              5531
+            ]
+          },
+          {
+            "ids": [
+              4771
+            ],
+            "parent": 5531
+          }
+        ],
+        "links": [
+          {
+            "from": 5531,
+            "to": 4771,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          }
+        ]
+      },
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              5382
+            ]
+          },
+          {
+            "ids": [
+              5515
+            ],
+            "parent": 5382
+          },
+          {
+            "ids": [
+              5384
+            ],
+            "parent": 5515
+          },
+          {
+            "ids": [
+              5461
+            ],
+            "parent": 5384
+          },
+          {
+            "ids": [
+              5462
+            ],
+            "parent": 5461
+          },
+          {
+            "ids": [
+              5463
+            ],
+            "parent": 5462
+          },
+          {
+            "ids": [
+              5464
+            ],
+            "parent": 5463
+          },
+          {
+            "ids": [
+              5465
+            ],
+            "parent": 5464
+          },
+          {
+            "ids": [
+              5466
+            ],
+            "parent": 5465
+          }
+        ],
+        "links": [
+          {
+            "from": 5382,
+            "to": 5515,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 5384,
+            "to": 5461,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 5461,
+            "to": 5462,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 5462,
+            "to": 5463,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 5463,
+            "to": 5464,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 5464,
+            "to": 5465,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 5465,
+            "to": 5466,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 5515,
+            "to": 5384,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          }
+        ]
+      },
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              5529
+            ]
+          },
+          {
+            "ids": [
+              5582
+            ],
+            "parent": 5529,
+            "label": "Repeatable option"
+          }
+        ],
+        "links": [
+          {
+            "from": 5529,
+            "to": 5582,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          }
+        ]
+      }
+    ],
+    "Stratholme": [
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              5122
+            ],
+            "label": "Repeatable option"
+          },
+          {
+            "ids": [
+              5125
+            ],
+            "parent": 5122
+          }
+        ],
+        "links": [
+          {
+            "from": 5122,
+            "to": 5125,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          }
+        ]
+      },
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              5251
+            ]
+          },
+          {
+            "ids": [
+              5262
+            ],
+            "parent": 5251
+          },
+          {
+            "ids": [
+              5263
+            ],
+            "parent": 5262
+          }
+        ],
+        "links": [
+          {
+            "from": 5251,
+            "to": 5262,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 5262,
+            "to": 5263,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          }
+        ]
+      },
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              8929
+            ]
+          },
+          {
+            "ids": [
+              8945
+            ],
+            "parent": 8929
+          },
+          {
+            "ids": [
+              8946
+            ],
+            "parent": 8945
+          },
+          {
+            "ids": [
+              8947
+            ],
+            "parent": 8946
+          },
+          {
+            "ids": [
+              8948
+            ],
+            "parent": 8947
+          },
+          {
+            "ids": [
+              8949
+            ],
+            "parent": 8948
+          },
+          {
+            "ids": [
+              8950
+            ],
+            "parent": 8949
+          },
+          {
+            "ids": [
+              9015
+            ],
+            "parent": 8950
+          },
+          {
+            "ids": [
+              8951
+            ],
+            "parent": 9015
+          },
+          {
+            "ids": [
+              8952
+            ],
+            "parent": 9015
+          },
+          {
+            "ids": [
+              8953
+            ],
+            "parent": 9015
+          },
+          {
+            "ids": [
+              8954
+            ],
+            "parent": 9015
+          },
+          {
+            "ids": [
+              8955
+            ],
+            "parent": 9015
+          },
+          {
+            "ids": [
+              8956
+            ],
+            "parent": 9015
+          },
+          {
+            "ids": [
+              8958
+            ],
+            "parent": 9015
+          },
+          {
+            "ids": [
+              8959
+            ],
+            "parent": 9015
+          },
+          {
+            "ids": [
+              8960
+            ],
+            "parent": 8959
+          },
+          {
+            "ids": [
+              8961
+            ],
+            "parent": 8960
+          },
+          {
+            "ids": [
+              8962
+            ],
+            "parent": 8961
+          },
+          {
+            "ids": [
+              8963
+            ],
+            "parent": 8961
+          },
+          {
+            "ids": [
+              8964
+            ],
+            "parent": 8961
+          },
+          {
+            "ids": [
+              8965
+            ],
+            "parent": 8961
+          },
+          {
+            "ids": [
+              8966
+            ],
+            "parent": 8965
+          },
+          {
+            "ids": [
+              8967
+            ],
+            "parent": 8965
+          },
+          {
+            "ids": [
+              8968
+            ],
+            "parent": 8965
+          },
+          {
+            "ids": [
+              8969
+            ],
+            "parent": 8965
+          },
+          {
+            "ids": [
+              8970
+            ],
+            "parent": 8969
+          },
+          {
+            "ids": [
+              8985
+            ],
+            "parent": 8970
+          },
+          {
+            "ids": [
+              8986
+            ],
+            "parent": 8970
+          },
+          {
+            "ids": [
+              8987
+            ],
+            "parent": 8970
+          },
+          {
+            "ids": [
+              8988
+            ],
+            "parent": 8970
+          },
+          {
+            "ids": [
+              8991
+            ],
+            "parent": 8988
+          }
+        ],
+        "links": [
+          {
+            "from": 8929,
+            "to": 8945,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8945,
+            "to": 8946,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8946,
+            "to": 8947,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8947,
+            "to": 8948,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8948,
+            "to": 8949,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8949,
+            "to": 8950,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8950,
+            "to": 9015,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8951,
+            "to": 8960,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8952,
+            "to": 8960,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8953,
+            "to": 8960,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8954,
+            "to": 8960,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8955,
+            "to": 8960,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8956,
+            "to": 8960,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8958,
+            "to": 8960,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8959,
+            "to": 8960,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8960,
+            "to": 8961,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8961,
+            "to": 8962,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8961,
+            "to": 8963,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 8961,
+            "to": 8964,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 8961,
+            "to": 8965,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 8962,
+            "to": 8966,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8962,
+            "to": 8967,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8962,
+            "to": 8968,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8962,
+            "to": 8969,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8963,
+            "to": 8966,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8963,
+            "to": 8967,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8963,
+            "to": 8968,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8963,
+            "to": 8969,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8964,
+            "to": 8966,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8964,
+            "to": 8967,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8964,
+            "to": 8968,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8964,
+            "to": 8969,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8965,
+            "to": 8966,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8965,
+            "to": 8967,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8965,
+            "to": 8968,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8965,
+            "to": 8969,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8966,
+            "to": 8970,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8967,
+            "to": 8970,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8968,
+            "to": 8970,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8969,
+            "to": 8970,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8970,
+            "to": 8985,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8970,
+            "to": 8986,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 8970,
+            "to": 8987,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 8970,
+            "to": 8988,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 8985,
+            "to": 8991,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8986,
+            "to": 8991,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8987,
+            "to": 8991,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8988,
+            "to": 8991,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 9015,
+            "to": 8951,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 9015,
+            "to": 8952,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 9015,
+            "to": 8953,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 9015,
+            "to": 8954,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 9015,
+            "to": 8955,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 9015,
+            "to": 8956,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 9015,
+            "to": 8958,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 9015,
+            "to": 8959,
+            "types": [
+              "Complete"
+            ]
+          }
+        ]
+      },
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              5404,
+              5508
+            ],
+            "label": "Repeatable option"
+          }
+        ],
+        "mode": "versions",
+        "note": "Quest versions are grouped by objective; their individual sources and requirements are preserved below."
+      },
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              5281
+            ]
+          },
+          {
+            "ids": [
+              5282
+            ],
+            "parent": 5281
+          }
+        ],
+        "links": [
+          {
+            "from": 5281,
+            "to": 5282,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          }
+        ]
+      },
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              9257,
+              9269,
+              9270,
+              9271
+            ]
+          }
+        ],
+        "mode": "versions",
+        "note": "Quest versions are grouped by objective; their individual sources and requirements are preserved below."
+      },
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              5463
+            ]
+          },
+          {
+            "ids": [
+              5464
+            ],
+            "parent": 5463
+          }
+        ],
+        "links": [
+          {
+            "from": 5463,
+            "to": 5464,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          }
+        ]
+      },
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              5212
+            ]
+          },
+          {
+            "ids": [
+              5213
+            ],
+            "parent": 5212
+          }
+        ],
+        "links": [
+          {
+            "from": 5212,
+            "to": 5213,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          }
+        ]
+      }
     ]
   },
   "Horde": {
+    "Ragefire Chasm": [
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              5722
+            ]
+          },
+          {
+            "ids": [
+              5724
+            ],
+            "parent": 5722
+          }
+        ],
+        "links": [
+          {
+            "from": 5722,
+            "to": 5724,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          }
+        ]
+      }
+    ],
     "Ruins of Lordaeron": [
-      {"stages":[{"ids":[97288]},{"ids":[97289]},{"ids":[97290]},{"ids":[97291]},{"ids":[97292]}]}
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              97288
+            ]
+          },
+          {
+            "ids": [
+              97289
+            ],
+            "parent": 97288
+          },
+          {
+            "ids": [
+              97290
+            ],
+            "parent": 97289
+          },
+          {
+            "ids": [
+              97291
+            ],
+            "parent": 97290
+          },
+          {
+            "ids": [
+              97292
+            ],
+            "parent": 97291
+          }
+        ],
+        "links": [
+          {
+            "from": 97288,
+            "to": 97289,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 97289,
+            "to": 97290,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 97290,
+            "to": 97291,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 97291,
+            "to": 97292,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          }
+        ]
+      }
+    ],
+    "Wailing Caverns": [
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              1489
+            ]
+          },
+          {
+            "ids": [
+              1490
+            ],
+            "parent": 1489
+          },
+          {
+            "ids": [
+              914
+            ],
+            "parent": 1490
+          }
+        ],
+        "links": [
+          {
+            "from": 1489,
+            "to": 1490,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 1490,
+            "to": 914,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          }
+        ]
+      }
+    ],
+    "Blackfathom Deeps": [
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              6563
+            ]
+          },
+          {
+            "ids": [
+              6564
+            ],
+            "parent": 6563
+          },
+          {
+            "ids": [
+              6565
+            ],
+            "parent": 6564
+          }
+        ],
+        "leadIns": [
+          6562
+        ],
+        "leadInTargets": {
+          "6562": 6563
+        },
+        "links": [
+          {
+            "from": 6563,
+            "to": 6564,
+            "types": [
+              "Have active or completed"
+            ]
+          },
+          {
+            "from": 6564,
+            "to": 6565,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          }
+        ]
+      },
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              6921
+            ]
+          },
+          {
+            "ids": [
+              6922
+            ],
+            "parent": 6921
+          }
+        ],
+        "links": [
+          {
+            "from": 6921,
+            "to": 6922,
+            "types": [
+              "Have active or completed"
+            ]
+          }
+        ]
+      }
+    ],
+    "Excavation Site Wetlands": [
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              95663
+            ]
+          },
+          {
+            "ids": [
+              95682
+            ],
+            "parent": 95663
+          }
+        ],
+        "links": [
+          {
+            "from": 95663,
+            "to": 95682,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          }
+        ]
+      },
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              95664
+            ]
+          },
+          {
+            "ids": [
+              98823
+            ],
+            "parent": 95664
+          }
+        ],
+        "links": [
+          {
+            "from": 95664,
+            "to": 98823,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          }
+        ]
+      }
     ],
     "Gnomeregan": [
-      {"stages":[{"ids":[2842]},{"ids":[2843]}]},
-      {"stages":[{"ids":[2951,4601,4602]},{"ids":[2952,4605,4606]},{"ids":[2953,4603,4604],"label":"Repeatable follow-up"}],"note":"The three Sparklematic machines have alternative quest IDs for the same steps. Use the version offered by your machine."},
-      {"stages":[{"ids":[2945]},{"ids":[2949]},{"ids":[2950],"label":"Optional ring upgrade"}]}
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              2945
+            ]
+          },
+          {
+            "ids": [
+              2949
+            ],
+            "parent": 2945
+          },
+          {
+            "ids": [
+              2950
+            ],
+            "parent": 2949,
+            "label": "Optional ring upgrade"
+          }
+        ],
+        "links": [
+          {
+            "from": 2945,
+            "to": 2949,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 2949,
+            "to": 2950,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          }
+        ]
+      },
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              2951,
+              4601,
+              4602
+            ]
+          },
+          {
+            "ids": [
+              2952,
+              4605,
+              4606
+            ],
+            "parent": 2951
+          },
+          {
+            "ids": [
+              2953,
+              4603,
+              4604
+            ],
+            "parent": 2952,
+            "label": "Repeatable follow-up"
+          }
+        ],
+        "links": [
+          {
+            "from": 2951,
+            "to": 2952,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 2952,
+            "to": 2953,
+            "types": [
+              "Complete any one"
+            ]
+          }
+        ],
+        "note": "The three Sparklematic machines have alternative quest IDs for the same steps. Use the version offered by your machine."
+      },
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              2842
+            ]
+          },
+          {
+            "ids": [
+              2843
+            ],
+            "parent": 2842
+          }
+        ],
+        "links": [
+          {
+            "from": 2842,
+            "to": 2843,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          }
+        ]
+      }
+    ],
+    "Razorfen Downs": [
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              3523
+            ]
+          },
+          {
+            "ids": [
+              3525
+            ],
+            "parent": 3523
+          }
+        ],
+        "links": [
+          {
+            "from": 3523,
+            "to": 3525,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          }
+        ]
+      },
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              6522
+            ]
+          },
+          {
+            "ids": [
+              6521
+            ],
+            "parent": 6522
+          }
+        ],
+        "links": [
+          {
+            "from": 6522,
+            "to": 6521,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          }
+        ]
+      }
+    ],
+    "Kroldok Stronghold": [
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              94973
+            ]
+          },
+          {
+            "ids": [
+              94974
+            ],
+            "parent": 94973
+          }
+        ],
+        "links": [
+          {
+            "from": 94973,
+            "to": 94974,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          }
+        ]
+      }
+    ],
+    "Uldaman": [
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              2283
+            ]
+          },
+          {
+            "ids": [
+              2284
+            ],
+            "parent": 2283
+          },
+          {
+            "ids": [
+              2318
+            ],
+            "parent": 2284
+          },
+          {
+            "ids": [
+              2338
+            ],
+            "parent": 2318
+          },
+          {
+            "ids": [
+              2339
+            ],
+            "parent": 2338
+          },
+          {
+            "ids": [
+              2340
+            ],
+            "parent": 2339
+          },
+          {
+            "ids": [
+              2341
+            ],
+            "parent": 2340
+          }
+        ],
+        "links": [
+          {
+            "from": 2283,
+            "to": 2284,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 2284,
+            "to": 2318,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 2318,
+            "to": 2338,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 2338,
+            "to": 2339,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 2339,
+            "to": 2340,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 2340,
+            "to": 2341,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          }
+        ]
+      },
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              2278
+            ]
+          },
+          {
+            "ids": [
+              2280
+            ],
+            "parent": 2278
+          }
+        ],
+        "links": [
+          {
+            "from": 2278,
+            "to": 2280,
+            "types": [
+              "Complete"
+            ]
+          }
+        ]
+      }
+    ],
+    "ZulFarrak": [
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              2846
+            ]
+          }
+        ],
+        "leadIns": [
+          2861
+        ],
+        "leadInTargets": {
+          "2861": 2846
+        }
+      },
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              2865
+            ]
+          }
+        ],
+        "leadIns": [
+          2864
+        ],
+        "leadInTargets": {
+          "2864": 2865
+        }
+      }
+    ],
+    "Maraudon": [
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              7044
+            ]
+          },
+          {
+            "ids": [
+              7046
+            ],
+            "parent": 7044
+          }
+        ],
+        "links": [
+          {
+            "from": 7044,
+            "to": 7046,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          }
+        ]
+      }
+    ],
+    "Alcaz Prison": [
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              96335
+            ]
+          },
+          {
+            "ids": [
+              96337
+            ],
+            "parent": 96335
+          },
+          {
+            "ids": [
+              96376
+            ],
+            "parent": 96337,
+            "label": "Alternative ending"
+          },
+          {
+            "ids": [
+              96379
+            ],
+            "parent": 96337,
+            "label": "Alternative ending"
+          }
+        ],
+        "links": [
+          {
+            "from": 96335,
+            "to": 96337,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 96337,
+            "to": 96376,
+            "types": [
+              "Alternative ending"
+            ]
+          },
+          {
+            "from": 96337,
+            "to": 96379,
+            "types": [
+              "Alternative ending"
+            ]
+          }
+        ]
+      },
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              95309
+            ]
+          },
+          {
+            "ids": [
+              95454
+            ],
+            "parent": 95309
+          },
+          {
+            "ids": [
+              96369
+            ],
+            "parent": 95454
+          },
+          {
+            "ids": [
+              95483
+            ],
+            "parent": 96369
+          }
+        ],
+        "links": [
+          {
+            "from": 95309,
+            "to": 95454,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 95454,
+            "to": 96369,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 96369,
+            "to": 95483,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          }
+        ]
+      }
+    ],
+    "Sunken Temple": [
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              3380
+            ]
+          },
+          {
+            "ids": [
+              3444
+            ],
+            "parent": 3380
+          },
+          {
+            "ids": [
+              3446
+            ],
+            "parent": 3444
+          },
+          {
+            "ids": [
+              3447
+            ],
+            "parent": 3444
+          }
+        ],
+        "links": [
+          {
+            "from": 3380,
+            "to": 3444,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 3444,
+            "to": 3446,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 3444,
+            "to": 3447,
+            "types": [
+              "Complete"
+            ]
+          }
+        ]
+      }
+    ],
+    "Blackrock Depths": [
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              9015
+            ]
+          },
+          {
+            "ids": [
+              8957
+            ],
+            "parent": 9015
+          },
+          {
+            "ids": [
+              9016
+            ],
+            "parent": 9015
+          },
+          {
+            "ids": [
+              9017
+            ],
+            "parent": 9015
+          },
+          {
+            "ids": [
+              9018
+            ],
+            "parent": 9015
+          },
+          {
+            "ids": [
+              9019
+            ],
+            "parent": 9015
+          },
+          {
+            "ids": [
+              9020
+            ],
+            "parent": 9015
+          },
+          {
+            "ids": [
+              9021
+            ],
+            "parent": 9015
+          },
+          {
+            "ids": [
+              9022
+            ],
+            "parent": 9015
+          },
+          {
+            "ids": [
+              9032
+            ],
+            "parent": 9022
+          },
+          {
+            "ids": [
+              8961
+            ],
+            "parent": 9032
+          }
+        ],
+        "links": [
+          {
+            "from": 8957,
+            "to": 9032,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 9015,
+            "to": 8957,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 9015,
+            "to": 9016,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 9015,
+            "to": 9017,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 9015,
+            "to": 9018,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 9015,
+            "to": 9019,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 9015,
+            "to": 9020,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 9015,
+            "to": 9021,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 9015,
+            "to": 9022,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 9016,
+            "to": 9032,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 9017,
+            "to": 9032,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 9018,
+            "to": 9032,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 9019,
+            "to": 9032,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 9020,
+            "to": 9032,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 9021,
+            "to": 9032,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 9022,
+            "to": 9032,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 9032,
+            "to": 8961,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          }
+        ]
+      },
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              3981
+            ]
+          },
+          {
+            "ids": [
+              3982
+            ],
+            "parent": 3981
+          },
+          {
+            "ids": [
+              4001
+            ],
+            "parent": 3982
+          },
+          {
+            "ids": [
+              4002
+            ],
+            "parent": 4001
+          },
+          {
+            "ids": [
+              4003
+            ],
+            "parent": 4002
+          },
+          {
+            "ids": [
+              4004
+            ],
+            "parent": 4003
+          }
+        ],
+        "links": [
+          {
+            "from": 3981,
+            "to": 3982,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 3982,
+            "to": 4001,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 4001,
+            "to": 4002,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 4002,
+            "to": 4003,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 4003,
+            "to": 4004,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          }
+        ]
+      },
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              4081
+            ]
+          },
+          {
+            "ids": [
+              4082
+            ],
+            "parent": 4081
+          },
+          {
+            "ids": [
+              4122
+            ],
+            "parent": 4082
+          },
+          {
+            "ids": [
+              4121
+            ],
+            "parent": 4122
+          },
+          {
+            "ids": [
+              4132
+            ],
+            "parent": 4121
+          }
+        ],
+        "links": [
+          {
+            "from": 4081,
+            "to": 4082,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 4082,
+            "to": 4122,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 4121,
+            "to": 4132,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 4122,
+            "to": 4121,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          }
+        ]
+      },
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              4134
+            ]
+          }
+        ],
+        "leadIns": [
+          4133
+        ],
+        "leadInTargets": {
+          "4133": 4134
+        }
+      },
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              4136
+            ]
+          }
+        ],
+        "leadIns": [
+          4324
+        ],
+        "leadInTargets": {
+          "4324": 4136
+        }
+      },
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              3801
+            ]
+          },
+          {
+            "ids": [
+              3802
+            ],
+            "parent": 3801
+          }
+        ],
+        "links": [
+          {
+            "from": 3801,
+            "to": 3802,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          }
+        ]
+      }
+    ],
+    "Dire Maul": [
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              8948
+            ]
+          },
+          {
+            "ids": [
+              8949
+            ],
+            "parent": 8948
+          },
+          {
+            "ids": [
+              8950
+            ],
+            "parent": 8949
+          },
+          {
+            "ids": [
+              9015
+            ],
+            "parent": 8950
+          },
+          {
+            "ids": [
+              8957
+            ],
+            "parent": 9015
+          },
+          {
+            "ids": [
+              9016
+            ],
+            "parent": 9015
+          },
+          {
+            "ids": [
+              9017
+            ],
+            "parent": 9015
+          },
+          {
+            "ids": [
+              9018
+            ],
+            "parent": 9015
+          },
+          {
+            "ids": [
+              9019
+            ],
+            "parent": 9015
+          },
+          {
+            "ids": [
+              9020
+            ],
+            "parent": 9015
+          },
+          {
+            "ids": [
+              9021
+            ],
+            "parent": 9015
+          },
+          {
+            "ids": [
+              9022
+            ],
+            "parent": 9015
+          },
+          {
+            "ids": [
+              9032
+            ],
+            "parent": 9022
+          },
+          {
+            "ids": [
+              8961
+            ],
+            "parent": 9032
+          },
+          {
+            "ids": [
+              8962
+            ],
+            "parent": 8961
+          },
+          {
+            "ids": [
+              8963
+            ],
+            "parent": 8961
+          },
+          {
+            "ids": [
+              8964
+            ],
+            "parent": 8961
+          },
+          {
+            "ids": [
+              8965
+            ],
+            "parent": 8961
+          },
+          {
+            "ids": [
+              8966
+            ],
+            "parent": 8965
+          },
+          {
+            "ids": [
+              8967
+            ],
+            "parent": 8965
+          },
+          {
+            "ids": [
+              8968
+            ],
+            "parent": 8965
+          },
+          {
+            "ids": [
+              8969
+            ],
+            "parent": 8965
+          },
+          {
+            "ids": [
+              8970
+            ],
+            "parent": 8969
+          },
+          {
+            "ids": [
+              8985
+            ],
+            "parent": 8970
+          },
+          {
+            "ids": [
+              8986
+            ],
+            "parent": 8970
+          },
+          {
+            "ids": [
+              8987
+            ],
+            "parent": 8970
+          },
+          {
+            "ids": [
+              8988
+            ],
+            "parent": 8970
+          },
+          {
+            "ids": [
+              8990
+            ],
+            "parent": 8988
+          }
+        ],
+        "links": [
+          {
+            "from": 8948,
+            "to": 8949,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8949,
+            "to": 8950,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8950,
+            "to": 9015,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8957,
+            "to": 9032,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8961,
+            "to": 8962,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8961,
+            "to": 8963,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 8961,
+            "to": 8964,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 8961,
+            "to": 8965,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 8962,
+            "to": 8966,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8962,
+            "to": 8967,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8962,
+            "to": 8968,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8962,
+            "to": 8969,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8963,
+            "to": 8966,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8963,
+            "to": 8967,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8963,
+            "to": 8968,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8963,
+            "to": 8969,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8964,
+            "to": 8966,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8964,
+            "to": 8967,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8964,
+            "to": 8968,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8964,
+            "to": 8969,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8965,
+            "to": 8966,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8965,
+            "to": 8967,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8965,
+            "to": 8968,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8965,
+            "to": 8969,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8966,
+            "to": 8970,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8967,
+            "to": 8970,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8968,
+            "to": 8970,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8969,
+            "to": 8970,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8970,
+            "to": 8985,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8970,
+            "to": 8986,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 8970,
+            "to": 8987,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 8970,
+            "to": 8988,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 8985,
+            "to": 8990,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8986,
+            "to": 8990,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8987,
+            "to": 8990,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8988,
+            "to": 8990,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 9015,
+            "to": 8957,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 9015,
+            "to": 9016,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 9015,
+            "to": 9017,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 9015,
+            "to": 9018,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 9015,
+            "to": 9019,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 9015,
+            "to": 9020,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 9015,
+            "to": 9021,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 9015,
+            "to": 9022,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 9016,
+            "to": 9032,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 9017,
+            "to": 9032,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 9018,
+            "to": 9032,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 9019,
+            "to": 9032,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 9020,
+            "to": 9032,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 9021,
+            "to": 9032,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 9022,
+            "to": 9032,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 9032,
+            "to": 8961,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          }
+        ]
+      },
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              7461
+            ]
+          },
+          {
+            "ids": [
+              7877
+            ],
+            "parent": 7461
+          }
+        ],
+        "links": [
+          {
+            "from": 7461,
+            "to": 7877,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          }
+        ]
+      },
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              1318,
+              7703
+            ]
+          }
+        ],
+        "mode": "versions",
+        "note": "Quest versions are grouped by objective; their individual sources and requirements are preserved below."
+      },
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              7481
+            ]
+          },
+          {
+            "ids": [
+              7484
+            ],
+            "parent": 7481,
+            "label": "Repeatable option"
+          },
+          {
+            "ids": [
+              7485
+            ],
+            "parent": 7481,
+            "label": "Repeatable option"
+          },
+          {
+            "ids": [
+              7483
+            ],
+            "parent": 7481,
+            "label": "Repeatable option"
+          }
+        ],
+        "links": [
+          {
+            "from": 7481,
+            "to": 7483,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 7481,
+            "to": 7484,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 7481,
+            "to": 7485,
+            "types": [
+              "Complete"
+            ]
+          }
+        ]
+      },
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              7489
+            ]
+          }
+        ],
+        "leadIns": [
+          7492
+        ],
+        "leadInTargets": {
+          "7492": 7489
+        }
+      },
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              7507
+            ]
+          },
+          {
+            "ids": [
+              7508
+            ],
+            "parent": 7507
+          },
+          {
+            "ids": [
+              7509
+            ],
+            "parent": 7508
+          }
+        ],
+        "links": [
+          {
+            "from": 7507,
+            "to": 7508,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 7508,
+            "to": 7509,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          }
+        ]
+      }
+    ],
+    "Blackmaw Hold": [
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              97327
+            ]
+          },
+          {
+            "ids": [
+              96246
+            ],
+            "parent": 97327
+          }
+        ],
+        "links": [
+          {
+            "from": 97327,
+            "to": 96246,
+            "types": [
+              "Complete"
+            ]
+          }
+        ]
+      }
+    ],
+    "Blackrock Spire": [
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              8949
+            ]
+          },
+          {
+            "ids": [
+              8950
+            ],
+            "parent": 8949
+          },
+          {
+            "ids": [
+              9015
+            ],
+            "parent": 8950
+          },
+          {
+            "ids": [
+              8957
+            ],
+            "parent": 9015
+          },
+          {
+            "ids": [
+              9016
+            ],
+            "parent": 9015
+          },
+          {
+            "ids": [
+              9017
+            ],
+            "parent": 9015
+          },
+          {
+            "ids": [
+              9018
+            ],
+            "parent": 9015
+          },
+          {
+            "ids": [
+              9019
+            ],
+            "parent": 9015
+          },
+          {
+            "ids": [
+              9020
+            ],
+            "parent": 9015
+          },
+          {
+            "ids": [
+              9021
+            ],
+            "parent": 9015
+          },
+          {
+            "ids": [
+              9022
+            ],
+            "parent": 9015
+          },
+          {
+            "ids": [
+              9032
+            ],
+            "parent": 9022
+          },
+          {
+            "ids": [
+              8961
+            ],
+            "parent": 9032
+          },
+          {
+            "ids": [
+              8962
+            ],
+            "parent": 8961
+          },
+          {
+            "ids": [
+              8963
+            ],
+            "parent": 8961
+          },
+          {
+            "ids": [
+              8964
+            ],
+            "parent": 8961
+          },
+          {
+            "ids": [
+              8965
+            ],
+            "parent": 8961
+          },
+          {
+            "ids": [
+              8966
+            ],
+            "parent": 8965
+          },
+          {
+            "ids": [
+              8967
+            ],
+            "parent": 8965
+          },
+          {
+            "ids": [
+              8968
+            ],
+            "parent": 8965
+          },
+          {
+            "ids": [
+              8969
+            ],
+            "parent": 8965
+          },
+          {
+            "ids": [
+              8970
+            ],
+            "parent": 8969
+          },
+          {
+            "ids": [
+              8985
+            ],
+            "parent": 8970
+          },
+          {
+            "ids": [
+              8986
+            ],
+            "parent": 8970
+          },
+          {
+            "ids": [
+              8987
+            ],
+            "parent": 8970
+          },
+          {
+            "ids": [
+              8988
+            ],
+            "parent": 8970
+          },
+          {
+            "ids": [
+              8989
+            ],
+            "parent": 8988
+          },
+          {
+            "ids": [
+              8990
+            ],
+            "parent": 8988
+          },
+          {
+            "ids": [
+              8991
+            ],
+            "parent": 8988
+          },
+          {
+            "ids": [
+              8992
+            ],
+            "parent": 8988
+          },
+          {
+            "ids": [
+              8994
+            ],
+            "parent": 8992
+          },
+          {
+            "ids": [
+              8995
+            ],
+            "parent": 8994
+          }
+        ],
+        "links": [
+          {
+            "from": 8949,
+            "to": 8950,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8950,
+            "to": 9015,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8957,
+            "to": 9032,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8961,
+            "to": 8962,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8961,
+            "to": 8963,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 8961,
+            "to": 8964,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 8961,
+            "to": 8965,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 8962,
+            "to": 8966,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8962,
+            "to": 8967,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8962,
+            "to": 8968,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8962,
+            "to": 8969,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8963,
+            "to": 8966,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8963,
+            "to": 8967,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8963,
+            "to": 8968,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8963,
+            "to": 8969,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8964,
+            "to": 8966,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8964,
+            "to": 8967,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8964,
+            "to": 8968,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8964,
+            "to": 8969,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8965,
+            "to": 8966,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8965,
+            "to": 8967,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8965,
+            "to": 8968,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8965,
+            "to": 8969,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8966,
+            "to": 8970,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8967,
+            "to": 8970,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8968,
+            "to": 8970,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8969,
+            "to": 8970,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8970,
+            "to": 8985,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8970,
+            "to": 8986,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 8970,
+            "to": 8987,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 8970,
+            "to": 8988,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 8985,
+            "to": 8989,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8985,
+            "to": 8990,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8985,
+            "to": 8991,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8985,
+            "to": 8992,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8986,
+            "to": 8989,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8986,
+            "to": 8990,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8986,
+            "to": 8991,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8986,
+            "to": 8992,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8987,
+            "to": 8989,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8987,
+            "to": 8990,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8987,
+            "to": 8991,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8987,
+            "to": 8992,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8988,
+            "to": 8989,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8988,
+            "to": 8990,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8988,
+            "to": 8991,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8988,
+            "to": 8992,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8989,
+            "to": 8994,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8990,
+            "to": 8994,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8991,
+            "to": 8994,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8992,
+            "to": 8994,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8994,
+            "to": 8995,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 9015,
+            "to": 8957,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 9015,
+            "to": 9016,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 9015,
+            "to": 9017,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 9015,
+            "to": 9018,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 9015,
+            "to": 9019,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 9015,
+            "to": 9020,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 9015,
+            "to": 9021,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 9015,
+            "to": 9022,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 9016,
+            "to": 9032,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 9017,
+            "to": 9032,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 9018,
+            "to": 9032,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 9019,
+            "to": 9032,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 9020,
+            "to": 9032,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 9021,
+            "to": 9032,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 9022,
+            "to": 9032,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 9032,
+            "to": 8961,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          }
+        ]
+      },
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              5103
+            ]
+          },
+          {
+            "ids": [
+              5124
+            ],
+            "parent": 5103
+          }
+        ],
+        "links": [
+          {
+            "from": 5103,
+            "to": 5124,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          }
+        ]
+      },
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              4742
+            ]
+          },
+          {
+            "ids": [
+              4743
+            ],
+            "parent": 4742
+          }
+        ],
+        "links": [
+          {
+            "from": 4742,
+            "to": 4743,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          }
+        ]
+      },
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              4768
+            ]
+          }
+        ],
+        "leadIns": [
+          4769
+        ],
+        "leadInTargets": {
+          "4769": 4768
+        }
+      },
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              4903
+            ]
+          },
+          {
+            "ids": [
+              4941
+            ],
+            "parent": 4903
+          },
+          {
+            "ids": [
+              4974
+            ],
+            "parent": 4941
+          },
+          {
+            "ids": [
+              6566
+            ],
+            "parent": 4974
+          },
+          {
+            "ids": [
+              6567
+            ],
+            "parent": 6566
+          },
+          {
+            "ids": [
+              6568
+            ],
+            "parent": 6567
+          },
+          {
+            "ids": [
+              6569
+            ],
+            "parent": 6568
+          },
+          {
+            "ids": [
+              6570
+            ],
+            "parent": 6569
+          },
+          {
+            "ids": [
+              6584
+            ],
+            "parent": 6570
+          },
+          {
+            "ids": [
+              6582
+            ],
+            "parent": 6570
+          },
+          {
+            "ids": [
+              6583
+            ],
+            "parent": 6570
+          },
+          {
+            "ids": [
+              6585
+            ],
+            "parent": 6583
+          },
+          {
+            "ids": [
+              6601
+            ],
+            "parent": 6585
+          },
+          {
+            "ids": [
+              6602
+            ],
+            "parent": 6601
+          }
+        ],
+        "links": [
+          {
+            "from": 4903,
+            "to": 4941,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 4941,
+            "to": 4974,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 4974,
+            "to": 6566,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 6566,
+            "to": 6567,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 6567,
+            "to": 6568,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 6568,
+            "to": 6569,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 6569,
+            "to": 6570,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 6570,
+            "to": 6582,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 6570,
+            "to": 6583,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 6570,
+            "to": 6584,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 6582,
+            "to": 6585,
+            "types": [
+              "Complete all"
+            ]
+          },
+          {
+            "from": 6583,
+            "to": 6585,
+            "types": [
+              "Complete all"
+            ]
+          },
+          {
+            "from": 6584,
+            "to": 6585,
+            "types": [
+              "Complete all"
+            ]
+          },
+          {
+            "from": 6585,
+            "to": 6601,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 6601,
+            "to": 6602,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          }
+        ]
+      },
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              4734
+            ]
+          },
+          {
+            "ids": [
+              4735
+            ],
+            "parent": 4734
+          }
+        ],
+        "leadIns": [
+          4907
+        ],
+        "leadInTargets": {
+          "4907": 4734
+        },
+        "links": [
+          {
+            "from": 4734,
+            "to": 4735,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          }
+        ]
+      },
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              4981
+            ]
+          },
+          {
+            "ids": [
+              4982
+            ],
+            "parent": 4981
+          },
+          {
+            "ids": [
+              4983
+            ],
+            "parent": 4982
+          }
+        ],
+        "links": [
+          {
+            "from": 4981,
+            "to": 4982,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 4982,
+            "to": 4983,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          }
+        ]
+      }
+    ],
+    "Scholomance": [
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              8969
+            ]
+          },
+          {
+            "ids": [
+              8970
+            ],
+            "parent": 8969
+          },
+          {
+            "ids": [
+              8985
+            ],
+            "parent": 8970
+          },
+          {
+            "ids": [
+              8986
+            ],
+            "parent": 8970
+          },
+          {
+            "ids": [
+              8987
+            ],
+            "parent": 8970
+          },
+          {
+            "ids": [
+              8988
+            ],
+            "parent": 8970
+          },
+          {
+            "ids": [
+              8992
+            ],
+            "parent": 8988
+          }
+        ],
+        "links": [
+          {
+            "from": 8969,
+            "to": 8970,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8970,
+            "to": 8985,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8970,
+            "to": 8986,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 8970,
+            "to": 8987,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 8970,
+            "to": 8988,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 8985,
+            "to": 8992,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8986,
+            "to": 8992,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8987,
+            "to": 8992,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8988,
+            "to": 8992,
+            "types": [
+              "Complete any one"
+            ]
+          }
+        ]
+      },
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              5531
+            ]
+          },
+          {
+            "ids": [
+              4771
+            ],
+            "parent": 5531
+          }
+        ],
+        "links": [
+          {
+            "from": 5531,
+            "to": 4771,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          }
+        ]
+      },
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              5382
+            ]
+          },
+          {
+            "ids": [
+              5515
+            ],
+            "parent": 5382
+          },
+          {
+            "ids": [
+              5384
+            ],
+            "parent": 5515
+          },
+          {
+            "ids": [
+              5461
+            ],
+            "parent": 5384
+          },
+          {
+            "ids": [
+              5462
+            ],
+            "parent": 5461
+          },
+          {
+            "ids": [
+              5463
+            ],
+            "parent": 5462
+          },
+          {
+            "ids": [
+              5464
+            ],
+            "parent": 5463
+          },
+          {
+            "ids": [
+              5465
+            ],
+            "parent": 5464
+          },
+          {
+            "ids": [
+              5466
+            ],
+            "parent": 5465
+          }
+        ],
+        "links": [
+          {
+            "from": 5382,
+            "to": 5515,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 5384,
+            "to": 5461,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 5461,
+            "to": 5462,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 5462,
+            "to": 5463,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 5463,
+            "to": 5464,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 5464,
+            "to": 5465,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 5465,
+            "to": 5466,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 5515,
+            "to": 5384,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          }
+        ]
+      },
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              5529
+            ]
+          },
+          {
+            "ids": [
+              5582
+            ],
+            "parent": 5529,
+            "label": "Repeatable option"
+          }
+        ],
+        "links": [
+          {
+            "from": 5529,
+            "to": 5582,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          }
+        ]
+      }
+    ],
+    "Stratholme": [
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              5122
+            ],
+            "label": "Repeatable option"
+          },
+          {
+            "ids": [
+              5125
+            ],
+            "parent": 5122
+          }
+        ],
+        "links": [
+          {
+            "from": 5122,
+            "to": 5125,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          }
+        ]
+      },
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              5251
+            ]
+          },
+          {
+            "ids": [
+              5262
+            ],
+            "parent": 5251
+          },
+          {
+            "ids": [
+              5263
+            ],
+            "parent": 5262
+          }
+        ],
+        "links": [
+          {
+            "from": 5251,
+            "to": 5262,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 5262,
+            "to": 5263,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          }
+        ]
+      },
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              8930
+            ]
+          },
+          {
+            "ids": [
+              8945
+            ],
+            "parent": 8930
+          },
+          {
+            "ids": [
+              8946
+            ],
+            "parent": 8945
+          },
+          {
+            "ids": [
+              8947
+            ],
+            "parent": 8946
+          },
+          {
+            "ids": [
+              8948
+            ],
+            "parent": 8947
+          },
+          {
+            "ids": [
+              8949
+            ],
+            "parent": 8948
+          },
+          {
+            "ids": [
+              8950
+            ],
+            "parent": 8949
+          },
+          {
+            "ids": [
+              9015
+            ],
+            "parent": 8950
+          },
+          {
+            "ids": [
+              8957
+            ],
+            "parent": 9015
+          },
+          {
+            "ids": [
+              9016
+            ],
+            "parent": 9015
+          },
+          {
+            "ids": [
+              9017
+            ],
+            "parent": 9015
+          },
+          {
+            "ids": [
+              9018
+            ],
+            "parent": 9015
+          },
+          {
+            "ids": [
+              9019
+            ],
+            "parent": 9015
+          },
+          {
+            "ids": [
+              9020
+            ],
+            "parent": 9015
+          },
+          {
+            "ids": [
+              9021
+            ],
+            "parent": 9015
+          },
+          {
+            "ids": [
+              9022
+            ],
+            "parent": 9015
+          },
+          {
+            "ids": [
+              9032
+            ],
+            "parent": 9022
+          },
+          {
+            "ids": [
+              8961
+            ],
+            "parent": 9032
+          },
+          {
+            "ids": [
+              8962
+            ],
+            "parent": 8961
+          },
+          {
+            "ids": [
+              8963
+            ],
+            "parent": 8961
+          },
+          {
+            "ids": [
+              8964
+            ],
+            "parent": 8961
+          },
+          {
+            "ids": [
+              8965
+            ],
+            "parent": 8961
+          },
+          {
+            "ids": [
+              8966
+            ],
+            "parent": 8965
+          },
+          {
+            "ids": [
+              8967
+            ],
+            "parent": 8965
+          },
+          {
+            "ids": [
+              8968
+            ],
+            "parent": 8965
+          },
+          {
+            "ids": [
+              8969
+            ],
+            "parent": 8965
+          },
+          {
+            "ids": [
+              8970
+            ],
+            "parent": 8969
+          },
+          {
+            "ids": [
+              8985
+            ],
+            "parent": 8970
+          },
+          {
+            "ids": [
+              8986
+            ],
+            "parent": 8970
+          },
+          {
+            "ids": [
+              8987
+            ],
+            "parent": 8970
+          },
+          {
+            "ids": [
+              8988
+            ],
+            "parent": 8970
+          },
+          {
+            "ids": [
+              8991
+            ],
+            "parent": 8988
+          }
+        ],
+        "links": [
+          {
+            "from": 8930,
+            "to": 8945,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8945,
+            "to": 8946,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8946,
+            "to": 8947,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8947,
+            "to": 8948,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8948,
+            "to": 8949,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8949,
+            "to": 8950,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8950,
+            "to": 9015,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8957,
+            "to": 9032,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8961,
+            "to": 8962,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8961,
+            "to": 8963,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 8961,
+            "to": 8964,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 8961,
+            "to": 8965,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 8962,
+            "to": 8966,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8962,
+            "to": 8967,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8962,
+            "to": 8968,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8962,
+            "to": 8969,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8963,
+            "to": 8966,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8963,
+            "to": 8967,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8963,
+            "to": 8968,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8963,
+            "to": 8969,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8964,
+            "to": 8966,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8964,
+            "to": 8967,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8964,
+            "to": 8968,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8964,
+            "to": 8969,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8965,
+            "to": 8966,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8965,
+            "to": 8967,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8965,
+            "to": 8968,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8965,
+            "to": 8969,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8966,
+            "to": 8970,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8967,
+            "to": 8970,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8968,
+            "to": 8970,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8969,
+            "to": 8970,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8970,
+            "to": 8985,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 8970,
+            "to": 8986,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 8970,
+            "to": 8987,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 8970,
+            "to": 8988,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 8985,
+            "to": 8991,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8986,
+            "to": 8991,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8987,
+            "to": 8991,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 8988,
+            "to": 8991,
+            "types": [
+              "Complete any one"
+            ]
+          },
+          {
+            "from": 9015,
+            "to": 8957,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 9015,
+            "to": 9016,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 9015,
+            "to": 9017,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 9015,
+            "to": 9018,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 9015,
+            "to": 9019,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 9015,
+            "to": 9020,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 9015,
+            "to": 9021,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 9015,
+            "to": 9022,
+            "types": [
+              "Complete"
+            ]
+          },
+          {
+            "from": 9016,
+            "to": 9032,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 9017,
+            "to": 9032,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 9018,
+            "to": 9032,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 9019,
+            "to": 9032,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 9020,
+            "to": 9032,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 9021,
+            "to": 9032,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 9022,
+            "to": 9032,
+            "types": [
+              "Complete any one",
+              "Follow-up"
+            ]
+          },
+          {
+            "from": 9032,
+            "to": 8961,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          }
+        ]
+      },
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              5404,
+              5508
+            ],
+            "label": "Repeatable option"
+          }
+        ],
+        "mode": "versions",
+        "note": "Quest versions are grouped by objective; their individual sources and requirements are preserved below."
+      },
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              5281
+            ]
+          },
+          {
+            "ids": [
+              5282
+            ],
+            "parent": 5281
+          }
+        ],
+        "links": [
+          {
+            "from": 5281,
+            "to": 5282,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          }
+        ]
+      },
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              9257,
+              9269,
+              9270,
+              9271
+            ]
+          }
+        ],
+        "mode": "versions",
+        "note": "Quest versions are grouped by objective; their individual sources and requirements are preserved below."
+      },
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              5463
+            ]
+          },
+          {
+            "ids": [
+              5464
+            ],
+            "parent": 5463
+          }
+        ],
+        "links": [
+          {
+            "from": 5463,
+            "to": 5464,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          }
+        ]
+      },
+      {
+        "graph": true,
+        "stages": [
+          {
+            "ids": [
+              5212
+            ]
+          },
+          {
+            "ids": [
+              5213
+            ],
+            "parent": 5212
+          }
+        ],
+        "links": [
+          {
+            "from": 5212,
+            "to": 5213,
+            "types": [
+              "Complete",
+              "Follow-up"
+            ]
+          }
+        ]
+      }
     ]
   }
 }
