@@ -3,7 +3,10 @@
   <div class="controls">
     <label>Ore <select data-ore aria-label="Ore"></select></label>
     <label>Route map <select data-route aria-label="Route map"></select></label>
+    <label>Travel pace <select data-pace aria-label="Travel pace"><option value="7">On foot · 7 yd/s</option><option value="11.2">60% mount · 11.2 yd/s</option><option value="14">100% mount · 14 yd/s</option></select></label>
+    <label>Node refill scenario <select data-refill aria-label="Node refill scenario"><option value="2">Fast · 2 min</option><option value="5" selected>Moderate · 5 min</option><option value="10">Slow · 10 min</option><option value="15">Very slow · 15 min</option></select></label>
   </div>
+  <p class="fine" data-model>Forever node refill changes with population. The selected interval is a planning scenario, not a published timer; tune it to what you observe in game.</p>
   <p data-status aria-live="polite"></p>
   <div class="route-layout">
     <div>
@@ -28,7 +31,7 @@
     <div class="scroll"><table><thead><tr><th>Closest checkpoint</th><th>Possible deposit</th><th>Mining skill</th><th>Distance from loop</th><th>Map coordinate</th></tr></thead><tbody data-sites></tbody></table></div>
   </details>
   <details><summary>Full zone context</summary><img class="context" data-context alt=""></details>
-  <p class="fine">Full-zone view at 1× maximum. Ground loops follow paths returned by the Shortest Path Forever terrain mesh; unreachable checkpoints were removed, and each displayed leg was checked. Flight connections link ranked zone circuits and assume every flight point listed in the chain has been discovered. Terrain, elevations, caves, guards, server differences, or competition may still require detours or skips. Ore pins are possible spawn sites, not live active nodes. Silver, Gold, and Truesilver are rare replacement spawns; their circuits follow Tin, Iron, and Mithril respectively.</p>
+  <p class="fine">Full-zone view at 1× maximum. Ground loops follow paths returned by the Shortest Path Forever terrain mesh; every displayed leg was checked. Route rank combines mapped spawn positions near the loop, estimated riding time at the selected pace, and the selected refill scenario. It is a comparison aid, not an actual yield forecast: positions are reference spawns, and not all are active together. Riding estimates exclude mining, dismounts, and off-route detours. Flight connections assume all listed flight points are learned. Terrain, elevation, caves, guards, server differences, and competition may still require detours or skips. Silver, Gold, and Truesilver are rare replacement spawns; their circuits follow Tin, Iron, and Mithril respectively.</p>
 </main>
 <script type="application/json" data-route-data>__ROUTE_DATA__</script>
 <script type="application/json" data-map-images>__MAP_IMAGES__</script>
@@ -45,12 +48,13 @@
 </style>
 <script>
 (()=>{const root=document.querySelector('#wow-mining-routes');try{
-const data=JSON.parse(root.parentElement.querySelector('[data-route-data]').textContent),images=JSON.parse(root.parentElement.querySelector('[data-map-images]').textContent),oreSel=root.querySelector('[data-ore]'),routeSel=root.querySelector('[data-route]'),svg=root.querySelector('[data-overlay]');
+const data=JSON.parse(root.parentElement.querySelector('[data-route-data]').textContent),images=JSON.parse(root.parentElement.querySelector('[data-map-images]').textContent),oreSel=root.querySelector('[data-ore]'),routeSel=root.querySelector('[data-route]'),paceSel=root.querySelector('[data-pace]'),refillSel=root.querySelector('[data-refill]'),svg=root.querySelector('[data-overlay]');
 for(const r of data.routes){const o=document.createElement('option');o.value=r.ore.id;o.textContent=`${r.ore.name} · skill ${r.ore.skill}${r.ore.rare?' · rare':''}`;oreSel.append(o);}
 function add(name,attrs,title){const el=document.createElementNS('http://www.w3.org/2000/svg',name);for(const [k,v]of Object.entries(attrs))el.setAttribute(k,v);if(title){const t=document.createElementNS('http://www.w3.org/2000/svg','title');t.textContent=title;el.append(t);}svg.append(el);return el;}
 function current(){return data.routes.find(r=>r.ore.id===oreSel.value)}
-function render(){const item=current(),options=item.candidates;routeSel.replaceChildren();for(let i=0;i<options.length;i++){const c=options[i],o=document.createElement('option');o.value=i;o.textContent=`${i+1}. ${data.zones.find(z=>z.slug===c.zone).name} · ${c.onRoute} sites along route`;routeSel.append(o);}routeSel.value=0;draw();}
-function draw(){const item=current(),options=item.candidates,route=options[+routeSel.value||0],zone=data.zones.find(z=>z.slug===route.zone);if(!route){root.querySelector('.route-layout').hidden=true;root.querySelector('[data-status]').textContent='No outdoor route is available in the current spawn reference.';return;}root.querySelector('.route-layout').hidden=false;const img=images[route.zone];root.querySelector('[data-map]').src=img;root.querySelector('[data-map]').alt=`Full-zone ${zone.name} map, suggested ${item.ore.name} mining circuit`;root.querySelector('[data-context]').src=img;
+function ranked(){const speed=+paceSel.value,refill=+refillSel.value;return current().candidates.slice().sort((a,b)=>{const ta=a.loopYards/(speed*60),tb=b.loopYards/(speed*60),sa=a.onRoute/Math.max(ta,refill),sb=b.onRoute/Math.max(tb,refill);return sb-sa||a.loopYards-b.loopYards;});}
+function render(){const item=current(),options=ranked(),speed=+paceSel.value;routeSel.replaceChildren();for(let i=0;i<options.length;i++){const c=options[i],o=document.createElement('option');o.value=i;o.textContent=`${i+1}. ${data.zones.find(z=>z.slug===c.zone).name} · ${c.onRoute} mapped sites · ${(c.loopYards/(speed*60)).toFixed(1)} min ride`;routeSel.append(o);}routeSel.value=0;draw();}
+function draw(){const item=current(),options=ranked(),route=options[+routeSel.value||0],zone=data.zones.find(z=>z.slug===route.zone);if(!route){root.querySelector('.route-layout').hidden=true;root.querySelector('[data-status]').textContent='No outdoor route is available in the current spawn reference.';return;}root.querySelector('.route-layout').hidden=false;const img=images[route.zone];root.querySelector('[data-map]').src=img;root.querySelector('[data-map]').alt=`Full-zone ${zone.name} map, suggested ${item.ore.name} mining circuit`;root.querySelector('[data-context]').src=img;
 svg.replaceChildren();svg.setAttribute('viewBox','0 0 620 413');const xy=p=>[p[0]*6.2,p[1]*4.13];
 for(const ex of route.exclusionZones){const [x,y]=xy([ex.x,ex.y]);add('ellipse',{cx:x,cy:y,rx:ex.r/(zone.width/100)*6.2,ry:ex.r/(zone.height/100)*4.13,class:'danger'},ex.name+' · coarse avoid-area reference');}
 const line=(route.routePath||route.points).map(p=>xy(p).join(',')).join(' ');add('polyline',{points:line,class:'route'},`${route.name} terrain-routed ground loop`);
@@ -62,13 +66,15 @@ root.querySelector('[data-route-title]').textContent=route.name;
 root.querySelector('[data-access]').textContent=(route.access||'Approach from the nearest road; no faction route note is available.')+(route.flight?` Nearest faction flight master: ${route.flight.name} (${route.flight.distance} map yards from route start).`:'' );
 const trip=route.flightTrip;
 root.querySelector('[data-flight]').textContent=trip?.available?`Connected transfer from ${trip.from}: ${trip.steps.join(' → ')}. ${trip.flightSeconds?`Estimated flight time ${Math.round(trip.flightSeconds/60)} min; `:''}${trip.otherTransportSeconds?`other transport ${Math.round(trip.otherTransportSeconds/60)} min; `:''}assumes the listed faction flight points are learned.`:'No connected faction flight-path transfer is available for this circuit.';
-root.querySelector('[data-stats]').innerHTML=`<span><b>${route.onRoute}</b> potential spawn sites near loop</span><span><b>${route.targetSites}</b> target-ore sites in zone</span><span><b>${route.loopYards.toLocaleString()}</b> yd terrain-path loop</span><span><b>${route.coveragePerKm}</b> sites per 1,000 yd</span>`;
+ const speed=+paceSel.value,refill=+refillSel.value,rideMinutes=route.loopYards/(speed*60),cycleMinutes=Math.max(rideMinutes,refill),siteIndex=(route.onRoute*60/cycleMinutes).toFixed(1);
+ root.querySelector('[data-stats]').innerHTML=`<span><b>${route.onRoute}</b> potential spawn positions near loop</span><span><b>${route.targetSites}</b> target-ore positions in zone</span><span><b>${rideMinutes.toFixed(1)} min</b> estimated ride time</span><span><b>${siteIndex}</b> mapped positions/hour in this scenario</span>`;
 root.querySelector('[data-ore-note]').textContent=item.ore.note;
 root.querySelector('[data-notes]').innerHTML=route.notes.map(n=>`<li>${n}</li>`).join('');
 root.querySelector('[data-checkpoints]').innerHTML=route.checkpoints.map((p,i)=>`<li>Point ${i+1}: ${p[0].toFixed(1)}, ${p[1].toFixed(1)}</li>`).join('')+'<li>Follow the terrain-routed loop back to point 1.</li>';
-root.querySelector('[data-source]').innerHTML=`Route loop candidates rank by potential distinct nodes near the terrain route and route distance. Map data: <a href="https://github.com/Questie/QuestieDB/tree/master/data/Forever" target="_blank" rel="noopener">QuestieDB Forever object spawns</a>. Suggested circuit reference: <a href="${route.source}" target="_blank" rel="noopener">${route.source}</a>.`;
-root.querySelector('[data-status]').textContent=`${item.ore.name} · mining skill ${item.ore.skill} · ${data.faction[0].toUpperCase()+data.faction.slice(1)} · ${options.length} surface-oriented route${options.length===1?'':'s'} ranked by mapped node coverage`;
+ root.querySelector('[data-source]').innerHTML=`Ranking uses potential mapped positions ÷ max(estimated ride time, ${refill}-minute refill scenario). This is a relative planning index, not expected ore yield; actual active nodes and competition vary. Map data: <a href="https://github.com/Questie/QuestieDB/tree/master/data/Forever" target="_blank" rel="noopener">QuestieDB Forever object spawns</a>. Suggested circuit reference: <a href="${route.source}" target="_blank" rel="noopener">${route.source}</a>.`;
+ root.querySelector('[data-status]').textContent=`${item.ore.name} · mining skill ${item.ore.skill} · ${data.faction[0].toUpperCase()+data.faction.slice(1)} · ${options.length} route${options.length===1?'':'s'} ranked by travel and refill time`;
+ root.querySelector('[data-model]').textContent=`Forever node refill varies with population. The selected ${refill}-minute interval is a planning scenario, not a published timer. Ride-time estimates use ${speed} yd/s and exclude mining stops or detours; change the pace and refill assumptions to match your character and what you observe in game.`;
 }
-oreSel.addEventListener('change',render);routeSel.addEventListener('change',draw);render();root.dataset.ready='true';
+ oreSel.addEventListener('change',render);routeSel.addEventListener('change',draw);paceSel.addEventListener('change',render);refillSel.addEventListener('change',render);render();root.dataset.ready='true';
 }catch(e){const p=document.createElement('p');p.setAttribute('role','alert');p.textContent='Route map loading failed: '+e.message;root.append(p);}})();
 </script>
