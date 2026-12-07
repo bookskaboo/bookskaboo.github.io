@@ -2,6 +2,8 @@
 
 [System index](README.md) · [Node catalog](catalogs/nodes.md)
 
+Applied [Mods](mods.md) can tune Pump draw, base/upgraded Intake limits, Planter ingredient sets and growth yield, and Drill Motor bills/deposit yields. Planter sockets follow its configured bill unless explicit sockets are enabled. Existing paid growth credit and completed deposits retain their amounts. Geometry/cable-blocking controls and source transport overrides are available in node editors; incompatible existing placements/wiring reject application.
+
 Production nodes gather resources, process recipes, assemble bots or create Forest Growth. Extractors and Lake Intakes are Production nodes. Carts, Trucks and Trains belong to Logistics even though they contain stock.
 
 ## Roles

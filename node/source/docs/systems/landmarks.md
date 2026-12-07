@@ -2,6 +2,8 @@
 
 [System index](README.md) · [Design decisions](../master-plan/23-map-power-ups.md)
 
+Applied [Mods](mods.md) can set landmark counts by type and a custom placement tier range for eligible 11×11 factories before generating beyond Home. Fixed safety/placement checks remain; infeasible layouts reject atomically. The saved policy and landmark selection survive package removal, save/load and Undo. Dormant natural contents originally generated with a package regenerate under the active rules on first entry, retaining the selected landmark. Default count, family and tier allocations below still apply when no nondefault landmark configuration is declared.
+
 New standard 11×11 campaigns contain seventeen permanent Production landmarks, assigned by the world seed. Existing saves never opt in automatically, including their unexplored sectors. Larger worlds and training use their existing rules without this landmark layout.
 
 ## Catalogue

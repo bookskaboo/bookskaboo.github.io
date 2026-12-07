@@ -1,5 +1,7 @@
 # Architecture and simulation
 
+Mod activation binds the current factory's research state before engine work. The mod rule layer reads earned ranks on demand for declared node effects and preselects only projects with effects; it does not retain a separate earned-progress cache. Package changes invalidate/rebuild runtime catalogs as before. Structural distribution is independently saved as modLayoutSettings; applyMod validates compatibility and restores state/catalog/Undo atomically on generation failure. Source dispatch overrides persist their last successful dispatch time. See [mod behavior and boundaries](mods.md) and [expanded controls](../mods.md#expanded-controls).
+
 [System index](README.md)
 
 React owns the interface, PixiJS renders the active factory field, and the simulation operates on plain game state independently of either renderer. Persistence and content modules provide separate boundaries for saving and customization.

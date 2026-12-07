@@ -60,8 +60,8 @@ export function fixedTerrainSites(seed: number, size = DEFAULT_WORLD_GRID_SIZE, 
   return includeEntries?[...base,...quadrantEntrySites(seed,size,order).map(site=>({...site,kind:'quadrant-entry'}))]:base;
 }
 /** Adopted planning distribution. Independent of gameplay RNG; runtime version 1. */
-export function terrainWorld(seed: number, size = DEFAULT_WORLD_GRID_SIZE, quadrantWeight = DEFAULT_QUADRANT_WEIGHT, guaranteeEntries = quadrantWeight!==1, order: readonly CornerType[] = seededCornerOrder(seed)): Terrain[] {
-  const counts = terrainCounts(size);
+export function terrainWorld(seed: number, size = DEFAULT_WORLD_GRID_SIZE, quadrantWeight = DEFAULT_QUADRANT_WEIGHT, guaranteeEntries = quadrantWeight!==1, order: readonly CornerType[] = seededCornerOrder(seed), quotas?: Record<Terrain, number>): Terrain[] {
+  const counts = quotas ?? terrainCounts(size);
   if (!Number.isFinite(quadrantWeight) || quadrantWeight<1 || quadrantWeight>2) throw new RangeError('Use a quadrant placement weight from 1 through 2.');
   const fixed = new Map<number,Terrain>(fixedTerrainSites(seed,size,guaranteeEntries,order).map(site=>[site.index,site.terrain]));
   if(quadrantWeight!==1||guaranteeEntries) {

@@ -1,5 +1,6 @@
 import type { GameState, MachineNode, SectorState } from '../domain/types';
 import { isCampFullySuppressed } from './goblinTribute';
+import { activeMod, modRule } from '../mods/modRules';
 
 export const usesNewWorldRules = (state: Pick<GameState, 'worldRulesVersion'>) => state.worldRulesVersion === 2;
 
@@ -18,7 +19,7 @@ export function syncGuardedResources(sector: SectorState) {
 }
 
 export function lakeIntakeLimit(state: Pick<GameState, 'worldRulesVersion' | 'research'>) {
-  if (!usesNewWorldRules(state)) return 2;
+  if (!usesNewWorldRules(state)) return activeMod()?.rules.lakeIntakes ?? 2;
   const research = state.research.completed;
-  return research.includes('fluidLink6') || research.includes('fluidLink7') ? 4 : research.includes('fluidLink5') ? 3 : 2;
+  return research.includes('fluidLink6') || research.includes('fluidLink7') ? modRule('lakeIntakesRank6') : research.includes('fluidLink5') ? modRule('lakeIntakesRank5') : modRule('lakeIntakes');
 }

@@ -14,6 +14,7 @@ import { activateMod } from '../mods/modContent';
 import { validateMod } from '../mods/modValidation';
 import { applyModNames, modCompatibilityError } from '../mods/modRuntime';
 import { modNode, modRule, modWorldGridSize } from '../mods/modRules';
+import { proposedLayoutSettings, validateLayoutSettings } from '../mods/modWorldSettings';
 import { HOME_SECTOR_ID, mapNodePosition, worldGridBounds, worldGridSize } from '../domain/worldGrid';
 import { canPurchaseMap, mapPurchaseProtected } from './mapExpansion';
 import { usesNewWorldRules, syncGuardedResources, guardedResourceAccessible } from './worldRules';
@@ -49,7 +50,7 @@ import type { Connection, GameEvent, GameState, InFlightTransfer, ItemId, Machin
 import { getEncounterLayoutVersion, getGolemPlacementTier, getWorldFieldSize, normalizeWorldFieldSize, sectorDistance, sectorForState, sectorId, syncCornerLayouts } from './worldGeneration';
 import { isTutorialUnlocked, type ProgressiveTutorialKind } from '../tutorials/tutorialUnlocks';
 import { nodeInsideField, nodesOverlap } from './collisions';
-import { applyCartUpgrades, cartCapacity, isCartKind, vehiclePayload } from '../content/cartUpgrades';
+import { applyCartUpgrades, cartCapacity, isCartKind, vehiclePayload, vehicleDispatchMs } from '../content/cartUpgrades';
 import { updateCampEncroachment } from './campEffects';
 import { obstructedConnections } from './obstructedConnections';
 import { devExtractorMaterial, supplyDevInputs } from './devSource';
@@ -64,7 +65,7 @@ import { SimulationLookups } from './simulationLookups';
 import { migrateReviewedProduction } from './reviewedProductionMigration';
 import { filterOutlet, selectedFilterPort, type FilterPort } from '../domain/filterRouting';
 import { queueOutputs, reconcileQueue, returnOutput } from './mixedOutput';
-import { getGoblinAttackRequirement, getMonsterSettlementDefinition, GOBLIN_CHECK_INTERVAL_MS } from '../content/goblinSettlements';
+import { getGoblinAttackRequirement, getMonsterSettlementDefinition } from '../content/goblinSettlements';
 import { createGoblinTribute, getTributeItems, isCampFullySuppressed, produceGoblinTribute, tributeMaterial, type TributeItem } from './goblinTribute';
 import { roadMaterialState } from './roadMaterials';
 import { initializeProgression, discoverActiveSector, simulateProgressionNode, attackPower, consumeCampBots } from './progression';
@@ -131,7 +132,7 @@ export class GameEngine {
   constructor(initial?: GameState, private readonly options: { autosave?: boolean } = {}) {
     this.state = initial ? clone(initial) : createInitialState();
     if (this.state.mod) this.state.mod = validateMod(this.state.mod);
-    activateMod(this.state.mod);
+    activateMod(this.state.mod, this.state.research);
     initializeStateCollections(this.state);
     this.normalizeExtractorCycles();
     applyModNames(this.state);
@@ -147,8 +148,8 @@ export class GameEngine {
       try { listener(cue ? { type: 'cue', cue } : { type: 'reset' }); } catch { /* Feedback cannot interrupt a committed command. */ }
     }
   }
-  getState = () => { activateMod(this.state.mod); return this.state; };
-  getSector = () => { activateMod(this.state.mod); return this.state.sectors[this.state.activeSectorId]; };
+  getState = () => { activateMod(this.state.mod, this.state.research); return this.state; };
+  getSector = () => { activateMod(this.state.mod, this.state.research); return this.state.sectors[this.state.activeSectorId]; };
   hasAutosaveFailure = () => this.autosaveFailed;
   /** Also works while paused. Keep failure status outside saved and undo state. */
   retryAutosave = () => {
@@ -164,33 +165,51 @@ export class GameEngine {
   applyMod(mod?: GameMod) {
     const candidate = mod ? validateMod(mod) : undefined;
     const gridSize = modWorldGridSize(candidate);
+    const layoutSettings = proposedLayoutSettings(this.state, candidate);
+    const layoutChanged = JSON.stringify(layoutSettings) !== JSON.stringify(this.state.modLayoutSettings ?? {});
+    if (layoutChanged && Object.keys(this.state.sectors).some(id => id !== HOME_SECTOR_ID)) throw Error('Change terrain, border, landmark and encounter distribution before generating a map beyond Home. Existing layouts are retained.');
     if (gridSize !== undefined && gridSize !== worldGridSize(this.state) && Object.keys(this.state.sectors).some(id => id !== HOME_SECTOR_ID)) {
       throw new Error('Choose the world map size before opening your first map beyond Home. Start a new factory to use a different size.');
     }
     const error = modCompatibilityError(this.state, candidate);
     if (error) throw new Error(error);
-    this.checkpoint();
-    this.state.mod = candidate;
-    if (gridSize !== undefined) {
-      const changed = gridSize !== worldGridSize(this.state);
-      this.state.worldGridSize = gridSize;
-      if (gridSize !== 11) { this.state.landmarkVersion = 0; delete this.state.landmarkLayout; }
-      if (changed && this.state.borderObstructionVersion === 1) this.state.borderObstructions = generateBorderObstructions(this.state.seed, gridSize);
-      if (changed && this.state.mapTerrainVersion === 1) this.state.mapTerrains = generateMapTerrains(this.state.seed, gridSize, this.state.endgame?.cornerOrder);
+    const before = clone(this.state), original = this.state, historyBefore = [...this.history];
+    try {
+      this.checkpoint();
+      this.state.mod = candidate;
+      if (layoutChanged) this.state.modLayoutSettings = layoutSettings;
+      if (gridSize !== undefined) {
+        const changed = gridSize !== worldGridSize(this.state);
+        this.state.worldGridSize = gridSize;
+        if (gridSize !== 11) { this.state.landmarkVersion = 0; delete this.state.landmarkLayout; }
+        if ((changed || layoutChanged) && this.state.borderObstructionVersion === 1) this.state.borderObstructions = generateBorderObstructions(this.state.seed, gridSize, this.state.modLayoutSettings);
+        if ((changed || layoutChanged) && this.state.mapTerrainVersion === 1) this.state.mapTerrains = generateMapTerrains(this.state.seed, gridSize, this.state.endgame?.cornerOrder, this.state.modLayoutSettings);
+      }
+      activateMod(candidate, this.state.research);
+      if (layoutChanged) {
+        const size = worldGridSize(this.state);
+        if (this.state.borderObstructionVersion === 1) this.state.borderObstructions = generateBorderObstructions(this.state.seed, size, this.state.modLayoutSettings);
+        if (this.state.mapTerrainVersion === 1) this.state.mapTerrains = generateMapTerrains(this.state.seed, size, this.state.endgame?.cornerOrder, this.state.modLayoutSettings);
+        if (this.state.landmarkEligible && size === 11) initializeLandmarks(this.state);
+      }
+      if (this.state.landmarkEligible && worldGridSize(this.state) === 11 && this.state.landmarkVersion === 0 && Object.keys(this.state.sectors).every(id => id === HOME_SECTOR_ID)) initializeLandmarks(this.state);
+      migrateUpgrades(this.state);
+      this.syncFieldLayouts();
+      applyModNames(this.state);
+      applyCartUpgrades(this.state);
+      applyModNames(this.state);
+      if (!this.state.research.mapNodeQuote?.destination) delete this.state.research.mapNodeQuote;
+      this.transferAccumulator = 0;
+      this.research.reconcileResearchSelection();
+      this.publish();
+    } catch (caught) {
+      for (const key of Object.keys(original)) delete (original as unknown as Record<string, unknown>)[key];
+      Object.assign(original, before); this.state = original; this.history = historyBefore;
+      activateMod(this.state.mod, this.state.research); throw caught;
     }
-    activateMod(candidate);
-    if (this.state.landmarkEligible && worldGridSize(this.state) === 11 && this.state.landmarkVersion === 0 && Object.keys(this.state.sectors).every(id => id === HOME_SECTOR_ID)) initializeLandmarks(this.state);
-    migrateUpgrades(this.state);
-    this.syncFieldLayouts();
-    applyModNames(this.state);
-    applyCartUpgrades(this.state);
-    applyModNames(this.state);
-    if (!this.state.research.mapNodeQuote?.destination) delete this.state.research.mapNodeQuote;
-    this.transferAccumulator = 0;
-    this.research.reconcileResearchSelection();
-    this.publish();
   }
   private normalizeExtractorCycles() {
+    validateLayoutSettings(this.state);
     this.state.worldRulesVersion ??= 1;
     if (this.state.isTraining || worldGridSize(this.state) !== 11) { this.state.landmarkVersion = 0; delete this.state.landmarkLayout; if(this.state.isTraining)delete this.state.landmarkEligible; }
     normalizeMapTerrains(this.state);
@@ -332,7 +351,7 @@ export class GameEngine {
   }
 
   tick(deltaMs: number) {
-    activateMod(this.state.mod);
+    activateMod(this.state.mod, this.state.research);
     if (this.state.paused) return;
     const dt = Math.min(deltaMs, 1000);
     this.state.playTimeMs += dt;
@@ -392,15 +411,15 @@ export class GameEngine {
         node.progressMs += dt;
         const credit = node.lizardSettlement ? node.suppressionCredit ?? 0 : 0;
         const retry = node.lizardSettlement && node.suppressionRetry && credit + attackPower(node) >= getGoblinAttackRequirement(node);
-        if (retry || node.progressMs >= GOBLIN_CHECK_INTERVAL_MS) {
-          node.progressMs %= GOBLIN_CHECK_INTERVAL_MS;
+        if (retry || node.progressMs >= modRule('campCheckMs')) {
+          node.progressMs %= modRule('campCheckMs');
           if (retry) node.progressMs = 0;
           const attack = attackPower(node) + credit;
           const requirement = getGoblinAttackRequirement(node);
           node.suppressed = attack >= requirement;
           node.campLastCheck = { passed: node.suppressed, atMs: this.state.playTimeMs, suppliedAp: attack, requiredAp: requirement };
           checkedCamps.push(node);
-          node.campStrength = attack >= requirement ? Math.max(10, (node.campStrength ?? 25) - 10) : Math.min(100, (node.campStrength ?? 25) + 10);
+          node.campStrength = attack >= requirement ? Math.max(10, (node.campStrength ?? 25) - modRule('campShrink')) : Math.min(100, (node.campStrength ?? 25) + modRule('campGrowth'));
           if (node.lizardSettlement) {
             node.suppressionRetry = !node.suppressed;
             if (node.suppressed) {
@@ -430,8 +449,8 @@ export class GameEngine {
         if (node.kind === 'fluidRoad') continue;
         if (node.roadMode === 'export') {
           node.progressMs += dt;
-          if (node.progressMs >= modRule('roadTransferMs')) {
-            node.progressMs %= modRule('roadTransferMs');
+          if (node.progressMs >= vehicleDispatchMs(this.state.research.completed, node)) {
+            node.progressMs %= vehicleDispatchMs(this.state.research.completed, node);
             for (let shipment = 0; shipment < vehiclePayload(this.state.research.completed,endgameRank(this.state,'trainFreightCapacity')); shipment++) this.dispatchRoadItem(sector, node, lookups);
           }
         }
@@ -465,7 +484,7 @@ export class GameEngine {
         continue;
       }
       if (node.kind === 'miningDrill') {
-        if ((node.input.motor ?? 0) > 0 && (node.miningProgress ?? 0) < 20) {
+        if ((node.input.motor ?? 0) > 0 && (node.miningProgress ?? 0) < modRule('drillMotors')) {
           node.progressMs += dt;
           if (node.progressMs >= 1000) {
             node.progressMs %= 1000;
@@ -473,13 +492,13 @@ export class GameEngine {
             node.miningProgress = (node.miningProgress ?? 0) + 1;
           }
         }
-        if ((node.miningProgress ?? 0) >= 20) {
+        if ((node.miningProgress ?? 0) >= modRule('drillMotors')) {
           const target = node.miningTarget ?? 'iron';
           node.kind = target === 'stone' ? 'stoneDeposit' : target;
           node.name = `${target[0].toUpperCase()}${target.slice(1)}`;
           node.resourceItem = target;
-          node.resourceRemaining = 1000;
-          node.resourceCapacity = 1000;
+          node.resourceRemaining = modRule('drillYield');
+          node.resourceCapacity = modRule('drillYield');
           node.input = {};
           node.output = {};
           node.cycleMs = 5000;
@@ -578,7 +597,7 @@ export class GameEngine {
       const source = sector.nodes.find((node) => node.id === id);
       if (!source || sum(source.output) > 0) return;
       this.cancelTransfers(new Set(sector.connections.filter((connection) => connection.from === id || connection.to === id).map((connection) => connection.id)));
-      source.kind = 'big-hole'; source.name = 'Deep Hole'; source.resourceItem = undefined; source.resourceRemaining = 250; source.holeBaseStone=250;source.holeStoneConsumed=0; source.resourceCapacity = undefined; source.obstructionRadius = 38 * Math.sqrt(10); source.input = {}; source.output = {}; source.progressMs = 0;
+      source.kind = 'big-hole'; source.name = 'Deep Hole'; source.resourceItem = undefined; source.resourceRemaining = Math.max(1, Math.round(250 * modRule('holeCostMultiplier'))); source.holeBaseStone=source.resourceRemaining;source.holeStoneConsumed=0; source.resourceCapacity = undefined; source.obstructionRadius = 38 * Math.sqrt(10); source.input = {}; source.output = {}; source.progressMs = 0;
       source.holeOrigin = 'depletion';
       sector.connections = sector.connections.filter((connection) => connection.from !== id && connection.to !== id);
     });
@@ -1365,7 +1384,7 @@ export class GameEngine {
       this.moveOrigin = undefined;
       this.state = previous;
       if (this.realtimeTickAt !== undefined) this.startRealtimeClock();
-      activateMod(this.state.mod); initializeProgression(this.state); applyCartUpgrades(this.state); applyModNames(this.state); this.evaluateMilestones();
+      activateMod(this.state.mod, this.state.research); initializeProgression(this.state); applyCartUpgrades(this.state); applyModNames(this.state); this.evaluateMilestones();
     } finally { this.feedbackBlocked = false; }
     this.publish(); this.feedback(); this.feedback('move');
   } }
@@ -1377,7 +1396,7 @@ export class GameEngine {
     try {
       this.state = next;
       if (this.realtimeTickAt !== undefined) this.startRealtimeClock();
-      activateMod(this.state.mod);
+      activateMod(this.state.mod, this.state.research);
       applyModNames(this.state);
       initializeStateCollections(this.state);
       this.normalizeExtractorCycles();
@@ -1429,7 +1448,7 @@ export class GameEngine {
     this.state.activeSectorId = id; discoverActiveSector(this.state);this.evaluateMilestones();this.publish();if (changed) this.feedback('travel');
   }
   ensureSector(x: number, y: number) {
-    activateMod(this.state.mod);
+    activateMod(this.state.mod, this.state.research);
     return sectorForState(this.state, x, y);
   }
   sectorLevel() { const s = this.getSector(); return sectorDistance(s.x, s.y); }

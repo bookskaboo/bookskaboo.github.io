@@ -1,11 +1,14 @@
 import type { NodeKind } from '../domain/types';
 import { FINAL_CORE_PRODUCTION } from '../content/endgame';
 import { DEFAULT_WORLD_GRID_SIZE, isWorldGridSize, MAX_WORLD_GRID_SIZE } from '../domain/worldGrid';
-import { CONNECTION_RULE_KEYS, isCustomContentId, MAP_RULE_KEYS, MOD_NODE_TEMPLATES, supportsWorldSpawn, WORLD_SPAWN_MAX_COUNT, WORLD_SPAWN_MAX_TIER, WORLD_SPAWN_REGIONS, type GameMod, type ModNode, type ModRules } from './modTypes';
+import { ALL_RULE_KEYS, CONNECTION_RULE_KEYS, isCustomContentId, MAP_RULE_KEYS, MOD_NODE_TEMPLATES, supportsWorldSpawn, WORLD_SPAWN_MAX_COUNT, WORLD_SPAWN_MAX_TIER, WORLD_SPAWN_REGIONS, type GameMod, type ModNode, type ModRules } from './modTypes';
 import { BASE_MOD_CONTENT } from './modContent';
+import { EXTRA_MOD_SETTINGS } from './modSettings';
+import { BASE_BOT_STRENGTH } from '../content/botAssembly';
 
 export const SOCKET_FAMILIES = ['FLUID', 'WASTE', 'ANY', 'RESOURCE', 'METAL', 'PLATE', 'GEAR', 'CORE', 'ROBOT_FRAME', 'ROBOT_WEAPON', 'ATTACK_POWER', 'POWER'];
 export const RULE_LIMITS: Record<keyof ModRules, [number, number]> = {
+  ...Object.fromEntries(Object.entries(EXTRA_MOD_SETTINGS).map(([key, field]) => [key, [field.min, field.max]])) as Record<keyof typeof EXTRA_MOD_SETTINGS, [number, number]>,
   cableTravelMs: [100, 60000], cableLaunchMs: [50, 60000], roadTransferMs: [100, 600000],
   constructionMultiplier: [0, 100], forestRegenMs: [100, 3600000],
   mapResourceMultiplier: [0.1, 100], mapWidthMultiplier: [1, 4], mapHeightMultiplier: [1, 4],
@@ -14,6 +17,7 @@ export const RULE_LIMITS: Record<keyof ModRules, [number, number]> = {
 const nodeNumbers: Partial<Record<keyof ModNode, [number, number]>> = {
   constructionMs: [0, 3600000], cycleMultiplier: [0.01, 100], capacity: [1, 1000000], inputCapacity: [1, 1000000],
   maxInputConnections: [0, 1000], maxOutputConnections: [0, 1000], resourceCapacity: [1, 100000000], obstructionScale: [0.25, 2],
+  dispatchMs: [100, 600000], cableTravelMs: [100, 60000], cablePayload: [1, 10000],
 };
 const fail = (path: string, reason: string): never => { throw new Error(`${path}: ${reason}`); };
 function object(value: unknown, path: string): Record<string, unknown> {
@@ -48,13 +52,17 @@ function catalogEntries(value: unknown, base: object, path: string) {
   return entries;
 }
 
-function validateRules(value: unknown, allowed: readonly (keyof ModRules)[], path: string) {
+function validateRules(value: unknown, allowed: readonly (keyof ModRules)[], path: string, inherited?: ModRules) {
   const rules = object(value, path);
   keys(rules, [...allowed], path);
   for (const [key, setting] of Object.entries(rules)) {
     if (key === 'worldGridSize' && !isWorldGridSize(setting)) fail(`${path}.World map size`, 'choose an odd size from 11×11 to 21×21.');
-    number(setting, `${path}.${key}`, RULE_LIMITS[key as keyof ModRules]);
+    number(setting, `${path}.${key}`, RULE_LIMITS[key as keyof ModRules], EXTRA_MOD_SETTINGS[key as keyof typeof EXTRA_MOD_SETTINGS]?.integer ?? false);
   }
+  const merged = { ...Object.fromEntries(Object.entries(EXTRA_MOD_SETTINGS).map(([key, field]) => [key, field.base])), ...inherited, ...rules } as Record<string, number>;
+  for (const prefix of ['river', 'mountain', 'chasm', 'landmark']) if (merged[`${prefix}MinTier`] > merged[`${prefix}MaxTier`]) fail(path, `${prefix} minimum tier must be at most its maximum tier.`);
+  if (['badlands', 'grassland', 'desert', 'rocky'].every(terrain => merged[`${terrain}Weight`] === 0)) fail(path, 'at least one terrain weight must be positive.');
+  if (['rapid', 'tri', 'doubler', 'reclaimer', 'unknown'].reduce((sum, kind) => sum + merged[`${kind}Count`], 0) > 40) fail(path, 'use at most 40 landmarks.');
 }
 
 function validateWorldSpawn(value: unknown, custom: boolean, path: string) {
@@ -99,14 +107,22 @@ export function validateMod(input: unknown): GameMod {
   const researchIds = { ...baseResearch, ...Object.fromEntries(research), [FINAL_CORE_PRODUCTION]: true };
   const families = new Set([...SOCKET_FAMILIES, ...Object.keys(itemIds)]);
   for (const [id, raw] of resources) {
-    const value = object(raw, id); keys(value, ['name', 'color'], id);
+    const value = object(raw, id); keys(value, ['name', 'color', 'art', 'fluid', 'waste', 'attackPower', 'transferPayload'], id);
     if (isCustomContentId(id) || value.name !== undefined) string(value.name, `${id} name`, 80, false);
     if (isCustomContentId(id) || value.color !== undefined) color(value.color, `${id} color`);
+    if (value.art !== undefined) reference(value.art, BASE_MOD_CONTENT.names, `${id} artwork`);
+    if (value.transferPayload !== undefined) number(value.transferPayload, `${id} shipment payload`, [1, 10000], true);
+    for (const key of ['fluid', 'waste']) if (value[key] !== undefined && typeof value[key] !== 'boolean') fail(id, `${key} must be on or off.`);
+    if (value.attackPower !== undefined) {
+      if (BASE_BOT_STRENGTH[id as keyof typeof BASE_BOT_STRENGTH] === undefined) fail(id, 'attack power applies only to Suppression Bot stock buckets.');
+      number(value.attackPower, `${id} attack power`, [1, 100000], true);
+      for (const [other, settings] of resources) if (other !== id && BASE_BOT_STRENGTH[other as keyof typeof BASE_BOT_STRENGTH] === BASE_BOT_STRENGTH[id as keyof typeof BASE_BOT_STRENGTH] && (settings as { attackPower?: number }).attackPower !== undefined && (settings as { attackPower?: number }).attackPower !== value.attackPower) fail(id, 'Bot aliases sharing an original AP bucket must use the same attack power.');
+    }
   }
   for (const [id, raw] of nodes) {
     const custom = isCustomContentId(id);
     const value = object(raw, id);
-    keys(value, ['name', 'description', 'icon', 'accentCss', 'input', 'output', 'unlockResearch', 'recipeIds', 'multiInput', 'multiOutput', 'customSockets', 'worldObstacle', 'worldSpawn', ...Object.keys(nodeNumbers), ...(custom ? ['template', 'worldChance', 'resourceItem'] : [])], id);
+    keys(value, ['name', 'description', 'icon', 'accentCss', 'input', 'output', 'unlockResearch', 'recipeIds', 'multiInput', 'multiOutput', 'customSockets', 'worldObstacle', 'worldSpawn', 'planterInputs', ...Object.keys(nodeNumbers), ...(custom ? ['template', 'worldChance', 'resourceItem'] : [])], id);
     const template = (custom ? value.template : id) as NodeKind;
     if (custom && !Object.values(MOD_NODE_TEMPLATES).some(group => (group as readonly NodeKind[]).includes(template))) fail(id, 'choose a supported node template.');
     const world = custom && (MOD_NODE_TEMPLATES.obstructions as readonly NodeKind[]).includes(template);
@@ -122,6 +138,7 @@ export function validateMod(input: unknown): GameMod {
       if (!world) fail(id, 'the reserve material applies to natural reserves.');
       reference(value.resourceItem, itemIds, `${id} reserve material`);
     }
+    if (value.planterInputs !== undefined) { if (template !== 'treePlanter') fail(id, 'growth ingredient sets apply to Tree Planters.'); bag(value.planterInputs, itemIds, `${id} growth ingredients`, true); }
     for (const key of ['name', 'description', 'icon']) if ((custom && key === 'name') || value[key] !== undefined) string(value[key], `${id} ${key}`, key === 'description' ? 2000 : key === 'icon' ? 8 : 80, key === 'description');
     if (value.accentCss !== undefined) color(value.accentCss, id);
     if (value.unlockResearch !== undefined) reference(value.unlockResearch, researchIds, `${id} unlock`, true);
@@ -141,7 +158,8 @@ export function validateMod(input: unknown): GameMod {
     keys(value, ['name', 'inputs', 'outputs', 'cycleMs', 'unlockResearch', 'recovery', 'chanceOutputs'], id);
     if (custom || value.name !== undefined) string(value.name, `${id} name`, 80, false);
     if (custom || value.inputs !== undefined) bag(value.inputs, itemIds, `${id} ingredients`);
-    if (custom || value.outputs !== undefined) bag(value.outputs, itemIds, `${id} products`, true);
+    if (custom || value.outputs !== undefined) bag(value.outputs, itemIds, `${id} products`);
+    if (custom && Object.keys(value.inputs as object ?? {}).length === 0 && Object.keys(value.outputs as object ?? {}).length === 0 && !(value.chanceOutputs as unknown[] | undefined)?.length) fail(id, 'a recipe must consume or produce an item.');
     if (custom || value.cycleMs !== undefined) number(value.cycleMs, `${id} cycle time`, [100, 3600000], true);
     if (value.unlockResearch !== undefined) reference(value.unlockResearch, researchIds, `${id} unlock`, true);
     if (value.recovery !== undefined && typeof value.recovery !== 'boolean') fail(id, 'recovery must be on or off.');
@@ -153,13 +171,27 @@ export function validateMod(input: unknown): GameMod {
   const byId = new Map(BASE_MOD_CONTENT.research.map(p => [p.id, { ...p }]));
   for (const [id, raw] of research) {
     const custom = isCustomContentId(id);
-    const value = object(raw, id); keys(value, ['name', 'description', 'unlock', 'costs', 'prerequisite', 'prerequisites', 'costGrowth', 'repeatable'], id);
+    const value = object(raw, id); keys(value, ['name', 'description', 'unlock', 'costs', 'prerequisite', 'prerequisites', 'costGrowth', 'repeatable', 'category', 'trigger', 'maxRank', 'efficiencyMultiplier', 'effects'], id);
     for (const key of ['name', 'description', 'unlock']) if ((custom && key === 'name') || value[key] !== undefined) string(value[key], `${id} ${key}`, key === 'name' ? 80 : 2000, key !== 'name');
-    if (custom || value.costs !== undefined) bag(value.costs, itemIds, `${id} costs`, custom);
+    if (custom || value.costs !== undefined) bag(value.costs, itemIds, `${id} costs`, custom && !value.trigger);
     if (value.prerequisite !== undefined) reference(value.prerequisite, researchIds, id, true);
     if (value.prerequisites !== undefined) references(value.prerequisites, researchIds, id);
     if (value.costGrowth !== undefined) number(value.costGrowth, id, [1, 10]);
     if (value.repeatable !== undefined && typeof value.repeatable !== 'boolean') fail(id, 'repeatable must be on or off.');
+    if (value.category !== undefined) string(value.category, `${id} category`, 80, false);
+    if (value.maxRank !== undefined) number(value.maxRank, `${id} rank cap`, [1, 10000], true);
+    if (value.efficiencyMultiplier !== undefined) number(value.efficiencyMultiplier, `${id} efficiency multiplier`, [.01, 100]);
+    if (value.trigger !== undefined && value.trigger !== null) {
+      const trigger = object(value.trigger, `${id} trigger`); keys(trigger, ['id', 'kinds', 'pending', 'complete'], id);
+      if (!['encounter', 'connection', 'assembler-built', 'simple-core-produced', 'basic-core-produced', 'wood-extracted', 'motor-produced', 'metal-extracted', 'plate-produced', 'refiner-unlocked', 'refiner-produced', 'monster-camp', 'dwarven-mythril-produced', 'precision-control', 'complex-core-produced', 'complex-core-unlocked'].includes(String(trigger.id))) fail(id, 'choose a supported automatic discovery condition.');
+      string(trigger.pending, id, 2000, false); string(trigger.complete, id, 2000, false);
+      if (trigger.kinds !== undefined) references(trigger.kinds, { ...BASE_MOD_CONTENT.nodes, ...Object.fromEntries(nodes) }, id);
+      if (trigger.id === 'encounter' && !(trigger.kinds as unknown[] | undefined)?.length) fail(id, 'an encounter condition needs at least one node type.');
+    }
+    if (value.effects !== undefined) {
+      if (!Array.isArray(value.effects) || value.effects.length > 16) fail(id, 'use at most 16 node effects.');
+      for (const rawEffect of value.effects as unknown[]) { const effect = object(rawEffect, id); keys(effect, ['node', 'cycleMultiplier', 'capacity', 'inputCapacity'], id); reference(effect.node, { ...BASE_MOD_CONTENT.nodes, ...Object.fromEntries(nodes) }, id); for (const key of ['cycleMultiplier', 'capacity', 'inputCapacity']) if (effect[key] !== undefined) number(effect[key], `${id} ${key}`, nodeNumbers[key as keyof ModNode]!, key !== 'cycleMultiplier'); }
+    }
     byId.set(id, Object.assign(byId.get(id) ?? { id, name: '', category: 'Mod research', description: '', unlock: '', costs: {} }, value));
   }
   const visiting = new Set<string>(), visited = new Set<string>();
@@ -171,7 +203,7 @@ export function validateMod(input: unknown): GameMod {
     visiting.delete(id); visited.add(id);
   };
   byId.forEach(p => visit(p.id));
-  validateRules(mod.rules, [...MAP_RULE_KEYS, ...CONNECTION_RULE_KEYS], 'Game settings');
+  validateRules(mod.rules, ALL_RULE_KEYS, 'Game settings');
   if (mod.profiles !== undefined) {
     const profiles = object(mod.profiles, 'Profiles');
     keys(profiles, ['maps', 'connections'], 'Profiles');
@@ -185,7 +217,7 @@ export function validateMod(input: unknown): GameMod {
         const entry = object(rawEntry, id);
         keys(entry, ['name', 'rules'], id);
         string(entry.name, `${id} name`, 80, false);
-        validateRules(entry.rules, category === 'maps' ? MAP_RULE_KEYS : CONNECTION_RULE_KEYS, id);
+        validateRules(entry.rules, category === 'maps' ? MAP_RULE_KEYS : CONNECTION_RULE_KEYS, id, mod.rules as ModRules);
       }
     }
   }

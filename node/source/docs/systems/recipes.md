@@ -2,6 +2,8 @@
 
 [System index](README.md) · [Exact recipe catalog](catalogs/recipes.md)
 
+Applied [Mods](mods.md) can declare disposal recipes with no products and edit machine assignment directly from a recipe; the editor updates the same node recipeIds lists used by machine editors. A new recipe must consume or produce an item. Existing paid batches retain outputs and removed in-use custom recipes are rejected. Recovery remains a grouping flag without an extra speed multiplier.
+
 A recipe defines inputs, guaranteed outputs, optional chance outputs, a base cycle and any research gate. Recipe groups determine which machines can run it. The visible recipe guide and machine pickers use these definitions.
 
 ## Availability and configuration

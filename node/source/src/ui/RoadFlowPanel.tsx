@@ -1,7 +1,6 @@
-import { vehiclePayload } from '../content/cartUpgrades';
+import { vehiclePayload, vehicleDispatchMs } from '../content/cartUpgrades';
 import { endgameRank } from '../content/endgame';
 import { materialTypeName } from '../content/items';
-import { modRule } from '../mods/modRules';
 import type { GameState, MachineNode } from '../domain/types';
 import type { GameEngine } from '../simulation/engine';
 import { mapNodePosition } from './mapNodePresentation';
@@ -21,7 +20,7 @@ export function RoadFlowPanel({ node, game, engine, training, onClose }: {
   const destination = sending ? remotePosition : localPosition;
   const materials = engine.getRoadTransportStatus(node.id)?.materials ?? [];
   const payload = vehiclePayload(game.research.completed, endgameRank(game, 'trainFreightCapacity'));
-  const rate = Number((60000 * payload / modRule('roadTransferMs')).toFixed(2));
+  const rate = Number((60000 * payload / vehicleDispatchMs(game.research.completed, node)).toFixed(2));
 
   return <aside className="inspector recipe-picker-panel road-flow-panel glass" aria-label="Road">
     <header className="recipe-picker-header">

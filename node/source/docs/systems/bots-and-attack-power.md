@@ -2,6 +2,8 @@
 
 [System index](README.md) · [All 25 builds](catalogs/bots.md)
 
+Applied [Mods](mods.md) can change AP per original stored Bot bucket, affecting existing and future stock. All saved aliases sharing an original bucket must agree. Stable recipe/output buckets and part identities remain intact, and display names reflect configured AP unless explicitly authored. This does not change the unmodded frame/gun matrix below.
+
 Suppression Bots are consumable cargo carrying attack power, abbreviated AP. A Bot Plant combines one frame and one gun; the supplied parts select the build automatically. Bots supply settlements, mineral Golems and Ancient Dragon.
 
 ## Part tiers

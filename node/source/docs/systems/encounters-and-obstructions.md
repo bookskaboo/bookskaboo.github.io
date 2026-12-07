@@ -2,6 +2,8 @@
 
 [System index](README.md)
 
+Applied [Mods](mods.md) expose each Goblin/Dwarven subtype’s map count, AP requirement and refill quantity, settlement check/refill intervals and growth/shrink steps, Golems per mineral and new-Golem AP, and new-hole Stone cost scaling. Distribution is configured before generating beyond Home and retained as saved generation policy after package removal. Existing generated maps, paid hole costs, damaged Golem health and reserve stock/caps remain authoritative; current suppression/AP/refill settings affect subsequent checks. Base distributions and rules below remain unchanged.
+
 New worlds use the guarded-deposit and obstruction rules below. Existing worlds, including saves without an explicit world-rule marker, keep legacy behavior even on unexplored maps. See [save compatibility](saves-and-compatibility.md).
 
 ## Settlements and guarded deposits

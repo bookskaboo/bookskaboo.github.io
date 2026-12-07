@@ -11,26 +11,29 @@ import { createEntry, entriesFor, entrySection, isNodeCategory, isProfileCategor
 import { exportMod, exportModText, importMod, MAX_MOD_CODE_LENGTH, modTextFilename, readModTextFile } from '../mods/modSharing';
 import { PanelHeader } from './PanelHeader';
 import { EntryEditor, Field, Numeric, Select, type UpdateDraft } from './ModEntryEditor';
+import { ModsReview, modChangeCount } from './ModsReview';
+import { EXTRA_MOD_SETTINGS, extraRuleKeys } from '../mods/modSettings';
 
 const DRAFT_KEY = 'nodefactory.mod-draft.v1';
 const CATEGORIES: Array<{ id: ModCategory; title: string; icon: string; detail: string }> = [
-  { id: 'resources', title: 'Resources', icon: '◆', detail: 'Names and colors for raw materials and manufactured items.' },
-  { id: 'production', title: 'Production nodes', icon: '⚒', detail: 'Machines and Extractors. Build times, recipes and sockets.' },
-  { id: 'logistics', title: 'Logistics & storage', icon: '⇥', detail: 'Routes, Carts, Trucks and Trains. Capacity and connection limits.' },
+  { id: 'resources', title: 'Resources', icon: '◆', detail: 'Names, colors, artwork, material families, shipment payloads and Bot AP.' },
+  { id: 'production', title: 'Production nodes', icon: '⚒', detail: 'Machines and Extractors, including Lake Intakes. Build times, recipes and sockets.' },
+  { id: 'logistics', title: 'Logistics & storage', icon: '⇥', detail: 'Vehicle capacities, payloads, freight gains, buffers and connection limits.' },
   { id: 'obstructions', title: 'Obstructions & world nodes', icon: '◈', detail: 'Lakes, settlements, Deep Holes and reserves.' },
-  { id: 'research', title: 'Research', icon: '⌁', detail: 'Project names, costs, prerequisites and repeatable prices.' },
-  { id: 'maps', title: 'Map nodes', icon: '◎', detail: 'World grid size, field dimensions, new resource reserves and Forest regeneration.' },
+  { id: 'research', title: 'Research', icon: '⌁', detail: 'Modded research prices, completion conditions, rank caps and node effects.' },
+  { id: 'maps', title: 'Map nodes', icon: '◎', detail: 'World size, terrain, resource factors, borders and landmark placement.' },
   { id: 'recipes', title: 'Recipes', icon: '≡', detail: 'Ingredients, products, cycle times and chance products.' },
   { id: 'connections', title: 'Connections & construction', icon: '⌘', detail: 'Cable travel, dispatch intervals, Roads and global build times.' },
 ];
 const RULE_LABELS: Record<keyof ModRules, [string, string]> = {
+  ...Object.fromEntries(Object.entries(EXTRA_MOD_SETTINGS).map(([key, field]) => [key, [field.label, 'Blank inherits the base setting. Applied packages travel with saves.']])) as Record<keyof typeof EXTRA_MOD_SETTINGS, [string, string]>,
   cableTravelMs: ['Cable travel time (ms)', 'Time in flight for new shipments. Existing shipments finish on their original schedule.'],
   cableLaunchMs: ['Cable dispatch interval (ms)', 'How often cables attempt to launch. Simulation checks run every 100 ms.'],
   roadTransferMs: ['Road dispatch interval (ms)', 'Time between Road shipments; vehicle payload upgrades still apply.'],
   constructionMultiplier: ['Global construction time multiplier', '0 = instant; 0.5 = half the build time; 2 = twice the time. Applies to new builds.'],
-  forestRegenMs: ['Forest regeneration interval (ms)', 'Base time to restore one unit naturally. Regeneration research still applies.'],
+  forestRegenMs: ['Forest regeneration interval (ms)', 'Base time to restore one unit naturally. Saved terrain and regeneration research also apply; paid Tree Planter output is unchanged.'],
   worldGridSize: ['World map size', 'Change the grid before opening your first map beyond Home. Each factory keeps its chosen size.'],
-  mapResourceMultiplier: ['New map resource reserve multiplier', 'Applies when a map is first generated. Existing reserves and stock stay intact.'],
+  mapResourceMultiplier: ['New map resource reserve multiplier', 'Applies before terrain factors when a map is first generated. Badlands has no generated Forests. Existing reserves and stock stay intact.'],
   mapWidthMultiplier: ['Map width multiplier', 'Expands usable fields, including current maps. Existing node positions stay in place.'],
   mapHeightMultiplier: ['Map height multiplier', 'Expands usable fields, including current maps. Existing node positions stay in place.'],
 };
@@ -39,9 +42,21 @@ function readDraft(game: GameState): GameMod {
   try { const saved = localStorage.getItem(DRAFT_KEY); if (saved) return validateMod(JSON.parse(saved)); } catch { /* An invalid draft must not prevent opening the editor. */ }
   return game.mod ? structuredClone(game.mod) : emptyMod();
 }
-const changeCount = (mod: GameMod) => Object.keys(mod.resources).length + Object.keys(mod.nodes).length + Object.keys(mod.recipes).length + Object.keys(mod.research).length + Object.keys(mod.rules).length +
-  Object.values(mod.profiles ?? {}).reduce((sum, group) => sum + Object.keys(group.entries).length, 0);
 const errorText = (error: unknown) => error instanceof Error ? error.message : 'The settings could not be loaded.';
+
+const CATEGORY_HELP: Partial<Record<ModCategory, string>> = {
+  production: 'Lake Intakes use the Pump settings here; edit the Lake itself under Obstructions & world nodes. Category settings tune Pump output, Intake limits, Planter growth and Drill costs. Custom machines inherit a supported template.',
+  logistics: 'Carts, Trucks and Trains are Logistics nodes. Their combined inventory capacity and solid-only transport rules still apply.',
+  obstructions: 'Category settings tune settlement distributions, AP, suppression, refill, Golems and new Deep Hole costs. Distribution changes require setup before exploring beyond Home. Already generated reserves and hole bills are retained.',
+  research: 'Edit modded Research prices, completion conditions, rank caps and node effects. Machine efficiency ranks can replace their cycle factor. Character upgrade bills remain outside this editor.',
+  maps: 'Set terrain weights, resource/refill factors, borders and landmark counts here or in a map preset. Distribution changes require setup before generating beyond Home; fixed Home/corner/first-diagonal terrain remains. Landmarks require an eligible 11×11 factory. Removing a mod retains generated layouts.',
+  recipes: 'Cycle times are base times. The operating machine’s upgrades and processing multiplier also apply; Rapid and Reclaimer landmarks keep their fixed timing rules. Recovery marks a recipe for grouping and adds no speed bonus.',
+  connections: 'Timings affect future builds and shipments. Existing cargo keeps its arrival time. Road payload upgrades still apply, and delivery requires available stock and receiver space.',
+};
+
+function ResearchCompatibility() {
+  return <aside className="mods-notice" aria-label="Research compatibility"><h3>Research compatibility</h3><p>Applying a package uses the retained Research screen and its modded project catalog, even with no overrides. Character upgrades and their fixed Core bills are not supported for applied mods yet.</p><p>Use base-game rules to return to Upgrades with earned research and payments preserved.</p></aside>;
+}
 
 function downloadModFile(draft: GameMod) {
   const filename = modTextFilename(draft.name);
@@ -102,6 +117,7 @@ export function ModsModal({ game, engine, onClose }: { game: GameState; engine: 
   };
   const category = CATEGORIES.find(card => card.id === view);
   const entries = category ? entriesFor(category.id, draft) : [];
+  const filteredEntries = entries.filter(([id, name]) => `${id} ${name}`.toLowerCase().includes(search.trim().toLowerCase()));
   const title = creating ? 'Create entry' : entries.find(([id]) => id === selected)?.[1] ?? category?.title ??
     (view === 'home' ? 'Mods' : view === 'share' ? 'Import & share' : 'Review changes');
   const remove = (group: ModCategory, id: string) => attempt(() => {
@@ -116,15 +132,16 @@ export function ModsModal({ game, engine, onClose }: { game: GameState; engine: 
     setCode(''); setMessage('');
     setSelected(undefined);
   });
-  return <div className="modal-backdrop mods-backdrop"><Dialog panel ref={dialog} className="modal glass mods-modal" aria-labelledby="mods-title" onDismiss={back} onKeyDown={event => event.stopPropagation()}>
-    <div id="mods-title"><PanelHeader title={title} onClose={onClose} /></div>
-    <div className="mods-navigation"><button onClick={back}>{view === 'home' ? 'Close' : '← Back'}</button><span>{game.mod ? `Active: ${game.mod.name}` : 'Active: Base game'}</span><button onClick={() => navigate('review')}>{changeCount(draft)} edited entries</button></div>
+  return <div className="modal-backdrop mods-backdrop"><Dialog panel ref={dialog} className="modal glass mods-modal" aria-label={title} onDismiss={back} onKeyDown={event => event.stopPropagation()}>
+    <div><PanelHeader title={title} onClose={onClose} /></div>
+    <nav className="mods-navigation" aria-label="Mod editor"><button onClick={back}>{view === 'home' ? 'Close' : '← Back'}</button><span>{game.mod ? `Active: ${game.mod.name}` : 'Active: Base game'}</span><button onClick={() => navigate('review')}>Review draft ({modChangeCount(draft)})</button></nav>
     <div className="mods-body" key={`${view}:${selected ?? ''}`}>
       {error && <p className="mods-error" role="alert">{error}</p>}{message && <p className="mods-success" role="status">{message}</p>}
       {storageError && <p className="mods-error" role="alert">Browser storage is full or unavailable. Export a mod file before closing to keep this draft.</p>}
       {view === 'home' && <>
         <p className="mods-intro">Rewrite the factory handbook. The factory was not consulted.</p>
         <p className="mods-help">Edit a draft, review it, then apply it to this factory. One mod package is active at a time. Drafts are kept in this browser; applied mods travel with saves.</p>
+        <ResearchCompatibility />
         <div className="mods-metadata"><Field label="Mod name"><input maxLength={80} value={draft.name} onChange={e => update(m => { m.name = e.target.value; })} /></Field><Field label="Author"><input maxLength={80} value={draft.author} onChange={e => update(m => { m.author = e.target.value; })} /></Field><Field label="Description"><textarea maxLength={2000} rows={2} value={draft.description} onChange={e => update(m => { m.description = e.target.value; })} /></Field></div>
         <div className="mods-actions"><button onClick={() => navigate('share')}>Import / export mods</button><button onClick={() => { setDraft(emptyMod()); setCode(''); setMessage('Started a new draft using base-game settings. The active factory is unchanged.'); }}>New from base game</button><button disabled={!game.mod} onClick={() => { setDraft(structuredClone(game.mod!)); setCode(''); setMessage('Loaded the active package into the editor.'); }}>Load active mod</button></div>
         <div className="mods-category-grid">{CATEGORIES.map(c => <button key={c.id} onClick={() => navigate(c.id)}><i>{c.icon}</i><span><b>{c.title}</b><small>{c.detail}</small></span><em>→</em></button>)}</div>
@@ -152,7 +169,7 @@ export function ModsModal({ game, engine, onClose }: { game: GameState; engine: 
         <div className="mods-actions"><button onClick={() => attempt(() => { setCode(exportMod(draft)); setMessage('Share code generated. Copy it below.'); })}>Generate share code</button><button disabled={!code} onClick={async () => { try { await navigator.clipboard.writeText(code); setMessage('Share code copied.'); } catch { shareOutput.current?.focus(); shareOutput.current?.select(); setMessage('Code selected. Press Ctrl+C or use your browser’s Copy command.'); } }}>Copy share code</button></div>
         {code && <Field label={`Exported share code · ${code.length.toLocaleString()} characters`}><textarea ref={shareOutput} rows={6} readOnly spellCheck={false} value={code} onFocus={e => e.target.select()} /></Field>}
       </>}
-      {view === 'review' && <><h3>{draft.name || 'Untitled mod'}</h3><p className="mods-help">Only declared overrides are exported. Unedited settings inherit the installed base game. Removing a mod restores rules; it does not rewind stock, research, construction or map generation.</p><Review mod={draft} /><div className="mods-actions"><button onClick={() => navigate('share')}>Export this draft</button></div></>}
+      {view === 'review' && <><h3>{draft.name || 'Untitled mod'}</h3><p className="mods-help">Applying replaces the active package. Unedited settings inherit the installed base game. The count includes each edited catalog entry, default setting and saved preset once; inactive presets are exported without changing the factory. Removing a mod retains stock, research, construction and generated maps.</p><ResearchCompatibility /><ModsReview mod={draft} /><div className="mods-actions"><button onClick={() => navigate('share')}>Export this draft</button></div></>}
       {category && (creating ? <CreateEntryForm category={category.id} onCreate={(name, template) => {
         const next = structuredClone(draft);
         const id = createEntry(next, category.id, name, template);
@@ -160,11 +177,15 @@ export function ModsModal({ game, engine, onClose }: { game: GameState; engine: 
       }} /> : selected ? isProfileCategory(category.id) ?
         <ProfileEditor category={category.id} id={selected} draft={draft} gridSize={worldGridSize(game)} update={update} onRemove={() => remove(category.id, selected)} /> :
         <EntryEditor category={category.id} id={selected} draft={draft} update={update} onRemove={() => remove(category.id, selected)} /> : <>
+        {CATEGORY_HELP[category.id] && <p className="mods-help">{CATEGORY_HELP[category.id]}</p>}
+        {category.id === 'connections' && <div className="mods-actions"><button onClick={() => navigate('resources')}>Material shipment settings</button></div>}
+        {!isProfileCategory(category.id) && extraRuleKeys(category.id).length > 0 && <details className="mods-bag"><summary>Category settings</summary><p className="mods-help">These settings apply across this category. Generation settings affect future maps. Existing reserves and paid work are retained.</p>{extraRuleKeys(category.id).map(key => <Numeric key={key} label={EXTRA_MOD_SETTINGS[key].label} value={draft.rules[key]} base={EXTRA_MOD_SETTINGS[key].base} min={EXTRA_MOD_SETTINGS[key].min} max={EXTRA_MOD_SETTINGS[key].max} step={EXTRA_MOD_SETTINGS[key].integer ? 1 : 'any'} onChange={value => update(mod => setRule(mod.rules, key, value))} />)}</details>}
         <div className="mods-actions"><button onClick={() => setCreating(true)}>+ Create entry</button></div>
         {!isProfileCategory(category.id) && <Field label="Search entries"><input type="search" autoComplete="off" value={search} onChange={e => setSearch(e.target.value)} placeholder="Find an item, node, recipe or project…" /></Field>}
-        <div className="mods-entry-list">{entries.filter(([id, name]) => `${id} ${name}`.toLowerCase().includes(search.toLowerCase())).map(([id, name]) => (
-          <button key={id} onClick={() => setSelected(id)}><b>{name}</b><em>{isEdited(draft, category.id, id) ? 'Edited · ' : ''}Edit →</em></button>
+        <div className="mods-entry-list">{filteredEntries.map(([id, name]) => (
+          <button key={id} onClick={() => setSelected(id)}><b>{name}</b><em>{isProfileCategory(category.id) ? draft.profiles?.[category.id]?.selected === id ? 'Selected preset' : 'Saved preset' : isEdited(draft, category.id, id) ? 'Edited' : 'Inherited'} · Edit →</em></button>
         ))}</div>
+        {!filteredEntries.length && <p className="mods-help">{search.trim() ? 'No entries match this search.' : 'No presets yet. Factory defaults apply until you select one.'}</p>}
         {isProfileCategory(category.id) && <>
           <h3>Factory defaults</h3>
           <p className="mods-help">A selected preset overrides these settings when the draft is applied.</p>
@@ -205,7 +226,7 @@ function RuleFields({ category, rules, inherited, onChange }: { category: Profil
     <Select value={String(rules[key] ?? '')} options={WORLD_GRID_SIZES.map(size => [String(size), `${size}×${size}`])}
       emptyLabel={`Inherit (${inherited[key]}×${inherited[key]})`} onChange={value => onChange(key, value ? Number(value) : undefined)} />
   </Field> : <Numeric key={key} label={RULE_LABELS[key][0]} hint={RULE_LABELS[key][1]} value={rules[key]} base={inherited[key]}
-    min={RULE_LIMITS[key][0]} max={RULE_LIMITS[key][1]} step="any" onChange={value => onChange(key, value)} />)}</>;
+    min={RULE_LIMITS[key][0]} max={RULE_LIMITS[key][1]} step={EXTRA_MOD_SETTINGS[key as keyof typeof EXTRA_MOD_SETTINGS]?.integer ? 1 : 'any'} onChange={value => onChange(key, value)} />)}</>;
 }
 
 function ProfileEditor({ category, id, draft, gridSize, update, onRemove }: { category: ProfileCategory; id: string; draft: GameMod; gridSize: number; update: UpdateDraft; onRemove(): void }) {
@@ -224,14 +245,3 @@ function ProfileEditor({ category, id, draft, gridSize, update, onRemove }: { ca
   </>;
 }
 
-function Review({ mod }: { mod: GameMod }) {
-  const rows: Array<[string, string, string, unknown]> = [];
-  for (const section of ['resources', 'nodes', 'recipes', 'research'] as const) for (const [id, fields] of Object.entries(mod[section])) for (const [field, value] of Object.entries(fields)) rows.push([section, id, field, value]);
-  for (const [field, value] of Object.entries(mod.rules)) rows.push(['settings', 'Game', field, value]);
-  for (const [category, group] of Object.entries(mod.profiles ?? {})) for (const [id, preset] of Object.entries(group.entries)) {
-    const name = group.selected === id ? `${preset.name} (selected)` : preset.name;
-    rows.push([category, name, 'preset', preset.rules]);
-  }
-  const display = (value: unknown): string => typeof value === 'object' && value !== null ? Array.isArray(value) ? value.map(v => typeof v === 'object' ? display(v) : String(v)).join(', ') || 'None' : Object.entries(value).map(([key, count]) => `${key}: ${display(count)}`).join(', ') || 'None' : String(value);
-  return rows.length ? <div className="mods-review"><table><thead><tr><th>Entry</th><th>Setting</th><th>Declared value</th></tr></thead><tbody>{rows.map(([section, id, field, value]) => <tr key={`${section}:${id}:${field}`}><td><small>{section}</small>{id}</td><td>{field}</td><td>{display(value)}</td></tr>)}</tbody></table></div> : <p className="mods-help">No overrides declared. This package uses the base game.</p>;
-}

@@ -1,3 +1,4 @@
+import type { ModRules } from '../mods/modTypes';
 import { createCornerNodes, syncCornerLayout } from './endgameRuntime';
 import type { GameState, ItemId, MachineNode, SectorState } from '../domain/types';
 import { applyMapTerrain, mapTerrain } from './mapTerrain';
@@ -223,9 +224,10 @@ function makeBigHoles(tier: number, field: { width: number; height: number }, ra
   const prices = shares.map(Math.floor);
   const remainder = budget - prices.reduce((a,b) => a+b, 0);
   shares.map((_,i) => i).sort((a,b) => (shares[b]-prices[b])-(shares[a]-prices[a]) || a-b).slice(0,remainder).forEach(i => prices[i]++);
+  for (let index = 0; index < prices.length; index++) prices[index] = Math.max(1, Math.round(prices[index] * modRule('holeCostMultiplier')));
   const candidates = centers.map((center, index) => node('big-hole', 'Deep Hole', center.x, center.y, {
     obstructionRadius: radii[index],
-    resourceRemaining: newRules ? prices[index] : getBigHoleStoneRequirementForRadius(radii[index], tier, field),
+    resourceRemaining: newRules ? prices[index] : Math.max(1, Math.round(getBigHoleStoneRequirementForRadius(radii[index], tier, field) * modRule('holeCostMultiplier'))),
     ...(newRules ? { holeOrigin: 'generated' as const, holeBaseStone: prices[index], holeStoneConsumed: 0 } : {}),
   }));
   if (!newRules) return candidates;
@@ -274,7 +276,7 @@ function makeModSpawn(kind: MachineNode['kind'], patch: ModNode, tier: number, c
   if (template === 'big-hole') {
     const radius = Math.min(field.width, field.height) * (.09 + random() * .05);
     return node('big-hole', 'Deep Hole', 0, 0, {
-      obstructionRadius: radius, resourceRemaining: getBigHoleStoneRequirementForRadius(radius, tier, field),
+      obstructionRadius: radius, resourceRemaining: Math.max(1, Math.round(getBigHoleStoneRequirementForRadius(radius, tier, field) * modRule('holeCostMultiplier'))),
     });
   }
   const item = template === 'stoneDeposit' ? 'stone' : template === 'forest' ? 'wood' : template as 'iron' | 'copper' | 'mythril';
@@ -342,7 +344,7 @@ function takeBalanced(candidates: MapCell[], count: number, totals: number[]) {
   return chosen;
 }
 
-function buildMapLayout(seed: number, golemTier: GolemPlacementTier, balanced: boolean, gridSize: number) {
+function buildMapLayout(seed: number, golemTier: GolemPlacementTier, balanced: boolean, gridSize: number, settings?: ModRules) {
   const random = rng(seed ^ 0x51f15e);
   const campRandom = rng(seed ^ 0xcab005e);
   const tiers: MapCell[][] = Array.from({ length: gridSize }, () => []);
@@ -369,19 +371,23 @@ function buildMapLayout(seed: number, golemTier: GolemPlacementTier, balanced: b
     const eligible = tiers[tier].filter(cell => !(cell.y === HOME && (cell.x === HOME + 1 || cell.x === HOME + 2)));
     // Filter after shuffling so Lake exclusions do not move camps on later tiers.
     const available = shuffled(eligible, campRandom).filter(cell => !lakes.has(cell.key));
-    const chosen = balanced ? takeBalanced(available, countsByTier[tier], campTotals) : available.slice(0, countsByTier[tier]);
+    const bandStart = tier < 4 ? 1 : tier < 7 ? 4 : 7;
+    const countOverride = settings?.[`goblin${tier < 4 ? 'Camp' : tier < 7 ? 'Village' : 'Kingdom'}Count`];
+    const count = countOverride === undefined ? countsByTier[tier] : Math.floor(countOverride / 3) + (tier - bandStart < countOverride % 3 ? 1 : 0);
+    const chosen = balanced ? takeBalanced(available, count, campTotals) : available.slice(0, count);
     chosen.forEach(cell => camps.add(cell.key));
   }
   const golemCandidates = shuffled(tiers[golemTier].filter(cell => !camps.has(cell.key)
     && (!balanced || (cell.x !== HOME && cell.y !== HOME))), rng(seed ^ 0x601e6));
-  const golemSectors = balanced ? takeBalanced(golemCandidates, GOLEM_MINERALS.length, [0, 0, 0, 0]) : golemCandidates.slice(0, GOLEM_MINERALS.length);
-  const golems = new Map(golemSectors.map((cell, index) => [cell.key, GOLEM_MINERALS[index]]));
+  const golemSectors = balanced ? takeBalanced(golemCandidates, GOLEM_MINERALS.length * (settings?.golemCount ?? 1), [0, 0, 0, 0]) : golemCandidates.slice(0, GOLEM_MINERALS.length * (settings?.golemCount ?? 1));
+  const golems = new Map(golemSectors.map((cell, index) => [cell.key, GOLEM_MINERALS[index % GOLEM_MINERALS.length]]));
   const lizards = new Set<string>();
   const lizardRandom = rng(seed ^ 0x112a4d);
   // Five of each Dwarven subtype: 2/3 across tiers 4/5, 6/7, and 8/9.
   for (let tier = 4; tier <= 9; tier++) {
     const available = shuffled(tiers[tier].filter(cell => !camps.has(cell.key) && !golems.has(cell.key)), lizardRandom);
-    const count = tier % 2 === 0 ? 2 : 3;
+    const desired = settings?.[`dwarven${tier < 6 ? 'Camp' : tier < 8 ? 'Village' : 'Kingdom'}Count`];
+    const count = desired === undefined ? (tier % 2 === 0 ? 2 : 3) : (tier % 2 === 0 ? Math.floor(desired / 2) : Math.ceil(desired / 2));
     const chosen = balanced ? takeBalanced(available, count, campTotals) : available.slice(0, count);
     chosen.forEach(cell => lizards.add(cell.key));
   }
@@ -406,7 +412,7 @@ function buildMapLayout(seed: number, golemTier: GolemPlacementTier, balanced: b
   return { lakes, clear, camps, lizards, golems };
 }
 
-let cachedLayout: { seed: number; golemTier: GolemPlacementTier; balanced: boolean; gridSize: number; layout: ReturnType<typeof buildMapLayout> } | undefined;
+let cachedLayout: { seed: number; golemTier: GolemPlacementTier; balanced: boolean; gridSize: number; layout: ReturnType<typeof buildMapLayout>; settingsKey?: string } | undefined;
 let cachedHoles: { seed: number; layout: ReturnType<typeof buildMapLayout>; holes: Set<string> } | undefined;
 
 function selectedHoleMaps(seed: number, layout: ReturnType<typeof buildMapLayout>, gridSize: number) {
@@ -423,9 +429,9 @@ function selectedHoleMaps(seed: number, layout: ReturnType<typeof buildMapLayout
   cachedHoles={seed,layout,holes}; return holes;
 }
 
-function getMapLayout(seed: number, golemTier: GolemPlacementTier, balanced: boolean, gridSize: number) {
-  if (cachedLayout?.seed !== seed || cachedLayout.golemTier !== golemTier || cachedLayout.balanced !== balanced || cachedLayout.gridSize !== gridSize) {
-    cachedLayout = { seed, golemTier, balanced, gridSize, layout: buildMapLayout(seed, golemTier, balanced, gridSize) };
+function getMapLayout(seed: number, golemTier: GolemPlacementTier, balanced: boolean, gridSize: number, settings?: ModRules) {
+  if (cachedLayout?.seed !== seed || cachedLayout.golemTier !== golemTier || cachedLayout.balanced !== balanced || cachedLayout.gridSize !== gridSize || cachedLayout.settingsKey !== JSON.stringify(settings ?? {})) {
+    cachedLayout = { seed, golemTier, balanced, gridSize, layout: buildMapLayout(seed, golemTier, balanced, gridSize, settings), settingsKey: JSON.stringify(settings ?? {}) };
   }
   return cachedLayout.layout;
 }
@@ -445,8 +451,8 @@ export function sectorForState(state: GameState, x: number, y: number): SectorSt
   const saved = !state.isTraining && worldGridSize(state) === 11 && state.landmarkVersion === 1
     ? state.landmarkLayout?.find(entry => entry.sector.id === sectorId(x,y)) : undefined;
   if (!state.sectors[sectorId(x,y)] && saved) {
-    if(state.mod){
-      const sector=generateSector(x,y,state.seed,Date.now(),state.research.completed,getGolemPlacementTier(state),getEncounterLayoutVersion(state),worldGridSize(state),state.fieldSizeScale,state.worldRulesVersion??1,mapTerrain(state,sectorId(x,y)),borderTerrainInsets(state,sectorId(x,y),fieldSizeForResearch(['areaExpansion2'],state.fieldSizeScale)));
+    if(state.mod || state.landmarkModContents){
+      const sector=generateSector(x,y,state.seed,Date.now(),state.research.completed,getGolemPlacementTier(state),getEncounterLayoutVersion(state),worldGridSize(state),state.fieldSizeScale,state.worldRulesVersion??1,mapTerrain(state,sectorId(x,y)),borderTerrainInsets(state,sectorId(x,y),fieldSizeForResearch(['areaExpansion2'],state.fieldSizeScale)), state.modLayoutSettings);
       addLandmarkToModSector(state,sector,saved.sector.nodes.find(n=>n.id===saved.nodeId)!,getWorldFieldSize(state));
       return sector;
     }
@@ -454,19 +460,19 @@ export function sectorForState(state: GameState, x: number, y: number): SectorSt
     expandMapsAroundCenter({...state,sectors:{[sector.id]:sector}}, BASE_WORLD_SIZE, getWorldFieldSize(state));
     return sector;
   }
-  return state.sectors[sectorId(x, y)] ?? generateSector(x, y, state.seed, Date.now(), state.research.completed, getGolemPlacementTier(state), getEncounterLayoutVersion(state), worldGridSize(state), state.fieldSizeScale, state.worldRulesVersion ?? 1, mapTerrain(state, sectorId(x,y)), borderTerrainInsets(state, sectorId(x,y), fieldSizeForResearch(['areaExpansion2'], state.fieldSizeScale)));
+  return state.sectors[sectorId(x, y)] ?? generateSector(x, y, state.seed, Date.now(), state.research.completed, getGolemPlacementTier(state), getEncounterLayoutVersion(state), worldGridSize(state), state.fieldSizeScale, state.worldRulesVersion ?? 1, mapTerrain(state, sectorId(x,y)), borderTerrainInsets(state, sectorId(x,y), fieldSizeForResearch(['areaExpansion2'], state.fieldSizeScale)), state.modLayoutSettings);
 }
 
-export function generateSector(x: number, y: number, seed: number, now = Date.now(), completedResearch: readonly string[] = [], golemTier: GolemPlacementTier = GOLEM_PLACEMENT_TIER, encounterLayoutVersion: 1 | 2 = golemTier === LEGACY_GOLEM_PLACEMENT_TIER ? 1 : 2, gridSize = DEFAULT_WORLD_GRID_SIZE, fieldSizeScale = 1, rules: 1 | 2 = 1, terrain?: import('../domain/mapTerrain').Terrain, insets?: BorderTerrainInsets): SectorState {
+export function generateSector(x: number, y: number, seed: number, now = Date.now(), completedResearch: readonly string[] = [], golemTier: GolemPlacementTier = GOLEM_PLACEMENT_TIER, encounterLayoutVersion: 1 | 2 = golemTier === LEGACY_GOLEM_PLACEMENT_TIER ? 1 : 2, gridSize = DEFAULT_WORLD_GRID_SIZE, fieldSizeScale = 1, rules: 1 | 2 = 1, terrain?: import('../domain/mapTerrain').Terrain, insets?: BorderTerrainInsets, layoutSettings?: ModRules): SectorState {
   const field = fieldSizeForResearch(completedResearch, fieldSizeScale);
   for (let attempt = 0; attempt < 64; attempt++) {
-    const sector = tryGenerateSector(x, y, seed, now, golemTier, encounterLayoutVersion, gridSize, field, attempt, rules, insets);
+    const sector = tryGenerateSector(x, y, seed, now, golemTier, encounterLayoutVersion, gridSize, field, attempt, rules, insets, layoutSettings);
     if (sector) { sector.nodes = applyMapTerrain(sector.nodes, terrain); return sector; }
   }
   throw new Error(`No clear terrain layout on map ${x},${y}`);
 }
 
-function tryGenerateSector(x: number, y: number, seed: number, now: number, golemTier: GolemPlacementTier, encounterLayoutVersion: 1 | 2, gridSize: number, field: { width: number; height: number }, attempt: number, rules: 1 | 2, insets?: BorderTerrainInsets): SectorState | undefined {
+function tryGenerateSector(x: number, y: number, seed: number, now: number, golemTier: GolemPlacementTier, encounterLayoutVersion: 1 | 2, gridSize: number, field: { width: number; height: number }, attempt: number, rules: 1 | 2, insets?: BorderTerrainInsets, layoutSettings?: ModRules): SectorState | undefined {
   const distance = sectorDistance(x, y);
   const isOuterCorner = distance === gridSize - 1;
   const sectorSeed = seed ^ (x * 73856093) ^ (y * 19349663) ^ Math.imul(attempt, 0x9e3779b9);
@@ -474,7 +480,7 @@ function tryGenerateSector(x: number, y: number, seed: number, now: number, gole
   const capacity = getMapNodeResourceCapacity(x, y, gridSize);
   const worldNodes: MachineNode[] = [];
   const key = sectorId(x, y);
-  const layout = getMapLayout(seed, golemTier, encounterLayoutVersion === 2, gridSize);
+  const layout = getMapLayout(seed, golemTier, encounterLayoutVersion === 2, gridSize, layoutSettings);
   const golemMineral = layout.golems.get(key);
   const dwarvenCamp = layout.lizards.has(key);
   const replaces = (kind: MachineNode['kind']) => modNode(kind)?.worldSpawn?.mode === 'replace';

@@ -8,7 +8,7 @@ import { cartCapacity, isCartKind, vehiclePayload } from '../content/cartUpgrade
 import { hasForestryCapacity } from '../content/machineEfficiency';
 import { cargoMaterial } from '../content/botAssembly';
 import { getGoblinAttackRequirement } from '../content/goblinSettlements';
-import { modNode, modNodeTemplate, modRule } from '../mods/modRules';
+import { modNode, modNodeTemplate, modRule, modResource } from '../mods/modRules';
 import type { Connection, GameState, ItemId, MachineNode, SectorState } from '../domain/types';
 import { filterOutlet, selectedFilterPort } from '../domain/filterRouting';
 import { cornerInputAllowed } from './endgameRuntime';
@@ -236,6 +236,8 @@ export class TransportRuntime {
       const source = index.nodes.get(connection.from);
       let target = index.nodes.get(connection.to);
       if (!source || !target || source.disabled || target.disabled) continue;
+      const dispatch = modNode(source.kind)?.dispatchMs;
+      if (dispatch !== undefined && source.lastModDispatchAtMs !== undefined && nowMs - source.lastModDispatchAtMs < dispatch) continue;
       if (usesNewWorldRules(this.state) && source.kind === 'lake') continue;
       if (source.kind === 'filter' && this.filterBlockage(source, sector, lookups)) continue;
       if (source.kind === 'devSource') continue; // Inputs are supplied directly before simulation.
@@ -277,7 +279,8 @@ export class TransportRuntime {
       const pendingForTarget = this.reservedInput(target, item, pending);
       const occupied = this.inputOccupancy(target, item);
       if (occupied + pendingForTarget >= cap) continue;
-      const fastRate=source.kind==='goblinTribute'?10:(item==='water'||(item==='coolant'&&[source.kind,target.kind].includes('fluidLink')))&&(source.kind!=='lake')?16:(WASTE_ITEMS.includes(item)&&[source.kind,target.kind].includes('wasteHopper'))?40:item==='power'&&[source.kind,target.kind].includes('powerConduit')?25:0;
+      const materialPayload = modResource(item)?.transferPayload;
+      const fastRate=materialPayload !== undefined ? 0 : source.kind==='goblinTribute'?modRule('tributeBatchRate'):(item==='water'||(item==='coolant'&&[source.kind,target.kind].includes('fluidLink')))&&(source.kind!=='lake')?modRule('waterBatchRate'):(WASTE_ITEMS.includes(item)&&[source.kind,target.kind].includes('wasteHopper'))?modRule('wasteBatchRate'):item==='power'&&[source.kind,target.kind].includes('powerConduit')?25:0;
       if (fastRate) {
         connection.batchCredit = Math.min(fastRate, (connection.batchCredit ?? 0) + fastRate * .4);
         const nextItemIndex = source.outputQueue?.findIndex(key => key !== item) ?? -1;
@@ -287,6 +290,7 @@ export class TransportRuntime {
           this.selectRecyclerRecipeFromMaterial(target, item);
           takeOutput(source, item, amount, connection.fromPort ?? 0);
           target.input[item] = (target.input[item] ?? 0) + amount;
+          if (dispatch !== undefined) source.lastModDispatchAtMs = nowMs;
           if ((getNodeCapabilities(target.kind).behavior === 'buffer' || target.landmark === 'unknown')) (target.inputQueue ??= []).push(...Array<ItemId>(amount).fill(item));
           connection.batchCredit -= amount;
           connection.item = item;
@@ -295,7 +299,7 @@ export class TransportRuntime {
         }
         continue;
       }
-      const payload = item === 'forest-growth' && hasForestryCapacity(this.state.research.completed) ? 10 : isCartKind(source.kind) || isCartKind(target.kind) ? vehiclePayload(this.state.research.completed) : 1;
+      const payload = materialPayload ?? modNode(source.kind)?.cablePayload ?? (item === 'forest-growth' && hasForestryCapacity(this.state.research.completed) ? 10 : isCartKind(source.kind) || isCartKind(target.kind) ? vehiclePayload(this.state.research.completed) : modRule('solidPayload'));
       const runLength = source.outputQueue ? source.outputQueue.findIndex(key => key !== item) : -1;
       const amount = Math.min(payload, source.output[item] ?? 0, source.landmark === 'tri' ? source.triOutput?.[connection.fromPort ?? 0] ?? 0 : Infinity, cap - occupied - pendingForTarget, source.outputQueue ? runLength < 0 ? source.outputQueue.length : runLength : Infinity);
       if (amount <= 0) continue;
@@ -303,9 +307,10 @@ export class TransportRuntime {
       takeOutput(source, item, amount, connection.fromPort ?? 0);
       route.connections.forEach(cable => { cable.item = item; });
       route.routers.forEach(({ node, outputIndex }) => { if (getNodeCapabilities(node.kind).alternatingOutputs) node.alternator = outputIndex + 1; });
-      const transfer = { id: this.makeId('transfer'), sourcePort: connection.fromPort ?? 0, sectorId: sector.id, connectionId: connection.id, routeConnectionIds: route.connections.length > 1 ? route.connections.map(cable => cable.id) : undefined, from: source.id, to: target.id, item, amount, launchedAtMs: nowMs, arrivesAtMs: nowMs + modRule('cableTravelMs') };
+      const transfer = { id: this.makeId('transfer'), sourcePort: connection.fromPort ?? 0, sectorId: sector.id, connectionId: connection.id, routeConnectionIds: route.connections.length > 1 ? route.connections.map(cable => cable.id) : undefined, from: source.id, to: target.id, item, amount, launchedAtMs: nowMs, arrivesAtMs: nowMs + (modNode(source.kind)?.cableTravelMs ?? modRule('cableTravelMs')) + Math.round(Math.hypot(source.x - target.x, source.y - target.y) * modRule('cableDistanceMs')) };
       (this.state.inFlightTransfers ??= []).push(transfer);
       lookups.launched(transfer);
+      if (dispatch !== undefined) source.lastModDispatchAtMs = nowMs;
       if (source.kind === 'extractor') this.lastExtractorDispatch.set(connection, nowMs);
       launched = true;
       if (sourceCapabilities.alternatingOutputs) source.alternator = index.outgoing.get(source.id)!.findIndex(candidate => candidate.id === connection.id) + 1;

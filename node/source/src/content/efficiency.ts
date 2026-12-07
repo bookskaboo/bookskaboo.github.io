@@ -1,4 +1,5 @@
 import { efficiencyDefinition, efficiencyFactors } from './machineEfficiency';
+import { modResearch } from '../mods/modRules';
 
 /** Shared by simulation and animation so upgraded cycles stay in sync. */
 export function getEfficiencyMultiplier(family: string | undefined, completed: readonly string[]) {
@@ -7,7 +8,7 @@ export function getEfficiencyMultiplier(family: string | undefined, completed: r
   if (!definition) return 1;
   const factors = efficiencyFactors(definition.start);
   for (let tier = 7; tier >= definition.start; tier--) {
-    if (completed.includes(`${family}${tier}`)) return factors[tier - definition.start];
+    if (completed.includes(`${family}${tier}`)) return modResearch(`${family}${tier}`)?.efficiencyMultiplier ?? factors[tier - definition.start];
   }
   return 1;
 }

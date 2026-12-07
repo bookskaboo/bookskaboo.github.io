@@ -4,7 +4,7 @@ import { isProductionMachine } from '../content/productionNodes';
 import type { Connection, ItemId, MachineNode, PortFamily } from '../domain/types';
 import { cornerCampInward, getPortAnchor } from '../domain/nodeGeometry';
 import { segmentCrossesObstruction, type Point } from '../domain/obstructionGeometry';
-import { FILTERABLE_ITEMS, isFluidItem } from '../content/items';
+import { FILTERABLE_ITEMS, isFluidItem, FLUID_SOCKET_ITEMS } from '../content/items';
 import { isCartKind } from '../content/cartUpgrades';
 import { CORE_ITEMS, WASTE_ITEMS } from '../content/progression';
 import { BOT_FRAMES, BOT_GUNS, BOT_ITEMS, cargoMaterial } from '../content/botAssembly';
@@ -20,7 +20,7 @@ export type PortSide = 'north' | 'east' | 'south' | 'west';
 const RESOURCE: ItemId[] = ['wood', 'iron', 'copper', 'mythril', 'stone', 'water'];
 
 export const expandPortFamily = (family: PortFamily): ItemId[] => {
-  if (family === 'FLUID') return ['water', 'coolant'];
+  if (family === 'FLUID') return [...FLUID_SOCKET_ITEMS];
   if (family === 'ANY') return FILTERABLE_ITEMS;
   if (family === 'WASTE') return WASTE_ITEMS;
   if (family === 'RESOURCE') return [...RESOURCE, ...modReserveItems().filter(item => !RESOURCE.includes(item))];

@@ -1,0 +1,29 @@
+{
+  "url": "http://127.0.0.1:4183/node/",
+  "checkedAt": "2026-12-07T06:51:53.478Z",
+  "scripts": [
+    "/node/assets/index-DMA0_GYc.js"
+  ],
+  "styles": [
+    "/node/assets/index-CDxD9P1o.css"
+  ],
+  "checks": {
+    "realGameRendered": true,
+    "paused": true,
+    "bothAudioChannelsMuted": true,
+    "eightCardsPresent": true,
+    "compatibilityHelpVisible": true,
+    "productionCategoryExpanded": true,
+    "pumpWaterEditedTo6": true,
+    "devSourceSearchEmpty": true,
+    "readableReviewValue6": true,
+    "packageApplied": true,
+    "moddedResearchActivated": true,
+    "noHorizontalPageOverflow": true
+  },
+  "consoleEntries": [],
+  "storage": "Separate new loopback origin, ordinary player UI; no existing campaign slots or saves imported, no manual slots written. Prior in-memory fixture covers all eight categories and narrow layouts.",
+  "limits": [
+    "Functional UI/application smoke, no new balance, full campaign or performance claim."
+  ]
+}

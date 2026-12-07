@@ -1,0 +1,88 @@
+{
+  "change": "NODE-0888",
+  "date": "2026-12-02",
+  "scope": "Implement the approved expanded controls across all eight Mods cards; preserve unmodded defaults, existing stock/paid work, structural save boundaries and Dev Source exclusion.",
+  "automated": {
+    "workspace": {
+      "passed": 2606,
+      "failed": 0,
+      "skipped": 1,
+      "report": "expanded-workspace-final.json",
+      "command": "npm run test -- --maxWorkers=4 --reporter=json --outputFile=outputs/mods-review-2026-12-02/expanded-workspace-final.json"
+    },
+    "newRegressions": {
+      "passed": 20,
+      "failed": 0,
+      "report": "expanded-new-regressions.json",
+      "note": "The final material-payload regression was added after the full-suite run; its complete 20-case file passed separately. Runtime code is identical to that full-suite run."
+    },
+    "focused": {
+      "passed": 164,
+      "failed": 0,
+      "report": "expanded-focused-final.json",
+      "note": "Earlier focused run, before the final four safety/disposal regressions and material payload case."
+    },
+    "build": "TypeScript and production Vite build pass; compiled isolated fixture build passes. Existing large-chunk warning remains.",
+    "docs": "Six generated system catalogs and local links in 41 documentation files pass freshness checks. Changelog checks accompany this record."
+  },
+  "covered": [
+    "Every new numeric default round-trips through strict validation/share codes; invalid/nonfinite values, range contradictions, unknown executable fields and conflicting Bot aliases reject.",
+    "Built-in artwork substitution, fluid/waste socket families, Bot AP overrides and restoring clean catalogs.",
+    "Planter ingredient payment/credit/socket derivation; actual Pump draw and Intake limits; actual Drill Motor consumption/yield and retained deposits.",
+    "Independent vehicle capacity/payload schedules, freight gains and Road dispatch precedence.",
+    "Settlement AP/refill interval/quantity, Golem costs, retained caps.",
+    "Actual paid repeatable research effects, rank caps, automatic discovery and machine-efficiency factors; owning factory switching/save restoration.",
+    "Custom terrain/border/landmark layout, package removal, save/load and Undo; exact unmodified defaults; terrain reserve factors.",
+    "Atomic geometry/material rejection; late structural-change rejection; explicitly inherited defaults accepted without rerolling.",
+    "Source cable payload/distance/dispatch and receiver-space reservations; individual material payload switches from special immediate batching to in-flight delivery.",
+    "Actual custom disposal production, direct machine-assignment controls, impossible landmark rollback with original state reference/history restored, and dormant custom natural content regenerated safely after mod removal."
+  ],
+  "browser": {
+    "url": "http://127.0.0.1:4181/outputs/mods-review-2026-12-02/index.html",
+    "storage": "Actual components and real autosave-disabled engine in an in-memory-only fixture; no campaign slots or persistent browser draft accessed.",
+    "viewports": [
+      "1280x720",
+      "390x845",
+      "Default desktop viewport"
+    ],
+    "checks": [
+      "Edited/applied Pump quantity and Drill bill; vehicle payload/freight fields present.",
+      "Selected resource artwork and Waste classification; readable draft review resolved Artwork to Iron Gear.",
+      "Created a research project, set rank cap and node cycle/capacity effects, and applied the package.",
+      "Edited/applied terrain weight, river count and Rapid count; changed Goblin AP and confirmed Dev Source search remains empty.",
+      "Edited/applied distance travel and Cart Road interval.",
+      "Created productless disposal, assigned Refiner directly from Available machines, applied and reviewed the actual node recipe list.",
+      "Generated/reimported an extended share code with all declared changes.",
+      "Edited/applied material payload 4; review showed readable value; Material shipment settings navigated to Resources.",
+      "Narrow effect fields/page remain within width 390; deep focus no longer scrolls the title out of view after outer overflow clipping."
+    ],
+    "narrow": {
+      "pageScrollWidth": 390,
+      "viewport": 390,
+      "bodyClientWidth": 357,
+      "bodyScrollWidth": 357,
+      "outerModalScrollTop": 0,
+      "headerTop": 70.76923370361328
+    },
+    "warnings": [],
+    "screenshots": [
+      "expanded-mobile-research.jpg",
+      "expanded-desktop-review.jpg"
+    ],
+    "cleanup": "Temporary viewport override reset; retained user preview left at Mods overview and marked deliverable."
+  },
+  "developmentNotes": [
+    "Initial development runs exposed missing settings forwarding and the intentionally superseded rejection of empty recipe products. Corrected implementation/test contract before passing final runs.",
+    "The browser exposed a hidden-overflow focus-scroll issue; fixed with clipped outer modal overflow and rechecked deep-field focus.",
+    "The new rollback tests exposed/guarded generation as a transaction and preservation of the original published state reference."
+  ],
+  "limits": [
+    "Built-in artwork selection only; no external image/script execution or arbitrary simulation programs.",
+    "Research effects are bounded node cycle/input/output capacity effects plus supported automatic conditions and rank overrides; built-in non-machine side effects remain attached to project IDs.",
+    "Applied-mod character-upgrade pricing remains deferred under NODE-0696.",
+    "Structural distributions require setup before generating beyond Home; fixed terrain sites and border topology remain protected. Landmark configuration remains eligible 11x11 only.",
+    "Encounter/border counts are placement targets subject to eligible sites/safety. Impossible landmark layouts reject atomically.",
+    "Existing stocks/caps, paid batches/Planter credit, paid hole bills, damaged Golem health and shipment deadlines remain authoritative.",
+    "Isolated functional tests are not a normal-play balance run, human comprehension study, performance benchmark or live publication."
+  ]
+}

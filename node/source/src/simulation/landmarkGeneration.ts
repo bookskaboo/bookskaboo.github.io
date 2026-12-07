@@ -5,6 +5,7 @@ import { sectorDistance, sectorForState, getWorldFieldSize, BASE_WORLD_SIZE } fr
 import { canPlaceGeneratedNode, borderTerrainInsets } from './borderTerrainClearance';
 import { connectionBlockedByWorld } from './connectionRules';
 import { worldGridSize } from '../domain/worldGrid';
+import { customLandmarks, worldLayoutSettings } from '../mods/modWorldSettings';
 
 function randomFor(seed: number) { let n=seed^0x4c414e44; return ()=>{n+=0x6d2b79f5;let t=Math.imul(n^(n>>>15),1|n);t^=t+Math.imul(t^(t>>>7),61|t);return((t^(t>>>14))>>>0)/4294967296;}; }
 function shuffle<T>(values: readonly T[], random:()=>number) {const result=[...values];for(let i=result.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[result[i],result[j]]=[result[j],result[i]];}return result;}
@@ -12,17 +13,23 @@ type Slot = {type:NonNullable<MachineNode['landmark']>;kind:NodeKind;min:number;
 
 /** Independent RNG and saved natural layouts protect existing geography and discovery order. */
 export function initializeLandmarks(state: GameState) {
+  if (state.mod) state.landmarkModContents = true; else delete state.landmarkModContents;
   state.landmarkVersion=0;delete state.landmarkLayout;
   if (state.isTraining || worldGridSize(state)!==11) {state.landmarkVersion=0;delete state.landmarkLayout;return;}
   const random=randomFor(state.seed);
   const rapid=shuffle<NodeKind>(['refiner','smelter','smelter','assembler','advancedAssembler'],random);
   const doubler=shuffle<NodeKind>(['refiner','assembler','advancedAssembler'],random);
-  const slots:Slot[]=[{type:'rapid',kind:'refiner',min:1,max:1,early:true},{type:'unknown',kind:'refiner',min:8,max:8}];
+  let slots:Slot[]=[{type:'rapid',kind:'refiner',min:1,max:1,early:true},{type:'unknown',kind:'refiner',min:8,max:8}];
   for(const [min,max,rs,ts,ds,reclaimer] of [[1,2,0,1,0,0],[3,4,2,2,1,0],[5,6,1,2,1,1],[7,9,2,1,1,0]]) {
     for(let i=0;i<rs;i++)slots.push({type:'rapid',kind:rapid.shift()!,min,max});
     for(let i=0;i<ts;i++)slots.push({type:'tri',kind:'extractor',min,max});
     for(let i=0;i<ds;i++)slots.push({type:'doubler',kind:doubler.shift()!,min,max});
     if(reclaimer)slots.push({type:'reclaimer',kind:'recycler',min,max});
+  }
+  if (customLandmarks(state.modLayoutSettings)) {
+    const settings = worldLayoutSettings(state);
+    const families = { rapid: ['refiner', 'smelter', 'assembler', 'advancedAssembler'], tri: ['extractor'], doubler: ['refiner', 'assembler', 'advancedAssembler'], reclaimer: ['recycler'], unknown: ['refiner'] } as const;
+    slots = (Object.keys(families) as Array<keyof typeof families>).flatMap(type => Array.from({ length: settings[`${type}Count`] }, (_, index) => ({ type, kind: families[type][index % families[type].length], min: settings.landmarkMinTier, max: settings.landmarkMaxTier })));
   }
   const coordinates=Array.from({length:121},(_,i)=>({x:i%11,y:Math.floor(i/11)}));
   const used:Array<{x:number;y:number}>=[];

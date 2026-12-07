@@ -2,6 +2,8 @@
 
 [System index](README.md) · [Fluid recipes](catalogs/recipes.md)
 
+Applied [Mods](mods.md) can override fluid/waste classification and built-in item artwork. Explicit Fluid on also adds the material to FLUID sockets; Fluid off removes it. Base Copper Slurry keeps the existing socket exception unless explicitly overridden. Vehicle/Road stock or in-flight freight that would become fluid prevents application. Pump draw and Intake limits, special Water/Pump Coolant batch rates and individual material payloads are configurable; base quantities below remain the unmodified rules.
+
 Water, Coolant and Copper Slurry are classified as fluids. They support local processing and cannot travel in freight vehicles or over Roads. Water-dependent factories normally need local Lake access. Post-victory global Storage/Inventory can move fluids through the shared pool; Roads remain solid-only.
 
 ## Water acquisition

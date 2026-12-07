@@ -1,6 +1,7 @@
 import type { GameState, MachineNode } from '../domain/types';
 import { CORE_ITEMS } from '../content/landmarks';
 import { worldGridSize } from '../domain/worldGrid';
+import { customLandmarks, worldLayoutSettings } from '../mods/modWorldSettings';
 
 const kinds: Record<NonNullable<MachineNode['landmark']>,readonly string[]> = {
   rapid:['refiner','smelter','assembler','advancedAssembler'],tri:['extractor'],
@@ -15,6 +16,7 @@ function validateNode(node: MachineNode) {
 }
 /** Never generates or repairs a missing assignment during loading. */
 export function validateLandmarks(state: GameState) {
+  if (state.landmarkModContents !== undefined && state.landmarkModContents !== true) throw Error('Invalid landmark content policy.');
   if (state.landmarkVersion!==undefined && state.landmarkVersion!==0 && state.landmarkVersion!==1) throw new Error('Unsupported landmark layout.');
   const nodes=Object.values(state.sectors).flatMap(s=>s.nodes);
   nodes.forEach(validateNode);
@@ -23,7 +25,10 @@ export function validateLandmarks(state: GameState) {
     return;
   }
   const layout=state.landmarkLayout;
-  if (worldGridSize(state)!==11 || !Array.isArray(layout)||layout.length!==17) throw new Error('Invalid landmark world size or count.');
+  const custom = customLandmarks(state.modLayoutSettings), settings = worldLayoutSettings(state);
+  const types = ['rapid', 'tri', 'doubler', 'reclaimer', 'unknown'] as const;
+  const expectedCount = custom ? types.reduce((sum, type) => sum + settings[`${type}Count`], 0) : 17;
+  if (worldGridSize(state)!==11 || !Array.isArray(layout)||layout.length!==expectedCount) throw new Error('Invalid landmark world size or count.');
   const sectors=new Set<string>(), totals:Record<string,number>={},bands=[0,0,0,0],families:Record<string,number>={};
   for (const entry of layout) {
     const sector=entry?.sector;
@@ -33,11 +38,12 @@ export function validateLandmarks(state: GameState) {
     const landmark=sector.nodes.filter(n=>n.landmark);
     if(tier<1||tier>9||landmark.length!==1||landmark[0].id!==entry.nodeId)throw new Error('Invalid landmark placement.');
     const node=landmark[0];validateNode(node);
-    if(node.landmark==='unknown'&&tier!==8||node.landmark==='reclaimer'&&(tier<5||tier>6))throw new Error('Invalid landmark tier.');
+    if(custom ? tier < settings.landmarkMinTier || tier > settings.landmarkMaxTier : node.landmark==='unknown'&&tier!==8||node.landmark==='reclaimer'&&(tier<5||tier>6))throw new Error('Invalid landmark tier.');
     totals[node.landmark!]=(totals[node.landmark!]??0)+1;
     families[`${node.landmark}:${node.kind}`]=(families[`${node.landmark}:${node.kind}`]??0)+1;
     bands[tier<=2?0:tier<=4?1:tier<=6?2:3]++;
   }
+  if (custom) { if (types.some(type => (totals[type] ?? 0) !== settings[`${type}Count`])) throw Error('Invalid custom landmark allocation.'); return; }
   if (['rapid:6','tri:6','doubler:3','reclaimer:1','unknown:1'].some(rule=>{const [type,n]=rule.split(':');return totals[type]!==Number(n);})||bands.join()!=='2,5,5,5')throw new Error('Invalid landmark allocation.');
   for(const [key,n]of Object.entries({'rapid:refiner':2,'rapid:smelter':2,'rapid:assembler':1,'rapid:advancedAssembler':1,'doubler:refiner':1,'doubler:assembler':1,'doubler:advancedAssembler':1}))if(families[key]!==n)throw new Error('Invalid landmark family allocation.');
 }

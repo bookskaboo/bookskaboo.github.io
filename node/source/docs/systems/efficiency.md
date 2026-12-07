@@ -2,6 +2,8 @@
 
 [System index](README.md) · [Rank and multiplier catalog](catalogs/efficiency.md)
 
+Applied [Mods](mods.md) can replace an existing machine-efficiency rank’s cycle factor and attach completed research effects to node processing and input/output capacities. Effects multiply cycle time per earned rank, with bounded totals; capacity values are absolute and later declarations take precedence. Rank caps prevent new payments while retaining earned ranks. Research descriptions remain authored text. Unmodded formulas and fixed landmark timing below remain unchanged.
+
 Machine efficiency belongs to node families. The highest completed rank replaces the family's earlier multiplier. It shortens processing time without reducing recipe ingredients or stacking with the earlier ranks.
 
 ## Rank model

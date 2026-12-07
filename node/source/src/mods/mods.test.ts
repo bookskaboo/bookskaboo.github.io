@@ -53,11 +53,11 @@ describe('data mod sharing and validation', () => {
     mod.recipes.charcoal = { inputs: { wood: -1 } };
     expect(() => validateMod(mod)).toThrow(/ingredients/);
   });
-  it('rejects invalid references, fractional inventory counts, empty products and research cycles', () => {
+  it('rejects invalid references, fractional inventory counts and research cycles while allowing disposal products', () => {
     const mod = emptyMod(); mod.nodes.extractor = { recipeIds: ['missing'] };
     expect(() => validateMod(mod)).toThrow(/recipe-processing/);
     mod.nodes = {}; mod.recipes.charcoal = { outputs: {} };
-    expect(() => validateMod(mod)).toThrow(/product/);
+    expect(validateMod(mod).recipes.charcoal.outputs).toEqual({});
     mod.recipes.charcoal = { outputs: { charcoal: 1.5 } };
     expect(() => validateMod(mod)).toThrow(/whole number/);
     mod.recipes = {}; mod.research.assembler = { prerequisite: 'assembler' };

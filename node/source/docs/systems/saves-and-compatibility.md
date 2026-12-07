@@ -2,6 +2,8 @@
 
 [System index](README.md)
 
+Expanded [mod packages](mods.md) remain version-one data with strictly validated additive fields. The factory independently saves accepted structural distribution as modLayoutSettings, so removing a package never rerolls terrain, borders or encounter/landmark selection. landmarkModContents marks dormant package-generated natural contents for safe regeneration under current rules when first entered. Source dispatch overrides save the last successful dispatch time on the node. Old saves/packages inherit base defaults; loading does not opt legacy worlds into terrain or landmarks. Invalid configuration/failed application preserves factory state and Undo history.
+
 NODE stores game state locally in the browser. Three manual slots and an autosave retain the factory, world, research and applied mod. Undo uses a separate in-memory command history.
 
 Audio settings are additive factory preferences: Music and Sound effects each retain a 0–100 volume and independent mute flag. Missing/invalid levels normalize to 50%; Undo keeps the current channel settings. The retired `sound` placeholder does not mute the new channels. Slots, autosaves, copies and exported/imported saves retain the settings, while practice reads the campaign's channel preferences. See [Audio](audio.md) for gain scaling and lifecycle.

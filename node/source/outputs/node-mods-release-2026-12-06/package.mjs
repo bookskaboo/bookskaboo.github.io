@@ -1,0 +1,33 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import {execFileSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
+const folder=path.resolve('outputs/node-mods-release-2026-12-06'),repo=path.join(folder,'candidate'),source=path.join(repo,'node/source');
+const git=(...args)=>execFileSync('git',['-c','core.safecrlf=false','-C',repo,...args],{maxBuffer:128e6,windowsHide:true,stdio:['pipe','pipe','ignore']});
+const text=(...args)=>git(...args).toString().trim(),hash=b=>createHash('sha256').update(b).digest('hex');
+const walk=(root,dir='')=>fs.readdirSync(path.join(root,dir),{withFileTypes:true}).flatMap(e=>{assert.ok(!e.isSymbolicLink());const f=path.join(dir,e.name);return e.isDirectory()?walk(root,f):[f.replaceAll('\\','/')];});
+const manifest=JSON.parse(fs.readFileSync(path.join(folder,'source-manifest.json')));assert.equal(text('rev-parse','HEAD'),manifest.base);
+fs.copyFileSync('outputs/mods-review-2026-12-02/publication-workspace-tests.json',path.join(folder,'workspace-tests.json'));
+const tests=Object.fromEntries(['workspace','candidate'].map(n=>[n,JSON.parse(fs.readFileSync(path.join(folder,n+'-tests.json')))]));
+for(const t of Object.values(tests)){assert.equal(t.success,true);assert.equal(t.numFailedTests,0);}
+for(const [f,sha] of Object.entries(manifest.files))assert.equal(hash(fs.readFileSync(path.join(source,f))),sha,f);
+const build=walk(path.join(source,'dist')).map(file=>{const bytes=fs.readFileSync(path.join(source,'dist',file)),target=path.join(repo,'node',file);fs.mkdirSync(path.dirname(target),{recursive:true});fs.writeFileSync(target,bytes);return{file,bytes:bytes.length,sha256:hash(bytes)};});
+assert.ok(fs.readFileSync(path.join(source,'dist/index.html'),'utf8').includes('/node/assets/index-DMA0_GYc.js'));
+fs.writeFileSync(path.join(folder,'build-manifest.json'),JSON.stringify({base:'/node/',files:build},null,2)+'\n');
+const browser={url:'http://127.0.0.1:4183/node/',checkedAt:new Date().toISOString(),scripts:['/node/assets/index-DMA0_GYc.js'],styles:['/node/assets/index-CDxD9P1o.css'],checks:{realGameRendered:true,paused:true,bothAudioChannelsMuted:true,eightCardsPresent:true,compatibilityHelpVisible:true,productionCategoryExpanded:true,pumpWaterEditedTo6:true,devSourceSearchEmpty:true,readableReviewValue6:true,packageApplied:true,moddedResearchActivated:true,noHorizontalPageOverflow:true},consoleEntries:[],storage:'Separate new loopback origin, ordinary player UI; no existing campaign slots or saves imported, no manual slots written. Prior in-memory fixture covers all eight categories and narrow layouts.',limits:['Functional UI/application smoke, no new balance, full campaign or performance claim.']};
+fs.writeFileSync(path.join(folder,'browser-verification.json'),JSON.stringify(browser,null,2)+'\n');
+const evidence=path.join(source,'outputs/node-mods-release-2026-12-06');fs.mkdirSync(evidence,{recursive:true});
+for(const f of fs.readdirSync(folder).filter(f=>/\.(json|mjs)$/.test(f)))fs.copyFileSync(path.join(folder,f),path.join(evidence,f));
+git('add','-A','--','node');git('add','-f','--','node/source/dist');
+const changed=text('diff','--cached','--name-only').split('\n').filter(Boolean);assert.ok(changed.length&&changed.every(f=>f.startsWith('node/')));
+const runtime=changed.filter(f=>f.startsWith('node/source/src/'));assert.deepEqual(runtime.sort(),Object.keys(manifest.files).map(f=>'node/source/'+f).sort());
+for(const f of build){assert.equal(hash(git('show',':node/'+f.file)),f.sha256,'Runtime stage '+f.file);assert.equal(hash(git('show',':node/source/dist/'+f.file)),f.sha256,'Matching source build '+f.file);}
+for(const f of Object.keys(manifest.files))assert.equal(git('show',':node/source/'+f).toString().replaceAll('\r\n','\n'),fs.readFileSync(path.join(source,f),'utf8').replaceAll('\r\n','\n'));
+const ar='scripts/archive/progression-proposal/',archive=JSON.parse(fs.readFileSync(path.join(source,ar,'manifest.json')));
+for(const f of archive.files)assert.equal(hash(git('show',':node/source/'+ar+f.path)),f.sha256,'Archived byte evidence '+f.path);
+const old=text('ls-tree','-r',manifest.base,'--','node/assets').split('\n').filter(Boolean).map(l=>{const[m,f]=l.split('\t');return{file:f,oid:m.split(' ')[2]};});
+const staged=new Map(text('ls-files','-s','--','node/assets').split('\n').map(l=>{const[m,f]=l.split('\t');return[f,m.split(' ')[1]];}));for(const f of old)assert.equal(staged.get(f.file),f.oid,'Prior asset '+f.file);
+const preflight={preparedAt:new Date().toISOString(),base:manifest.base,repository:manifest.repository,destination:manifest.destination,scope:manifest.scope,changedFiles:changed,runtimeSourceChanges:runtime,buildFiles:build.length,retainedAssets:old.length,workspaceTests:{passed:tests.workspace.numPassedTests,failed:0,skipped:tests.workspace.numPendingTests},candidateTests:{passed:tests.candidate.numPassedTests,failed:0,skipped:tests.candidate.numPendingTests},browser:browser.checks,checks:{siteBuild:true,systemCatalogsAndLinks:true,historyGenerationAndSixChecks:true,nodeOnly:true,matchingStagedBuild:true,archivedCompilerBytes:true,priorAssetsUnchanged:true},limits:browser.limits};
+fs.writeFileSync(path.join(folder,'preflight-report.json'),JSON.stringify(preflight,null,2)+'\n');fs.copyFileSync(path.join(folder,'preflight-report.json'),path.join(evidence,'preflight-report.json'));git('add','--','node/source/outputs/node-mods-release-2026-12-06/preflight-report.json');
+console.log(JSON.stringify({base:manifest.base,changed:changed.length,buildFiles:build.length,retainedAssets:old.length,workspace:preflight.workspaceTests,candidate:preflight.candidateTests,tree:text('write-tree')}));

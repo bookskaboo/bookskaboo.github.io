@@ -156,6 +156,7 @@ export class ResearchRuntime {
     const nodes = Object.values(this.state.sectors).flatMap((sector) => sector.nodes);
     for (const project of RESEARCH_PROJECTS) {
       if (!project.trigger || this.state.research.completed.includes(project.id)) continue;
+      if (this.state.mod?.research[project.id]?.trigger && !isResearchAvailable(project, this.state.research.completed)) continue;
       const complete = project.trigger.id === 'complex-core-unlocked' ? this.state.research.completed.includes('complexCore')
         : project.trigger.id === 'complex-core-produced' ? (produced['command-core'] ?? 0) > 0
         : project.trigger.id === 'encounter' ? (project.trigger.kinds??[]).some(kind=>this.state.encounters?.includes(kind))

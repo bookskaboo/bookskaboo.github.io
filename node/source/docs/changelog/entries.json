@@ -455,94 +455,6 @@
   ],
   "entries": [
     {
-      "id": "NODE-0324",
-      "date": "2026-11-06",
-      "dateBasis": "chat",
-      "kind": "changed",
-      "state": "implemented",
-      "delivery": "local",
-      "title": "Record the normal-UI fuel repair and sustained Medium Bot verification",
-      "summary": "Update the reusable playtest guide with the forestry, Charcoal and shared Plate repairs that supported a measured five-minute Medium Bot run on the published game.",
-      "topics": [
-        "Documentation",
-        "Logistics",
-        "Production",
-        "Playtesting"
-      ],
-      "sources": [
-        "local-code"
-      ],
-      "evidence": [
-        "docs/playtest-build-guide.md",
-        "outputs/live-ui-playtest-2026-11-05-replacement/verified-medium-bots-2026-11-06.txt",
-        "outputs/live-ui-playtest-2026-11-05-replacement/medium-bots-sustained-verified.jpg"
-      ],
-      "details": [
-        "Use normal UI guides and observed inventory counts only. Record circle versus star sockets, Joint center sockets, inherited cable routes and camera edge auto-pan.",
-        "Separate failed buffered restarts from the final unchanged 314-second interval: the isolated collection Cart increased from nine to twenty Medium Bots and the assembler continued cycling after it filled.",
-        "Document the restored Forest funding loop, dedicated Charcoal distribution, shared right-side Iron Plate supply and normal 20-Motor Mining Drill. Preserve finite-resource and full-storage limits.",
-        "This is a local documentation update. No gameplay source, developer tools, save injection, acceleration, rule changes or publication were used in this repair."
-      ],
-      "validation": "Live in-app-browser UI observation confirmed the 314-second production window and paused checkpoint; screenshot and review log recorded. Changelog generation and validation are run with this documentation update. Remote camp delivery and indefinite resource sustainability were not verified."
-    },
-    {
-      "id": "NODE-0319",
-      "date": "2026-11-04",
-      "dateBasis": "chat",
-      "kind": "changed",
-      "state": "implemented",
-      "delivery": "published",
-      "publishedBy": "0c7c924",
-      "title": "Publish the Grove display fix and restore the live playtest",
-      "summary": "Published the isolated Grove fix to the existing GitHub Pages site, refreshed the same in-app tab and restored the paused factory through normal Save/Load.",
-      "topics": [
-        "UI",
-        "Encounters",
-        "Playtesting"
-      ],
-      "sources": [
-        "local-code"
-      ],
-      "evidence": [
-        "outputs/grove-publication-2026-11-04/receipt.json",
-        "outputs/live-ui-playtest-2026-11-04/published-grove-fix.png",
-        "outputs/live-ui-playtest-2026-11-04/run-log.txt"
-      ],
-      "validation": "702 Vitest tests passed with one existing skip; production build passed. Main advanced aa740af to 0c7c924. HTTP200 and SHA256 equality verified all seven referenced assets. Normal browser UI shows restored Grove growth1,057/2,000,000 and Tribute0/10. Quotas and gameplay state preserved; ongoing playtest is not a completed victory or balance run."
-    },
-    {
-      "id": "NODE-0318",
-      "date": "2026-11-04",
-      "dateBasis": "chat",
-      "kind": "fixed",
-      "state": "implemented",
-      "delivery": "published",
-      "publishedBy": "0c7c924",
-      "title": "Show accumulated Elder Grove growth and Tribute stock",
-      "summary": "The Grove bar now follows saved cumulative growth instead of an unused cycle timer. Exact received/required counts remain visible below one percent; its Tribute shows stored components out of capacity.",
-      "topics": [
-        "Encounters",
-        "UI",
-        "Progression"
-      ],
-      "sources": [
-        "local-code"
-      ],
-      "evidence": [
-        "src/renderer/groveProgress.ts",
-        "src/renderer/PixiPlayfield.tsx",
-        "src/renderer/productionVisuals.ts",
-        "src/renderer/groveProgress.test.ts",
-        "src/simulation/endgame.test.ts",
-        "outputs/live-ui-playtest-2026-11-04/playtest-review.txt"
-      ],
-      "details": [
-        "Preserves the adopted two-million-growth quota, paid Planter recipes, saved progress and simulation rules. The explanation states cumulative work, immediate awards, surplus preservation and full-Tribute pause.",
-        "The prior UI-only playtest halt established a visibility dead end, not a confirmed simulation failure. A separate engine regression verifies paid Planter delivery across multiple funding batches, save/reload and a real threshold award."
-      ],
-      "validation": "Initially34 focused Vitest tests and production build passed. Before publication the full suite passed702 tests with one existing skip. NODE-0319 records subsequent asset verification and normal browser QA of exact live counts. Saved factory retained its accumulated growth and two Planters."
-    },
-    {
       "id": "NODE-0001",
       "date": "2026-10-12",
       "dateBasis": "chat",
@@ -10039,6 +9951,63 @@
       "validation": "Git push confirmed main advanced from 1e2e410 to eca1c2d99d74c906999f4b95c90575155d4c4f29. HTTPS returned 200 and the expected new asset references; seven live asset hashes matched the release files. Prior validation remains 699 passing tests, one skip, build/progression/changelog checks. This is static deployment verification, not interactive browser QA or normal-play balance evidence."
     },
     {
+      "id": "NODE-0318",
+      "date": "2026-11-04",
+      "dateBasis": "chat",
+      "kind": "fixed",
+      "state": "implemented",
+      "delivery": "published",
+      "publishedBy": "0c7c924",
+      "title": "Show accumulated Elder Grove growth and Tribute stock",
+      "summary": "The Grove bar now follows saved cumulative growth instead of an unused cycle timer. Exact received/required counts remain visible below one percent; its Tribute shows stored components out of capacity.",
+      "topics": [
+        "Encounters",
+        "UI",
+        "Progression"
+      ],
+      "sources": [
+        "local-code"
+      ],
+      "evidence": [
+        "src/renderer/groveProgress.ts",
+        "src/renderer/PixiPlayfield.tsx",
+        "src/renderer/productionVisuals.ts",
+        "src/renderer/groveProgress.test.ts",
+        "src/simulation/endgame.test.ts",
+        "outputs/live-ui-playtest-2026-11-04/playtest-review.txt"
+      ],
+      "details": [
+        "Preserves the adopted two-million-growth quota, paid Planter recipes, saved progress and simulation rules. The explanation states cumulative work, immediate awards, surplus preservation and full-Tribute pause.",
+        "The prior UI-only playtest halt established a visibility dead end, not a confirmed simulation failure. A separate engine regression verifies paid Planter delivery across multiple funding batches, save/reload and a real threshold award."
+      ],
+      "validation": "Initially34 focused Vitest tests and production build passed. Before publication the full suite passed702 tests with one existing skip. NODE-0319 records subsequent asset verification and normal browser QA of exact live counts. Saved factory retained its accumulated growth and two Planters."
+    },
+    {
+      "id": "NODE-0319",
+      "date": "2026-11-04",
+      "dateBasis": "chat",
+      "kind": "changed",
+      "state": "implemented",
+      "delivery": "published",
+      "publishedBy": "0c7c924",
+      "title": "Publish the Grove display fix and restore the live playtest",
+      "summary": "Published the isolated Grove fix to the existing GitHub Pages site, refreshed the same in-app tab and restored the paused factory through normal Save/Load.",
+      "topics": [
+        "UI",
+        "Encounters",
+        "Playtesting"
+      ],
+      "sources": [
+        "local-code"
+      ],
+      "evidence": [
+        "outputs/grove-publication-2026-11-04/receipt.json",
+        "outputs/live-ui-playtest-2026-11-04/published-grove-fix.png",
+        "outputs/live-ui-playtest-2026-11-04/run-log.txt"
+      ],
+      "validation": "702 Vitest tests passed with one existing skip; production build passed. Main advanced aa740af to 0c7c924. HTTP200 and SHA256 equality verified all seven referenced assets. Normal browser UI shows restored Grove growth1,057/2,000,000 and Tribute0/10. Quotas and gameplay state preserved; ongoing playtest is not a completed victory or balance run."
+    },
+    {
       "id": "NODE-0320",
       "date": "2026-11-05",
       "dateBasis": "chat",
@@ -10241,6 +10210,37 @@
         "The reproducible development tests remain 725 passing and one existing skip. This publication check verifies static delivery, not browser interaction or normal-play balance; the prior browser URL-policy limitation remains recorded."
       ],
       "validation": "Main push succeeded from fa670ba to df69900. HTTPS returned the expected new index; all ten runtime asset hashes matched and seven direct references use /node/assets/. The /node/ production build and staged diff checks passed; prior packaged source validation is 725 passing tests, one skip, and changelog checks. Publication changelog generation and checks passed. No unrelated game paths changed and no user save was modified."
+    },
+    {
+      "id": "NODE-0324",
+      "date": "2026-11-06",
+      "dateBasis": "chat",
+      "kind": "changed",
+      "state": "implemented",
+      "delivery": "local",
+      "title": "Record the normal-UI fuel repair and sustained Medium Bot verification",
+      "summary": "Update the reusable playtest guide with the forestry, Charcoal and shared Plate repairs that supported a measured five-minute Medium Bot run on the published game.",
+      "topics": [
+        "Documentation",
+        "Logistics",
+        "Production",
+        "Playtesting"
+      ],
+      "sources": [
+        "local-code"
+      ],
+      "evidence": [
+        "docs/playtest-build-guide.md",
+        "outputs/live-ui-playtest-2026-11-05-replacement/verified-medium-bots-2026-11-06.txt",
+        "outputs/live-ui-playtest-2026-11-05-replacement/medium-bots-sustained-verified.jpg"
+      ],
+      "details": [
+        "Use normal UI guides and observed inventory counts only. Record circle versus star sockets, Joint center sockets, inherited cable routes and camera edge auto-pan.",
+        "Separate failed buffered restarts from the final unchanged 314-second interval: the isolated collection Cart increased from nine to twenty Medium Bots and the assembler continued cycling after it filled.",
+        "Document the restored Forest funding loop, dedicated Charcoal distribution, shared right-side Iron Plate supply and normal 20-Motor Mining Drill. Preserve finite-resource and full-storage limits.",
+        "This is a local documentation update. No gameplay source, developer tools, save injection, acceleration, rule changes or publication were used in this repair."
+      ],
+      "validation": "Live in-app-browser UI observation confirmed the 314-second production window and paused checkpoint; screenshot and review log recorded. Changelog generation and validation are run with this documentation update. Remote camp delivery and indefinite resource sustainability were not verified."
     },
     {
       "id": "NODE-0325",
@@ -11752,35 +11752,6 @@
       "validation": "Production build and progression report passed. 759 Vitest tests passed with one existing skip. Confirmed the price and raw material bill against the runtime catalog. No normal-play balance run."
     },
     {
-      "id": "NODE-0374",
-      "date": "2026-11-08",
-      "dateBasis": "chat",
-      "kind": "decision",
-      "state": "recorded",
-      "delivery": "not-applicable",
-      "title": "Keep Pressure Systems at 225 Cores",
-      "summary": "Retain the cost of 45 each of Simple, Basic, Automata, Hydro, and Shiny Cores for the first Lake Intake output doubling.",
-      "topics": [
-        "Research",
-        "Balance",
-        "Resources",
-        "Exploration"
-      ],
-      "sources": [
-        "chat-progression-smoothness-2026-11-07",
-        "local-code"
-      ],
-      "evidence": [
-        "src/content/progression.ts",
-        "src/simulation/progression.ts",
-        "docs/research-catalog.md"
-      ],
-      "details": [
-        "Pressure Systems raises output from 4 to 8 Water per second per Lake Intake. The price keeps developing another lake attractive and is below the 300-Core High Pressure Intakes upgrade."
-      ],
-      "validation": "Checked the local catalog and output rates in the simulation code. The runtime recipe audit prices 225 Cores at 7,746 raw units using standard recipes and whole batches. Decision record only."
-    },
-    {
       "id": "NODE-0373",
       "date": "2026-11-08",
       "dateBasis": "chat",
@@ -11808,6 +11779,35 @@
         "Share the palette across node icons, headers, and progress bars. Typed sockets, cables and recipe products use material colors. Custom mod accents and distinct encounter colors still apply."
       ],
       "validation": "Production build passed. 759 Vitest tests passed with one existing skip. Checked numeric and CSS color assignments, all four mineral Golem accents, and the refreshed palette samples and node art in the in-app preview."
+    },
+    {
+      "id": "NODE-0374",
+      "date": "2026-11-08",
+      "dateBasis": "chat",
+      "kind": "decision",
+      "state": "recorded",
+      "delivery": "not-applicable",
+      "title": "Keep Pressure Systems at 225 Cores",
+      "summary": "Retain the cost of 45 each of Simple, Basic, Automata, Hydro, and Shiny Cores for the first Lake Intake output doubling.",
+      "topics": [
+        "Research",
+        "Balance",
+        "Resources",
+        "Exploration"
+      ],
+      "sources": [
+        "chat-progression-smoothness-2026-11-07",
+        "local-code"
+      ],
+      "evidence": [
+        "src/content/progression.ts",
+        "src/simulation/progression.ts",
+        "docs/research-catalog.md"
+      ],
+      "details": [
+        "Pressure Systems raises output from 4 to 8 Water per second per Lake Intake. The price keeps developing another lake attractive and is below the 300-Core High Pressure Intakes upgrade."
+      ],
+      "validation": "Checked the local catalog and output rates in the simulation code. The runtime recipe audit prices 225 Cores at 7,746 raw units using standard recipes and whole batches. Decision record only."
     },
     {
       "id": "NODE-0375",
@@ -15282,6 +15282,39 @@
       "validation": "A local browser fixture dispatched shortcut key events through the game handler. Copy left Home unchanged. After traveling to E1, two pastes added one node each and Undo removed the second. The build passed, and 125 focused tests covered the engine, control groups, and cross-map layout and cable snapshots."
     },
     {
+      "id": "NODE-0489",
+      "date": "2026-11-11",
+      "dateBasis": "chat",
+      "kind": "changed",
+      "state": "implemented",
+      "delivery": "published",
+      "publishedBy": "d43b163",
+      "title": "Use the approved item art in the game",
+      "summary": "The 84 item illustrations from NODE-0487 appear in recipe cards and formulas, the Filter and tribute pickers, stock, machine buffers, and the map resource survey.",
+      "topics": [
+        "Art",
+        "Interface",
+        "Recipes",
+        "Documentation"
+      ],
+      "sources": [
+        "chat-current",
+        "local-code"
+      ],
+      "evidence": [
+        "src/art/itemArt.ts",
+        "src/ui/MaterialIcon.tsx",
+        "src/ui/RecipeIcon.tsx",
+        "src/ui/RecipeIcon.test.tsx",
+        "docs/archive/style-reference-docx/node-ui-style-guide.docx",
+        "docs/archive/style-reference-docx/typography-style-review.docx"
+      ],
+      "details": [
+        "Bot recipes show their frame and gun combination. Stock and routing use the shared Suppression Bot art because stored bots are pooled by attack power. Custom items use the existing fallback glyphs or a package icon in standalone item rows."
+      ],
+      "validation": "Verified the affected panels in an isolated local browser fixture, including all 25 Bot Plant icons, distinct equal-AP builds, and compact recipe cards and full stock labels at 390 px. The approved gallery and exported SVGs match their original hashes. Rendered and reviewed both style documents. The production build and 1,736 tests passed, with two tests skipped."
+    },
+    {
       "id": "NODE-0490",
       "date": "2026-11-11",
       "dateBasis": "chat",
@@ -15317,39 +15350,6 @@
         "The preview preserves relative spacing and internal cables. A blocked click keeps the preview active. The clipboard remains available after placement, cancellation, and travel between map nodes."
       ],
       "validation": "A local browser fixture dispatched Copy and Paste key events through the game handler. A blocked click showed a red two-node preview, an open click placed both nodes together, and Escape canceled a second preview. Engine tests covered exact placement, blocked positions, cross-map clipboard reuse, internal cables, control groups, and Undo. The production build and 1,736 tests passed, with two tests skipped."
-    },
-    {
-      "id": "NODE-0489",
-      "date": "2026-11-11",
-      "dateBasis": "chat",
-      "kind": "changed",
-      "state": "implemented",
-      "delivery": "published",
-      "publishedBy": "d43b163",
-      "title": "Use the approved item art in the game",
-      "summary": "The 84 item illustrations from NODE-0487 appear in recipe cards and formulas, the Filter and tribute pickers, stock, machine buffers, and the map resource survey.",
-      "topics": [
-        "Art",
-        "Interface",
-        "Recipes",
-        "Documentation"
-      ],
-      "sources": [
-        "chat-current",
-        "local-code"
-      ],
-      "evidence": [
-        "src/art/itemArt.ts",
-        "src/ui/MaterialIcon.tsx",
-        "src/ui/RecipeIcon.tsx",
-        "src/ui/RecipeIcon.test.tsx",
-        "docs/archive/style-reference-docx/node-ui-style-guide.docx",
-        "docs/archive/style-reference-docx/typography-style-review.docx"
-      ],
-      "details": [
-        "Bot recipes show their frame and gun combination. Stock and routing use the shared Suppression Bot art because stored bots are pooled by attack power. Custom items use the existing fallback glyphs or a package icon in standalone item rows."
-      ],
-      "validation": "Verified the affected panels in an isolated local browser fixture, including all 25 Bot Plant icons, distinct equal-AP builds, and compact recipe cards and full stock labels at 390 px. The approved gallery and exported SVGs match their original hashes. Rendered and reviewed both style documents. The production build and 1,736 tests passed, with two tests skipped."
     },
     {
       "id": "NODE-0491",
@@ -22799,38 +22799,6 @@
       "validation": "Documentation-only decision. Regenerated and verified six system catalogs and local links across 39 documents. No gameplay, player-facing copy, pricing or package changes; no new gameplay tests or browser run required. Full modal adoption and unmodded campaign/tutorial validation remain outstanding. No commit or publication."
     },
     {
-      "id": "NODE-0699",
-      "date": "2026-11-20",
-      "dateBasis": "chat",
-      "kind": "decision",
-      "state": "recorded",
-      "delivery": "not-applicable",
-      "title": "Propose sixteen permanent map power-up landmarks",
-      "summary": "Record permanent seeded landmarks, 10% base cycle time for the non-deletable production node, triple yield from a three-output Extractor, and a randomized early discovery with a location-aware hint.",
-      "details": [
-        "The user selected 16 landmarks and an early exploration incentive, then required the early location to vary by seed away from monster camps and other obstructions, with its hint following the spawn direction.",
-        "Create a separate editable proposal Page and matching repository reference with six candidate types, proposed counts 4/4/3/2/2/1 and progression-band counts 2/5/5/4. Random adjacent clear-sector placement, machine assignments, extra effects, fixed locations, upgrade interaction, Extractor blocking, larger-world scaling and compatibility remain proposals beyond the selected direction.",
-        "Page: https://chatgpt.com/space/page_17b0874940808191ab88e9a0b4ad953c. Index the proposal and distinguish it from current map mechanics. No runtime change or publication."
-      ],
-      "topics": [
-        "World map",
-        "Exploration",
-        "Production",
-        "Balance",
-        "Documentation"
-      ],
-      "sources": [
-        "local-code"
-      ],
-      "evidence": [
-        "docs/master-plan/23-map-power-ups.md",
-        "docs/master-plan/README.md",
-        "docs/README.md",
-        "docs/systems/map-nodes-and-exploration.md"
-      ],
-      "validation": "Read back the saved Page and verified all 36 blocks match the draft. Checked type counts total 16, Manhattan bands contain 12/28/40/36 eligible sectors plus Home and four corners, and 21-square scaling rounds to 60. Regenerated six system catalogs and passed documentation freshness and local-link checks across 39 documents. Visual Page layout, generator feasibility, balance and gameplay remain untested; this is a proposal, not an implemented mechanic."
-    },
-    {
       "id": "NODE-0697",
       "date": "2026-11-20",
       "dateBasis": "chat",
@@ -22916,6 +22884,38 @@
       ],
       "validation": "40 focused checks passed. Full workspace: 2,114 passed, two skipped, one unrelated border-generation timeout; all 23 tests in that file passed on isolated rerun. Main/site builds and preview TypeScript passed, with the existing large-chunk warning. Browser checks on synthetic Dwarven/Goblin fixtures verified selection persistence, card spacing, centered input drag and delivered AP, locked connection rejection, extraction after suppression and retained reserve/cables after suppression loss. Not a normal-play balance run or narrow-screen browser review. Maintained Markdown references and generated catalogs/history updated; no publication.",
       "publishedBy": "52f2b05"
+    },
+    {
+      "id": "NODE-0699",
+      "date": "2026-11-20",
+      "dateBasis": "chat",
+      "kind": "decision",
+      "state": "recorded",
+      "delivery": "not-applicable",
+      "title": "Propose sixteen permanent map power-up landmarks",
+      "summary": "Record permanent seeded landmarks, 10% base cycle time for the non-deletable production node, triple yield from a three-output Extractor, and a randomized early discovery with a location-aware hint.",
+      "details": [
+        "The user selected 16 landmarks and an early exploration incentive, then required the early location to vary by seed away from monster camps and other obstructions, with its hint following the spawn direction.",
+        "Create a separate editable proposal Page and matching repository reference with six candidate types, proposed counts 4/4/3/2/2/1 and progression-band counts 2/5/5/4. Random adjacent clear-sector placement, machine assignments, extra effects, fixed locations, upgrade interaction, Extractor blocking, larger-world scaling and compatibility remain proposals beyond the selected direction.",
+        "Page: https://chatgpt.com/space/page_17b0874940808191ab88e9a0b4ad953c. Index the proposal and distinguish it from current map mechanics. No runtime change or publication."
+      ],
+      "topics": [
+        "World map",
+        "Exploration",
+        "Production",
+        "Balance",
+        "Documentation"
+      ],
+      "sources": [
+        "local-code"
+      ],
+      "evidence": [
+        "docs/master-plan/23-map-power-ups.md",
+        "docs/master-plan/README.md",
+        "docs/README.md",
+        "docs/systems/map-nodes-and-exploration.md"
+      ],
+      "validation": "Read back the saved Page and verified all 36 blocks match the draft. Checked type counts total 16, Manhattan bands contain 12/28/40/36 eligible sectors plus Home and four corners, and 21-square scaling rounds to 60. Regenerated six system catalogs and passed documentation freshness and local-link checks across 39 documents. Visual Page layout, generator feasibility, balance and gameplay remain untested; this is a proposal, not an implemented mechanic."
     },
     {
       "id": "NODE-0700",
@@ -26067,7 +26067,7 @@
       "date": "2026-11-21",
       "dateBasis": "chat",
       "kind": "decision",
-      "state": "deferred",
+      "state": "superseded",
       "delivery": "not-applicable",
       "title": "Defer recovery-control wording to a separate full mod-page review",
       "summary": "The user chose to examine the mod page fully in another chat rather than apply the narrow recovery-checkbox wording proposal during this audit.",
@@ -29376,6 +29376,51 @@
       "validation": "Workspace and frozen candidate each passed 1771 tests with no failures or skips. Main/site builds, source equality, staged blob hashes, catalogs/local links and changelog checks passed. Pages run 45114987826 succeeded. Normal live HTML and all 32 new build files matched SHA-256; 10 preceding asset URLs also matched. Source freeze covers 869 files; staged changes are restricted to node/. Earlier synthetic browser evidence verifies normal hint gates and practice/research paths; no new human comprehension or balance run."
     },
     {
+      "id": "NODE-0867",
+      "date": "2026-11-22",
+      "dateBasis": "chat",
+      "kind": "changed",
+      "state": "implemented",
+      "delivery": "published",
+      "title": "Show upgrade gains and current crafting times",
+      "summary": "Compare Node upgrades against the owned rank and show consistent upgraded recipe times in cards, hover text and the node inspector.",
+      "details": [
+        "Implement the user-approved E02 tooltip proposal from NODE-0866. Keep compact effect text, visible Core costs and actual progression. Compare actual highest owned rank to the target; use seconds for fixed cycles and relative savings plus a named recipe example for varying families.",
+        "Preserve family scope, compatible Doublers, fixed Rapid/Reclaimer exceptions, saved-world Lake intake caps and Tree Planter buffer/transfer benefits. Completed/historical ranks and applied mods retain catalog/authored descriptions. Static catalogs continue to describe base effects.",
+        "The user additionally requested current crafting times for every recipe after upgrades. The picker already recalculated current timing; unify card/hover/accessibility precision to four meaningful decimal places without trailing zeros and add the active recipe crafting time to the node inspector. Committed batches and automatic Bot Plant builds use the current instance timing.",
+        "Update efficiency, recipe and research system references, both style guides and the E02 review. No prices, ingredients, multipliers, simulation rules, save schema, unlocks or author-only grants change. The approved normal-play machine-versus-upgrade comparison remains pending."
+      ],
+      "topics": [
+        "Research",
+        "Production",
+        "Interface",
+        "Testing",
+        "Documentation"
+      ],
+      "sources": [
+        "chat-current",
+        "local-code"
+      ],
+      "evidence": [
+        "src/ui/efficiencyUpgradeDescription.ts",
+        "src/ui/efficiencyPresentation.test.tsx",
+        "src/ui/researchPresentation.ts",
+        "src/ui/recipeGuide.ts",
+        "src/ui/recipePresentation.ts",
+        "src/ui/NodeRecipePicker.tsx",
+        "src/ui/NodeInspector.tsx",
+        "src/ui/RecipesPanel.tsx",
+        "docs/systems/efficiency.md",
+        "docs/systems/recipes.md",
+        "docs/systems/research.md",
+        "docs/node-ui-style-guide.md",
+        "docs/typography-style-review.md",
+        "docs/reviews/system-review-temporary.md"
+      ],
+      "validation": "97 focused tests across 12 files passed, including a synthetic isolated actual research-payment completion followed by rerendered recipe picker/inspector times, all Refiner recipe timing calculations, relative gains and state immutability, fixed landmark exceptions, legacy/new Lake caps and historical/mod fallbacks. Main TypeScript/Vite build passed with its chunk-size advisory. Regenerated six system catalogs and passed freshness/local-link checks. Changelog generation/checks cover this record. No fresh browser/layout review, participant comprehension result, ordinary-play balance run or publication.",
+      "publishedBy": "d7df3e4"
+    },
+    {
       "id": "NODE-0879",
       "date": "2026-12-02",
       "dateBasis": "chat",
@@ -29516,49 +29561,49 @@
       "validation": "Workspace: 2,582 passed, one existing skip; exact candidate: 1,777 passed, no failures/skips. TypeScript/site build, catalog freshness/local links, changelog checks, staged runtime/source-build hashes, exact archived manifest bytes and NODE-only scope pass. Exact candidate browser checks pass with mute retained and no captured warnings/errors. Pages succeeds; normal live HTML plus all 31 build assets and 31 prior assets match SHA-256. No full-campaign, normal-play balance or performance claim. Publication-history metadata is prepared only after confirmed runtime deployment."
     },
     {
-      "id": "NODE-0867",
-      "date": "2026-11-22",
+      "id": "NODE-0883",
+      "date": "2026-12-02",
       "dateBasis": "chat",
       "kind": "changed",
       "state": "implemented",
-      "delivery": "published",
-      "title": "Show upgrade gains and current crafting times",
-      "summary": "Compare Node upgrades against the owned rank and show consistent upgraded recipe times in cards, hover text and the node inspector.",
-      "details": [
-        "Implement the user-approved E02 tooltip proposal from NODE-0866. Keep compact effect text, visible Core costs and actual progression. Compare actual highest owned rank to the target; use seconds for fixed cycles and relative savings plus a named recipe example for varying families.",
-        "Preserve family scope, compatible Doublers, fixed Rapid/Reclaimer exceptions, saved-world Lake intake caps and Tree Planter buffer/transfer benefits. Completed/historical ranks and applied mods retain catalog/authored descriptions. Static catalogs continue to describe base effects.",
-        "The user additionally requested current crafting times for every recipe after upgrades. The picker already recalculated current timing; unify card/hover/accessibility precision to four meaningful decimal places without trailing zeros and add the active recipe crafting time to the node inspector. Committed batches and automatic Bot Plant builds use the current instance timing.",
-        "Update efficiency, recipe and research system references, both style guides and the E02 review. No prices, ingredients, multipliers, simulation rules, save schema, unlocks or author-only grants change. The approved normal-play machine-versus-upgrade comparison remains pending."
-      ],
+      "delivery": "local",
+      "title": "Refresh the Mods modal for current systems and readable draft review",
+      "summary": "Explain modded Research compatibility, terrain and timing boundaries; review named settings and preset states, correct recovery wording and improve narrow-screen controls.",
       "topics": [
-        "Research",
-        "Production",
+        "Mods",
         "Interface",
-        "Testing",
-        "Documentation"
+        "Research",
+        "Documentation",
+        "Testing"
       ],
       "sources": [
-        "chat-current",
         "local-code"
       ],
+      "supersedes": [
+        "NODE-0784"
+      ],
+      "details": [
+        "Review the full modal after changes since the November 8 editor work. Retain the deliberate NODE-0696 applied-mod character-upgrade deferral; explain that every applied package, including an empty package, uses the retained Research catalog. Restore ordinary Upgrades through base-game rules with earned research/payments retained.",
+        "Show current category/rule help for Extractor-based Lake Intakes, terrain-adjusted natural reserves, fixed encounters and landmarks, allowed early resizing, future shipments/builds, retained stock and vehicle limits. Preserve package format, serialized IDs and simulation behavior.",
+        "Resolve readable review names and referenced materials from the draft/frozen base independently of active runtime catalogs. Retain technical IDs, distinguish selected/inactive presets and explain counts. Add search/preset empty states, descriptive selector labels and the visible dialog title as its exact accessible name.",
+        "Resolve SR-15 with Recovery recipe and explicit Waste recovery grouping/no extra speed bonus. Do not restore a stacking multiplier. Keep the earlier deliberate deferral intact as historical evidence and mark it superseded by this completion.",
+        "Keep shared typography sizes, wrap narrow navigation/entry text, top-align category copy and stack chance-product controls. Use a fixed-layout review table for readable columns. The isolated compiled review uses actual components and an autosave-disabled engine with in-memory storage."
+      ],
       "evidence": [
-        "src/ui/efficiencyUpgradeDescription.ts",
-        "src/ui/efficiencyPresentation.test.tsx",
-        "src/ui/researchPresentation.ts",
-        "src/ui/recipeGuide.ts",
-        "src/ui/recipePresentation.ts",
-        "src/ui/NodeRecipePicker.tsx",
-        "src/ui/NodeInspector.tsx",
-        "src/ui/RecipesPanel.tsx",
-        "docs/systems/efficiency.md",
-        "docs/systems/recipes.md",
-        "docs/systems/research.md",
+        "src/ui/ModsModal.tsx",
+        "src/ui/ModEntryEditor.tsx",
+        "src/ui/ModsReview.tsx",
+        "src/ui/ModsReview.test.tsx",
+        "src/styles/mods.css",
+        "docs/mods.md",
+        "docs/systems/mods.md",
         "docs/node-ui-style-guide.md",
         "docs/typography-style-review.md",
-        "docs/reviews/system-review-temporary.md"
+        "docs/reviews/system-review-temporary.md",
+        "outputs/mods-review-2026-12-02/verification.json",
+        "outputs/mods-review-2026-12-02/tests.json"
       ],
-      "validation": "97 focused tests across 12 files passed, including a synthetic isolated actual research-payment completion followed by rerendered recipe picker/inspector times, all Refiner recipe timing calculations, relative gains and state immutability, fixed landmark exceptions, legacy/new Lake caps and historical/mod fallbacks. Main TypeScript/Vite build passed with its chunk-size advisory. Regenerated six system catalogs and passed freshness/local-link checks. Changelog generation/checks cover this record. No fresh browser/layout review, participant comprehension result, ordinary-play balance run or publication.",
-      "publishedBy": "d7df3e4"
+      "validation": "70 focused checks passed, including five new review/recovery regressions. Full workspace suite: 2,587 passed, one existing skip, zero failures. TypeScript/production build and six generated catalog/local-link checks passed; the existing large-chunk warning remains. Actual-component browser checks cover 1280×720 and 390×845 layouts, draft application/removal, preset review, recovery/chance controls, share-code round trip/rejection, empty search/presets and Escape navigation. A fixture-only HMR createRoot warning preceded the clean compiled review. No campaign storage, normal-play balance run or live publication."
     },
     {
       "id": "NODE-0884",
@@ -29636,6 +29681,139 @@
         "docs/systems/testing-and-publishing.md"
       ],
       "validation": "36 focused checks, 2,587 workspace tests with one existing skip, and all 1,786 candidate tests pass. Exact production build and actual-component muted browser checks pass. Pages succeeds; normal live HTML and all 31 build assets plus 31 preceding assets match SHA-256. All 216 prior runtime assets retained. Publication history is updated after verified runtime delivery; a final metadata deployment check follows."
+    },
+    {
+      "id": "NODE-0886",
+      "date": "2026-12-02",
+      "dateBasis": "chat",
+      "kind": "fixed",
+      "state": "implemented",
+      "delivery": "local",
+      "title": "Exclude Dev Source from Mods and correct Lake Intake editor guidance",
+      "summary": "Remove the developer-only source from selectable mod nodes and direct Lake Intake editing to Pump settings.",
+      "topics": [
+        "Mods",
+        "Interface",
+        "Documentation"
+      ],
+      "sources": [
+        "local-code"
+      ],
+      "details": [
+        "Filter devSource from base node editor entries. Creation templates already exclude it. Preserve developer behavior and compatibility with existing packages; imported declarations remain visible in Review.",
+        "Correct only the prior refresh’s Lake Intake help: Lake Intakes use Pump (fluidLink), not Extractor settings. Keep both under Production. NODE-0883’s other editor changes remain current."
+      ],
+      "evidence": [
+        "src/mods/modCatalog.ts",
+        "src/ui/ModsModal.tsx",
+        "docs/mods.md",
+        "docs/systems/mods.md",
+        "docs/node-ui-style-guide.md",
+        "docs/typography-style-review.md",
+        "outputs/mods-review-2026-12-02/verification.json"
+      ],
+      "validation": "70 existing focused mod/editor checks pass. TypeScript and production/isolated-preview builds pass. Browser confirms zero Dev Source editor buttons, no dev search match, actual Pump entry and corrected Lake Intake help. Six catalog/local-link checks pass. No fresh full-suite rerun for this filtering/copy follow-up, no simulation change and no publication."
+    },
+    {
+      "id": "NODE-0887",
+      "date": "2026-12-02",
+      "dateBasis": "chat",
+      "kind": "review",
+      "state": "recorded",
+      "delivery": "not-applicable",
+      "title": "Audit configurable gaps across all eight Mods cards",
+      "summary": "Distinguish hidden supported node geometry fields from potential extensions for terrain, encounters, production quantities, freight, research effects and recipe behavior.",
+      "topics": [
+        "Mods",
+        "Documentation",
+        "Research",
+        "Logistics"
+      ],
+      "sources": [
+        "local-code"
+      ],
+      "details": [
+        "Compare all eight editor categories with strict package validation and their current runtime consumers. Resources/recipes/research/rules largely expose their supported fields; generic node footprint/cable-obstruction settings are accepted for Production/Logistics but shown only for world entries.",
+        "Record category-by-category gaps in the existing authoring guide. Most proposed quantities/policies would require new validated package fields and runtime/save handling, rather than only adding form inputs. Custom disposal output is a concrete validation/authoring limitation despite base runtime disposal support.",
+        "Keep reviewed possibilities separate from implementation or approval. Applied-mod character-upgrade pricing remains deliberately deferred under NODE-0696. No additional mod capability, gameplay rule or pricing policy is adopted."
+      ],
+      "evidence": [
+        "docs/mods.md",
+        "src/mods/modTypes.ts",
+        "src/mods/modValidation.ts",
+        "src/ui/ModEntryEditor.tsx",
+        "src/mods/modCatalog.ts",
+        "src/domain/nodeGeometry.ts",
+        "src/content/cartUpgrades.ts",
+        "src/content/botAssembly.ts",
+        "src/simulation/worldRules.ts",
+        "src/simulation/transportRuntime.ts",
+        "src/simulation/guardedResources.ts",
+        "src/simulation/progression.ts",
+        "docs/systems/mods.md"
+      ],
+      "validation": "Read-only comparison of current editor/schema/runtime and system references; no new capability execution or balance claim. Existing references retain detailed current quantities and rules; guide marks possible extensions as unapproved. Catalog/local-link and changelog checks accompany the record."
+    },
+    {
+      "id": "NODE-0888",
+      "date": "2026-12-02",
+      "dateBasis": "chat",
+      "kind": "added",
+      "state": "implemented",
+      "delivery": "local",
+      "title": "Expose reviewed Mods settings across all eight categories",
+      "summary": "Add validated resource traits/artwork/AP, production bills/rates, vehicle schedules, encounter and world tuning, research effects/conditions, disposal recipes and material/source transport overrides.",
+      "topics": [
+        "Mods",
+        "Interface",
+        "Production",
+        "Logistics",
+        "Research",
+        "World generation",
+        "Saves",
+        "Testing",
+        "Documentation"
+      ],
+      "sources": [
+        "local-code"
+      ],
+      "details": [
+        "Implement the options authorized after NODE-0887 using shared numeric metadata, guided fields, strict data validation and actual runtime consumers. Keep unmodded defaults, serialized IDs, version-one package structure and Dev Source exclusion. Artwork reuses built-in vector art; aliases sharing an original Bot AP bucket stay consistent.",
+        "Expose Pump draw/Intake limits, Planter bill/growth, Drill Motor bill/yield, independent Cart/Truck/Train capacity/payload/freight gains, settlement counts/AP/checks/growth/refill, Golem counts/new costs and new-hole cost scaling. Preserve existing stock, paid growth/batches, completed deposits, hole bills and damaged Golem health.",
+        "Add terrain weights/resource/refill factors, border counts/tier ranges and standard-grid landmark counts/placement. Save nondefault structural policy independently as modLayoutSettings. Reject structural changes after generating beyond Home; retain accepted layouts after package removal/load/Undo. Mark package-generated dormant landmark contents for safe current-rule regeneration on first entry while preserving the selected landmark.",
+        "Research can edit category, supported automatic conditions/discovery text, paid-vs-automatic completion, rank caps, machine efficiency factors and bounded completed node speed/capacity effects. Resolve effects against the owning factory’s earned ranks without a separate progress cache. Keep built-in non-machine side effects and NODE-0696 character-upgrade pricing deferral.",
+        "Allow custom disposal without products and direct recipe-to-machine assignment. Add source dispatch/travel/payload, per-material payload, special material-class batch rates, vehicle Road intervals and distance-dependent cable time. Preserve reservations, stock and prior cargo deadlines; Road rate presentation uses actual active payload/timing.",
+        "Reject incompatible material/freight/geometry changes before application. Restore the original state reference, catalog and Undo history on generation failure. Retain shared typography, readable review and mobile header/footer; clipped outer overflow prevents deep focus from scrolling the header away.",
+        "Update the existing mod guide/current system references and both style documents. The earlier audit remains dated evidence; this record implements its reviewed controls without adding arbitrary runtime scripting or external artwork uploads."
+      ],
+      "evidence": [
+        "src/mods/modSettings.ts",
+        "src/mods/modWorldSettings.ts",
+        "src/mods/modTypes.ts",
+        "src/mods/modValidation.ts",
+        "src/mods/modRules.ts",
+        "src/mods/modContent.ts",
+        "src/mods/modRuntime.ts",
+        "src/mods/modExpansion.test.tsx",
+        "src/ui/ModsModal.tsx",
+        "src/ui/ModEntryEditor.tsx",
+        "src/ui/ModsReview.tsx",
+        "src/styles/mods.css",
+        "src/simulation/engine.ts",
+        "src/simulation/worldGeneration.ts",
+        "src/simulation/mapTerrain.ts",
+        "src/simulation/landmarkGeneration.ts",
+        "src/simulation/landmarkValidation.ts",
+        "src/simulation/transportRuntime.ts",
+        "docs/mods.md",
+        "docs/systems/mods.md",
+        "docs/node-ui-style-guide.md",
+        "docs/typography-style-review.md",
+        "outputs/mods-review-2026-12-02/expanded-verification.json",
+        "outputs/mods-review-2026-12-02/expanded-workspace-final.json",
+        "outputs/mods-review-2026-12-02/expanded-new-regressions.json"
+      ],
+      "validation": "Full workspace: 2,606 passed, one existing skip, zero failures. Complete 20-case new regression file passed separately after its last material-payload case was added; runtime code matches the full-suite run. Earlier focused run passed 164 checks. TypeScript/production and isolated fixture builds pass, with the existing large-chunk warning. Six generated catalog/local-link checks pass. Actual-component browser checks cover all eight categories, application, review, sharing and 1280x720/390x845 layouts, with no warnings/errors. No campaign saves, normal-play balance, performance or publication claim."
     }
   ]
 }

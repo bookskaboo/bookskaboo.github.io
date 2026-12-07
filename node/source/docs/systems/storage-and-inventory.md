@@ -2,6 +2,8 @@
 
 [System index](README.md) · [Node capacities](catalogs/nodes.md)
 
+Applied [Mods](mods.md) can tune vehicle schedules and completed research input/output capacities. Existing stock is retained above a reduced cap and waits for space. Fluid/waste classification updates the corresponding socket families, with incompatible freight/wiring rejected before application. Base capacities and shared-pool behavior below remain the unmodified rules.
+
 Local storage buffers material inside a Map Node. Storage and Inventory also provide access to a shared global pool after Autonomous Logistics. These are separate from research contributions and unextracted resource reserves.
 
 ## Local buffers

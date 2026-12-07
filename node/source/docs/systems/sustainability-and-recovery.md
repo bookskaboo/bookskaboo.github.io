@@ -2,6 +2,8 @@
 
 [System index](README.md)
 
+Applied [Mods](mods.md) can tune Planter bills/growth yields, Drill bills/new deposit yields, terrain reserve/refill factors and guarded settlement refill. Already paid Planter credit, completed deposits, existing caps and paid hole costs are retained. Bot AP changes apply to existing/future stock in original saved buckets. These optional data overrides do not change the unmodded sustainability rules below.
+
 Expansion exposes finite mineral reserves and renewable Wood. Regeneration, Tree Planters, Mining Drills, tribute and defeated Golems offer different ways to sustain supply. Automatic recovery addresses demonstrated progression shortages.
 
 ## Forests and growth

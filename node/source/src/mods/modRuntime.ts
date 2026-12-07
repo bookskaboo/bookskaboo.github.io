@@ -1,6 +1,10 @@
 import type { GameState, ItemId } from '../domain/types';
 import { isCustomContentId, type GameMod } from './modTypes';
-import { activateMod } from './modContent';
+import { activateMod, BASE_MOD_CONTENT } from './modContent';
+import { nodeInsideField, nodesOverlap } from '../simulation/collisions';
+import { getSectorWorldSize } from '../simulation/worldGeneration';
+import { connectionBlockedByWorld } from '../simulation/connectionRules';
+import { isFluidItem } from '../content/items';
 import { getEffectiveNodeInputFamilies, getEffectiveNodeOutputFamilies } from '../content/nodes';
 import { portFamiliesCompatible } from '../simulation/connectionRules';
 import { ITEM_NAMES } from '../content/items';
@@ -18,7 +22,7 @@ export function applyModNames(state: GameState) {
 
 /** Inspect a prospective catalog without changing the factory or removing its cables. */
 export function modCompatibilityError(state: GameState, mod?: GameMod): string | undefined {
-  activateMod(mod);
+  activateMod(mod, state.research);
   try {
     const research = state.research;
     const payments = { ...research.projectContributions, ...(research.selected ? { [research.selected]: research.contributed } : {}) };
@@ -29,6 +33,11 @@ export function modCompatibilityError(state: GameState, mod?: GameMod): string |
     const stock = [state.globalPool, ...Object.values(payments)];
     const reserved = stock.map(missingStock).find(Boolean) ?? state.inFlightTransfers?.find(transfer => missingItem(transfer.item))?.item;
     if (reserved) return `This factory still holds or is moving ${reserved}. Keep that item in the mod until it is used.`;
+    for (const transfer of state.inFlightTransfers ?? []) {
+      if (!isFluidItem(transfer.item)) continue;
+      const sector = state.sectors[transfer.sectorId];
+      if (sector?.nodes.some(node => [transfer.from, transfer.to].includes(node.id) && ['road', 'woodenChest', 'chest'].includes(node.kind))) return 'A vehicle shipment contains a material these settings classify as fluid. Wait for delivery or cancel the route before applying.';
+    }
     for (const sector of [...Object.values(state.sectors), ...(state.factoryTemplates ?? []).map(t => ({ ...t, id: `template ${t.name}` }))]) {
       const nodes = new Map(sector.nodes.map(node => [node.id, node]));
       const incoming = new Map<string, typeof sector.connections>();
@@ -51,6 +60,15 @@ export function modCompatibilityError(state: GameState, mod?: GameMod): string |
           [node.input, node.output, node.batch?.outputs].map(missingStock).find(Boolean);
         if (item) return `${node.name} on ${sector.id} still uses ${item}. Keep that item in the mod until it is cleared.`;
         const patch = mod?.nodes[node.kind];
+        const previous = state.mod?.nodes[node.kind];
+        const baseObstacle = BASE_MOD_CONTENT.capabilities[patch?.template ?? node.kind]?.worldObstacle ?? false;
+        if ((patch?.obstructionScale ?? 1) !== (previous?.obstructionScale ?? 1) || (patch?.worldObstacle ?? baseObstacle) !== (previous?.worldObstacle ?? baseObstacle)) {
+          if (!nodeInsideField(node, getSectorWorldSize(state.sectors[sector.id] ?? state.sectors[state.activeSectorId], state.research.completed)) || sector.nodes.some(other => other.id !== node.id && other.guardedCampId !== node.id && node.guardedCampId !== other.id && nodesOverlap(node, other))) return `${node.name} on ${sector.id} would overlap another node or leave the field. Move it before changing its footprint.`;
+          for (const cable of sector.connections) { const source = nodes.get(cable.from), target = nodes.get(cable.to); if (source && target && connectionBlockedByWorld(source, target, { fromPort: cable.fromPort ?? 0, toPort: cable.toPort ?? 0 }, sector.nodes)) return `A cable on ${sector.id} would cross the changed footprint. Disconnect or reroute it first.`; }
+        }
+        if (node.kind === 'road' || node.kind === 'woodenChest' || node.kind === 'chest') {
+          if ([node.input, node.output].some(bag => Object.entries(bag).some(([item, count]) => count! > 0 && isFluidItem(item as ItemId)))) return `${node.name} holds a material these settings classify as fluid. Empty the vehicle or Road before applying.`;
+        }
         const inputs = incoming.get(node.id) ?? [];
         const outputs = outgoing.get(node.id) ?? [];
         if ((patch?.maxInputConnections !== undefined && inputs.length > patch.maxInputConnections) || (patch?.maxOutputConnections !== undefined && outputs.length > patch.maxOutputConnections)) return `${node.name} on ${sector.id} has more cables than this mod allows. Remove the extra cables first.`;
@@ -72,5 +90,5 @@ export function modCompatibilityError(state: GameState, mod?: GameMod): string |
       }
     }
     return undefined;
-  } finally { activateMod(state.mod); }
+  } finally { activateMod(state.mod, state.research); }
 }

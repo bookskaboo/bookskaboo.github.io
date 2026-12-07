@@ -2,9 +2,10 @@ import { ITEM_ART, ITEM_ART_ACCENT, itemFallbackGlyph } from '../art/itemArt';
 import { ITEM_COLORS, itemColorCss } from '../content/items';
 import type { ItemId, NodeKind } from '../domain/types';
 import { IconGlyph, NodeIcon } from './NodeIcon';
+import { modResource } from '../mods/modRules';
 
 export function MaterialIcon({ item, fallback }: { item?: ItemId; fallback?: NodeKind }) {
-  const art = item && ITEM_ART.get(item);
+  const art = item && ITEM_ART.get(modResource(item)?.art ?? item);
   if (art) {
     const [outline, accent, color] = art.drawing;
     return <svg className="node-icon item-icon" data-item-art={art.id} viewBox="0 0 24 24"

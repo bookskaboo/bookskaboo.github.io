@@ -2,6 +2,7 @@ import type { GameState, MachineNode, SectorState } from '../domain/types';
 import { endgameRank } from '../content/endgame';
 import { tributeAmount } from './goblinTribute';
 import { guardedResourceAccessible } from './worldRules';
+import { modRule } from '../mods/modRules';
 
 /** Transient refill evidence for animation; never saved or replayed on load. */
 export interface GuardedRefillReceipt { amount: number; atMs: number }
@@ -18,8 +19,8 @@ export function regenerateGuardedResources(state: GameState, sector: SectorState
     const room = Math.max(0, (deposit.resourceCapacity ?? 0) - (deposit.resourceRemaining ?? 0));
     if (!room) { deposit.regenMs = 0; deposit.guardedRegenCarry = 0; continue; }
     deposit.regenMs = (deposit.regenMs ?? 0) + dt;
-    const cycles = Math.floor(deposit.regenMs / 5000);
-    deposit.regenMs %= 5000;
+    const cycles = Math.floor(deposit.regenMs / modRule('campRefillMs'));
+    deposit.regenMs %= modRule('campRefillMs');
     const credit = (deposit.guardedRegenCarry ?? 0) + cycles * tributeAmount(camp) * multiplier;
     const restored = Math.min(room, Math.floor(credit + 1e-9));
     deposit.resourceRemaining = (deposit.resourceRemaining ?? 0) + restored;

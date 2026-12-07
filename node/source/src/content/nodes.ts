@@ -167,6 +167,7 @@ export const getEffectiveNodeInputFamilies = (node: MachineNode, completedResear
     return [material === SUPPRESSION_BOT ? 'ATTACK_POWER' : (material as PortFamily | undefined) ?? 'ANY'];
   }
   if (modNode(node.kind)?.customSockets && modNode(node.kind)?.input) return modNode(node.kind)!.input!;
+  if (modNode(node.kind)?.planterInputs) return Object.keys(modNode(node.kind)!.planterInputs!) as PortFamily[];
   if (node.kind==='cornerChallenge') return node.cornerType==='alpha'?['ATTACK_POWER']:node.cornerType==='foundry'?Object.keys(FOUNDRY_INPUTS) as PortFamily[]:node.cornerType==='grove'?['forest-growth']:['WASTE'];
   if (node.infiniteResource) return [];
   if (node.kind === 'road' || node.kind === 'fluidRoad') return node.roadMode === 'import' ? [] : NODE_DEFINITIONS[node.kind].input;

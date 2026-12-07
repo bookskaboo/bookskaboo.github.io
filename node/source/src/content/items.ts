@@ -28,7 +28,9 @@ export const ITEM_COLORS: Record<ItemId, number> = {
 /** Physical materials that can be routed through a Filter. */
 export const FILTERABLE_ITEMS: ItemId[] = (Object.keys(ITEM_NAMES) as ItemId[]).filter((item) => item !== 'power' && item !== 'forest-growth');
 export const materialTypeName = (item: ItemId) => cargoMaterial(item) === SUPPRESSION_BOT ? SUPPRESSION_BOT_NAME : ITEM_NAMES[item];
-export const isFluidItem = (item: ItemId) => ['water', 'coolant', 'conductive-slurry'].includes(item);
+export const FLUID_ITEMS = new Set<ItemId>(['water', 'coolant', 'conductive-slurry']);
+export const FLUID_SOCKET_ITEMS = new Set<ItemId>(['water', 'coolant']);
+export const isFluidItem = (item: ItemId) => FLUID_ITEMS.has(item);
 
 /** CSS representation of the canonical material color. */
 export const itemColorCss = (item: ItemId) => `#${ITEM_COLORS[item].toString(16).padStart(6, '0')}`;

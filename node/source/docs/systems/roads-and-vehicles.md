@@ -2,6 +2,8 @@
 
 [System index](README.md)
 
+Applied [Mods](mods.md) expose separate Cart/Truck/Train capacity and payload schedules, Train gains per freight rank, and per-vehicle Road intervals. Explicit node capacity retains precedence. Dispatch timing uses source override, then nonzero vehicle interval, then selected-profile/global Road default. The Road inspector uses that same interval and payload. Reduced capacities retain stock; existing shipments retain deadlines. The unmodded quantities below remain unchanged.
+
 Roads carry one solid material stream between adjacent unlocked Map Nodes. The sending and receiving Road endpoints each require a directly connected Cart, Truck or Train. Roads store no cargo.
 
 The engine owns Road shipment timing and payload iteration during sector simulation. [Road transport](../../src/simulation/roadTransport.ts) commits each item through existing material and direct-vehicle checks, using [TransportRuntime](../../src/simulation/transportRuntime.ts) for remote readiness and capacity. Existing pending physical cargo still reserves receiver room. Cosmetic cable pulses retain their deadlines without reserving cargo or inventory; cable removal delegates cancellation/refunds to the same transport owner. Legacy stored-Road recovery remains in its existing function and reuses the shared readiness/capacity helpers.

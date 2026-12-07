@@ -1,10 +1,10 @@
 import type { GameState, MachineNode, NodeKind } from '../domain/types';
-import { modNode } from '../mods/modRules';
+import { modNode, modRule } from '../mods/modRules';
 
 export const isCartKind = (kind: NodeKind) => kind === 'woodenChest' || kind === 'chest';
 export function cartUpgrade(completed: readonly string[], rank = 0): { name: 'Cart' | 'Truck' | 'Train'; capacity: number } {
-  return completed.includes('trains') ? { name: 'Train', capacity: 80 + 20 * rank }
-    : completed.includes('trucks') ? { name: 'Truck', capacity: 40 } : { name: 'Cart', capacity: 20 };
+  return completed.includes('trains') ? { name: 'Train', capacity: modRule('trainCapacity') + modRule('trainCapacityGain') * rank }
+    : completed.includes('trucks') ? { name: 'Truck', capacity: modRule('truckCapacity') } : { name: 'Cart', capacity: modRule('cartCapacity') };
 }
 
 /** Upgrade the existing saved nodes and templates without replacing their IDs, stock or wiring. */
@@ -19,4 +19,5 @@ export function applyCartUpgrades(state: GameState) {
 }
 
 export const cartCapacity = (node: MachineNode) => modNode(node.kind)?.capacity ?? node.capacity ?? 20;
-export const vehiclePayload = (completed: readonly string[], rank = 0) => completed.includes('trains') ? 4 + rank : completed.includes('trucks') ? 2 : 1;
+export const vehiclePayload = (completed: readonly string[], rank = 0) => completed.includes('trains') ? modRule('trainPayload') + modRule('trainPayloadGain') * rank : completed.includes('trucks') ? modRule('truckPayload') : modRule('cartPayload');
+export const vehicleDispatchMs = (completed: readonly string[], road?: MachineNode) => modNode(road?.kind ?? 'road')?.dispatchMs ?? (modRule(completed.includes('trains') ? 'trainDispatchMs' : completed.includes('trucks') ? 'truckDispatchMs' : 'cartDispatchMs') || modRule('roadTransferMs'));

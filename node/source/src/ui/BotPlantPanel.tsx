@@ -1,5 +1,5 @@
 import { useId, type CSSProperties } from 'react';
-import { BOT_FRAME_AP, BOT_FRAMES, BOT_GUN_MULTIPLIERS, BOT_GUNS, type BotFrame, type BotGun } from '../content/botAssembly';
+import { BOT_FRAME_AP, BOT_FRAMES, BOT_GUN_MULTIPLIERS, BOT_GUNS, BOT_STRENGTH, type BotFrame, type BotGun } from '../content/botAssembly';
 import { ITEM_NAMES, itemColorCss } from '../content/items';
 import { getBotPlantBuild } from '../content/recipes';
 import type { ItemId, MachineNode } from '../domain/types';
@@ -47,5 +47,5 @@ export function BotPlantInspector({ node, completed, onClose }: { node: MachineN
   const build = getBotPlantBuild(node, completed);
   const frame = build?.frame ?? BOT_FRAMES.find(part => (node.input[part] ?? 0) >= 1);
   const gun = build?.gun ?? BOT_GUNS.find(part => (node.input[part] ?? 0) >= 1);
-  return <BotPlantPanel frame={frame} gun={gun} attackPower={build?.ap} onClose={onClose} />;
+  return <BotPlantPanel frame={frame} gun={gun} attackPower={build ? BOT_STRENGTH[build.item] : undefined} onClose={onClose} />;
 }

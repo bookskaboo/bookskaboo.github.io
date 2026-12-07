@@ -2,6 +2,8 @@
 
 [System index](README.md) · [Complete research catalog](catalogs/research.md)
 
+Applied [Mods](mods.md) retain their Research screen and can edit category, rank caps, supported automatic conditions, discovery text and completed node processing/capacity effects. Paid research explicitly removes an automatic trigger; automatic mod conditions honor prerequisites. Existing efficiency-rank factors can be overridden. Effects read the owning factory’s current earned ranks, including after save/load and Undo. Character-upgrade mod pricing remains deferred; built-in non-machine side effects still follow their project IDs.
+
 Unmodded factories use **Upgrades** (Q) for character progression and ordinary research. The robot uses this world's resources to manufacture Cores and upgrade itself. The single Research Center stays anchored at Home and processes synchronized Core sets. Applied-mod factories retain the existing Research screen/catalog while support for the new progression is deferred.
 
 ## Character progression

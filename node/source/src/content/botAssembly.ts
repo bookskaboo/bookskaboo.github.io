@@ -21,6 +21,7 @@ const botPairs = BOT_FRAMES.flatMap((frame, frameIndex) => BOT_GUNS.map((gun, gu
 })));
 
 export const BOT_STRENGTH: Partial<Record<ItemId, number>> = Object.fromEntries(botPairs.map(({ legacyId, ap }) => [legacyId, ap]));
+export const BASE_BOT_STRENGTH = Object.freeze({ ...BOT_STRENGTH });
 export const BOT_ITEMS = botPairs.map(({ legacyId }) => legacyId);
 const botByPower = new Map(botPairs.map(({ legacyId, ap }) => [ap, legacyId]));
 for (const item of MATCHED_BOTS) botByPower.set(BOT_STRENGTH[item]!, item);

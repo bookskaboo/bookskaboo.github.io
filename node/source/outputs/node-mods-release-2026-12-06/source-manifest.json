@@ -1,0 +1,223 @@
+{
+  "base": "f433cf7db4aad15982167d810ccf6a721a95cf9d",
+  "repository": "bookskaboo/bookskaboo.github.io",
+  "destination": "refs/heads/main",
+  "shipped": [
+    "NODE-0883",
+    "NODE-0886",
+    "NODE-0888"
+  ],
+  "review": "NODE-0887",
+  "scope": "Reviewed Mods refresh, Dev Source exclusion and expanded controls. Preserve current published interface and unrelated website files; exclude unrelated local progression/audio/planning work.",
+  "files": {
+    "src/content/botAssembly.ts": "f4c046f167349d4eac0cd4b7bc539b5504a10cf796754277fe3f5579b92ddd7e",
+    "src/content/cartUpgrades.ts": "d06a5f1e9c9c5488599f7b77eb8e1d1dae65af65feb3dd45c5501f91596e0cf1",
+    "src/content/efficiency.ts": "60a745cb617a8b00e81cc73b13f7beaf9afada6b7393e13e0373b8cf7c2b8ac4",
+    "src/content/endgame.ts": "5c1049102764fca00ad2421546172aa98160da27bb81b9ac84b4be5342bf9e18",
+    "src/content/forestry.ts": "f2ada5b7008a9ec02509b5dff7098d874b61682a7b6d010c9066eb7f0780c348",
+    "src/content/goblinSettlements.ts": "6cca721e34f788eabe94efd23ecbb051b650924edb609fb1c4fd956c06102271",
+    "src/content/items.ts": "44d7cf3b283efad649165e7deb2f66e2bdf2f51ca8a1301997b30fc19fadee8f",
+    "src/content/nodes.ts": "6eb4c896952f6c79ef0283e38354d7a771f8ff07450775fd7b2448555f976c4c",
+    "src/content/resourceGolems.ts": "5d645b842b7b8d95c43ef99d79238fe7aeed305a85315a3a6de0c5f06843fd30",
+    "src/domain/mapTerrain.ts": "0674e01e815b99fba77abdeadd74ee59d12051ac17a429040ea7de937d6cf723",
+    "src/domain/types.ts": "8674576b10f6bebf7e604444bd3479631a25e54847cff03f9e993f7d6a8443e6",
+    "src/mods/modCatalog.ts": "6ed9f8a006cc1ed58d987d937e181260ed4af0a04da09d8187213f48e8e7fcbe",
+    "src/mods/modContent.ts": "d2cf5d2c7f3d6004f61c02860af02c7e9f40b9ea20e46f17d552ac1258adb505",
+    "src/mods/modExpansion.test.tsx": "ccd5a5fbd5f2de4a236b38e3a02a79b8504f7977f7ee66c340cb30903be18110",
+    "src/mods/modRules.ts": "05eed5b97d2c9ec26fe3485b57177438cdf3bf58b8f99e37e4d2cd81635191e7",
+    "src/mods/modRuntime.ts": "e01cf4c6be847b5aa0c84ad9ec198ce555bae40155349167a0ed0052dd79ddcf",
+    "src/mods/modSettings.ts": "602f84e395ed290195744eebe1506c3edae8b45b83df0280de4184085bb86bf0",
+    "src/mods/modTypes.ts": "e8c240112f1da8287c7acaa706f146271a2ae346ddb4ddf06262fe9ff66db512",
+    "src/mods/modValidation.ts": "1b9e181ade160cb5668537d36b2199b8818806c9fbc9645e04f5d9077f3078f6",
+    "src/mods/modWorldSettings.ts": "a33b41facd3e0cacaa6729cec5594f5a09ef1253a23b3e285a4c2686e6239ba5",
+    "src/mods/mods.test.ts": "8c37472a0b87dba1b1ca2a69f181bedc0b6d6f8b5e3f4a039ad7b9e574c35f46",
+    "src/persistence/legacyMigration.ts": "48919957902663cbf391dfe95c45c9fbbf5555b17ef6531f9bf3f043068be440",
+    "src/renderer/productionRecipeIcon.ts": "2f1cc196b68fba2dbad81b00d4921c08dcb787fed108d17b3f10047a03eb0ae3",
+    "src/simulation/borderObstructions.ts": "36a439f120ac297acc253355c9b202ade7fc888c4bf872c70c3479556192c5e3",
+    "src/simulation/campStatus.ts": "16fb8c7a9737a0963515175bbd8c24c75b3ff46641b54048cc0e4695adac2f7e",
+    "src/simulation/connectionRules.ts": "a9691a0771b817608e6b9166509d451debb771ebf89e92df71915512fe721a62",
+    "src/simulation/engine.ts": "225699cb00638b81983d597255e53f5eccd0a6e71dc79d8c8d4fd5494a2695ff",
+    "src/simulation/guardedResources.ts": "81c8020e817fddc275d62ac07c86d15893642bb0eea49ed099fb72b3cb18d740",
+    "src/simulation/landmarkGeneration.ts": "90197678b84a1a482481e37a555a4e19e607adecf1449f373e3b43b22508055a",
+    "src/simulation/landmarkValidation.ts": "0ad01ebee2a1dad4a52ac0be1a39fbbb2d56b8259d32d477a4fca72c324ad7c7",
+    "src/simulation/mapTerrain.ts": "6d94ce89a4ed665916d179c954da93dad082f8b1e581aa2a72ec347e828d4f77",
+    "src/simulation/progression.ts": "5a3aae0fb970faf1a139609c74e26db026bea391357cfff0b8263b03202c6a64",
+    "src/simulation/researchRuntime.ts": "8b93e935b8ae99cd9a7e3af0795ba9e5b527ab4bfd9b13f4549e8d0e3b9099f6",
+    "src/simulation/transportRuntime.ts": "be00e9a17ec4ac758360545041fe1936e7a538490990ceec96ff71b5a5fcaf77",
+    "src/simulation/worldGeneration.ts": "6063b82b697d12225d8ae97da97eb8d7f2ab0014e0b15fad0c7a2ae2722a41eb",
+    "src/simulation/worldRules.ts": "7f47e0d82fc388e1bd4960e7cf3a84a2b693f7aa697a4520d75a6d9a668e079f",
+    "src/styles/mods.css": "cb64fbc40c5dde50ffa42dc8503a334c7bb42477708d079fe0f933a5bfba98e1",
+    "src/ui/BotPlantPanel.tsx": "b1223088102237c08d38612bed644229f29dc1b588f89f5bcb08418f5a6703d8",
+    "src/ui/MaterialIcon.tsx": "28e269ab3d86ddcdfde108e97b838ae966f273696fd2ee3e1a4a93de8eea3761",
+    "src/ui/ModEntryEditor.tsx": "6ab53a0edbe05efd7aa2609758df89e48d08a3998eb1bf971ba8eae6622c28d5",
+    "src/ui/ModsModal.tsx": "4fb0ec0f1188e2ed9bb0ad08265394140bb5f21b7fd39a67da91b546df562000",
+    "src/ui/ModsReview.test.tsx": "7086e8403481227bf591de77705bfb75ee9ac9cbcf345761fa8243a56c3676b9",
+    "src/ui/ModsReview.tsx": "3e20814e7c01ef2a104401bbc244d5169cf5b153a538c433179caaef93764904",
+    "src/ui/NodeInspector.tsx": "077f5564c4a98d680a39d8b961ffd3d3bd47ed431348d5c8a486dcbac3b39a46",
+    "src/ui/RoadFlowPanel.tsx": "060af056977b680a0c5ba78816e96c6f969e8ede4e0b4ac54c6dd1566c5373cc"
+  },
+  "docs": [
+    "docs/mods.md",
+    "docs/systems/mods.md",
+    "docs/node-ui-style-guide.md",
+    "docs/typography-style-review.md",
+    "docs/systems/architecture-and-simulation.md",
+    "docs/systems/production-nodes.md",
+    "docs/systems/fluids.md",
+    "docs/systems/bots-and-attack-power.md",
+    "docs/systems/roads-and-vehicles.md",
+    "docs/systems/storage-and-inventory.md",
+    "docs/systems/connections-and-routing.md",
+    "docs/systems/encounters-and-obstructions.md",
+    "docs/systems/landmarks.md",
+    "docs/systems/map-nodes-and-exploration.md",
+    "docs/systems/sustainability-and-recovery.md",
+    "docs/systems/recipes.md",
+    "docs/systems/saves-and-compatibility.md",
+    "docs/systems/efficiency.md",
+    "docs/systems/research.md",
+    "docs/reviews/system-review-temporary.md"
+  ],
+  "retainedEvidence": [
+    "desktop-home.jpg",
+    "desktop-review.jpg",
+    "expanded-desktop-review.jpg",
+    "expanded-focused-final.json",
+    "expanded-focused.json",
+    "expanded-initial-tests.json",
+    "expanded-mobile-research.jpg",
+    "expanded-new-regressions.json",
+    "expanded-verification.json",
+    "expanded-workspace-final.json",
+    "expanded-workspace.json",
+    "index.html",
+    "main.tsx",
+    "mobile-review.jpg",
+    "publication-workspace-tests.json",
+    "tests.json",
+    "verification.json",
+    "vite.config.ts"
+  ],
+  "restoredHistoricalEvidence": [
+    {
+      "file": "outputs/border-obstructions-qa/style-guide-render.log",
+      "sha256": "7cb7afe1d3925f4e4cb1a31e837936bc4a5be08b723e5bca2c1dfa2abfdb462e"
+    },
+    {
+      "file": "outputs/border-obstructions-qa/style-notes-render.log",
+      "sha256": "7cb7afe1d3925f4e4cb1a31e837936bc4a5be08b723e5bca2c1dfa2abfdb462e"
+    },
+    {
+      "file": "outputs/border-obstructions-qa/simulation-style-guide-render.log",
+      "sha256": "7cb7afe1d3925f4e4cb1a31e837936bc4a5be08b723e5bca2c1dfa2abfdb462e"
+    },
+    {
+      "file": "outputs/border-obstructions-qa/simulation-style-notes-render.log",
+      "sha256": "7cb7afe1d3925f4e4cb1a31e837936bc4a5be08b723e5bca2c1dfa2abfdb462e"
+    },
+    {
+      "file": "outputs/border-obstructions-qa/clipping-style-guide-render.log",
+      "sha256": "7cb7afe1d3925f4e4cb1a31e837936bc4a5be08b723e5bca2c1dfa2abfdb462e"
+    },
+    {
+      "file": "outputs/border-obstructions-qa/clipping-style-notes-render.log",
+      "sha256": "7cb7afe1d3925f4e4cb1a31e837936bc4a5be08b723e5bca2c1dfa2abfdb462e"
+    },
+    {
+      "file": "outputs/terrain-tiles-qa/style-guide-render.log",
+      "sha256": "7cb7afe1d3925f4e4cb1a31e837936bc4a5be08b723e5bca2c1dfa2abfdb462e"
+    },
+    {
+      "file": "outputs/terrain-tiles-qa/style-notes-render.log",
+      "sha256": "7cb7afe1d3925f4e4cb1a31e837936bc4a5be08b723e5bca2c1dfa2abfdb462e"
+    },
+    {
+      "file": "outputs/border-obstructions-qa/map-modal-style-guide-render.log",
+      "sha256": "7cb7afe1d3925f4e4cb1a31e837936bc4a5be08b723e5bca2c1dfa2abfdb462e"
+    },
+    {
+      "file": "outputs/border-obstructions-qa/map-modal-style-notes-render.log",
+      "sha256": "7cb7afe1d3925f4e4cb1a31e837936bc4a5be08b723e5bca2c1dfa2abfdb462e"
+    },
+    {
+      "file": "outputs/terrain-tiles-qa/natural-style-guide-render.log",
+      "sha256": "7cb7afe1d3925f4e4cb1a31e837936bc4a5be08b723e5bca2c1dfa2abfdb462e"
+    },
+    {
+      "file": "outputs/terrain-tiles-qa/natural-style-notes-render.log",
+      "sha256": "7cb7afe1d3925f4e4cb1a31e837936bc4a5be08b723e5bca2c1dfa2abfdb462e"
+    },
+    {
+      "file": "outputs/border-obstructions-qa/map-text-style-guide-render.log",
+      "sha256": "7cb7afe1d3925f4e4cb1a31e837936bc4a5be08b723e5bca2c1dfa2abfdb462e"
+    },
+    {
+      "file": "outputs/border-obstructions-qa/map-text-style-notes-render.log",
+      "sha256": "7cb7afe1d3925f4e4cb1a31e837936bc4a5be08b723e5bca2c1dfa2abfdb462e"
+    },
+    {
+      "file": "outputs/terrain-tiles-qa/irregular-style-guide-render.log",
+      "sha256": "7cb7afe1d3925f4e4cb1a31e837936bc4a5be08b723e5bca2c1dfa2abfdb462e"
+    },
+    {
+      "file": "outputs/terrain-tiles-qa/irregular-style-notes-render.log",
+      "sha256": "7cb7afe1d3925f4e4cb1a31e837936bc4a5be08b723e5bca2c1dfa2abfdb462e"
+    },
+    {
+      "file": "outputs/terrain-tiles-qa/art-selection-guide-render.log",
+      "sha256": "7cb7afe1d3925f4e4cb1a31e837936bc4a5be08b723e5bca2c1dfa2abfdb462e"
+    },
+    {
+      "file": "outputs/terrain-tiles-qa/art-selection-notes-render.log",
+      "sha256": "7cb7afe1d3925f4e4cb1a31e837936bc4a5be08b723e5bca2c1dfa2abfdb462e"
+    },
+    {
+      "file": "outputs/border-obstructions-implementation/style-guide-render.log",
+      "sha256": "7cb7afe1d3925f4e4cb1a31e837936bc4a5be08b723e5bca2c1dfa2abfdb462e"
+    },
+    {
+      "file": "outputs/border-obstructions-implementation/style-notes-render.log",
+      "sha256": "7cb7afe1d3925f4e4cb1a31e837936bc4a5be08b723e5bca2c1dfa2abfdb462e"
+    },
+    {
+      "file": "outputs/terrain-tiles-qa/scaling-guide-render.log",
+      "sha256": "7cb7afe1d3925f4e4cb1a31e837936bc4a5be08b723e5bca2c1dfa2abfdb462e"
+    },
+    {
+      "file": "outputs/terrain-tiles-qa/scaling-notes-render.log",
+      "sha256": "7cb7afe1d3925f4e4cb1a31e837936bc4a5be08b723e5bca2c1dfa2abfdb462e"
+    },
+    {
+      "file": "outputs/research-review/guide-render.log",
+      "sha256": "7cb7afe1d3925f4e4cb1a31e837936bc4a5be08b723e5bca2c1dfa2abfdb462e"
+    },
+    {
+      "file": "outputs/research-review/notes-render.log",
+      "sha256": "7cb7afe1d3925f4e4cb1a31e837936bc4a5be08b723e5bca2c1dfa2abfdb462e"
+    },
+    {
+      "file": "outputs/terrain-tiles-qa/quadrant-guide-render.log",
+      "sha256": "7cb7afe1d3925f4e4cb1a31e837936bc4a5be08b723e5bca2c1dfa2abfdb462e"
+    },
+    {
+      "file": "outputs/terrain-tiles-qa/quadrant-notes-render.log",
+      "sha256": "7cb7afe1d3925f4e4cb1a31e837936bc4a5be08b723e5bca2c1dfa2abfdb462e"
+    },
+    {
+      "file": "outputs/research-review/corner-guide-render.log",
+      "sha256": "7cb7afe1d3925f4e4cb1a31e837936bc4a5be08b723e5bca2c1dfa2abfdb462e"
+    },
+    {
+      "file": "outputs/research-review/corner-notes-render.log",
+      "sha256": "7cb7afe1d3925f4e4cb1a31e837936bc4a5be08b723e5bca2c1dfa2abfdb462e"
+    },
+    {
+      "file": "outputs/terrain-tiles-qa/runtime-guide-render.log",
+      "sha256": "7cb7afe1d3925f4e4cb1a31e837936bc4a5be08b723e5bca2c1dfa2abfdb462e"
+    },
+    {
+      "file": "outputs/terrain-tiles-qa/runtime-notes-render.log",
+      "sha256": "7cb7afe1d3925f4e4cb1a31e837936bc4a5be08b723e5bca2c1dfa2abfdb462e"
+    }
+  ]
+}

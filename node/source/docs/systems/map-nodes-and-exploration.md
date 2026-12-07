@@ -2,6 +2,8 @@
 
 [System index](README.md)
 
+Applied [Mods](mods.md) expose terrain distribution weights/preference, per-terrain Forest/mineral caps and Forest refill factors, border counts/ranges and landmark counts/placement. Structural distributions are setup-only before generating beyond Home; fixed terrain sites and border connectivity safeguards remain. Saved modLayoutSettings retains authoritative layouts and encounter distribution after removal; stock/cap factors apply only to future generated natural reserves, while active Forest refill settings affect natural regeneration. Base quantities below describe the unmodified game.
+
 The standard world has an 11 × 11 Node Map with Home at serialized coordinate `5,5`. A Map Node is a sector containing a factory field, natural resources and encounters. This is distinct from an individual production or logistics node inside that field.
 
 ## Coordinates and discovery

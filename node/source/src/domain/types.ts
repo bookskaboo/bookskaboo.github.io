@@ -128,6 +128,7 @@ export interface MachineNode {
   miningTarget?: 'iron' | 'copper' | 'mythril' | 'stone';
   miningProgress?: number;
   transferProgressMs?: number;
+  lastModDispatchAtMs?: number;
   batch?: { recipeId: string; outputs: Partial<Record<ItemId, number>>; finished?: boolean };
   health?: number;
   defeated?: boolean;
@@ -244,6 +245,10 @@ export interface GameState {
   landmarkVersion?: 0 | 1;
   /** Only newly created campaigns may regenerate a layout during pre-exploration setup. */
   landmarkEligible?: true;
+  /** Saved generation policy; removing a mod never rerolls authoritative layouts. */
+  modLayoutSettings?: import('../mods/modTypes').ModRules;
+  /** Dormant landmark natural contents were generated with a data package. */
+  landmarkModContents?: true;
   /** Authoritative initial sectors; instantiated on first access, never rerolled. */
   landmarkLayout?: Array<{ sector: SectorState; nodeId: string }>;
   researchHintHistory?: import('./researchHintHistory').ResearchHintHistory;

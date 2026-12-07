@@ -1,5 +1,5 @@
 import { getEfficiencyMultiplier } from '../content/efficiency';
-import { modNode, modNodeTemplate } from '../mods/modRules';
+import { modNode, modNodeTemplate, modRule } from '../mods/modRules';
 import { migrateCoreResearch } from '../content/coreResearch';
 import { endgameRank } from '../content/endgame';
 import type { GameState, ItemId, MachineNode, SectorState } from '../domain/types';
@@ -111,7 +111,7 @@ export function simulateProgressionNode(state:GameState,sector:SectorState,node:
    node.progressMs = 0;
    return true;
   }
-  const rate = Math.round(4 / getEfficiencyMultiplier('fluidLink', state.research.completed));
+  const rate = Math.round(modRule('pumpWater') / getEfficiencyMultiplier('fluidLink', state.research.completed));
   node.progressMs += dt;
   const cycles = Math.floor(node.progressMs / 1000);
   node.progressMs %= 1000;

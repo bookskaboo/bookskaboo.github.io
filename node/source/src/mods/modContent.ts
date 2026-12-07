@@ -1,12 +1,14 @@
-import { ITEM_NAMES, ITEM_COLORS, BASE_ITEM_NAMES, BASE_ITEM_COLORS, FILTERABLE_ITEMS } from '../content/items';
+import { ITEM_NAMES, ITEM_COLORS, BASE_ITEM_NAMES, BASE_ITEM_COLORS, FILTERABLE_ITEMS, FLUID_ITEMS, FLUID_SOCKET_ITEMS } from '../content/items';
 import { BUILDABLE_NODES, NODE_DEFINITIONS, BASE_NODE_DEFINITIONS } from '../content/nodes';
 import { NODE_CAPABILITIES, BASE_NODE_CAPABILITIES } from '../content/nodeCapabilities';
 import { RECIPES, RECIPE_GROUPS, BASE_RECIPES, BASE_RECIPE_GROUPS } from '../content/recipes';
 import { RESEARCH_PROJECTS, BASE_RESEARCH_PROJECTS, refreshResearchLookup } from '../content/research';
-import type { ItemId, NodeKind, Recipe } from '../domain/types';
+import type { ItemId, NodeKind, Recipe, ResearchState } from '../domain/types';
 import { isCustomContentId, type GameMod } from './modTypes';
-import { setActiveModRules } from './modRules';
+import { setActiveModRules, setModResearchState } from './modRules';
 import { applyBotUpgradeCatalog } from '../content/botUpgrades';
+import { WASTE_ITEMS } from '../content/progression';
+import { BASE_BOT_STRENGTH, BOT_STRENGTH, botName, BOT_BUILDS } from '../content/botAssembly';
 
 function freezeCatalog<T extends object>(value: T): T {
   for (const entry of Object.values(value)) {
@@ -26,11 +28,16 @@ function replaceEntries<T extends object>(target: T, source: T) {
 }
 
 /** The visible factory owns the shared catalogs. Engine entry points reactivate their own package. */
-export function activateMod(mod?: GameMod) {
+export function activateMod(mod?: GameMod, research?: ResearchState) {
+  setModResearchState(research);
   if (initialized && active === mod) return;
   initialized = true; active = mod;
   replaceEntries(ITEM_NAMES, BASE_MOD_CONTENT.names);
   replaceEntries(ITEM_COLORS, BASE_MOD_CONTENT.colors);
+  FLUID_ITEMS.clear(); for (const item of ['water', 'coolant', 'conductive-slurry'] as const) FLUID_ITEMS.add(item);
+  FLUID_SOCKET_ITEMS.clear(); FLUID_SOCKET_ITEMS.add('water'); FLUID_SOCKET_ITEMS.add('coolant');
+  WASTE_ITEMS.splice(0, WASTE_ITEMS.length, 'slag', 'metallic-fines', 'spent-flux', 'glassy-crust');
+  replaceEntries(BOT_STRENGTH, BASE_BOT_STRENGTH);
   // Keep node/research objects stable: build lists and research lookups retain references.
   for (const kind of Object.keys(NODE_DEFINITIONS) as NodeKind[]) if (isCustomContentId(kind)) delete NODE_DEFINITIONS[kind];
   for (const [kind, base] of Object.entries(BASE_MOD_CONTENT.nodes)) replaceEntries(NODE_DEFINITIONS[kind as NodeKind], base);
@@ -48,7 +55,13 @@ export function activateMod(mod?: GameMod) {
       const item = id as keyof typeof ITEM_NAMES;
       if (value.name !== undefined) ITEM_NAMES[item] = value.name;
       if (value.color !== undefined) ITEM_COLORS[item] = parseInt(value.color.slice(1), 16);
+      if (value.fluid === true) FLUID_ITEMS.add(item); else if (value.fluid === false) FLUID_ITEMS.delete(item);
+      if (value.fluid === true) FLUID_SOCKET_ITEMS.add(item); else if (value.fluid === false) FLUID_SOCKET_ITEMS.delete(item);
+      if (value.waste === true && !WASTE_ITEMS.includes(item)) WASTE_ITEMS.push(item); else if (value.waste === false && WASTE_ITEMS.includes(item)) WASTE_ITEMS.splice(WASTE_ITEMS.indexOf(item), 1);
+      if (value.attackPower !== undefined) for (const [alias, power] of Object.entries(BASE_BOT_STRENGTH)) if (power === BASE_BOT_STRENGTH[item]) BOT_STRENGTH[alias as ItemId] = value.attackPower;
     }
+    for (const [id, ap] of Object.entries(BOT_STRENGTH)) if (mod.resources[id as ItemId]?.name === undefined) ITEM_NAMES[id as ItemId] = botName(ap!);
+    for (const build of BOT_BUILDS) if (mod.recipes[build.recipe.id]?.name === undefined) RECIPES[build.recipe.id].name = botName(BOT_STRENGTH[build.item]!);
     for (const [id, patch] of Object.entries(mod.nodes)) {
       if (!patch) continue;
       const kind = id as keyof typeof NODE_DEFINITIONS;
@@ -76,7 +89,8 @@ export function activateMod(mod?: GameMod) {
     for (const [id, patch] of Object.entries(mod.research)) {
       const project = projects.get(id);
       if (project) Object.assign(project, structuredClone(patch));
-      else RESEARCH_PROJECTS.push({ id, name: id, category: 'Mod research', description: '', unlock: '', costs: {}, ...structuredClone(patch) });
+      else RESEARCH_PROJECTS.push({ id, name: id, category: 'Mod research', description: '', unlock: '', costs: {}, ...structuredClone(patch), trigger: patch.trigger ?? undefined });
+      if (project && patch.trigger === null) delete project.trigger;
     }
   }
   if (!mod) {

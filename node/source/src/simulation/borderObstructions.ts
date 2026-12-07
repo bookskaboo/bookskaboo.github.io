@@ -2,13 +2,14 @@ import { borderCrossingFailure, borderKey, borderSide, trySetBorder } from '../d
 import type { BorderObstruction, MapBorderLayout, SharedBorderObstruction } from '../domain/borderObstructionLayout';
 import type { GameState } from '../domain/types';
 import { HOME_SECTOR_ID, worldGridBounds } from '../domain/worldGrid';
+import type { ModRules } from '../mods/modTypes';
 
 const empty = (): MapBorderLayout => ({ north: null, east: null, south: null, west: null });
 function random(seed: number) { let s = seed >>> 0; return () => ((s = (Math.imul(s, 1664525) + 1013904223) >>> 0) / 2 ** 32); }
 const distance = (id: string) => id.split(',').map(Number).reduce((sum, n) => sum + Math.abs(n - 5), 0);
-export function borderTargets(size: number) {
+export function borderTargets(size: number, rules?: ModRules) {
   const ratio = 2 * size * (size - 1) / 220;
-  return { river: Math.round(16 * ratio), mountain: Math.round(12 * ratio), chasm: Math.round(8 * ratio) };
+  return { river: Math.round((rules?.riverCount ?? 16) * ratio), mountain: Math.round((rules?.mountainCount ?? 12) * ratio), chasm: Math.round((rules?.chasmCount ?? 8) * ratio) };
 }
 function gridGraph(size: number) {
   const { min, max } = worldGridBounds(size), graph = new Map<string, string[]>();
@@ -53,16 +54,17 @@ export function borderQuadrantCount(edges: readonly SharedBorderObstruction[], k
     return `${(x + a) / 2 >= 5 ? 'E' : 'W'}${(y + b) / 2 >= 5 ? 'S' : 'N'}`;
   })).size;
 }
-export function generateBorderObstructions(seed: number, size = 11): SharedBorderObstruction[] {
-  const key = `${seed}:${size}`, saved = cache.get(key);
+export function generateBorderObstructions(seed: number, size = 11, rules?: ModRules): SharedBorderObstruction[] {
+  const key = `${seed}:${size}:${JSON.stringify(rules ?? {})}`, saved = cache.get(key);
   if (saved) return saved.map(edge => ({ ...edge }));
-  const graph = gridGraph(size), targets = borderTargets(size), total = Object.values(targets).reduce((a, b) => a + b, 0);
+  const graph = gridGraph(size), targets = borderTargets(size, rules), total = Object.values(targets).reduce((a, b) => a + b, 0);
   const candidates = [...graph].flatMap(([from, neighbors]) => neighbors.filter(to => from < to).map(to => ({ from, to })));
   let best: SharedBorderObstruction[] = [];
   for (let attempt = 0; attempt < 48; attempt++) {
     const rng = random(seed ^ 0xb04de4 ^ Math.imul(attempt + 1, 0x9e3779b1)), edges: SharedBorderObstruction[] = [], layouts = new Map<string, MapBorderLayout>();
     for (const kind of ['chasm', 'mountain', 'river'] as BorderObstruction[]) {
-      const range = kind === 'river' ? [1, 6] : kind === 'mountain' ? [3, 8] : [5, 9];
+      const defaults = kind === 'river' ? [1, 6] : kind === 'mountain' ? [3, 8] : [5, 9];
+      const range = [rules?.[`${kind}MinTier`] ?? defaults[0], rules?.[`${kind}MaxTier`] ?? defaults[1]];
       const scale = (size - 1) / 10;
       const shuffled = candidates.filter(edge => { const tier = Math.min(distance(edge.from), distance(edge.to)); return tier >= Math.floor(range[0] * scale) && tier <= Math.ceil(range[1] * scale); }).map(edge => ({ ...edge, order: rng() })).sort((a, b) => a.order - b.order);
       let count = 0;

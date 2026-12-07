@@ -2,7 +2,7 @@
 
 A searchable record of completed changes, design decisions, and relevant review findings. Stable NODE IDs can be cited in chats and searched in the repository.
 
-**872 records · 2026-10-12–2026-12-02 · America/Los_Angeles**
+**876 records · 2026-10-12–2026-12-02 · America/Los_Angeles**
 
 [Open searchable history](<docs/changelog/index.html>) · [How to review and maintain it](<docs/changelog/README.md>) · [Sources and coverage gaps](<docs/changelog/sources.md>)
 
@@ -12,6 +12,9 @@ Latest confirmed game publication: [d7df3e4](https://github.com/bookskaboo/books
 
 | ID | Change | Topics |
 | --- | --- | --- |
+| [NODE-0888](<docs/changelog/2026-12.md#node-0888>) | Expose reviewed Mods settings across all eight categories | Mods, Interface, Production, Logistics, Research, World generation, Saves, Testing, Documentation |
+| [NODE-0886](<docs/changelog/2026-12.md#node-0886>) | Exclude Dev Source from Mods and correct Lake Intake editor guidance | Mods, Interface, Documentation |
+| [NODE-0883](<docs/changelog/2026-12.md#node-0883>) | Refresh the Mods modal for current systems and readable draft review | Mods, Interface, Research, Documentation, Testing |
 | [NODE-0858](<docs/changelog/2026-11.md#node-0858>) | Give the piano action palette gentler phrasing against the cello | Audio, Interface, Testing, Documentation |
 | [NODE-0856](<docs/changelog/2026-11.md#node-0856>) | Avoid repeated words between preview hint titles and bodies | Interface, Prototypes, Documentation, Testing |
 | [NODE-0854](<docs/changelog/2026-11.md#node-0854>) | Draft more suggestive hint titles in the implementation preview | Interface, Prototypes, Tutorials, Documentation, Testing |
@@ -157,7 +160,7 @@ Latest confirmed game publication: [d7df3e4](https://github.com/bookskaboo/books
 
 ## Dated history
 
-- [2026-12](<docs/changelog/2026-12.md>) — 6 records
+- [2026-12](<docs/changelog/2026-12.md>) — 10 records
 - [2026-11](<docs/changelog/2026-11.md>) — 848 records
 - [2026-10](<docs/changelog/2026-10.md>) — 18 records
 
@@ -227,19 +230,19 @@ A record marked “Published by” was known in that snapshot and may have appea
 - [Design](<docs/changelog/index.html?topic=Design>) (7)
 - [Developer tools](<docs/changelog/index.html?topic=Developer%20tools>) (1)
 - [Discovery](<docs/changelog/index.html?topic=Discovery>) (5)
-- [Documentation](<docs/changelog/index.html?topic=Documentation>) (462)
+- [Documentation](<docs/changelog/index.html?topic=Documentation>) (466)
 - [Efficiency](<docs/changelog/index.html?topic=Efficiency>) (1)
 - [Encounters](<docs/changelog/index.html?topic=Encounters>) (148)
 - [Endgame](<docs/changelog/index.html?topic=Endgame>) (8)
 - [Exploration](<docs/changelog/index.html?topic=Exploration>) (54)
 - [Extraction](<docs/changelog/index.html?topic=Extraction>) (1)
-- [Interface](<docs/changelog/index.html?topic=Interface>) (390)
+- [Interface](<docs/changelog/index.html?topic=Interface>) (393)
 - [Landmarks](<docs/changelog/index.html?topic=Landmarks>) (14)
-- [Logistics](<docs/changelog/index.html?topic=Logistics>) (124)
+- [Logistics](<docs/changelog/index.html?topic=Logistics>) (126)
 - [Map](<docs/changelog/index.html?topic=Map>) (8)
 - [Map exploration](<docs/changelog/index.html?topic=Map%20exploration>) (2)
 - [Maps](<docs/changelog/index.html?topic=Maps>) (2)
-- [Mods](<docs/changelog/index.html?topic=Mods>) (15)
+- [Mods](<docs/changelog/index.html?topic=Mods>) (19)
 - [Monster camps](<docs/changelog/index.html?topic=Monster%20camps>) (4)
 - [Mythril](<docs/changelog/index.html?topic=Mythril>) (14)
 - [Naming](<docs/changelog/index.html?topic=Naming>) (7)
@@ -253,7 +256,7 @@ A record marked “Published by” was known in that snapshot and may have appea
 - [Planning](<docs/changelog/index.html?topic=Planning>) (240)
 - [Playtesting](<docs/changelog/index.html?topic=Playtesting>) (60)
 - [Power](<docs/changelog/index.html?topic=Power>) (2)
-- [Production](<docs/changelog/index.html?topic=Production>) (147)
+- [Production](<docs/changelog/index.html?topic=Production>) (148)
 - [Progression](<docs/changelog/index.html?topic=Progression>) (221)
 - [Prototypes](<docs/changelog/index.html?topic=Prototypes>) (30)
 - [Publication](<docs/changelog/index.html?topic=Publication>) (2)
@@ -261,18 +264,18 @@ A record marked “Published by” was known in that snapshot and may have appea
 - [Recipes](<docs/changelog/index.html?topic=Recipes>) (123)
 - [Recovery](<docs/changelog/index.html?topic=Recovery>) (2)
 - [Recycling](<docs/changelog/index.html?topic=Recycling>) (3)
-- [Research](<docs/changelog/index.html?topic=Research>) (326)
+- [Research](<docs/changelog/index.html?topic=Research>) (329)
 - [Resources](<docs/changelog/index.html?topic=Resources>) (120)
 - [Responsive](<docs/changelog/index.html?topic=Responsive>) (2)
 - [Roads](<docs/changelog/index.html?topic=Roads>) (26)
 - [Save compatibility](<docs/changelog/index.html?topic=Save%20compatibility>) (3)
-- [Saves](<docs/changelog/index.html?topic=Saves>) (62)
+- [Saves](<docs/changelog/index.html?topic=Saves>) (63)
 - [Search](<docs/changelog/index.html?topic=Search>) (2)
 - [Shortcuts](<docs/changelog/index.html?topic=Shortcuts>) (12)
 - [Simulation](<docs/changelog/index.html?topic=Simulation>) (8)
 - [Storage](<docs/changelog/index.html?topic=Storage>) (10)
 - [Sustainability](<docs/changelog/index.html?topic=Sustainability>) (1)
-- [Testing](<docs/changelog/index.html?topic=Testing>) (112)
+- [Testing](<docs/changelog/index.html?topic=Testing>) (114)
 - [Text](<docs/changelog/index.html?topic=Text>) (6)
 - [Tooling](<docs/changelog/index.html?topic=Tooling>) (42)
 - [Tutorials](<docs/changelog/index.html?topic=Tutorials>) (73)
@@ -282,7 +285,7 @@ A record marked “Published by” was known in that snapshot and may have appea
 - [Waste](<docs/changelog/index.html?topic=Waste>) (21)
 - [Workflow](<docs/changelog/index.html?topic=Workflow>) (1)
 - [World](<docs/changelog/index.html?topic=World>) (126)
-- [World generation](<docs/changelog/index.html?topic=World%20generation>) (23)
+- [World generation](<docs/changelog/index.html?topic=World%20generation>) (24)
 - [World map](<docs/changelog/index.html?topic=World%20map>) (54)
 - [Writing](<docs/changelog/index.html?topic=Writing>) (1)
 

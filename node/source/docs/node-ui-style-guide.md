@@ -40,6 +40,18 @@ See the typography style review for the original audit and applied changes.
 
 ## Applying the style
 
+### Mods editor
+
+Expose category-wide Production, Logistics and encounter tuning in a native **Category settings** disclosure. Map and connection settings stay with factory defaults/presets. Label units and inheritance/reset explicitly; use the same compact-body, card and control roles for all added fields. Let the body scroll with the title/navigation/footer fixed; use clipped outer overflow so focusing a deep field cannot scroll the title out of view. Group research node effects in labeled fieldsets and name each repeated node/multiplier/capacity control by effect number. Use literal Completion condition, Paid research, Available machines and Material shipment settings actions. Explain setup-only distribution changes, retained stock/paid work, AP bucket behavior and built-in artwork choices beside relevant controls. Keep Dev Source absent and the existing Research compatibility note visible. No new character-upgrade pricing control is implied.
+
+Keep Dev Source out of the player-facing node editor lists and creation templates. Preserve truthful Review output for existing imported overrides.
+
+Keep draft editing, the active factory and applying a package explicit. Show **Research compatibility** on Home and Review: every applied package, including an empty one, uses the retained Research screen while character upgrades remain deferred. Category help must reflect current terrain, fixed encounters, landmark timing, capacity retention and future-only generation/shipment changes. Lake Intakes use Pump settings under Production; Lakes remain world entries.
+
+Use **Recovery recipe** with “Groups this recipe under Waste recovery. Processing speed follows the machine’s upgrades; this setting adds no speed bonus.” The flag groups recipes without stacking an efficiency bonus. Keep the dry handbook joke as supporting flavor, with literal controls and limits.
+
+Review uses display names, readable settings and draft-resolved item quantities, with stable IDs in the named monospace role. Label **Selected preset** and **Saved preset · inactive** explicitly. Count each edited entry, default setting and preset once. Use shared section, card, compact-body, metadata and control roles; compatibility copy and status/count text stay regular 12 px. Keep category descriptions top aligned. Wrap navigation and long entry/status text at narrow widths; stack chance-product selectors above quantity/chance fields without reducing the shared font size. Preserve the fixed header/footer and scrolling body, label repeated item/socket selectors, and name the dialog with its visible title alone.
+
 ### Hint navigation author comparison
 
 Pair each hint title with its body as two complementary cues. Avoid repeating meaningful words or close forms such as flat/flatter and growth/growing; ordinary function words are allowed when natural. Keep the dry voice and clear body instructions. Examples: Alternative employment / “Wood has a warmer calling.”; Career prospects / “Copper Gears have ambitions.”; Delayed returns / “The trees expect growth.” Review every upgrade/production and Map Point situation, not just the default title. This is copy guidance, not an automatic word-replacement rule.

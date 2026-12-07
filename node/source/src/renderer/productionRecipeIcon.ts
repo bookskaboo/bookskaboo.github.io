@@ -7,7 +7,7 @@ import { getEffectiveNodeInputFamilies, getEffectiveNodeOutputFamilies, NODE_DEF
 import { RECIPES } from '../content/recipes';
 import { getNodeSize, getPortAnchor, STANDARD_NODE_WIDTH } from '../domain/nodeGeometry';
 import type { MachineNode, Recipe } from '../domain/types';
-import { modNode } from '../mods/modRules';
+import { modNode, modResource } from '../mods/modRules';
 import { drawLineArt, drawNodeIcon } from './drawNodeIcon';
 import { nodeHeaderHeight } from './playfieldDrawing';
 
@@ -48,7 +48,7 @@ export function createProductionRecipeIcon(initial: MachineNode) {
       root.removeChildren().forEach(child => child.destroy());
 
       const item = recipeArtItem(recipe, node.kind);
-      const art = item && ITEM_ART.get(item);
+      const art = item && ITEM_ART.get(modResource(item)?.art ?? item);
       if (art) {
         const [outline, accent, color] = art.drawing;
         const graphic = new Graphics().path(new GraphicsPath(outline))

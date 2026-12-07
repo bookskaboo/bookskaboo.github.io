@@ -1,0 +1,82 @@
+{
+  "change": "NODE-0883",
+  "date": "2026-12-02",
+  "scope": "Local Mods modal refresh; current compatibility/copy, named draft review, accessibility and responsive presentation. No runtime/package-format changes or publication.",
+  "automated": {
+    "focused": {
+      "command": "npx vitest run src/ui/ModsReview.test.tsx src/mods --maxWorkers=4",
+      "passed": 70,
+      "failed": 0
+    },
+    "workspace": {
+      "command": "npm run test -- --maxWorkers=4 --reporter=json --outputFile=outputs/mods-review-2026-12-02/tests.json",
+      "passed": 2587,
+      "skipped": 1,
+      "failed": 0,
+      "report": "tests.json"
+    },
+    "build": "npm run build passed TypeScript and production bundling; existing large-chunk warning remains.",
+    "systems": "npm run docs:systems and npm run docs:systems:check passed six catalog freshness checks and local links in 41 documents.",
+    "regressions": [
+      "Draft-resolved custom names, Complex Core display name with stable command-core ID, ingredient/product/cost and recipe/research references.",
+      "Frozen-base isolation from unrelated active catalog overrides and no draft mutation during review.",
+      "Selected versus inactive presets, preserved defaults and count units.",
+      "Empty package compatibility explanation and Extractor-based Production classification.",
+      "Recovery grouping copy and equal flagged/unflagged timing under machine research plus mod processing multiplier."
+    ],
+    "initialTestCorrections": "Two initial new-test failures were fixture assumptions: Lake Intakes use the extractor kind rather than lake, and createInitialState reactivates the unmodded catalog. Corrected assertions/setup; final focused and full runs pass."
+  },
+  "browser": {
+    "url": "http://127.0.0.1:4181/outputs/mods-review-2026-12-02/index.html",
+    "method": "Compiled actual ModsModal/EntryEditor/ModsReview with real autosave-disabled engine; in-memory localStorage; no ticking or campaign storage.",
+    "viewports": [
+      "1280x720",
+      "390x845"
+    ],
+    "checks": [
+      "Home explains every applied package uses retained Research, including empty packages. Dialog accessible name matches visible title exactly.",
+      "Review names Timber and Charcoal, formats 2 Timber, labels Road dispatch interval and retains stable IDs.",
+      "Selected Fast Roads and saved inactive Later experiment are distinguished; Review draft counts five entries/settings/presets.",
+      "Apply succeeds in isolated factory; active package updates. Restoring base-game rules succeeds and retains the editor draft.",
+      "Recipe search opens actual Charcoal editor; Recovery recipe control accepts Off; no separate recovery speed promise.",
+      "Added chance product uses a labeled material selector and stacked quantity/chance controls at narrow width.",
+      "Share code generation and valid round-trip succeed; incomplete NODEMOD1 code returns a visible alert and retains draft.",
+      "Unmatched search and empty map-preset states are explicit. Map help describes saved terrain/borders and retained world layout.",
+      "Escape in search returns one navigation level; Escape from a home text field closes the modal and restores focus to Reopen Mods."
+    ],
+    "narrowMeasurements": {
+      "viewport": 390,
+      "documentScrollWidth": 390,
+      "bodyClientWidth": 357,
+      "bodyScrollWidth": 357,
+      "reviewClientWidth": 327,
+      "reviewScrollWidth": 327
+    },
+    "typography": {
+      "copy": "12px / 17.4px, regular, Segoe UI Variable Text / shared UI sans",
+      "navigationControls": "500 12px / 15.6px, shared UI sans"
+    },
+    "screenshots": [
+      "desktop-home.jpg",
+      "desktop-review.jpg",
+      "mobile-review.jpg"
+    ],
+    "warnings": "An early development-HMR createRoot warning occurred at 23:12:43 UTC. No warning/error logs after 23:14:00 UTC during compiled final checks.",
+    "recovery": "Initial sandbox server was unreachable from browser; authorized local server outside sandbox returned HTTP 200. Development dependency scanning/loading was slow across the workspace; built and served the isolated fixture with a focused config. No browser security setting changed. Temporary viewport reset and review tab closed."
+  },
+  "limits": [
+    "Functional isolated interface evidence, not normal-play balance, full-campaign progression, performance or participant comprehension testing.",
+    "Applied-mod character-upgrade pricing/integration remains deferred under NODE-0696.",
+    "Existing package validation/atomic application and save compatibility are covered by the passing mod suite; no new package schema or simulation behavior was added.",
+    "No manual-save slots, persistent browser mod draft or existing game were read or written by the isolated review.",
+    "No live publication was requested or performed."
+  ],
+  "followUp": {
+    "date": "2026-12-02",
+    "change": "NODE-0886",
+    "audit": "NODE-0887",
+    "devSource": "Zero selectable Dev Source entries in actual browser editor; searching dev yields no results. Existing package validation/runtime unchanged.",
+    "intakeCorrection": "Actual Production list contains Pump; help directs Lake Intakes to Pump settings (fluidLink), not Extractor.",
+    "checks": "70 existing focused checks pass; production and isolated fixture builds plus six generated catalog/local-link checks pass. Browser preview refreshed and left at Home. No fresh full suite or publication."
+  }
+}

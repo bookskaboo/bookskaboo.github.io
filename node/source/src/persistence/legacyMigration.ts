@@ -3,6 +3,7 @@ import { audioPreferences } from '../domain/audioPreferences';
 import { isWorldGridSize, worldGridSize } from '../domain/worldGrid';
 import { borderRoadPermissionsValid, normalizeBorderLayout } from '../simulation/borderObstructions';
 import { normalizeMapTerrains } from '../simulation/mapTerrain';
+import { validateLayoutSettings } from '../mods/modWorldSettings';
 import { NODE_DEFINITIONS } from '../content/nodes';
 import { migrateCoreResearch } from '../content/coreResearch';
 import { migrateUpgrades } from '../simulation/upgradesMigration';
@@ -179,6 +180,7 @@ function normalizeGameState(value: GameState) {
   if (value.worldGridSize !== undefined && !isWorldGridSize(value.worldGridSize)) return null;
   if (value.worldRulesVersion !== undefined && value.worldRulesVersion !== 1 && value.worldRulesVersion !== 2) return null;
   const state = structuredClone(value);
+  try { validateLayoutSettings(state); } catch { return null; }
   try { validateLandmarks(state); } catch { return null; }
   if (state.researchHintHistory !== undefined) {
     const history = normalizeResearchHintHistory(state.researchHintHistory);
