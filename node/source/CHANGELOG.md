@@ -2,27 +2,16 @@
 
 A searchable record of completed changes, design decisions, and relevant review findings. Stable NODE IDs can be cited in chats and searched in the repository.
 
-**888 records · 2026-10-12–2026-12-29 · America/Los_Angeles**
+**889 records · 2026-10-12–2026-12-29 · America/Los_Angeles**
 
 [Open searchable history](<docs/changelog/index.html>) · [How to review and maintain it](<docs/changelog/README.md>) · [Sources and coverage gaps](<docs/changelog/sources.md>)
 
 ## Local changes awaiting publication
 
-Latest confirmed game publication: [824bf2b](https://github.com/bookskaboo/bookskaboo.github.io/commit/824bf2bacf613638a352bea009ec9f4099615813).
+Latest confirmed game publication: [9f621a3](https://github.com/bookskaboo/bookskaboo.github.io/commit/9f621a331c0b309d9b7fb3bbdc506394a4834e0c).
 
 | ID | Change | Topics |
 | --- | --- | --- |
-| [NODE-0922](<docs/changelog/2026-12.md#node-0922>) | Use the Expeditions tab name throughout and verify both features through reload | Interface, Testing, Exploration, Blueprints |
-| [NODE-0921](<docs/changelog/2026-12.md#node-0921>) | Align camp discovery, offer contextual practice and restore campaign navigation | Tutorials, Research, Interface, Playtesting, Documentation |
-| [NODE-0919](<docs/changelog/2026-12.md#node-0919>) | Keep practice targets clear and show when tutorial deliveries are working | Interface, Tutorials, Testing, Documentation |
-| [NODE-0918](<docs/changelog/2026-12.md#node-0918>) | Align remaining factory panels, field prompts and confirmations with the UI guide | Interface, Typography, Testing, Documentation |
-| [NODE-0917](<docs/changelog/2026-12.md#node-0917>) | Align Expedition and Blueprint panels with the NODE style guide | Logistics, Progression, Documentation |
-| [NODE-0916](<docs/changelog/2026-12.md#node-0916>) | Show current expedition orders on the field and correct Mining Drill feedback | Logistics, Progression, Documentation |
-| [NODE-0915](<docs/changelog/2026-12.md#node-0915>) | Reserve expedition supplies and keep tested Mining Drills in blueprints | Logistics, Progression, Tutorials, Documentation |
-| [NODE-0914](<docs/changelog/2026-12.md#node-0914>) | Earn a Map Point in Expansion practice | Tutorials, Logistics, Progression, Documentation |
-| [NODE-0913](<docs/changelog/2026-12.md#node-0913>) | Supply expeditions from Home and scout from the Node Map | Progression, Logistics, Research, Playtesting, Documentation |
-| [NODE-0910](<docs/changelog/2026-12.md#node-0910>) | Unlock blueprints with Exploration and add the optional Blueprint Workshop | Progression, Research, Logistics, Saves, Documentation |
-| [NODE-0909](<docs/changelog/2026-12.md#node-0909>) | Give finite reserves two starting connections and a shared star at five | Progression, Research, Logistics, Tutorials, Mods, Saves, Documentation |
 | [NODE-0858](<docs/changelog/2026-11.md#node-0858>) | Give the piano action palette gentler phrasing against the cello | Audio, Interface, Testing, Documentation |
 | [NODE-0856](<docs/changelog/2026-11.md#node-0856>) | Avoid repeated words between preview hint titles and bodies | Interface, Prototypes, Documentation, Testing |
 | [NODE-0854](<docs/changelog/2026-11.md#node-0854>) | Draft more suggestive hint titles in the implementation preview | Interface, Prototypes, Tutorials, Documentation, Testing |
@@ -168,7 +157,7 @@ Latest confirmed game publication: [824bf2b](https://github.com/bookskaboo/books
 
 ## Dated history
 
-- [2026-12](<docs/changelog/2026-12.md>) — 22 records
+- [2026-12](<docs/changelog/2026-12.md>) — 23 records
 - [2026-11](<docs/changelog/2026-11.md>) — 848 records
 - [2026-10](<docs/changelog/2026-10.md>) — 18 records
 
@@ -176,6 +165,7 @@ Latest confirmed game publication: [824bf2b](https://github.com/bookskaboo/books
 
 ## Published releases
 
+- 2026-12-29 — [9f621a3: Expeditions and Blueprints](https://github.com/bookskaboo/bookskaboo.github.io/commit/9f621a331c0b309d9b7fb3bbdc506394a4834e0c) — Home expeditions, scouting, blueprints and workshop, resource connections, tutorial prompts and usability fixes. Verified the normal live page and all 31 assets against the release build.
 - 2026-12-06 — [824bf2b: Expanded Mods editor and settings](https://github.com/bookskaboo/bookskaboo.github.io/commit/824bf2bacf613638a352bea009ec9f4099615813) — Reviewed eight-card Mods controls, readable review and Dev Source exclusion. All 1,811 candidate tests pass; normal live HTML and all 31 other build files match SHA-256. Previous assets retained. Local cleanup and unrelated development work excluded.
 - 2026-12-02 — [d7df3e4: Upgrade comparisons and hundredth-second recipe times](https://github.com/bookskaboo/bookskaboo.github.io/commit/d7df3e4b74726534df749a6604c961276b39c514) — NODE-only interface release. Muted browser desktop/narrow and real research-payment display checks pass; all 1,786 candidate tests pass. Normal live HTML and all 31 build assets verified by SHA-256; previous assets retained. Simulation rules unchanged.
 - 2026-12-02 — [3cdd533: Tested recipe-production maintenance](https://github.com/bookskaboo/bookskaboo.github.io/commit/3cdd533b8c3f25eb0c42c5e13c715595bd763e23) — NODE-only fast-forward; focused production refactor and verbatim archive preservation. Exact candidate passes 1,777 tests; workspace rerun passes 2,582 with one existing skip. Pages and all 32 build files verified by SHA-256; prior assets retained. Separate unpublished UI changes excluded.
@@ -240,13 +230,13 @@ A record marked “Published by” was known in that snapshot and may have appea
 - [Design](<docs/changelog/index.html?topic=Design>) (7)
 - [Developer tools](<docs/changelog/index.html?topic=Developer%20tools>) (1)
 - [Discovery](<docs/changelog/index.html?topic=Discovery>) (5)
-- [Documentation](<docs/changelog/index.html?topic=Documentation>) (477)
+- [Documentation](<docs/changelog/index.html?topic=Documentation>) (478)
 - [Efficiency](<docs/changelog/index.html?topic=Efficiency>) (1)
 - [Encounters](<docs/changelog/index.html?topic=Encounters>) (148)
 - [Endgame](<docs/changelog/index.html?topic=Endgame>) (8)
 - [Exploration](<docs/changelog/index.html?topic=Exploration>) (55)
 - [Extraction](<docs/changelog/index.html?topic=Extraction>) (1)
-- [Interface](<docs/changelog/index.html?topic=Interface>) (398)
+- [Interface](<docs/changelog/index.html?topic=Interface>) (399)
 - [Landmarks](<docs/changelog/index.html?topic=Landmarks>) (14)
 - [Logistics](<docs/changelog/index.html?topic=Logistics>) (133)
 - [Map](<docs/changelog/index.html?topic=Map>) (8)
@@ -270,7 +260,7 @@ A record marked “Published by” was known in that snapshot and may have appea
 - [Progression](<docs/changelog/index.html?topic=Progression>) (228)
 - [Prototypes](<docs/changelog/index.html?topic=Prototypes>) (30)
 - [Publication](<docs/changelog/index.html?topic=Publication>) (2)
-- [Publishing](<docs/changelog/index.html?topic=Publishing>) (30)
+- [Publishing](<docs/changelog/index.html?topic=Publishing>) (31)
 - [Recipes](<docs/changelog/index.html?topic=Recipes>) (123)
 - [Recovery](<docs/changelog/index.html?topic=Recovery>) (2)
 - [Recycling](<docs/changelog/index.html?topic=Recycling>) (3)
@@ -285,7 +275,7 @@ A record marked “Published by” was known in that snapshot and may have appea
 - [Simulation](<docs/changelog/index.html?topic=Simulation>) (8)
 - [Storage](<docs/changelog/index.html?topic=Storage>) (10)
 - [Sustainability](<docs/changelog/index.html?topic=Sustainability>) (1)
-- [Testing](<docs/changelog/index.html?topic=Testing>) (118)
+- [Testing](<docs/changelog/index.html?topic=Testing>) (119)
 - [Text](<docs/changelog/index.html?topic=Text>) (6)
 - [Tooling](<docs/changelog/index.html?topic=Tooling>) (42)
 - [Tutorials](<docs/changelog/index.html?topic=Tutorials>) (78)

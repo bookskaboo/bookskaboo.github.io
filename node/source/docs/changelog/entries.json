@@ -16,6 +16,14 @@
   },
   "releases": [
     {
+      "id": "9f621a3",
+      "date": "2026-12-29",
+      "title": "Expeditions and Blueprints",
+      "commit": "9f621a331c0b309d9b7fb3bbdc506394a4834e0c",
+      "url": "https://github.com/bookskaboo/bookskaboo.github.io/commit/9f621a331c0b309d9b7fb3bbdc506394a4834e0c",
+      "notes": "Home expeditions, scouting, blueprints and workshop, resource connections, tutorial prompts and usability fixes. Verified the normal live page and all 31 assets against the release build."
+    },
+    {
       "id": "824bf2b",
       "date": "2026-12-06",
       "title": "Expanded Mods editor and settings",
@@ -29873,7 +29881,8 @@
       "dateBasis": "chat",
       "kind": "added",
       "state": "implemented",
-      "delivery": "local",
+      "delivery": "published",
+      "publishedBy": "9f621a3",
       "title": "Give finite reserves two starting connections and a shared star at five",
       "summary": "Purchase the third and fourth sockets at Automata and Complex and the five-connection star at Final assembly. After producing a Final Core, buy more connections one rank at a time.",
       "details": [
@@ -29923,7 +29932,8 @@
       "dateBasis": "chat",
       "kind": "added",
       "state": "implemented",
-      "delivery": "local",
+      "delivery": "published",
+      "publishedBy": "9f621a3",
       "title": "Unlock blueprints with Exploration and add the optional Blueprint Workshop",
       "summary": "Save a selection in Build, share it by code or personal library, test its flow in isolation and place it at full size with open sockets marked for manual wiring.",
       "details": [
@@ -29977,7 +29987,8 @@
       "dateBasis": "chat",
       "kind": "added",
       "state": "implemented",
-      "delivery": "local",
+      "delivery": "published",
+      "publishedBy": "9f621a3",
       "title": "Supply expeditions from Home and scout from the Node Map",
       "summary": "An optional Expedition Center replaces Extra Map Point research with deliveries. Choose a target, plan repeating trips and inspect unvisited reports in the Node Map. Map upgrades use the Research Center. New Centers limit intake to queued supplies.",
       "details": [
@@ -30021,7 +30032,8 @@
       "dateBasis": "chat",
       "kind": "added",
       "state": "implemented",
-      "delivery": "local",
+      "delivery": "published",
+      "publishedBy": "9f621a3",
       "title": "Earn a Map Point in Expansion practice",
       "summary": "The Expansion lesson continues after the first Wood shipment. Connect two Carts to a practice Expedition Center, queue a Local Survey and watch the point arrive. Closing guidance explains repeat costs, scouting and the optional campaign switch.",
       "details": [
@@ -30067,7 +30079,8 @@
       "dateBasis": "chat",
       "kind": "fixed",
       "state": "implemented",
-      "delivery": "local",
+      "delivery": "published",
+      "publishedBy": "9f621a3",
       "title": "Reserve expedition supplies and keep tested Mining Drills in blueprints",
       "summary": "Trips reserve remaining Map Points in queue order and running routes reserve complete supply orders. Workshop Drills stay in the layout after testing. The Golem survey names the first Final Core requirement.",
       "details": [
@@ -30114,7 +30127,8 @@
       "dateBasis": "chat",
       "kind": "fixed",
       "state": "implemented",
-      "delivery": "local",
+      "delivery": "published",
+      "publishedBy": "9f621a3",
       "title": "Show current expedition orders on the field and correct Mining Drill feedback",
       "summary": "The larger Expedition Center shows the full name, current supplies and dispatch state with shared Research Center typography. Mining Drill progress follows installed Motors and campaign conversion retires the delivery cable.",
       "details": [
@@ -30166,7 +30180,8 @@
       "dateBasis": "chat",
       "kind": "fixed",
       "state": "implemented",
-      "delivery": "local",
+      "delivery": "published",
+      "publishedBy": "9f621a3",
       "title": "Align Expedition and Blueprint panels with the NODE style guide",
       "summary": "The Map, dispatch, reports, upgrade costs, Build actions, Blueprint library and Workshop use shared type roles and clearer status and confirmation layouts. The funded Map stops requesting deliveries.",
       "details": [
@@ -30212,7 +30227,8 @@
       "dateBasis": "chat",
       "kind": "fixed",
       "state": "implemented",
-      "delivery": "local",
+      "delivery": "published",
+      "publishedBy": "9f621a3",
       "title": "Align remaining factory panels, field prompts and confirmations with the UI guide",
       "summary": "Options, Dev controls and Stock overview now reserve room for wrapped text and scroll to the last row. Build, Recipes, saves, inspectors and notices use shared text roles. Recipe changes open on Cancel.",
       "details": [
@@ -30257,7 +30273,8 @@
       "dateBasis": "chat",
       "kind": "fixed",
       "state": "implemented",
-      "delivery": "local",
+      "delivery": "published",
+      "publishedBy": "9f621a3",
       "title": "Keep practice targets clear and show when tutorial deliveries are working",
       "summary": "A browser pass through all five lessons exposed an obscured Copper Plate Cart, overlapping socket prompts, clipped small-screen instructions and ambiguous waits. Practice now frames the working area and keeps guided map actions visible.",
       "details": [
@@ -30301,7 +30318,8 @@
       "dateBasis": "chat",
       "kind": "changed",
       "state": "implemented",
-      "delivery": "local",
+      "delivery": "published",
+      "publishedBy": "9f621a3",
       "title": "Align camp discovery, offer contextual practice and restore campaign navigation",
       "summary": "Resolved the opening campaign findings from NODE-0920. Logistics and Control Groups offer optional practice in context. Suppression Bot and Monster Camps wait for travel, and finishing the camp lesson keeps the player at the encounter.",
       "details": [
@@ -30349,7 +30367,8 @@
       "dateBasis": "chat",
       "kind": "changed",
       "state": "implemented",
-      "delivery": "local",
+      "delivery": "published",
+      "publishedBy": "9f621a3",
       "title": "Use the Expeditions tab name throughout and verify both features through reload",
       "summary": "Remove the setup-only Prototype suffix. Verify a saved blueprint and an active survey together, and complete a fresh campaign with queued-only deliveries.",
       "details": [
@@ -30378,6 +30397,39 @@
         "outputs/node-release-2026-12-29/campaign.json"
       ],
       "validation": "Workspace site build passed with chunk size warning. 2,667 tests passed and one was skipped. Matching candidate site build and 1,591 game and blueprint tests passed. Engine save test with in-memory slot storage, no browser reload. Single adaptive headless run with setup time excluded, no balance comparison or general performance claim."
+    },
+    {
+      "id": "NODE-0923",
+      "date": "2026-12-29",
+      "dateBasis": "chat",
+      "kind": "changed",
+      "state": "implemented",
+      "delivery": "published",
+      "publishedBy": "9f621a3",
+      "title": "Publish and verify Expeditions and Blueprints",
+      "summary": "Published the Home Expedition Center, Node Map scouting, factory blueprints and Workshop with resource connections, updated tutorials and interface fixes.",
+      "details": [
+        "Fast-forwarded bookskaboo/bookskaboo.github.io main from afd498d858976d00955848fa84d69c167eddf3fc to 9f621a331c0b309d9b7fb3bbdc506394a4834e0c. All 169 files are inside node/. The source copy includes the tested game, matching build and blueprint preview dependencies.",
+        "The normal live HTML and all 31 assets matched their SHA-256 hashes. Verified all 31 previous asset paths and retained 225 prior assets."
+      ],
+      "topics": [
+        "Publishing",
+        "Testing",
+        "Interface",
+        "Documentation"
+      ],
+      "sources": [
+        "local-code"
+      ],
+      "evidence": [
+        "outputs/node-release-2026-12-29/publication-receipt.json",
+        "outputs/node-release-2026-12-29/build-manifest.json",
+        "outputs/node-release-2026-12-29/preflight-report.json",
+        "outputs/node-release-2026-12-29/campaign.json",
+        "src/simulation/blueprints.test.ts",
+        "docs/systems/testing-and-publishing.md"
+      ],
+      "validation": "Successful GitHub Pages deployment 52559591790. Both site builds matched. Workspace tests passed 2,667 with one skipped. Release source passed 1,591 game and blueprint tests. Slot and file reloads were checked in the engine. Fresh queued-only seed 3788779996 paid for victory at 6:19:04.4. No live gameplay, legacy save or broad balance claim."
     }
   ]
 }
