@@ -2,7 +2,7 @@
 
 A searchable record of completed changes, design decisions, and relevant review findings. Stable NODE IDs can be cited in chats and searched in the repository.
 
-**877 records · 2026-10-12–2026-12-06 · America/Los_Angeles**
+**888 records · 2026-10-12–2026-12-29 · America/Los_Angeles**
 
 [Open searchable history](<docs/changelog/index.html>) · [How to review and maintain it](<docs/changelog/README.md>) · [Sources and coverage gaps](<docs/changelog/sources.md>)
 
@@ -12,6 +12,17 @@ Latest confirmed game publication: [824bf2b](https://github.com/bookskaboo/books
 
 | ID | Change | Topics |
 | --- | --- | --- |
+| [NODE-0922](<docs/changelog/2026-12.md#node-0922>) | Use the Expeditions tab name throughout and verify both features through reload | Interface, Testing, Exploration, Blueprints |
+| [NODE-0921](<docs/changelog/2026-12.md#node-0921>) | Align camp discovery, offer contextual practice and restore campaign navigation | Tutorials, Research, Interface, Playtesting, Documentation |
+| [NODE-0919](<docs/changelog/2026-12.md#node-0919>) | Keep practice targets clear and show when tutorial deliveries are working | Interface, Tutorials, Testing, Documentation |
+| [NODE-0918](<docs/changelog/2026-12.md#node-0918>) | Align remaining factory panels, field prompts and confirmations with the UI guide | Interface, Typography, Testing, Documentation |
+| [NODE-0917](<docs/changelog/2026-12.md#node-0917>) | Align Expedition and Blueprint panels with the NODE style guide | Logistics, Progression, Documentation |
+| [NODE-0916](<docs/changelog/2026-12.md#node-0916>) | Show current expedition orders on the field and correct Mining Drill feedback | Logistics, Progression, Documentation |
+| [NODE-0915](<docs/changelog/2026-12.md#node-0915>) | Reserve expedition supplies and keep tested Mining Drills in blueprints | Logistics, Progression, Tutorials, Documentation |
+| [NODE-0914](<docs/changelog/2026-12.md#node-0914>) | Earn a Map Point in Expansion practice | Tutorials, Logistics, Progression, Documentation |
+| [NODE-0913](<docs/changelog/2026-12.md#node-0913>) | Supply expeditions from Home and scout from the Node Map | Progression, Logistics, Research, Playtesting, Documentation |
+| [NODE-0910](<docs/changelog/2026-12.md#node-0910>) | Unlock blueprints with Exploration and add the optional Blueprint Workshop | Progression, Research, Logistics, Saves, Documentation |
+| [NODE-0909](<docs/changelog/2026-12.md#node-0909>) | Give finite reserves two starting connections and a shared star at five | Progression, Research, Logistics, Tutorials, Mods, Saves, Documentation |
 | [NODE-0858](<docs/changelog/2026-11.md#node-0858>) | Give the piano action palette gentler phrasing against the cello | Audio, Interface, Testing, Documentation |
 | [NODE-0856](<docs/changelog/2026-11.md#node-0856>) | Avoid repeated words between preview hint titles and bodies | Interface, Prototypes, Documentation, Testing |
 | [NODE-0854](<docs/changelog/2026-11.md#node-0854>) | Draft more suggestive hint titles in the implementation preview | Interface, Prototypes, Tutorials, Documentation, Testing |
@@ -157,7 +168,7 @@ Latest confirmed game publication: [824bf2b](https://github.com/bookskaboo/books
 
 ## Dated history
 
-- [2026-12](<docs/changelog/2026-12.md>) — 11 records
+- [2026-12](<docs/changelog/2026-12.md>) — 22 records
 - [2026-11](<docs/changelog/2026-11.md>) — 848 records
 - [2026-10](<docs/changelog/2026-10.md>) — 18 records
 
@@ -215,6 +226,7 @@ A record marked “Published by” was known in that snapshot and may have appea
 - [Art](<docs/changelog/index.html?topic=Art>) (28)
 - [Audio](<docs/changelog/index.html?topic=Audio>) (32)
 - [Balance](<docs/changelog/index.html?topic=Balance>) (128)
+- [Blueprints](<docs/changelog/index.html?topic=Blueprints>) (1)
 - [Bots](<docs/changelog/index.html?topic=Bots>) (1)
 - [Building](<docs/changelog/index.html?topic=Building>) (1)
 - [Camera](<docs/changelog/index.html?topic=Camera>) (8)
@@ -228,19 +240,19 @@ A record marked “Published by” was known in that snapshot and may have appea
 - [Design](<docs/changelog/index.html?topic=Design>) (7)
 - [Developer tools](<docs/changelog/index.html?topic=Developer%20tools>) (1)
 - [Discovery](<docs/changelog/index.html?topic=Discovery>) (5)
-- [Documentation](<docs/changelog/index.html?topic=Documentation>) (467)
+- [Documentation](<docs/changelog/index.html?topic=Documentation>) (477)
 - [Efficiency](<docs/changelog/index.html?topic=Efficiency>) (1)
 - [Encounters](<docs/changelog/index.html?topic=Encounters>) (148)
 - [Endgame](<docs/changelog/index.html?topic=Endgame>) (8)
-- [Exploration](<docs/changelog/index.html?topic=Exploration>) (54)
+- [Exploration](<docs/changelog/index.html?topic=Exploration>) (55)
 - [Extraction](<docs/changelog/index.html?topic=Extraction>) (1)
-- [Interface](<docs/changelog/index.html?topic=Interface>) (394)
+- [Interface](<docs/changelog/index.html?topic=Interface>) (398)
 - [Landmarks](<docs/changelog/index.html?topic=Landmarks>) (14)
-- [Logistics](<docs/changelog/index.html?topic=Logistics>) (126)
+- [Logistics](<docs/changelog/index.html?topic=Logistics>) (133)
 - [Map](<docs/changelog/index.html?topic=Map>) (8)
 - [Map exploration](<docs/changelog/index.html?topic=Map%20exploration>) (2)
 - [Maps](<docs/changelog/index.html?topic=Maps>) (2)
-- [Mods](<docs/changelog/index.html?topic=Mods>) (20)
+- [Mods](<docs/changelog/index.html?topic=Mods>) (21)
 - [Monster camps](<docs/changelog/index.html?topic=Monster%20camps>) (4)
 - [Mythril](<docs/changelog/index.html?topic=Mythril>) (14)
 - [Naming](<docs/changelog/index.html?topic=Naming>) (7)
@@ -252,32 +264,32 @@ A record marked “Published by” was known in that snapshot and may have appea
 - [Persistence](<docs/changelog/index.html?topic=Persistence>) (47)
 - [Placement](<docs/changelog/index.html?topic=Placement>) (4)
 - [Planning](<docs/changelog/index.html?topic=Planning>) (240)
-- [Playtesting](<docs/changelog/index.html?topic=Playtesting>) (60)
+- [Playtesting](<docs/changelog/index.html?topic=Playtesting>) (62)
 - [Power](<docs/changelog/index.html?topic=Power>) (2)
 - [Production](<docs/changelog/index.html?topic=Production>) (148)
-- [Progression](<docs/changelog/index.html?topic=Progression>) (221)
+- [Progression](<docs/changelog/index.html?topic=Progression>) (228)
 - [Prototypes](<docs/changelog/index.html?topic=Prototypes>) (30)
 - [Publication](<docs/changelog/index.html?topic=Publication>) (2)
 - [Publishing](<docs/changelog/index.html?topic=Publishing>) (30)
 - [Recipes](<docs/changelog/index.html?topic=Recipes>) (123)
 - [Recovery](<docs/changelog/index.html?topic=Recovery>) (2)
 - [Recycling](<docs/changelog/index.html?topic=Recycling>) (3)
-- [Research](<docs/changelog/index.html?topic=Research>) (329)
+- [Research](<docs/changelog/index.html?topic=Research>) (333)
 - [Resources](<docs/changelog/index.html?topic=Resources>) (120)
 - [Responsive](<docs/changelog/index.html?topic=Responsive>) (2)
 - [Roads](<docs/changelog/index.html?topic=Roads>) (26)
 - [Save compatibility](<docs/changelog/index.html?topic=Save%20compatibility>) (3)
-- [Saves](<docs/changelog/index.html?topic=Saves>) (63)
+- [Saves](<docs/changelog/index.html?topic=Saves>) (65)
 - [Search](<docs/changelog/index.html?topic=Search>) (2)
 - [Shortcuts](<docs/changelog/index.html?topic=Shortcuts>) (12)
 - [Simulation](<docs/changelog/index.html?topic=Simulation>) (8)
 - [Storage](<docs/changelog/index.html?topic=Storage>) (10)
 - [Sustainability](<docs/changelog/index.html?topic=Sustainability>) (1)
-- [Testing](<docs/changelog/index.html?topic=Testing>) (115)
+- [Testing](<docs/changelog/index.html?topic=Testing>) (118)
 - [Text](<docs/changelog/index.html?topic=Text>) (6)
 - [Tooling](<docs/changelog/index.html?topic=Tooling>) (42)
-- [Tutorials](<docs/changelog/index.html?topic=Tutorials>) (73)
-- [Typography](<docs/changelog/index.html?topic=Typography>) (3)
+- [Tutorials](<docs/changelog/index.html?topic=Tutorials>) (78)
+- [Typography](<docs/changelog/index.html?topic=Typography>) (4)
 - [UI](<docs/changelog/index.html?topic=UI>) (4)
 - [Undo](<docs/changelog/index.html?topic=Undo>) (5)
 - [Waste](<docs/changelog/index.html?topic=Waste>) (21)

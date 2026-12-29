@@ -21,6 +21,7 @@ let worldSpawns: Array<[NodeKind, ModNode & { worldSpawn: ModWorldSpawn }]> = []
 let researchItems = new Set<string>();
 let reserveItems: ItemId[] = [];
 let researchState: ResearchState | undefined;
+export const activeResearch = () => researchState;
 let researchEffects: Array<[string, GameMod['research'][string]]> = [];
 export const setModResearchState = (research?: ResearchState) => { researchState = research; };
 export function setActiveModRules(mod?: GameMod) {

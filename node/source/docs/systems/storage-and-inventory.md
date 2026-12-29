@@ -1,5 +1,7 @@
 # Storage and inventory
 
+The optional [Expedition Center](map-nodes-and-exploration.md#expedition-center-prototype) holds 60, 100 or 160 of each supply in its own input. The default queued-order limit can be lower. A ready trip reserves its whole bill for the countdown. Other trips can use the remaining stock. Canceling releases the reservation. The Center consumes cargo at dispatch completion. Stored items cannot be sent back out. The Expeditions tab shows its inventory separately from the Research Center.
+
 [System index](README.md) · [Node capacities](catalogs/nodes.md)
 
 Applied [Mods](mods.md) can tune vehicle schedules and completed research input/output capacities. Existing stock is retained above a reduced cap and waits for space. Fluid/waste classification updates the corresponding socket families, with incompatible freight/wiring rejected before application. Base capacities and shared-pool behavior below remain the unmodified rules.

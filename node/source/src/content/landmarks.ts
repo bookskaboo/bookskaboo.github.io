@@ -25,7 +25,7 @@ export function landmarkMultiplier(node: MachineNode, game: GameState, ordinary:
 export function landmarkDescription(node: MachineNode) {
   if (node.landmark === 'unknown') return '';
   if (node.landmark === 'rapid') return '10× base processing speed. Speed research does not stack.';
-  if (node.landmark === 'tri') return 'One reserve unit supplies all three outputs each cycle. Any full output pauses the shared cycle.';
+  if (node.landmark === 'tri') return 'Uses one extraction connection. One reserve unit supplies all three outputs each cycle. Any full output pauses the shared cycle.';
   if (node.landmark === 'reclaimer') return '4× base Recycler speed, without Water. Speed research does not stack.';
   return 'Ordinary ingredients produce twice every output, including waste. Chance rolls occur once.';
 }

@@ -23,10 +23,11 @@ const CATEGORIES: Array<{ id: ModCategory; title: string; icon: string; detail: 
   { id: 'research', title: 'Research', icon: '⌁', detail: 'Modded research prices, completion conditions, rank caps and node effects.' },
   { id: 'maps', title: 'Map nodes', icon: '◎', detail: 'World size, terrain, resource factors, borders and landmark placement.' },
   { id: 'recipes', title: 'Recipes', icon: '≡', detail: 'Ingredients, products, cycle times and chance products.' },
-  { id: 'connections', title: 'Connections & construction', icon: '⌘', detail: 'Cable travel, dispatch intervals, Roads and global build times.' },
+  { id: 'connections', title: 'Connections & construction', icon: '⌘', detail: 'Resource connections, cable travel, dispatch intervals, Roads and build times.' },
 ];
 const RULE_LABELS: Record<keyof ModRules, [string, string]> = {
   ...Object.fromEntries(Object.entries(EXTRA_MOD_SETTINGS).map(([key, field]) => [key, [field.label, 'Blank inherits the base setting. Applied packages travel with saves.']])) as Record<keyof typeof EXTRA_MOD_SETTINGS, [string, string]>,
+  resourceConnections: ['Starting connections per finite resource', '0 gives an unlimited star. Otherwise each purchase adds one outlet. At five, the circles become a shared star. Older factories retain their original sockets.'],
   cableTravelMs: ['Cable travel time (ms)', 'Time in flight for new shipments. Existing shipments finish on their original schedule.'],
   cableLaunchMs: ['Cable dispatch interval (ms)', 'How often cables attempt to launch. Simulation checks run every 100 ms.'],
   roadTransferMs: ['Road dispatch interval (ms)', 'Time between Road shipments; vehicle payload upgrades still apply.'],
@@ -51,11 +52,11 @@ const CATEGORY_HELP: Partial<Record<ModCategory, string>> = {
   research: 'Edit modded Research prices, completion conditions, rank caps and node effects. Machine efficiency ranks can replace their cycle factor. Character upgrade bills remain outside this editor.',
   maps: 'Set terrain weights, resource/refill factors, borders and landmark counts here or in a map preset. Distribution changes require setup before generating beyond Home; fixed Home/corner/first-diagonal terrain remains. Landmarks require an eligible 11×11 factory. Removing a mod retains generated layouts.',
   recipes: 'Cycle times are base times. The operating machine’s upgrades and processing multiplier also apply; Rapid and Reclaimer landmarks keep their fixed timing rules. Recovery marks a recipe for grouping and adds no speed bonus.',
-  connections: 'Timings affect future builds and shipments. Existing cargo keeps its arrival time. Road payload upgrades still apply, and delivery requires available stock and receiver space.',
+  connections: 'Forests and finite deposits share the same progression. Edit prices, prerequisites and repeatable rank limits in Research. Lake Intakes keep their own limits. Existing cargo keeps its arrival time.',
 };
 
 function ResearchCompatibility() {
-  return <aside className="mods-notice" aria-label="Research compatibility"><h3>Research compatibility</h3><p>Applying a package uses the retained Research screen and its modded project catalog, even with no overrides. Character upgrades and their fixed Core bills are not supported for applied mods yet.</p><p>Use base-game rules to return to Upgrades with earned research and payments preserved.</p></aside>;
+  return <aside className="mods-notice" aria-label="Research compatibility"><h3>Research compatibility</h3><p>Applying a package uses the retained Research screen and its modded project catalog, even with no overrides. Character upgrades and their fixed Core bills are not supported for applied mods yet.</p><p>Place the Expedition Center before applying a package. Existing Centers keep their supply routes. Packages cannot edit trip prices or rewards.</p><p>Use base-game rules to return to Upgrades with earned research and payments preserved.</p></aside>;
 }
 
 function downloadModFile(draft: GameMod) {
@@ -178,7 +179,7 @@ export function ModsModal({ game, engine, onClose }: { game: GameState; engine: 
         <ProfileEditor category={category.id} id={selected} draft={draft} gridSize={worldGridSize(game)} update={update} onRemove={() => remove(category.id, selected)} /> :
         <EntryEditor category={category.id} id={selected} draft={draft} update={update} onRemove={() => remove(category.id, selected)} /> : <>
         {CATEGORY_HELP[category.id] && <p className="mods-help">{CATEGORY_HELP[category.id]}</p>}
-        {category.id === 'connections' && <div className="mods-actions"><button onClick={() => navigate('resources')}>Material shipment settings</button></div>}
+        {category.id === 'connections' && <div className="mods-actions"><button onClick={() => navigate('resources')}>Material shipment settings</button><button onClick={() => navigate('research')}>Resource upgrades in Research</button></div>}
         {!isProfileCategory(category.id) && extraRuleKeys(category.id).length > 0 && <details className="mods-bag"><summary>Category settings</summary><p className="mods-help">These settings apply across this category. Generation settings affect future maps. Existing reserves and paid work are retained.</p>{extraRuleKeys(category.id).map(key => <Numeric key={key} label={EXTRA_MOD_SETTINGS[key].label} value={draft.rules[key]} base={EXTRA_MOD_SETTINGS[key].base} min={EXTRA_MOD_SETTINGS[key].min} max={EXTRA_MOD_SETTINGS[key].max} step={EXTRA_MOD_SETTINGS[key].integer ? 1 : 'any'} onChange={value => update(mod => setRule(mod.rules, key, value))} />)}</details>}
         <div className="mods-actions"><button onClick={() => setCreating(true)}>+ Create entry</button></div>
         {!isProfileCategory(category.id) && <Field label="Search entries"><input type="search" autoComplete="off" value={search} onChange={e => setSearch(e.target.value)} placeholder="Find an item, node, recipe or project…" /></Field>}
@@ -222,7 +223,8 @@ function setRule(rules: ModRules, key: keyof ModRules, value: number | undefined
 
 function RuleFields({ category, rules, inherited, onChange }: { category: ProfileCategory; rules: ModRules; inherited: Required<ModRules>; onChange(key: keyof ModRules, value?: number): void }) {
   const keys = category === 'maps' ? MAP_RULE_KEYS : CONNECTION_RULE_KEYS;
-  return <>{keys.map(key => key === 'worldGridSize' ? <Field key={key} label={RULE_LABELS[key][0]} hint={RULE_LABELS[key][1]}>
+  const start = rules.resourceConnections ?? inherited.resourceConnections;
+  return <>{category === 'connections' && <p className="mods-help">{start === 0 ? 'Unlimited star · Connection upgrades disabled' : `Standard progression · ${[0, 1, 2, 3, 4].map(rank => start + rank >= 5 ? '★ ' + (start + rank) : start + rank).join(' → ')} → … · Repeatable with Final Cores`}</p>}{keys.map(key => key === 'worldGridSize' ? <Field key={key} label={RULE_LABELS[key][0]} hint={RULE_LABELS[key][1]}>
     <Select value={String(rules[key] ?? '')} options={WORLD_GRID_SIZES.map(size => [String(size), `${size}×${size}`])}
       emptyLabel={`Inherit (${inherited[key]}×${inherited[key]})`} onChange={value => onChange(key, value ? Number(value) : undefined)} />
   </Field> : <Numeric key={key} label={RULE_LABELS[key][0]} hint={RULE_LABELS[key][1]} value={rules[key]} base={inherited[key]}

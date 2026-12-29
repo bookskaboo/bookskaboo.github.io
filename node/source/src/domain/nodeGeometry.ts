@@ -1,3 +1,4 @@
+import { resourceSocketLimit } from '../content/resourceSockets';
 import { getEffectiveNodeInputFamilies, getEffectiveNodeOutputFamilies, NODE_DEFINITIONS } from '../content/nodes';
 import { isProductionMachine } from '../content/productionNodes';
 import { getNodeModule } from '../content/nodeModules';
@@ -62,6 +63,7 @@ function getBaseNodeSize(node: Pick<MachineNode, 'kind'> & Partial<MachineNode>)
   if (shape === 'compact') return node.kind === 'powerSplitter' ? { w: POWER_SPLITTER_SIZE, h: POWER_SPLITTER_SIZE } : { w: COMPACT_NODE_SIZE, h: COMPACT_NODE_SIZE };
   if (shape === 'road') return { w: ROAD_NODE_SIZE, h: ROAD_NODE_SIZE };
   if (shape === 'chest') return WOODEN_CHEST_SIZE;
+  if (node.kind === 'expeditionCenter') return { w: 384, h: 320 };
   if (shape === 'research') return RESEARCH_CENTER_SIZE;
   const definition = NODE_DEFINITIONS[node.kind];
   const rows = Math.max(definition.input.length, definition.output.length, 1);
@@ -85,6 +87,9 @@ export function cornerCampInward(quadrant: NonNullable<MachineNode['cornerCampQu
 
 export function getPortAnchor(node: MachineNode, direction: 'input' | 'output', index: number): Point {
   const size = getNodeSize(node);
+  if (direction === 'output' && resourceSocketLimit(node) !== undefined) {
+    return { x: size.w / 2, y: ([-1, 1, -3, 3][index] ?? 0) * size.h / 8 };
+  }
   if (node.kind === 'cornerChallenge' && node.cornerCampQuadrant && direction === 'input') {
     const count = getEffectiveNodeInputFamilies(node, []).length;
     const spacing = Math.min(192, size.h / 5);

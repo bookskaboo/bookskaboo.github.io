@@ -1,6 +1,18 @@
 # Connections and routing
 
+The [Expedition Center](map-nodes-and-exploration.md#expedition-center-prototype) has one shared star input at port zero and no output. It accepts only solid trip supplies. The default intake limit sums each item's queued requirements in route order, capped at physical per-item capacity. Existing stock and in-flight reservations reduce new transfers. If cancellation makes a shipment excessive, normal delivery validation returns it to the source. Delivered cargo stays. Turning the limit off allows advance stocking until all sectors are funded. After that, intake is zero in both modes. A shipment still in transit returns to its source if it no longer fits.
+
 [System index](README.md) · [Node socket templates](catalogs/nodes.md)
+
+## Finite resource outputs
+
+New factories start with two independent round outputs **per Forest or finite mineral deposit**. Three and four retain the circles. At five, one shared star displays the attached count and current limit. [Resource Connections research](research.md#resource-connections) applies across all maps, including future discoveries. Each outgoing cable occupies one slot immediately, including an unfinished route, a paused Extractor, a depleted reserve or a temporarily suppressed supply. Disconnect the source cable to free it. A Tri Extractor uses one slot. A Forest Growth input or automatic camp refill uses none.
+
+Follow a single path through Joints or other compatible routers until the Extractor. Forks and combined inputs on that raw route fail in either build order. Split or merge after extraction. Automatic connection tries free compatible outlets and preserves occupied resource outputs. Explicit rewiring evaluates the replacement with the old cable removed. At five, original cable indices retain their positions on the edge beside the star. New cables from the visible star use index 0. This keeps existing curves and obstruction checks stable.
+
+Lakes, infinite Golem reserves, Dev Source and factories predating this rule retain their own behavior. [Mods](mods.md#content-and-rules) can change the starting value or supply an explicit layout. See [capacity calculation](../../src/content/resourceSockets.ts), [connection planning](../../src/simulation/connectionPlanner.ts), [routed validation](../../src/simulation/connectionMaterials.ts) and [regression tests](../../src/simulation/resourceSockets.test.ts).
+
+## Connection settings
 
 Applied [Mods](mods.md) can set special fluid/waste/Tribute batch rates, ordinary payload, per-material payload, source dispatch/travel/payload overrides and additional cable time per straight-line world unit. A material payload uses ordinary in-flight delivery instead of its special immediate batch path and takes precedence over source/vehicle/global ordinary payload. Reservations still protect receiver space; old cargo retains deadlines. Changed material families or geometry cannot invalidate existing attached cables/freight silently.
 
@@ -38,6 +50,8 @@ A Filter retains cables and stock when its assignment changes. If the outlet req
 Validation checks the proposed graph, including generic chains wired before their source. For example, Charcoal cannot reach an ore socket by passing through a Splitter. Mixed-product branches remain valid when the route can deliver an accepted product; wrong materials still cannot be inserted into a specific socket at runtime.
 
 ## Transfers and capacity
+
+Mining Drill intake is capped by the remaining Motor bill in the campaign and Workshop. Buffered and in-flight Motors count toward that limit. Conversion removes the final incoming cables and cancels outstanding transfers on them. Upstream routes remain connected. The Workshop keeps the completed Drill and wiring for blueprint capture.
 
 [Landmarks](landmarks.md#stock-batches-and-routing) use ordinary cable, vehicle and Road rates and their normal transport upgrades. Processing and yield bonuses do not increase connection transfer rates, so delivered throughput still depends on supply, receiver space and routing.
 

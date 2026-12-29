@@ -1,3 +1,4 @@
+import { isSocketProject, socketProjectsEnabled } from './resourceSockets';
 import type { GameState, ItemId, MachineNode, Recipe, ResearchProject, ResearchState } from '../domain/types';
 import { DEFAULT_WORLD_GRID_SIZE, worldCornerIds, worldGridSize } from '../domain/worldGrid';
 import { FINAL_BOT_AP } from './botAssembly';
@@ -67,7 +68,11 @@ ENDGAME_RECIPES['final-core'] = { id: 'final-core', name: 'Final Core', inputs: 
 export function worldRecipeAllowed(id: string, state: GameState) { return !id.match(/^core-half-[ab]-\d$/) || Number(id.at(-1)) === (state.endgame?.pairIndex ?? seededPairIndex(state.seed)); }
 export const endgameRank = (state: Pick<GameState, 'research'>, id: string) => state.research.repeatableCompletions?.[id] ?? 0;
 export const ENDGAME_CAPS: Record<string, number> = { efficientLandfill: 45, advancedRoadChannels: 2 };
-export function atResearchCap(project: ResearchProject, research: GameState['research']) { const cap = modResearch(project.id)?.maxRank ?? ENDGAME_CAPS[project.id]; return cap !== undefined && (research.repeatableCompletions?.[project.id] ?? 0) >= cap; }
+export function atResearchCap(project: ResearchProject, research: GameState['research']) {
+  if (isSocketProject(project.id) && !socketProjectsEnabled(research)) return true;
+  const cap = modResearch(project.id)?.maxRank ?? ENDGAME_CAPS[project.id];
+  return cap !== undefined && (research.repeatableCompletions?.[project.id] ?? 0) >= cap;
+}
 const bill = () => Object.fromEntries(SEVEN_CORES.map(i => [i, 1]));
 const project = (id: string, name: string, unlock: string, prerequisites: string[], repeatable = false): ResearchProject => ({ id, name, category: 'Endgame', description: unlock, unlock, costs: bill(), prerequisites, ...(repeatable ? { repeatable: true, costGrowth: 1.5 } : {}) });
 export const ENDGAME_RESEARCH: ResearchProject[] = [
@@ -107,3 +112,4 @@ export function reconcileHole(node: MachineNode, state: GameState) {
   node.holeStoneConsumed ??= savedAsFilled ? node.holeBaseStone : 0;
   node.resourceRemaining = Math.max(0, landfillTotal(node.holeBaseStone, endgameRank(state, 'efficientLandfill')) - node.holeStoneConsumed);
 }
+

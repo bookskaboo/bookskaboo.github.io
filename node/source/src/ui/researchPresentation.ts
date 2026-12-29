@@ -1,3 +1,4 @@
+import { isSocketProject, socketProjectsEnabled } from '../content/resourceSockets';
 import { CORE_RESEARCH } from '../content/coreResearch';
 import { atResearchCap, FINAL_CORE_PRODUCTION } from '../content/endgame';
 import { getResearchProject, getResearchCostsForState, isResearchAvailable, remainingMapNodePurchases, RESEARCH_PROJECTS } from '../content/research';
@@ -69,8 +70,9 @@ export function researchSection(project: ResearchProject, game: GameState): Rese
 /** Search spans every progression section; project names outrank related mentions. */
 export function searchResearch(game: GameState, query: string): ResearchProject[] {
   const normalized = query.trim().toLowerCase().replace(/\s+/g, ' ');
-  if (!normalized) return [...RESEARCH_PROJECTS];
-  return RESEARCH_PROJECTS.map((project, index) => {
+  const visible = RESEARCH_PROJECTS.filter(project => !isSocketProject(project.id) || socketProjectsEnabled(game.research));
+  if (!normalized) return [...visible];
+  return visible.map((project, index) => {
     const trigger = researchTriggerCopy(project, game);
     const name = project.name.toLowerCase();
     const prerequisites = [project.prerequisite, ...(project.prerequisites ?? [])].filter((id): id is string => Boolean(id));

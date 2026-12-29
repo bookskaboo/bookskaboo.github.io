@@ -73,7 +73,7 @@
 .map-modal { --modal-accent:#69bbaa; display:flex; flex-direction:column; }
 .map-modal > .panel-header { flex-shrink:0; }
 .journal-modal { --modal-accent:#bc8f6f; }
-.options-modal { --modal-accent:#7da5bf; padding-bottom:82px; }
+.options-modal { --modal-accent:#7da5bf; }
 .save-modal { --modal-accent:#d5b666; }
 
 .commands-modal {
@@ -205,9 +205,8 @@
 }
 
 .build-modal .build-list { max-height:none; height:calc(100% - 132px); }
-.inventory-modal .inventory-grid { max-height:calc(100% - 170px); }
 .journal-modal .journal-list { max-height:calc(100% - 76px); }
-.options-modal .option-list { max-height:calc(100% - 150px); overflow-y:auto; }
+.options-modal .option-list { overflow-y:auto; }
 .welcome-backdrop { z-index:100; place-items:center; padding:20px; }
 @keyframes modal-drop { from { opacity:0; transform:translateY(-12px) scale(.985); } to { opacity:1; transform:translateY(0) scale(1); } }
 @keyframes modal-overlay-in { from { opacity:0; } to { opacity:1; } }

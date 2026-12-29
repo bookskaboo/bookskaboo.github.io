@@ -12,6 +12,27 @@ import { validateMod } from './modValidation';
 
 afterEach(() => activateMod());
 
+it('drops unfundable trips when a player shrinks the grid at Home, including during dispatch pause',()=>{
+  const engine=new GameEngine(createInitialState(884937203),{autosave:false});
+  const game=engine.getState();
+  game.research.completed.push('exploration');
+  game.research.unlocked.push('exploration');
+  expect(engine.placeNode('expeditionCenter',300,300)).toBeTruthy();
+  const mod=emptyMod();
+  mod.rules.worldGridSize=15;
+  engine.applyMod(mod);
+  game.research.mapPoints=119;
+  expect(engine.queueExpedition('local')).toBe(true);
+  expect(engine.queueExpedition('patrol')).toBe(true);
+  engine.editExpedition('pause');
+  mod.rules.worldGridSize=11;
+  engine.applyMod(mod);
+  expect(game.research.expeditions?.queue.map(t=>t.route)).toEqual(['local']);
+  expect(normalizeLegacy(structuredClone(game))?.research.expeditions?.paused).toBe(true);
+  engine.undo();
+  expect(engine.getState().research.expeditions?.queue.map(t=>t.route)).toEqual(['local','patrol']);
+});
+
 it('accepts odd map sizes through a selected preset and saves the factory’s chosen grid', async () => {
   const engine = new GameEngine(createInitialState(82), { autosave: false });
   expect(worldGridSize(engine.getState())).toBe(11);

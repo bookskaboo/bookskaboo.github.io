@@ -8,6 +8,8 @@ The standard world has an 11 × 11 Node Map with Home at serialized coordinate `
 
 ## Coordinates and discovery
 
+Unlocking Exploration adds Map to the toolbar. The minimap stays hidden until M or **Show minimap** in the expanded map. Opening and closing the map alone preserves visibility. A generated camp only enables Suppression Bot research and Monster Camps practice on [encounter](tutorials-and-discovery.md#discovery-and-guidance).
+
 [Landmarks](landmarks.md) add seventeen seeded Production discoveries to new standard 11×11 campaigns: six Rapid machines, six Tri Extractors, three normal Doublers, Reclaimer and Unknown Device. They occupy 2/5/5/5 sectors in the 1–2/3–4/5–6/7–9 bands, with Unknown Device restricted to tier 8. Home and the four corners are excluded.
 
 Existing saves, training and larger worlds retain their existing rules without receiving the first landmark layout. New standard worlds save the assignment before exploration; loading and exploration order never reroll it. See [Landmark compatibility](landmarks.md#relocation-and-compatibility).
@@ -25,6 +27,43 @@ Player-facing positions are relative to Home: `H`, `N1`, `E2` or `N1.W1`. Map ti
 Only orthogonally adjacent locked cells on the unlocked frontier can open. Unlocking and visiting are separate: entering reveals resources and records discovery. Unvisited cells remain unexplored in presentation. Completing Complex character upgrade (finalCore) reveals the four corner locations, using anonymous markers for still-locked challenges. This does not open, visit or survey those maps, and ordinary adjacency and prices still apply. The completion notice says ordinary expansion is still required; the Upgrade tooltip omits the reveal, while selected locked-corner details explicitly explain adjacent maps and ordinary costs. Before that upgrade, a visit reveals only the known corner in a new factory. Legacy saves preserve previously earned all-corner knowledge through migration, including older corner visits and the retired End of the World milestone. All unlocked sectors continue simulating while another sector is active. Dev → Unlock all map nodes explicitly marks every map visited and updates discovery, so its entire map uses explored terrain, surveys, borders and corner markers. This debug override is not evidence of ordinary exploration.
 
 ## Exploration and prices
+
+<a id="expedition-center-prototype"></a>
+
+### Expedition Center
+
+The Node Map tab is **Expeditions** both before placement and while managing trips.
+
+In Expansion practice, guided travel exposes a single permitted destination. The compact map labels that destination and keeps the point balance and activation or travel button together. The practice Expeditions tab shows only Local Survey, its two supply bars and the queue action. The regular factory retains full map details.
+
+An unmodded campaign can switch after Exploration. Choose **Node Map → Expeditions → Place at Home** or build the permanent Logistics node from Build. The switch happens on placement. Finish any paid Extra Map Point project first and clear active or queued map research. An unused, unselected quote can be discarded. The first Exploration point, existing bank, visited sectors and research progress carry over. With a Center, Extra Map Point and destination billing are disabled. Each activation still costs one point on the frontier, at any distance. Training, the Workshop and factories with a package applied cannot place a Center. The [Expansion lesson](tutorials-and-discovery.md#lessons) supplies a practice Center after the first Road delivery and permits a single Local Survey.
+
+The Center previews the first Local Survey before a trip is queued. During dispatch it shows each active route, available and required amounts, and loading, pause or countdown status. The Map shows the active route’s current load separately from the next order price. Switching routes clears the draft Repeat choice. Existing orders keep their own Repeat settings.
+
+Queue three trips including work in progress. Each order reserves its award against unfunded sectors in queue order. A faster parallel trip cannot take an earlier award. The last trip can pay fewer points for the full supply cost. When all remaining points are queued, dispatch rejects new trips and Repeat cannot requeue. Canceling releases the award. Funding the whole map stops deliveries, including advance stocking. The panel then replaces supply requests and queue controls with a completion notice and completed route totals. Reports and stored supplies remain available. The developer actions that fund the map immediately clear pending trips even if paused. Undo restores them.
+
+Parallel Expeditions checks the first order and the first different route. A running trip reserves its full supplies first. Other ready trips reserve in queue order. An incomplete trip holds no partial supplies. Shortages, countdowns and the star indicator use the same allocation. Canceling releases the reservation and leaves delivered goods in the Center.
+
+A trip waits for a complete order in the shared input, runs for 15 seconds, then consumes the entire order and credits the bank. A repeating order goes to the back. Canceling keeps deliveries and resets that order's progress. Pause stops dispatch while deliveries remain possible. A final award is clipped to the number of unfunded sectors and clears the queue when all are funded. The preview shows the next queued price and three subsequent orders.
+
+| Route | Points | Starting supplies | Rotating third supply in order | Report choices |
+| --- | ---: | --- | --- | --- |
+| Local Survey | 1 | 10 Wood, 8 Copper Plates | None | None |
+| Basic | 2 | 8 Iron Plates, 4 Motors | 6 Bricks, 8 Copper Wire, 4 Iron Gears | Frontier resources |
+| Automata | 3 | 10 Circuit A, 4 Basic Frames | 5 Motors, 10 Bricks, 6 Iron Gears | Lake, Dwarven or Goblin settlement |
+| Hydro | 4 | 8 Circuit B, 5 Hydro Pistons | 8 Circuit A, 6 Motors, 12 Bricks | Landmark, Lake or Dwarven settlement |
+| Shiny | 5 | 5 Mythril Mesh, 3 Sealed Frames | 12 Circuit A, 6 Circuit B, 4 Hydro Pistons | Golem or landmark |
+| Complex | 7 | 4 Controllers, 4 Servo Pistons | 4 Circuit C, 8 Mythril Gears, 8 Mythril Wire | Golems by mineral or landmarks by type |
+| Final | 10 | 1 Final Core, 3 Controllers | 3 Circuit C, 3 Servo Pistons | Specific landmarks, Golems, settlements, Lakes or frontier resources |
+| Foot Patrol | 1 | 60 Wood | None | None |
+
+Local Survey and Foot Patrol unlock with Exploration. Each other route requires its Core research, except Final which requires production of the first Final Core. Each route has its own completion count. Multiply by 1, 1.2, 1.5, 1.9, 2.4, 3, 3.8 and then 5 for all further orders. Foot Patrol stays at its base multiplier and takes 120 seconds. Efficient Packing applies 0.85 before rounding up. A Final Core always costs one. The Wood fallback replaces the ordinary map research shortage check for these factories.
+
+Reports use the world's existing locations. Prefer the nearest unvisited match to an unlocked sector by Manhattan distance, breaking ties by ID. A duplicate clue is skipped. A miss still awards points. **Show on map** selects a diamond. The tooltip includes the location and reported site, even when space is too limited for coordinates in the tile. Only normal activation and travel open the sector and reveal encounters. Worldwide surveys mark all matches, and Border survey shows existing crossings. A report grants no combat reward.
+
+See [research](research.md), [route definitions](../../src/content/expeditions.ts) and [dispatch and scouting](../../src/simulation/expeditions.ts).
+
+### Factories without an Expedition Center
 
 Double-clicking a paired Road body in the factory field visits its connected unlocked neighbor. This follows ordinary travel discovery and camera rules, from either endpoint and in either shipment direction. See [Road navigation](roads-and-vehicles.md#traveling-through-a-road).
 

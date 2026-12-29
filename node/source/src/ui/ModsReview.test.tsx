@@ -57,6 +57,7 @@ describe('current mod editor review', () => {
     const before = structuredClone(engine.getState());
     const html = renderToStaticMarkup(<ModsModal game={engine.getState()} engine={engine} onClose={() => {}} />);
     expect(html).toContain('Research compatibility');
+    expect(html).toContain('Packages cannot edit trip prices or rewards');
     expect(html).toContain('even with no overrides');
     expect(html).toContain('Extractors, including Lake Intakes');
     expect(renderToStaticMarkup(<ModsReview mod={emptyMod()} />)).toContain('still marks the factory as modded');

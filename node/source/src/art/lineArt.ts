@@ -1,5 +1,6 @@
 /** Paths on a 24-unit grid, shared by the menus, playfield and schematic illustrations. */
 export const LINE_ART = {
+  compass: 'M22 12 A10 10 0 1 1 2 12 A10 10 0 1 1 22 12 M17 7L14 14L7 17L10 10Z M10 10L14 14',
   gem: 'M4 8L8 3H16L20 8L12 21Z M4 8H20 M8 3L12 8L16 3 M12 8V21',
   mountain: 'M3 19L10 6L13 11L15 8L21 19Z M8 10L10 12L12 10',
   tree: 'M12 3C8 3 6 6 6 10C6 14 9 17 12 17C15 17 18 14 18 10C18 6 16 3 12 3Z M12 12V21 M8 21H16',

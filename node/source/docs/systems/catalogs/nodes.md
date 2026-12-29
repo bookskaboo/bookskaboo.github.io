@@ -51,6 +51,7 @@ Static socket families are templates. Recipe selection, Road direction, tribute 
 | Storage | `storage` | Storage | Build catalog | storage | 64 per item / runtime | [Autonomous Logistics](research.md#research-autonomousLogistics) | ANY → None |
 | Generator | `charcoalGenerator` | Power | Deferred Power | generator | 5 / 100 | None | charcoal → POWER |
 | Tree Planter | `treePlanter` | Production | Build catalog | planter | 10 per item / runtime | [Tree Planter](research.md#research-treePlanter) | wood, iron-plate, stone → forest-growth |
+| Expedition Center | `expeditionCenter` | Logistics | Build catalog | expedition | 60 per item / runtime | [Exploration](research.md#research-exploration) | ANY → None |
 | Research Center | `researchCenter` | Research | Build catalog | research | 5 per item / runtime | [Research Center](research.md#research-researchCenter) | CORE → None |
 | Monster Camp | `monster-camp` | World | World / discovery | monster-camp | runtime / runtime | None | ATTACK_POWER → None |
 | Tribute | `goblinTribute` | World | World / discovery | tribute | runtime / 100 | None | None → RESOURCE |

@@ -24,7 +24,7 @@
 .build-card:focus-visible,.inventory-row:focus-visible,.research-card:focus-visible,.option-action:focus-visible,.toggle-row:focus-within,.save-slot:focus-within,.world-map button:focus-visible { outline:2px solid #d5b666; outline-offset:2px; }
 .build-card > i { width:36px; height:36px; border-radius:9px; }
 .build-card span { min-width:0; }
-.build-card span b { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.build-card span b { white-space:normal; overflow-wrap:anywhere; }
 .build-card > i { grid-column:1; grid-row:1; }
 .build-card > span { display:contents; }
 .build-card > span > b { grid-column:2; grid-row:1; }
@@ -126,7 +126,13 @@
 .option-action strong { min-width:49px; padding:6px 8px; border:1px solid #695f42; border-radius:999px; color:#d5b666; background:#d5b6660c; text-align:center; }
 .toggle-row input { position:absolute; opacity:0; }
 .toggle-row > i { grid-column:3; width:36px; }
-.options-modal { display:grid; grid-template-rows:auto minmax(0,1fr); }
+.options-modal { display:grid; grid-template-rows:auto minmax(0,1fr) auto; }
+.options-modal > .panel-note { position:static; margin:0 14px 14px; }
+.dev-modal, .inventory-modal { display:grid; grid-template-rows:auto auto minmax(0,1fr); }
+.dev-modal .dev-controls, .inventory-modal .inventory-grid { min-height:0; max-height:none; overflow-y:auto; }
+.option-list > * { flex-shrink:0; }
+.inventory-summary { flex-wrap:wrap; }
+.inventory-summary b { overflow-wrap:anywhere; }
 .options-modal .option-list { min-height:0; max-height:none; gap:8px; }
 .options-modal .option-action { min-height:48px; grid-template-columns:32px minmax(0,1fr) auto; gap:10px; padding:7px 12px; }
 .options-modal .option-action > i { width:32px; height:32px; font-size:17px; }

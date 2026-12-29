@@ -1,3 +1,5 @@
+import { mapProject } from '../content/expeditions';
+import { isSocketProject, socketProjectsEnabled } from '../content/resourceSockets';
 import { SEVEN_CORES } from '../content/endgame';
 import { getResearchCostsForState, RESEARCH_PROJECTS } from '../content/research';
 import type { GameState, ResearchProject } from '../domain/types';
@@ -12,7 +14,9 @@ const discoveryTier: Record<string, number> = {
 const efficiencyUnlocks = new Set(['connectorMirroring', 'efficientIntermediates', 'efficientHigherIntermediates']);
 
 export function researchCatalog(game: GameState) {
-  const ranked = RESEARCH_PROJECTS.map(project => {
+  const ranked = RESEARCH_PROJECTS
+    .filter(p => !game.research.expeditions || (!mapProject(p.id) && p.id !== 'mapNode'))
+    .filter(project => !isSocketProject(project.id) || socketProjectsEnabled(game.research)).map(project => {
     const section = researchSection(project, game);
     const costs = getResearchCostsForState(project, game.research);
     const tier = discoveryTier[project.id] ?? SEVEN_CORES.reduce((highest, core, index) =>

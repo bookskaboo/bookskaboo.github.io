@@ -19,6 +19,7 @@ export function initializeStateCollections(state: GameState) {
 /** Carry earned knowledge into a command snapshot; developer reveal has its own rewind policy. */
 export function retainUndoKnowledge(previous: GameState, current: GameState, options: { restoringMapReveal: boolean }) {
   Object.assign(previous.preferences, audioPreferences(current.preferences));
+  previous.preferences.pauseDuringWorkshop = current.preferences.pauseDuringWorkshop;
   if (current.devTutorialPromptsSuppressed) previous.devTutorialPromptsSuppressed = true;
   if (previous.researchHintHistory || current.researchHintHistory) previous.researchHintHistory = mergeResearchHintHistory(previous.researchHintHistory, current.researchHintHistory);
   if (!options.restoringMapReveal) previous.encounters = [...new Set([...(previous.encounters ?? []), ...(current.encounters ?? [])])];

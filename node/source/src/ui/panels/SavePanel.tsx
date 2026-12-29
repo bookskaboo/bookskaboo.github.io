@@ -87,20 +87,20 @@ export function SavePanel({ game, engine, onSaved, onLoad, onClose }: {
       {error && <div className="save-storage-error" role="alert"><p>{error}</p><button onClick={refresh}>Retry</button></div>}
       <div className="save-list">
         <article className={'save-slot autosave ' + (auto ? 'occupied' : 'empty')}>
-          <div className="save-slot-index autosave-index"><span>AUTO</span><b>{game.preferences.autosaveMinutes}m</b></div>
+          <div className="save-slot-index autosave-index"><span>Auto</span><b>{game.preferences.autosaveMinutes}m</b></div>
           <div className="save-slot-copy">
-            <label>AUTOSAVE</label><strong>{auto?.name ?? auto?.sectorName ?? 'Awaiting first autosave'}</strong>
-            <p><em className={auto ? '' : 'empty'}>{auto ? 'AVAILABLE' : 'PENDING'}</em>
-              {auto ? <time>{new Date(auto.savedAt).toLocaleString()} · {formatTime(auto.playTimeMs)}</time> : <span>{describeInterval} of active play</span>}
+            <label>Autosave</label><strong>{auto?.name ?? auto?.sectorName ?? 'Awaiting first autosave'}</strong>
+            <p><em className={auto ? '' : 'empty'}>{auto ? 'Available' : 'Pending'}</em>
+              {auto ? <time>{auto.savedAt ? new Date(auto.savedAt).toLocaleString() : "Date unknown"} · {formatTime(auto.playTimeMs)}</time> : <span>{describeInterval} of active play</span>}
             </p><SavedModName slot={auto} />
           </div>
-          <div className="save-slot-actions"><button disabled={!auto} onClick={() => setPendingLoad('autosave')}>LOAD</button></div>
+          <div className="save-slot-actions"><button disabled={!auto} onClick={() => setPendingLoad('autosave')}>Load</button></div>
           <label className="autosave-frequency">
-            <span><b>Autosave frequency</b><small>{describeInterval}</small></span><strong>{game.preferences.autosaveMinutes} MIN</strong>
+            <span><b>Autosave frequency</b><small>{describeInterval}</small></span><strong>{game.preferences.autosaveMinutes} min</strong>
             <input type="range" min="1" max="60" value={game.preferences.autosaveMinutes} onChange={(event) => engine.updatePreferences({ autosaveMinutes: Number(event.target.value) })} />
             <i><span>Every minute</span><span>Once an hour</span></i>
           </label>
-          <div className="autosave-copy-actions"><span>COPY TO PERMANENT SLOT</span>
+          <div className="autosave-copy-actions"><span>Copy to permanent slot</span>
             {slots.map((slot, index) => <button key={index} disabled={!auto || blocked} onClick={() => auto && requestWrite(index, auto)}>
               {slot || unreadableSlots.includes(index) ? 'Overwrite ' + (index + 1) : 'Slot ' + (index + 1)}
             </button>)}
@@ -109,12 +109,12 @@ export function SavePanel({ game, engine, onSaved, onLoad, onClose }: {
         {slots.map((slot, index) => {
           const unreadable = unreadableSlots.includes(index);
           return <article className={'save-slot manual-save ' + (unreadable || blocked ? 'unreadable' : slot ? 'occupied' : 'empty')} aria-label={'Manual save slot ' + (index + 1)} key={index}>
-            <div className="save-slot-index"><span>SLOT</span><b>{index + 1}</b></div>
+            <div className="save-slot-index"><span>Slot</span><b>{index + 1}</b></div>
             <div className="save-slot-copy">
-              <label htmlFor={'save-name-' + index}>SAVE NAME</label>
+              <label htmlFor={'save-name-' + index}>Save name</label>
               <input id={'save-name-' + index} value={names[index]} maxLength={40} spellCheck={false} placeholder={'Save ' + (index + 1)}
                 onChange={(event) => { nameEdits.current.add(index); setNames((current) => current.map((name, nameIndex) => nameIndex === index ? event.target.value : name)); }} />
-              <p><em className={unreadable || blocked ? 'unreadable' : slot ? '' : 'empty'}>{blocked ? 'UNAVAILABLE' : unreadable ? 'UNREADABLE' : slot ? 'SAVED' : 'EMPTY'}</em>
+              <p><em className={unreadable || blocked ? 'unreadable' : slot ? '' : 'empty'}>{blocked ? 'Unavailable' : unreadable ? 'Unreadable' : slot ? 'Saved' : 'Empty'}</em>
                 {slot && <time>{new Date(slot.savedAt).toLocaleString()} · {formatTime(slot.playTimeMs)}</time>}
                 {!slot && !unreadable && !blocked && <span>No saved game here. Room for a better idea.</span>}
               </p>
@@ -122,17 +122,17 @@ export function SavePanel({ game, engine, onSaved, onLoad, onClose }: {
               <SavedModName slot={slot} />
             </div>
             <div className="save-slot-actions">
-              <button disabled={blocked} onClick={() => requestWrite(index)}>{slot || unreadable ? 'OVERWRITE' : 'SAVE'}</button>
-              <button className="secondary" disabled={!slot} onClick={() => setPendingLoad(index)}>LOAD</button>
+              <button disabled={blocked} onClick={() => requestWrite(index)}>{slot || unreadable ? 'Overwrite' : 'Save'}</button>
+              <button className="secondary" disabled={!slot} onClick={() => setPendingLoad(index)}>Load</button>
             </div>
           </article>;
         })}
       </div>
     </Dialog></div>
     {load && <ConfirmModal title={importedSave ? 'Load imported save?' : 'Load saved game?'} body={'Load ' + (load.name ?? load.sectorName) + '? Unsaved progress in the current game will be replaced.'}
-      confirm="LOAD SAVE" onCancel={() => { setPendingLoad(null); setImportedSave(undefined); }} onConfirm={() => { onLoad(load); setPendingLoad(null); setImportedSave(undefined); onClose(); }} />}
+      confirm="Load save" onCancel={() => { setPendingLoad(null); setImportedSave(undefined); }} onConfirm={() => { onLoad(load); setPendingLoad(null); setImportedSave(undefined); onClose(); }} />}
     {pendingWrite && <ConfirmModal title="Replace unreadable save?"
       body={'This replaces the stored data in Slot ' + (pendingWrite.index + 1) + '. That data cannot be recovered through the game.'}
-      confirm="REPLACE SAVE" onCancel={() => setPendingWrite(undefined)} onConfirm={() => write(pendingWrite)} />}
+      confirm="Replace save" onCancel={() => setPendingWrite(undefined)} onConfirm={() => write(pendingWrite)} />}
   </>;
 }

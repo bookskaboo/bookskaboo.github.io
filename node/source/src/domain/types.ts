@@ -27,7 +27,7 @@ export type NodeKind = CustomContentId
   // Canonical node identifiers carried over from NODE: Another Factory Game.
   // The shorter v2 names above remain loadable aliases for early reconstruction saves.
   | 'iron' | 'copper' | 'mythril' | 'stoneDeposit' | 'woodenChest'
-  | 'charcoalGenerator' | 'powerSplitter' | 'researchCenter' | 'treePlanter'
+  | 'charcoalGenerator' | 'powerSplitter' | 'expeditionCenter' | 'researchCenter' | 'treePlanter'
   | 'miningDrill' | 'inventory' | 'filter';
 
 export type PortFamily = 'FLUID' | 'WASTE' | 'ANY' | 'RESOURCE' | 'METAL' | 'PLATE' | 'GEAR' | 'CORE' | 'ROBOT_FRAME' | 'ROBOT_WEAPON' | 'ATTACK_POWER' | 'POWER' | ItemId;
@@ -218,6 +218,9 @@ export interface MapNodePricingPhase {
   startedAt: number;
 }
 export interface ResearchState {
+  expeditions?: import('../content/expeditions').ExpeditionState;
+  /** Absent on older factories, which retain their shared reserve sockets. */
+  resourceSocketVersion?: 1;
   /** New factories gate halves/corner reveal on Complex upgrade; old earned access is preserved. */
   endgameUnlockVersion?: 1;
   legacyHalfRecipesUnlocked?: true;
@@ -240,7 +243,7 @@ export interface ResearchState {
   mapNodePricingPhase?: MapNodePricingPhase;
 }
 export interface GameEvent { id: string; type: 'ItemProduced' | 'TransferStarted' | 'ResearchCompleted' | 'DepositDepleted' | 'NodePlaced'; message: string; at: number; projectId?: string; elapsedMs?: number; }
-export interface GamePreferences { autosaveMinutes: number; confirmDelete: boolean; particles: boolean; showGrid: boolean; snapToGrid: boolean; sound: boolean; effectsVolume?: number; musicVolume?: number; effectsMuted?: boolean; musicMuted?: boolean; skipMultiConnectionTooltip?: boolean; }
+export interface GamePreferences { autosaveMinutes: number; confirmDelete: boolean; particles: boolean; showGrid: boolean; snapToGrid: boolean; sound: boolean; effectsVolume?: number; musicVolume?: number; effectsMuted?: boolean; musicMuted?: boolean; skipMultiConnectionTooltip?: boolean; pauseDuringWorkshop?: boolean; }
 export interface GameState {
   landmarkVersion?: 0 | 1;
   /** Only newly created campaigns may regenerate a layout during pre-exploration setup. */

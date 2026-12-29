@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { createInitialState, GameEngine } from '../simulation/engine';
 import { generateSector } from '../simulation/worldGeneration';
 import { normalizeLegacy } from '../persistence/saves';
-import { isTutorialUnlocked, nextTutorialInvitation, availableTutorials } from './tutorialUnlocks';
+import { contextualTutorial, isTutorialUnlocked, nextTutorialInvitation, availableTutorials } from './tutorialUnlocks';
 import { tutorialNode } from './tutorialRuntime';
 
 describe('progressive tutorial unlocks', () => {
@@ -40,13 +40,33 @@ describe('progressive tutorial unlocks', () => {
     const engine = new GameEngine(game, { autosave: false });
     engine.acknowledgeTutorialInvitation('expansion');
     expect(engine.unlockSector(4, 5)).toBe(true);
+    engine.tick(1000);
+    expect(engine.getState().research.completed).not.toContain('suppressionBot');
     expect(isTutorialUnlocked('monster-camps', engine.getState())).toBe(false);
     engine.switchSector('4,5');
     expect(engine.getState().encounters).toContain('monster-camp');
+    expect(engine.getState().research.completed).toContain('suppressionBot');
     expect(nextTutorialInvitation(engine.getState())).toBe('monster-camps');
     engine.getSector().nodes = [];
     expect(isTutorialUnlocked('monster-camps', engine.getState())).toBe(true);
     expect(availableTutorials(engine.getState())).toEqual(['basic', 'logistics', 'control-groups', 'expansion', 'monster-camps']);
+  });
+  it('only offers contextual help for the relevant action and remembers dismissals through save normalization', () => {
+    const engine = new GameEngine(createInitialState(43), { autosave: false });
+    const game = engine.getState();
+    expect(contextualTutorial(game, false)).toBeUndefined();
+    expect(contextualTutorial(game, true)).toBe('control-groups');
+    game.research.completed.push('splitter');
+    expect(contextualTutorial(game, false)).toBeUndefined();
+    game.research.completed.push('merger');
+    expect(contextualTutorial(game, false)).toBe('logistics');
+    expect(contextualTutorial({ ...game, isTraining: true }, true)).toBeUndefined();
+    expect(contextualTutorial({ ...game, devTutorialPromptsSuppressed: true }, false)).toBeUndefined();
+    expect(engine.acknowledgeTutorialInvitation('control-groups')).toBe(true);
+    expect(engine.acknowledgeTutorialInvitation('logistics')).toBe(true);
+    const restored = normalizeLegacy(JSON.parse(JSON.stringify(game)))!;
+    expect(contextualTutorial(restored, true)).toBeUndefined();
+    expect(availableTutorials(restored)).toEqual(['basic', 'logistics', 'control-groups']);
   });
   it('queues and acknowledges each invitation once without changing research or factory contents', () => {
     const engine = new GameEngine(createInitialState(101), { autosave: false });

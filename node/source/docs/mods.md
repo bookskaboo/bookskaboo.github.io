@@ -4,6 +4,8 @@ Open **Options → Mods**. Edit the factory handbook. It has survived worse auth
 
 ## Research compatibility
 
+Place the optional Expedition Center in an unmodded factory first. Applying a package later preserves the Center and its Map Point system. Its trip prices, scouting targets and rewards have no package editor. An Extra Map Point override does not change expeditions.
+
 Applied packages use the retained **Research** screen and their base/custom research catalog. Character upgrades and fixed character Core bills remain unsupported for applied mods (NODE-0696). This includes a package with no overrides. **Use base-game rules in this factory** returns to ordinary **Upgrades**, preserving earned research and payments. Editing, importing or exporting a draft alone does not change the active screen or rules. The modal shows this boundary on its home and review screens.
 
 ## Create and share
@@ -36,6 +38,14 @@ Numeric timing is in milliseconds. A processing-time multiplier of `0.5` halves 
 **Recovery recipe** groups the recipe under **Waste recovery** in the Recycler chooser. It adds no speed bonus: processing speed follows the operating machine’s upgrades and its mod multiplier. Rapid and Reclaimer landmarks keep their fixed timing rules. Catalog edits do not replace special landmark behaviors, fixed encounter rules or saved world-version boundaries.
 
 Socket selectors edit the node’s static definition. Changing a socket also enables **Use explicit sockets instead of dynamic recipe / resource sockets**. Turn that setting off to resume the ordinary sockets derived from the selected recipe or resource. Importing base settings preserves normal dynamic behavior. Recipe ingredients remain required even when explicit sockets are used.
+
+### Resource connections
+
+In **Connections & construction**, set **Starting connections per finite resource** in the defaults or the selected preset. Blank inherits the default of two. Choose 1–16 to start at a different capacity or 0 for an unlimited star. The preview shows the standard sequence. From five onward the star shows used/limit. Lake Intakes and infinite reserves are independent. Legacy saves keep their original sharing behavior.
+
+In **Research**, edit Resource Connections 1–3 and Resource Connection Capacity. Only the last repeats. Its ordinary bill includes every Core, starting at one each, with a 1.5× price multiplier. Edit costs, multiplier and maximum ranks to change continued play. For example, a starting value of 3 and two repeat ranks allow 8 connections after all three fixed projects and both repeats. A setting of 0 hides the projects while retaining earned progress.
+
+For custom reserves, inherited outputs follow the same rules. Explicit socket layouts and direct output-sharing overrides replace that progression. A separate maximum cable setting can further restrict a node. Before applying or removing rules, reroute any incompatible shared cables or raw branches. Finish pending capacity payments before switching to unlimited. Changes never refill the reserve.
 
 ### World map size
 

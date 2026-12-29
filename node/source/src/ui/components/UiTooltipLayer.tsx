@@ -21,7 +21,7 @@ export function UiTooltipLayer() {
       const tone = target.dataset.tooltipTone ?? getComputedStyle(target).getPropertyValue('--tooltip-tone').trim();
       setTip({
         title: target.dataset.tooltip ?? '', detail: target.dataset.tooltipDetail, flavor: target.dataset.tooltipFlavor,
-        tone: tone || undefined, modal: Boolean(target.closest('.modal, .welcome-modal, .confirm-modal')), ...pointRef.current,
+        tone: tone || undefined, modal: Boolean(target.closest('.modal, .welcome-modal, .confirm-modal, .bp-library')), ...pointRef.current,
       });
     };
     const contentObserver = new MutationObserver(() => {

@@ -69,8 +69,8 @@ export const GUIDED_TUTORIAL_COPY: Record<GuidedTutorialStage, {
   "connect-resource": {
     step: 2,
     title: "Connect nodes",
-    body: "Star sockets allow several cables. Round sockets take one.",
-    instruction: "Connect the Forest’s right side to the Extractor’s left side.",
+    body: "Round sockets take one cable each. This Forest starts with two. Stars take several cables. Hover over a resource star to see its limit.",
+    instruction: "Connect either round Forest output to the Extractor’s left input.",
   },
   "chest-shortcut": {
     step: 3,
@@ -183,7 +183,7 @@ export const GUIDED_TUTORIAL_COPY: Record<GuidedTutorialStage, {
   "logistics-splitter-connect": {
     step: 2,
     title: "Split one stream into two",
-    body: "The Splitter alternates items between its two outputs.",
+    body: "Split the Wood after extraction. A Splitter alternates items between its two outputs. The Forest has declined to grow a third socket.",
     instruction: "Connect Extractor → Splitter, then Splitter → both Kilns.",
   },
   "logistics-splitter-complete": {
@@ -207,7 +207,7 @@ export const GUIDED_TUTORIAL_COPY: Record<GuidedTutorialStage, {
   "logistics-merger-connect": {
     step: 3,
     title: "Merge two streams into one",
-    body: "A Merger combines two streams of the same item.",
+    body: "Each Extractor uses its own Forest socket. A Merger combines their matching Wood streams after extraction.",
     instruction: "Connect both Extractors → Merger, then Merger → Kiln.",
   },
   "logistics-merger-complete": {

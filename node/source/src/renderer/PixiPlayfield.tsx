@@ -1,3 +1,6 @@
+import { drillProgress } from '../content/miningDrill';
+import { isResourceStar, resourceSocketLimit } from '../content/resourceSockets';
+import { resourceConnectionHelp } from '../ui/resourceConnectionHelp';
 import { createPlayfieldInteractionState, createPlayfieldInteractions } from './playfieldInteractions';
 import { PlayfieldResources, destroyPlayfieldApplication } from './playfieldResources';
 import { CableLayers } from './cableLayers';
@@ -12,13 +15,14 @@ import { createCampNodeStatus, updateCampNodeStatus } from './campNodeStatus';
 import { createCornerCampStatus, drawCornerCamp, updateCornerCampStatus } from './cornerCampView';
 import { campStatus } from '../simulation/campStatus';
 import { groveProgress } from './groveProgress';
+import { createExpeditionReadout, updateExpeditionReadout } from './expeditionReadout';
 import { researchCenterView, researchCoreGrid } from './researchCenterView';
 import { researchConsumptionGlow } from './researchConsumptionGlow';
 import { createResearchNodeStatus, updateResearchNodeStatus } from './researchNodeStatus';
 import { THEME } from './playfieldTheme';
 import { outputTotal, inputTotal, outputCapacity, resourceCapacityReadout, resourceReserveFraction, deepHoleStoneReadout, golemApReadout, nodeTextScale, isItemId, portLabelText, portRoleLabel, canDeleteNode, canCyclePortPositions, nodeCycleDuration } from './playfieldNodeState';
 import { connectionPoints, curvePoint, buildTransferMotionPath, sampleCurveMotion } from './cableGeometry';
-import { drawCurve, label, drawTrashIcon, drawRoadFlowArrow, drawFreightVehicleFlowArrow, escapeHtml, nodeHeaderHeight } from './playfieldDrawing';
+import { drawCurve, centerMaterialLabel, nodeProgressLabel, label, drawTrashIcon, drawRoadFlowArrow, drawFreightVehicleFlowArrow, escapeHtml, nodeHeaderHeight } from './playfieldDrawing';
 import { drawBufferSquares, updateProductionPort, updateBufferSquares, drawProductionCue, updateInputSquares } from './nodeBuffers';
 import type { PlayfieldTooltip, PixiPlayfieldProps as Props, NodeView, PortHandle, PortView, ConnectionDragState, ConnectionRejection, FlowParticle, PlacementView } from './playfieldTypes';
 export type { PlayfieldTooltip, SelectionInfo } from './playfieldTypes';
@@ -305,8 +309,24 @@ export function PixiPlayfield(props: Props) {
         portRoot.hitArea = { contains: (x: number, y: number) => socketHitContains(x * camera.zoom, y * camera.zoom, getPortSide(node, direction, index), isCompactNode(node)) };
       }
       const pulse = new Graphics(); const shape = new Graphics(); const connections = sector.connections;
-      const related = connections.filter((connection) => direction === 'input' ? connection.to === node.id && (connection.toPort ?? 0) === index : connection.from === node.id && (connection.fromPort ?? 0) === index);
+      const resourceStar = direction === 'output' && isResourceStar(node);
+      const related = connections.filter((connection) => direction === 'input' ? connection.to === node.id && (connection.toPort ?? 0) === index : connection.from === node.id && (resourceStar || (connection.fromPort ?? 0) === index));
       const connected = related.length > 0; const connectedItem = related.find((connection) => connection.item)?.item;
+      if (resourceStar) {
+        // Group the original attachment points under one interactive star without rerouting their cables.
+        const rail = new Graphics();
+        rail.eventMode = 'none';
+        for (const cable of related) {
+          const y = getPortAnchor(node, 'output', cable.fromPort ?? 0).y - anchor.y;
+          if (y) rail.moveTo(0, 0).lineTo(0, y).stroke({ color: definition.accent, width: 2 }).circle(0, y, 3).fill(definition.accent);
+        }
+        portRoot.addChild(rail);
+        const limit = resourceSocketLimit(node)!;
+        const count = label(`${related.length}/${limit === Infinity ? '∞' : limit}`, 14, related.length >= limit ? 0xffca80 : 0xf0f4f7, '500', 'mono');
+        count.label = 'resource-count';
+        count.anchor.set(1, .5); count.position.set(-17, 0); count.eventMode = 'none';
+        portRoot.addChild(count);
+      }
       const buffer = direction === 'output' ? node.output : node.input;
       const bufferedItem = (Object.keys(buffer) as ItemId[]).find((item) => (buffer[item] ?? 0) > 0);
       const recipeItem = direction === 'output' && node.recipeId ? Object.keys(RECIPES[node.recipeId]?.outputs ?? {})[0] as ItemId | undefined : undefined;
@@ -367,7 +387,10 @@ export function PixiPlayfield(props: Props) {
       const key = `${node.id}:${direction}:${index}`; portViews.set(key, view);
       const siblings = portsByNode.get(node.id) ?? []; siblings.push(view); portsByNode.set(node.id, siblings);
       const tooltip = (event: FederatedPointerEvent) => {
-        if (multi && !propsRef.current.engine.getState().preferences.skipMultiConnectionTooltip) showTooltip(event, 'Multi-connection connector', 'This connector can accept multiple connections at the same time.', `#${portColor.toString(16).padStart(6, '0')}`, 'MULTI-CONNECTION PORT');
+        const engine = propsRef.current.engine;
+        const capacity = direction === 'output' && resourceConnectionHelp(node, engine.getState(), engine.getSector());
+        if (capacity) showTooltip(event, resourceStar ? 'Shared resource star' : `Extraction socket ${index + 1}`, capacity, definition.accentCss, 'RESOURCE CONNECTIONS', node.id);
+        else if (multi && !engine.getState().preferences.skipMultiConnectionTooltip) showTooltip(event, 'Multi-connection connector', 'This connector can accept multiple connections at the same time.', definition.accentCss, 'MULTI-CONNECTION PORT');
         else if (filterOutput) showTooltip(event, roleLabel, `${filterOutletLabels(node)[index]} outlet`, `#${portColor.toString(16).padStart(6, '0')}`, 'FILTER');
       };
       portRoot.on('pointerover', (event) => { view.hovered = true; tooltip(event); }); portRoot.on('pointermove', tooltip); portRoot.on('pointerout', () => { view.hovered = false; clearTooltip(); });
@@ -423,7 +446,7 @@ export function PixiPlayfield(props: Props) {
       if (node.kind === 'devSource') {
         const status = label('Auto supply', 15, definition.accent, '500'); status.anchor.set(.5); status.position.set(0, 24); root.addChild(status); readabilityLabels.push(status);
       }
-      const grove = groveProgress(node); const initialProgress = grove ? grove.fraction : isResourceNode(node) ? resourceReserveFraction(node) : getNodeCapabilities(node.kind).behavior === 'research' ? researchCenterView(node, propsRef.current.engine.getState()).progress : 0;
+      const grove = groveProgress(node); const initialProgress = node.kind === 'miningDrill' ? drillProgress(node) : grove ? grove.fraction : isResourceNode(node) ? resourceReserveFraction(node) : getNodeCapabilities(node.kind).behavior === 'research' ? researchCenterView(node, propsRef.current.engine.getState()).progress : 0;
       const campView = node.kind === 'monster-camp' ? createCampNodeStatus() : undefined;
       if (campView) { root.addChild(campView.halo, campView.root); updateCampNodeStatus(campView, node, 0, 1); }
       const golemApLabel = node.kind === 'resourceGolem' ? label(golemApReadout(node), 22, 0xf3f5f7, 'normal', 'mono') : undefined;
@@ -446,16 +469,19 @@ export function PixiPlayfield(props: Props) {
         cornerTributeLabel.y = (below ? 1 : -1) * (size.h / 2 + 32);
         root.addChild(cornerTributeLabel);
       }
+      const isExpedition = node.kind === 'expeditionCenter';
+      const expeditionReadout = isExpedition && !placementPreview ? createExpeditionReadout(node) : undefined;
+      if (expeditionReadout) root.addChild(expeditionReadout.root);
       const progress = new Graphics(); const progressTrack = new Graphics(); let progressLabel: Text | undefined; let bufferLabel: Text | undefined; let bufferSquares: Graphics | undefined; let inputSquares: Graphics | undefined; let coreStorageLabels: Text[] | undefined; let coreStorageSquares: Graphics[] | undefined;
       if (!compact && !isOrganicNode(node)) {
         const progressWidth = size.w - (isResourceNode(node) ? 32 : 26); const progressY = size.h / 2 - (isResourceNode(node) ? 26 : 22);
-        if (!isStorageNode(node.kind) && node.kind !== 'goblinTribute' && node.kind !== 'devSource') {
+        if (!isExpedition && !isStorageNode(node.kind) && node.kind !== 'goblinTribute' && node.kind !== 'devSource') {
         progressTrack.roundRect(0, 0, progressWidth, isResourceNode(node) ? 10 : 8, 4).fill({ color: THEME.progressTrack }).stroke({ color: 0x0e0f11, width: 1 });
         progressTrack.position.set(-progressWidth / 2, progressY);
         progress.roundRect(0, 0, progressWidth, isResourceNode(node) ? 10 : 8, 4).fill({ color: definition.accent }); progress.position.set(-progressWidth / 2, progressY);
         progress.scale.x = initialProgress;
         if (!isCornerTribute && !node.infiniteResource && !isProductionMachine(node) && getNodeCapabilities(node.kind).behavior !== 'research') {
-          progressLabel = label(grove?.label ?? `${Math.round(initialProgress * 100)}%`, 12, 0xf0f2f4, 'normal', 'mono');
+          progressLabel = nodeProgressLabel(grove?.label ?? `${Math.round(initialProgress * 100)}%`);
           progressLabel.anchor.set(1, .5);
           progressLabel.position.set(size.w / 2 - 14, progressY - 14);
           readabilityLabels.push(progressLabel);
@@ -466,7 +492,7 @@ export function PixiPlayfield(props: Props) {
         if (getNodeCapabilities(node.kind).behavior === 'research') {
           coreStorageSquares = RESEARCH_CORE_TYPES.map(() => { const squares = new Graphics(); squares.eventMode = 'none'; root.addChild(squares); return squares; });
           coreStorageLabels = RESEARCH_CORE_TYPES.map((item) => {
-            const text = label('', 11, ITEM_COLORS[item], 'normal');
+            const text = centerMaterialLabel(ITEM_COLORS[item]);
             text.anchor.set(.5, 0);
             root.addChild(text); return text;
           });
@@ -477,15 +503,18 @@ export function PixiPlayfield(props: Props) {
             bufferLabel.position.set(0, progressY - (node.infiniteResource ? 30 : 21));
             root.addChild(bufferLabel);
             readabilityLabels.push(bufferLabel);
-          } else if (outputCapacity(node) > 0 && !isProductionMachine(node)) {
+          } else if (!isExpedition && outputCapacity(node) > 0 && !isProductionMachine(node)) {
             bufferSquares = new Graphics(); bufferSquares.eventMode = 'none'; root.addChild(bufferSquares);
           }
         }
       }
-      if (!compact && !isOrganicNode(node) && !isStorageNode(node.kind) && !isProductionMachine(node) && getNodeCapabilities(node.kind).behavior !== 'research') {
+      if (!isExpedition && !compact && !isOrganicNode(node) && !isStorageNode(node.kind) && !isProductionMachine(node) && getNodeCapabilities(node.kind).behavior !== 'research') {
         inputSquares = new Graphics(); inputSquares.eventMode = 'none'; root.addChild(inputSquares);
       }
-      getEffectiveNodeInputFamilies(node, propsRef.current.engine.getState().research.completed).forEach((family, index) => addPort(node, campPortOverlay ?? root, 'input', index, family, !placementPreview, sector)); getEffectiveNodeOutputFamilies(node).forEach((family, index) => addPort(node, root, 'output', index, family, !placementPreview, sector));
+      getEffectiveNodeInputFamilies(node, propsRef.current.engine.getState().research.completed).forEach((family, index) => addPort(node, campPortOverlay ?? root, 'input', index, family, !placementPreview, sector));
+      getEffectiveNodeOutputFamilies(node).forEach((family, index) => {
+        if (!index || !isResourceStar(node)) addPort(node, root, 'output', index, family, !placementPreview, sector);
+      });
       if (!placementPreview && !propsRef.current.training) {
         const chest = getNodeModule(node.kind, node).appearance.shape === 'chest';
         let actionX = size.w / 2 - (compact ? 9 : chest ? 25 : 32);
@@ -529,7 +558,7 @@ export function PixiPlayfield(props: Props) {
       overviewWarning.position.set(size.w / 2 - 18, -size.h / 2 + 18); root.addChild(overviewWarning);
       const flash = new Graphics(); const marqueeHighlight = new Graphics(); const invalidOverlay = new Graphics(); root.addChild(flash, marqueeHighlight, invalidOverlay);
       if (!placementPreview) {
-        const nodeTooltip = (event: FederatedPointerEvent) => { const obstruction = isOrganicNode(node); const engine = propsRef.current.engine; const live = engine.getSector().nodes.find(n => n.id === node.id) ?? node; const production = productionExplanation(live, engine.getState(), engine.getSector()); const detail = node.kind === 'lake' ? 'Water source · Fixed world obstruction · Connect from any output socket.' : node.kind === 'big-hole' ? `${Math.floor(node.resourceRemaining ?? 0)} Stone required · Fixed world obstruction.` : node.kind === 'monster-camp' ? `Threat ${live.campStrength ?? 25}% · ${campStatus(live).apLabel} per check · ${campStatus(live).checkLabel}.` : production.summary || `Click to select${movable ? ' · Drag to move' : ''}.`; showTooltip(event, getNodeDisplayName(live), detail, definition.accentCss, obstruction ? 'WORLD OBSTRUCTION' : definition.category.toUpperCase(), node.id); };
+        const nodeTooltip = (event: FederatedPointerEvent) => { const obstruction = isOrganicNode(node); const engine = propsRef.current.engine; const live = engine.getSector().nodes.find(n => n.id === node.id) ?? node; const production = productionExplanation(live, engine.getState(), engine.getSector()); const detail = node.kind === 'lake' ? 'Water source · Fixed world obstruction · Connect from any output socket.' : node.kind === 'big-hole' ? `${Math.floor(node.resourceRemaining ?? 0)} Stone required · Fixed world obstruction.` : node.kind === 'monster-camp' ? `Threat ${live.campStrength ?? 25}% · ${campStatus(live).apLabel} per check · ${campStatus(live).checkLabel}.` : production.summary || `Click to select${movable ? ' · Drag to move' : ''}.`; showTooltip(event, getNodeDisplayName(live), resourceConnectionHelp(live, engine.getState(), engine.getSector()) ?? detail, definition.accentCss, resourceSocketLimit(live) !== undefined ? 'RESOURCE CONNECTIONS' : obstruction ? 'WORLD OBSTRUCTION' : definition.category.toUpperCase(), node.id); };
         root.on('pointerenter', () => { if (!propsRef.current.placing) enterNodeHover(node.id); }); root.on('pointermove', (event) => { if (!inputState.drag && !propsRef.current.placing && event.target === root) nodeTooltip(event); });
         root.on('pointerleave', () => { inputState.controlHover.leave(node.id, performance.now(), node.kind === 'joint' ? JOINT_CONTROL_GRACE_MS : 0); if (inputState.hoveredNodeId === node.id) { inputState.hoveredNodeId = undefined; propsRef.current.onHoverNode?.(); } clearTooltip(); });
         root.on('pointerdown', (event: FederatedPointerEvent) => interactions.nodePointerDown(node, movable, jointMoveHandle, event));
@@ -541,13 +570,13 @@ export function PixiPlayfield(props: Props) {
       const travelControl = travelTarget ? createRoadTravelControl(travelTarget.x-sector.x, travelTarget.y-sector.y, () => tryRoadTravel(node.id, sector.id)) : undefined;
       if (travelControl) root.addChild(travelControl);
       const detailChildren = [...readabilityLabels.filter(text => text !== golemApLabel && !(node.infiniteResource && text === bufferLabel)), ...[bufferSquares, inputSquares].filter((child): child is Graphics => Boolean(child))];
-      const overviewArtwork = !placementPreview && !isOrganicNode(node) && !isResourceNode(node) && !node.infiniteResource && !['joint', 'cornerTribute', 'extractor'].includes(node.kind) && getNodeCapabilities(node.kind).behavior !== 'research'
+      const overviewArtwork = !isExpedition && !placementPreview && !isOrganicNode(node) && !isResourceNode(node) && !node.infiniteResource && !['joint', 'cornerTribute', 'extractor'].includes(node.kind) && getNodeCapabilities(node.kind).behavior !== 'research'
         ? root.children.filter(child => ![progress, progressTrack, productionCue, overviewWarning, flash, marqueeHighlight, invalidOverlay, ...detailChildren].includes(child as Graphics) && child.label !== 'node-control' && child !== travelControl && child !== jointMoveHandle && child !== researchStatus?.root)
         : undefined;
       if (overviewArtwork) root.hitArea = new Rectangle(-size.w / 2, -size.h / 2, size.w, size.h);
       if (travelControl && travelTarget) root.hitArea = positionRoadTravelControl(travelControl, size, travelTarget.x-sector.x, travelTarget.y-sector.y, camera.zoom);
       const overviewKey = overviewArtwork ? [nodeDrawingKey({ ...node, name: '' }), controlGroup && controlGroup.color, ...root.children.filter(child => child.label?.startsWith('socket:')).map(child => child.label)].join('|') : '';
-      return { root, campPortOverlay, overviewArtwork, overviewKey, detailChildren, overviewWarning, campStatus: campView, golemApLabel, cornerCampStatus, cornerTributeLabel, jointMoveHandle, researchStatus, productionRecipeIcon, productionCue, progress, progressTrack, progressLabel, bufferLabel, bufferSquares, inputSquares, coreStorageLabels, coreStorageSquares, readabilityLabels, flash, marqueeHighlight, invalidOverlay, invalidVisible: false, displayedProgress: initialProgress };
+      return { root, expeditionReadout, campPortOverlay, overviewArtwork, overviewKey, detailChildren, overviewWarning, campStatus: campView, golemApLabel, cornerCampStatus, cornerTributeLabel, jointMoveHandle, researchStatus, productionRecipeIcon, productionCue, progress, progressTrack, progressLabel, bufferLabel, bufferSquares, inputSquares, coreStorageLabels, coreStorageSquares, readabilityLabels, flash, marqueeHighlight, invalidOverlay, invalidVisible: false, displayedProgress: initialProgress };
     };
 
     const drawInsertionPreview = (node?: MachineNode, valid = true) => {
@@ -896,7 +925,7 @@ export function PixiPlayfield(props: Props) {
       const sector = propsRef.current.engine.getSector(); const preferences = propsRef.current.engine.getState().preferences; const nextWorldSize = getWorldFieldSize(propsRef.current.engine.getState());
       if (tooltipIntent?.visible && tooltipIntent.nodeId) {
         const live = sector.nodes.find(n => n.id === tooltipIntent!.nodeId);
-        const summary = live && productionExplanation(live, propsRef.current.engine.getState(), sector).summary;
+        const summary = live && (resourceConnectionHelp(live, propsRef.current.engine.getState(), sector) || productionExplanation(live, propsRef.current.engine.getState(), sector).summary);
         if (summary && summary !== tooltipIntent.detail) { tooltipIntent.detail = summary; propsRef.current.onTooltip?.({ ...tooltipIntent }); }
       }
       const game = propsRef.current.engine.getState();
@@ -928,7 +957,17 @@ export function PixiPlayfield(props: Props) {
       guardedRefills.sync(sector);
       const groupKeys = new Map<string, string>();
       for (const group of sector.controlGroups ?? []) for (const id of group.nodeIds) groupKeys.set(id, `${group.id}:${group.color}`);
-      const next = new Map(sector.nodes.map(node => [node.id, { source: node, key: `${common}|${nodeDrawingKey(node)}|${getEffectiveNodeOutputFamilies(node).join(',')}|${propsRef.current.selectedIds.includes(node.id)}|${groupKeys.get(node.id) ?? ''}` }]));
+      const attached = new Map<string, number[]>();
+      for (const cable of sector.connections) {
+        const ports = attached.get(cable.from) ?? [];
+        ports.push(cable.fromPort ?? 0);
+        attached.set(cable.from, ports);
+      }
+      const next = new Map(sector.nodes.map(node => {
+        const capacity = resourceSocketLimit(node);
+        const sockets = capacity === undefined ? '' : `${capacity}:${attached.get(node.id)?.join(',') ?? ''}`;
+        return [node.id, { source: node, key: `${common}|${nodeDrawingKey(node)}|${sockets}|${getEffectiveNodeOutputFamilies(node).join(',')}|${propsRef.current.selectedIds.includes(node.id)}|${groupKeys.get(node.id) ?? ''}` }];
+      }));
       reconcileViews(nodeViews, nodeIdentities, next, id => {
         const node = nodes.get(id)!;
         diagnostics.nodesCreated++;
@@ -1103,7 +1142,7 @@ export function PixiPlayfield(props: Props) {
             view.productionCue.visible = !overview || details;
           }
           const grove = groveProgress(node);
-          const target = grove ? grove.fraction : isResourceNode(node) ? resourceReserveFraction(node) : getNodeCapabilities(node.kind).behavior === 'research' ? researchCenterView(node, gameState).progress : cue?.working ? cycleProgress : 0;
+          const target = node.kind === 'miningDrill' ? drillProgress(node) : grove ? grove.fraction : isResourceNode(node) ? resourceReserveFraction(node) : getNodeCapabilities(node.kind).behavior === 'research' ? researchCenterView(node, gameState).progress : cue?.working ? cycleProgress : 0;
           view.displayedProgress = target;
           view.progress.scale.x = target;
           if (view.progress.parent && ((propsRef.current.minimumProgressBarPixels ?? 0) > 0 || view.progress.scale.y !== 1)) {
@@ -1122,6 +1161,10 @@ export function PixiPlayfield(props: Props) {
             }
             if (view.bufferLabel && (details || node.infiniteResource)) view.bufferLabel.text = node.resourceItem ? resourceCapacityReadout(node) : `${outputTotal(node)} / ${outputCapacity(node)}`;
             if (details) { updateBufferSquares(view, node); updateInputSquares(view, node); }
+          }
+          if (view.expeditionReadout && dataChanged) {
+            view.expeditionReadout.root.visible = details;
+            if (details) updateExpeditionReadout(view.expeditionReadout, node, gameState, readabilityScale);
           }
           if (view.researchStatus) updateResearchNodeStatus(view.researchStatus, researchCenterView(node, gameState).projectName, readabilityScale);
           if (view.coreStorageLabels && dataChanged) {
@@ -1178,7 +1221,15 @@ export function PixiPlayfield(props: Props) {
           const owner = nodeViews.get(port.nodeId);
           if (!live || !owner?.root.visible || (owner.overviewSprite?.visible && !owner.detailVisible && !port.hovered && !inputState.connectionDrag)) return;
           const details = owner.detailVisible || port.hovered || Boolean(inputState.connectionDrag);
-          port.root.children.forEach(child => { if (child.label === 'port-label') child.visible = Boolean(details); });
+          port.root.children.forEach(child => {
+            if (child.label === 'port-label') child.visible = Boolean(details);
+            if (child.label === 'resource-count') {
+              // Keep the count readable at Home zoom and clear of the star's hover ring.
+              child.scale.set(Math.max(1, Math.min(3, 12 / (14 * camera.zoom))));
+              child.x = -Math.max(17, 13 / camera.zoom);
+              child.visible = camera.zoom >= .3 || port.hovered || Boolean(inputState.connectionDrag);
+            }
+          });
           if (port.materialLabel) port.materialLabel.visible = Boolean(details);
           if (port.materialBuffer) port.materialBuffer.visible = Boolean(details);
           if (details && (port.dataRevision !== gameState.revision || port.dataTime !== gameState.playTimeMs || port.detailVisible !== Boolean(details))) {

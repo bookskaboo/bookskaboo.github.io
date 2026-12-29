@@ -1,6 +1,16 @@
 # Browser playtest startup and recovery
 
+Keep browser tests silent. In the test factory, open **Options** and mute both **Music** and **Sound effects** before testing. Verify both controls say **Muted** and check again after starting or loading another factory. Leave system audio and unrelated games alone.
+
 Before starting a future run, read the [working factory build guide](playtest-build-guide.md). It preserves the last verified Medium Bot wiring, fuel/Plate repairs, proven Road delivery and the later unverified scaling change. Rebuild through normal gameplay; it is not a save or starter-factory grant.
+
+## What to look for while playing
+
+At each new node, ask what a player can tell from the field alone. Check the full name, socket labels, requested items, quantities and next action at normal zoom and when zoomed out. Watch for clipping, overlapping cables, low contrast, hidden controls and unintended scrolling after selection. Try a narrower window where practical.
+
+Follow one delivery through empty, partially supplied, ready, paused and finished states. Compare the field, hover, inspector and modal against what actually moved. Check that a progress bar measures the work the player cares about, that a future price cannot look like a shortage, and that a converted node has only valid cables. Check cancel, repeat, undo and reselect for stale choices.
+
+Compare Workshop Test inputs with ordinary factory delivery before attributing odd behavior to the test tools. Record the steps, visible discrepancy, input source and any setup shortcuts. Retest fixes through the same interactions and identify any cases checked only by automated tests. A successful production total alone does not establish that the interface was usable.
 
 ## Published playtest target
 

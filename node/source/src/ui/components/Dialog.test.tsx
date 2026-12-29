@@ -17,9 +17,10 @@ describe('shared dialog semantics', () => {
     expect(collapsed).toBe('<aside></aside>');
   });
   it('applies the same named dialog boundary to nested destructive confirmations', () => {
-    const html = renderToStaticMarkup(<ConfirmModal title="Load imported save?" body="Replace this factory?" confirm="LOAD SAVE" onCancel={() => {}} onConfirm={() => {}} />);
+    const html = renderToStaticMarkup(<ConfirmModal title="Load imported save?" body="Replace this factory?" confirm="Load save" onCancel={() => {}} onConfirm={() => {}} />);
     expect(html).toContain('role="dialog"');
     expect(html).toContain('aria-label="Load imported save?"');
-    expect(html.indexOf('CANCEL')).toBeLessThan(html.indexOf('LOAD SAVE'));
+    expect(html).toContain('>Cancel</button>');
+    expect(html.indexOf('Cancel')).toBeLessThan(html.indexOf('Load save'));
   });
 });

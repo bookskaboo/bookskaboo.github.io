@@ -1,3 +1,5 @@
+import { supplies } from '../content/expeditions';
+import { resourceSocketLimit } from '../content/resourceSockets';
 import { getEffectiveNodeInputFamilies, getEffectiveNodeOutputFamilies, NODE_DEFINITIONS } from '../content/nodes';
 import { getNodeCapabilities, hasNodeBehavior, isWorldObstacle, needsRecipeSelection } from '../content/nodeCapabilities';
 import { isProductionMachine } from '../content/productionNodes';
@@ -15,6 +17,12 @@ import { recyclerRecipeForMaterial } from '../content/recipes';
 export const nonItemFamilies = new Set(['FLUID', 'WASTE','ANY', 'RESOURCE', 'METAL', 'PLATE', 'GEAR', 'CORE', 'ROBOT_FRAME', 'ROBOT_WEAPON', 'ATTACK_POWER', 'POWER']);
 
 export type PortDirection = 'input' | 'output';
+// Only live test inlets may take every material, including Forest Growth.
+// Neither saved nodes nor clipboard data can opt into workshop behavior.
+const testOutputs = new WeakSet<MachineNode>();
+export function markTestOutput(node: MachineNode) {
+  if (node.kind === 'storage') testOutputs.add(node);
+}
 export type PortSide = 'north' | 'east' | 'south' | 'west';
 
 const RESOURCE: ItemId[] = ['wood', 'iron', 'copper', 'mythril', 'stone', 'water'];
@@ -39,6 +47,8 @@ export const portFamilyAcceptsItem = (family: PortFamily, item: ItemId) => expan
 
 /** Checks the concrete item against the exact semantic input socket, independent of its visual row. */
 export function inputPortAcceptsItem(target: MachineNode, toPort: number, item: ItemId, completedResearch: readonly string[] = []) {
+  if (target.kind==='expeditionCenter') return toPort===0 && supplies.has(item);
+  if (testOutputs.has(target)) return toPort === 0;
   if (target.landmark === 'reclaimer' && item === 'water') return false;
   if (target.kind === 'recycler') {
     if (toPort === 1) return item === 'water';
@@ -62,7 +72,7 @@ export function portFamiliesCompatible(source: MachineNode, fromPort: number, ta
   if (roadVehicleError(source, target)) return false;
   const output = getEffectiveNodeOutputFamilies(source)[fromPort]; const input = getEffectiveNodeInputFamilies(target, completedResearch)[toPort];
   if (!output || !input) return false;
-  if (source.kind === 'devSource') return true;
+  if (source.kind === 'devSource' || testOutputs.has(target)) return true;
   if ((hasNodeBehavior(source.kind, 'resource') || source.infiniteResource) && !hasNodeBehavior(target.kind, 'extractor') && !getNodeCapabilities(target.kind).passThrough) return false;
   if (hasNodeBehavior(source.kind, 'inventory') && !hasNodeBehavior(target.kind, 'filter')) return false;
   if (source.kind === 'stoneDeposit' && hasNodeBehavior(target.kind, 'big-hole')) return false;
@@ -77,7 +87,22 @@ export function portFamiliesCompatible(source: MachineNode, fromPort: number, ta
 export function isMultiConnectionPort(node: MachineNode, direction: PortDirection, _port: number) {
   const capabilities = getNodeCapabilities(node.kind);
   if (direction === 'input') return Boolean(capabilities.multiInput);
+  const capacity = resourceSocketLimit(node);
+  if (capacity !== undefined) return capacity >= 5;
   return Boolean(capabilities.multiOutput);
+}
+
+export function resourceConnectionFailure(source: MachineNode, fromPort: number, connections: readonly Connection[]) {
+  const capacity = resourceSocketLimit(source);
+  if (capacity === undefined || capacity === Infinity) return;
+  const cables = connections.filter(edge => edge.from === source.id);
+  if (cables.length >= capacity) return {
+    title: 'Resource connections full',
+    detail: `${cables.length}/${capacity} connections used. Split the output of an Extractor, find another reserve or upgrade Resource Connections.`,
+  };
+  if (capacity < 5 && cables.some(edge => (edge.fromPort ?? 0) === fromPort)) return {
+    title: 'Socket in use', detail: 'Choose an empty circle or disconnect this cable first.',
+  };
 }
 
 export interface ConnectionPlan { fromPort: number; toPort: number; replace: string[] }
@@ -85,6 +110,7 @@ export interface ConnectionPlan { fromPort: number; toPort: number; replace: str
 export function resolveExactConnectionPlan(source: MachineNode, fromPort: number, target: MachineNode, toPort: number, connections: readonly Connection[], completedResearch: readonly string[] = []): ConnectionPlan | undefined {
   if (source.kind !== 'devSource' && (needsRecipeSelection(source) || needsRecipeSelection(target))) return undefined;
   if (source.id === target.id || source.disabled || target.disabled || !portFamiliesCompatible(source, fromPort, target, toPort, completedResearch)) return undefined;
+  if (resourceConnectionFailure(source, fromPort, connections)) return undefined;
   if (modNodeTemplate(target.kind) === 'merger') {
     const retainedType = connections.find((connection) => connection.to === target.id && connection.item)?.item;
     const sourceItems = expandPortFamily(getEffectiveNodeOutputFamilies(source)[fromPort]);
@@ -109,6 +135,7 @@ export function resolveConnectionPlan(source: MachineNode, target: MachineNode, 
   const outputs = getEffectiveNodeOutputFamilies(source); const inputs = getEffectiveNodeInputFamilies(target, completedResearch);
   const plans: Array<ConnectionPlan & { cost: number }> = [];
   outputs.forEach((_output, fromPort) => inputs.forEach((_input, toPort) => {
+    if (fromPort && (resourceSocketLimit(source) ?? 0) >= 5) return;
     const plan = resolveExactConnectionPlan(source, fromPort, target, toPort, connections, completedResearch);
     if (plan && (!acceptsPlan || acceptsPlan(plan))) plans.push({ ...plan, cost: plan.replace.length });
   }));

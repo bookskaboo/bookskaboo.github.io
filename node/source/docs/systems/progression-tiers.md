@@ -4,6 +4,8 @@
 
 The seven Core tiers are Simple, Basic, Automata, Hydro, Shiny, Complex and Final. Core recipes do not consume lower Cores. Research creates the continuing demand for all earlier tiers.
 
+The standard [extraction capacity projects](research.md#resource-connections) leave two outlets per reserve through Basic, offer three from Automata through Shiny, four at Complex and a five-connection star at Final assembly. Once the first Final Core exists, players can buy additional ranks for continued production. No purchase is required for promotion or victory.
+
 ## Tier reference
 
 | Tier | Core and machine | Direct recipe | Main dependency |

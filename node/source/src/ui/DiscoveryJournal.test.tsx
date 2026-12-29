@@ -4,6 +4,20 @@ import type { GameEvent } from '../domain/types';
 import { createInitialState } from '../simulation/engine';
 import { DiscoveryJournal } from './DiscoveryJournal';
 
+it('shows a single Splitter row in All and preserves related node and project names', () => {
+  const game = createInitialState(100);
+  game.research.unlocked = ['splitter', 'suppressionBot'];
+  game.research.completed = [...game.research.unlocked];
+  game.researchLog = game.research.completed.map(projectId => ({
+    id: projectId, type: 'ResearchCompleted', projectId, message: 'Unlocked', at: 5, elapsedMs: 6000,
+  }));
+  const html = renderToStaticMarkup(<DiscoveryJournal game={game} onClose={() => {}} onOpen={() => {}} />);
+  expect(html.match(/<h3>Splitter<\/h3>/g)).toHaveLength(1);
+  expect(html).toContain('<h3>Bot Plant</h3>');
+  expect(html).toContain('<h3>Suppression Bot</h3>');
+  expect(html).toContain('Automatic discovery');
+});
+
 it('renders discoveries, research, and achievements newest first, with untimed entries last', () => {
   const game = createInitialState(301);
   game.research.unlocked = ['kiln'];

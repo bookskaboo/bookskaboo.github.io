@@ -6,7 +6,7 @@ Generated base-game reference. Run `npm run docs:systems` after catalog changes;
 
 Sources: [research](../../../src/content/research.ts), [researchGuidance](../../../src/content/researchGuidance.ts), [coreResearch](../../../src/content/coreResearch.ts), [machineEfficiency](../../../src/content/machineEfficiency.ts), [endgame](../../../src/content/endgame.ts).
 
-130 live unmodded projects, including character upgrades, automatic discoveries and repeatables. Costs are the assembled first-purchase prices after minimum-price rules. Extra Map Point awards a banked point; its row is the opening price and repeatable costs can grow. Prerequisites include both prerequisite fields; an internal production milestone has no research card. Applied-mod factories retain their existing catalog pending Upgrades support.
+134 live unmodded projects, including character upgrades, automatic discoveries and repeatables. Costs are the assembled first-purchase prices after minimum-price rules. Extra Map Point awards a banked point; its row is the opening price and repeatable costs can grow. Prerequisites include both prerequisite fields; an internal production milestone has no research card. Applied-mod factories retain their existing catalog pending Upgrades support.
 
 ## Progression review chart
 
@@ -39,10 +39,11 @@ All live projects in Core-stage order, with prerequisites before dependent proje
 | Name | Highest Core | Number cost | Effect |
 | --- | --- | --- | --- |
 | [Basic upgrade](research.md#research-automataCore) | Basic Core | 5 | Unlocks the Automata Core recipe in the Assembler. |
+| [Resource Connections 1](research.md#research-resourceSockets1) | Basic Core | 5 | One additional connection per finite resource. |
 | [Extractor 1](research.md#research-extractor2) | Basic Core | 15 | Extractor cycles take 10% less time than the base cycle. |
 | [Kiln 1](research.md#research-kiln2) | Basic Core | 15 | Kiln cycles take 10% less time than the base cycle. |
 | [Smelter 1](research.md#research-smelter2) | Basic Core | 15 | Smelter cycles take 10% less time than the base cycle. |
-| [Exploration](research.md#research-exploration) | Basic Core | 5 | Unlocks the Map and awards 1 Map Point. |
+| [Exploration](research.md#research-exploration) | Basic Core | 5 | Unlocks the Map and blueprints and awards 1 Map Point. |
 | [Road](research.md#research-road) | Basic Core | 5 | Unlocks Roads and Carts. |
 | [Water Tools](research.md#research-lakeTools) | None (automatic) | 0 | Unlocks the Pump, Hydro Plant, and Coolant recipe. Automatic: Visit a map with a Lake. |
 | [Mythril Refining](research.md#research-mithrilTools) | None (automatic) | 0 | Unlocks Mythril Gear and Mythril Wire in the Refiner, Mythril Plate in the Smelter, and the Synthesizer. Automatic: New worlds: Extract Mythril from a Dwarven deposit while its settlement is fully suppressed. Legacy worlds: Produce Mythril Tribute at a Dwarven settlement. |
@@ -55,6 +56,7 @@ All live projects in Core-stage order, with prerequisites before dependent proje
 | Name | Highest Core | Number cost | Effect |
 | --- | --- | --- | --- |
 | [Hydrochemistry](research.md#research-hydrochemistry) | Automata Core | 5 | Unlocks the Copper Slurry recipe. |
+| [Blueprint Workshop](research.md#research-factoryTemplates) | Automata Core | 5 | Unlocks the Blueprint Workshop in Build. |
 | [Refiner 1](research.md#research-refiner3) | Automata Core | 20 | Refiner cycles take 15% less time than the base cycle. |
 | [Automata upgrade](research.md#research-hydroCore) | Automata Core | 5 | Unlocks the Hydro Core recipe in the Fabricator. |
 | [Area Expansion 1](research.md#research-areaExpansion1) | Automata Core | 10 | Expands every play area. |
@@ -67,7 +69,6 @@ All live projects in Core-stage order, with prerequisites before dependent proje
 | [Smelter 2](research.md#research-smelter3) | Automata Core | 20 | Smelter cycles take 20% less time than the base cycle. |
 | [Assembler 1](research.md#research-assembler3) | Automata Core | 20 | Assembler cycles take 15% less time than the base cycle. |
 | [Trucks](research.md#research-trucks) | Automata Core | 15 | Carts are now Trucks. |
-| [Factory Templates](research.md#research-factoryTemplates) | Automata Core | 15 | Unlocks factory templates. |
 | [Fabricator 1](research.md#research-advancedAssembler3) | Automata Core | 20 | Fabricator cycles take 15% less time than the base cycle. |
 | [Bot Plant 1](research.md#research-botPlant3) | Automata Core | 20 | Bot Plant cycles take 15% less time than the base cycle. |
 | [Research Center 3](research.md#research-researchCenter3) | Automata Core | 20 | Research Center cycles take 30% less time than the base cycle. |
@@ -108,6 +109,7 @@ All live projects in Core-stage order, with prerequisites before dependent proje
 | [Tree Planter 2](research.md#research-treePlanter5) | Shiny Core | 30 | Tree Planter cycles take 35% less time than the base cycle. |
 | [Shiny upgrade](research.md#research-complexCore) | Shiny Core | 5 | Unlocks the Complex Core recipe in the Fabricator. |
 | [Mountain Tunnels](research.md#research-mountainTunnels) | Shiny Core | 5 | Roads can cross mountains worldwide. |
+| [Resource Connections 2](research.md#research-resourceSockets2) | Automata Core | 10 | One additional connection per finite resource. |
 | [Extractor 4](research.md#research-extractor5) | Shiny Core | 30 | Extractor cycles take 45% less time than the base cycle. |
 | [Kiln 4](research.md#research-kiln5) | Shiny Core | 30 | Kiln cycles take 45% less time than the base cycle. |
 | [Smelter 4](research.md#research-smelter5) | Shiny Core | 30 | Smelter cycles take 45% less time than the base cycle. |
@@ -136,6 +138,7 @@ All live projects in Core-stage order, with prerequisites before dependent proje
 | [Connector Mirroring](research.md#research-connectorMirroring) | Complex Core | 10 | Right-click a production node to mirror its connectors. |
 | [Complex upgrade](research.md#research-finalCore) | Complex Core | 5 | Unlocks the Final Core recipe in the Assembler. Unlocks the Yin and Yang recipes and reveals all four map corners. |
 | [Chasm Spans](research.md#research-chasmSpans) | Complex Core | 5 | Roads can cross chasms worldwide. |
+| [Resource Connections 3](research.md#research-resourceSockets3) | Shiny Core | 15 | One additional connection per finite resource. Existing routes stay attached. |
 | [Extractor 5](research.md#research-extractor6) | Complex Core | 35 | Extractor cycles take 55% less time than the base cycle. |
 | [Kiln 5](research.md#research-kiln6) | Complex Core | 35 | Kiln cycles take 55% less time than the base cycle. |
 | [Smelter 5](research.md#research-smelter6) | Complex Core | 35 | Smelter cycles take 55% less time than the base cycle. |
@@ -160,6 +163,7 @@ All live projects in Core-stage order, with prerequisites before dependent proje
 | [Synthesizer 3](research.md#research-separationFurnace7) | Final Core | 40 | Synthesizer cycles take 65% less time than the base cycle. |
 | [Tree Planter 4](research.md#research-treePlanter7) | Final Core | 40 | Tree Planter cycles take 65% less time than the base cycle. |
 | [Final upgrade](research.md#research-finalBotUpgrade) | Final Core | 5 | All character upgrades complete. |
+| [Resource Connection Capacity](research.md#research-resourceSocketCapacity) ↻ | Final Core | 1 | One additional connection per finite resource per rank. |
 | [Resource Relocation](research.md#research-resourceRelocation) | Final Core | 1 | Move Forests, mineral deposits, defeated Golem reserves and Landmarks within their map. Stock and production progress are retained. |
 | [Lake Relocation](research.md#research-lakeRelocation) | Final Core | 1 | Move Lakes within their map. Pumps stay connected. Select a Pump with the Lake to move them together. |
 | [Monster Camp Relocation](research.md#research-campRelocation) | Final Core | 1 | Move a Monster Camp and its linked Tribute boxes together within their map. |
@@ -185,6 +189,40 @@ All live projects in Core-stage order, with prerequisites before dependent proje
 | [Research Center 7](research.md#research-researchCenter7) | Final Core | 40 | Research Center cycles take 65% less time than the base cycle. |
 
 ## Full project details
+
+<a id="research-resourceSockets1"></a>
+
+## Resource Connections 1
+
+| ID | Category | Price or discovery | Prerequisites | Effect |
+| --- | --- | --- | --- | --- |
+| `resourceSockets1` | Logistics | 5 Simple Core + 5 Basic Core | [Basic upgrade](research.md#research-automataCore) | One additional connection per finite resource. |
+
+<a id="research-resourceSockets2"></a>
+
+## Resource Connections 2
+
+| ID | Category | Price or discovery | Prerequisites | Effect |
+| --- | --- | --- | --- | --- |
+| `resourceSockets2` | Logistics | 10 Simple Core + 10 Basic Core + 10 Automata Core | [Resource Connections 1](research.md#research-resourceSockets1), [Shiny upgrade](research.md#research-complexCore) | One additional connection per finite resource. |
+
+<a id="research-resourceSockets3"></a>
+
+## Resource Connections 3
+
+| ID | Category | Price or discovery | Prerequisites | Effect |
+| --- | --- | --- | --- | --- |
+| `resourceSockets3` | Logistics | 15 Simple Core + 15 Basic Core + 15 Automata Core + 15 Hydro Core + 15 Shiny Core | [Resource Connections 2](research.md#research-resourceSockets2), [Complex upgrade](research.md#research-finalCore) | One additional connection per finite resource. Existing routes stay attached. |
+
+<a id="research-resourceSocketCapacity"></a>
+
+## Resource Connection Capacity
+
+| ID | Category | Price or discovery | Prerequisites | Effect |
+| --- | --- | --- | --- | --- |
+| `resourceSocketCapacity` (repeatable) | Endgame | 1 Simple Core + 1 Basic Core + 1 Automata Core + 1 Hydro Core + 1 Shiny Core + 1 Complex Core + 1 Final Core | [Resource Connections 3](research.md#research-resourceSockets3), `finalCoreProduction` (internal milestone) | One additional connection per finite resource per rank. |
+
+Cost growth per completion: ×1.5, rounded up with the applicable Core minimum.
 
 <a id="research-finalRobotics"></a>
 
@@ -396,11 +434,11 @@ Cost growth per completion: ×1.5, rounded up with the applicable Core minimum.
 
 <a id="research-factoryTemplates"></a>
 
-## Factory Templates
+## Blueprint Workshop
 
 | ID | Category | Price or discovery | Prerequisites | Effect |
 | --- | --- | --- | --- | --- |
-| `factoryTemplates` | Logistics | 15 Simple Core + 15 Basic Core + 15 Automata Core | [Hydraulic Assembly](research.md#research-hydraulicAssembly) | Unlocks factory templates. |
+| `factoryTemplates` | Logistics | 5 Simple Core + 5 Basic Core + 5 Automata Core | [Basic upgrade](research.md#research-automataCore) | Unlocks the Blueprint Workshop in Build. |
 
 <a id="research-warehouseLogistics"></a>
 
@@ -1154,7 +1192,7 @@ Cost growth per completion: ×1.5, rounded up with the applicable Core minimum.
 
 | ID | Category | Price or discovery | Prerequisites | Effect |
 | --- | --- | --- | --- | --- |
-| `exploration` | World | 5 Simple Core + 5 Basic Core | None | Unlocks the Map and awards 1 Map Point |
+| `exploration` | World | 5 Simple Core + 5 Basic Core | None | Unlocks the Map and blueprints and awards 1 Map Point. |
 
 <a id="research-mapNode"></a>
 

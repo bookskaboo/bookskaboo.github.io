@@ -268,7 +268,7 @@ export function ShortcutBars({ dockLayout, training, canBuild, bars, groups, unl
       <div className="shortcut-assignment-choices" style={{ gridTemplateRows: `repeat(${menuLayout.rows}, 38px)` }}>
         {assignmentChoices.map((definition) => <button role="menuitem" key={definition.kind} disabled={Boolean(canBuild && !canBuild(definition.kind))} onClick={() => { const bar = barsRef.current[menu.barId]; patchBar(menu.barId, { assignments: bar.assignments.map((value, index) => index === menu.slot ? definition.kind : value) }); setMenu(undefined); }}><i style={{ color: definition.accentCss }}><NodeIcon kind={definition.kind} completedResearch={completedResearch} /></i><span>{definition.name}</span></button>)}
       </div>
-      <button className="clear" onClick={() => { const bar = bars[menu.barId]; patchBar(menu.barId, { assignments: bar.assignments.map((value, index) => index === menu.slot ? null : value) }); setMenu(undefined); }}>CLEAR SLOT</button>
+      <button className="clear" onClick={() => { const bar = bars[menu.barId]; patchBar(menu.barId, { assignments: bar.assignments.map((value, index) => index === menu.slot ? null : value) }); setMenu(undefined); }}>Clear slot</button>
     </div>}
   </div>;
 }

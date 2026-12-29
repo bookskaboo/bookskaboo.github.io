@@ -5,6 +5,7 @@ import { NODE_FLAVOR } from './flavor';
 import { DEFERRED_POWER_NODES } from './deferredPower';
 import { LATE_NODES, WASTE_ITEMS } from './progression';
 import { ITEM_COLORS } from './items';
+import { resourceSocketLimit } from './resourceSockets';
 import { getGolemMineral } from './resourceGolems';
 import { cartUpgrade, isCartKind } from './cartUpgrades';
 import type { ItemId, MachineNode, NodeDefinition, NodeKind, PortFamily } from '../domain/types';
@@ -78,7 +79,7 @@ export const NODE_DEFINITIONS: Record<NodeKind, NodeDefinition> = {
   stoneDeposit: node({ kind: 'stoneDeposit', name: 'Stone', category: 'World', description: 'Finite Stone reserve.', icon: '▲', input: [], output: ['stone'], size: 'large', hidden: true }),
   lake: node({ kind: 'lake', name: 'Lake', category: 'World', description: 'Produces Water from four directional outlets.', icon: '≈', input: [], output: ['water', 'water', 'water', 'water'], size: 'large', hidden: true }),
 
-  extractor: node({ kind: 'extractor', name: 'Extractor', category: 'Production', description: 'Automates resource gathering from any natural source.', icon: 'E', input: ['RESOURCE'], output: ['RESOURCE'] }),
+  extractor: node({ kind: 'extractor', name: 'Extractor', category: 'Production', description: 'Connect a Forest or mineral deposit to gather resources. Route with Joints and split or merge after extraction.', icon: 'E', input: ['RESOURCE'], output: ['RESOURCE'] }),
   miningDrill: node({ kind: 'miningDrill', name: 'Mining Drill', category: 'Extraction', description: 'Consumes 20 Motors, then becomes a 1,000-unit deposit of the selected material.', icon: 'D', input: ['motor'], output: [], size: 'large', unlockResearch: 'miningDrill' }),
 
   kiln: node({ kind: 'kiln', name: 'Kiln', category: 'Production', description: 'Fires Wood into Charcoal for metal processing.', icon: 'K', input: ['wood'], output: ['charcoal'], unlockResearch: 'kiln' }),
@@ -100,6 +101,7 @@ export const NODE_DEFINITIONS: Record<NodeKind, NodeDefinition> = {
 
   charcoalGenerator: node({ kind: 'charcoalGenerator', name: 'Generator', category: 'Power', description: 'Burns Charcoal into a shared 100W reserve for advanced machines.', icon: '⚡', input: ['charcoal'], output: ['POWER'], unlockResearch: 'basicElectricity' }),
   treePlanter: node({ kind: 'treePlanter', name: 'Tree Planter', category: 'Production', description: 'Consumes 10 Wood, 1 Iron Plate and 1 Stone to fund 100 growth units. Emits four growth units per second before Tree Planter upgrades.', icon: 'T', input: ['wood', 'iron-plate', 'stone'], output: ['forest-growth'], unlockResearch: 'treePlanter' }),
+  expeditionCenter: node({ kind:'expeditionCenter', name:'Expedition Center', category:'Logistics', description:'Build once at Home to replace Extra Map Point research with supply deliveries. Manage trips in the Node Map. The paperwork travels separately.', icon:'⌖', input:['ANY'], output:[], size:'large', unlockResearch:'exploration' }),
   researchCenter: node({ kind: 'researchCenter', name: 'Research Center', category: 'Research', description: 'Studies the selected project by consuming one of every required Core together each cycle. Waits for a complete set.', icon: 'Q', input: ['CORE'], output: [], size: 'large', unlockResearch: 'researchCenter' }),
 
   'monster-camp': node({ kind: 'monster-camp', name: 'Monster Camp', category: 'World', description: 'Expands unless supplied with Attack Power.', icon: 'M', input: ['ATTACK_POWER'], output: [], size: 'large', hidden: true }),
@@ -191,6 +193,8 @@ export const getEffectiveNodeOutputFamilies = (node: MachineNode): readonly Port
   if (node.kind==='cornerTribute'&&node.cornerType) return [CORNER_ITEMS[node.cornerType]];
   if (node.kind === 'resourceGolem') return [];
   if (node.infiniteResource && node.resourceItem) return Array<PortFamily>(4).fill(node.resourceItem);
+  const limit = resourceSocketLimit(node);
+  if (limit !== undefined) return Array<PortFamily>(Math.min(limit, 4)).fill(node.resourceItem ?? NODE_DEFINITIONS[node.kind].output[0]);
   if (node.kind === 'road' || node.kind === 'fluidRoad') return node.roadMode === 'import' ? NODE_DEFINITIONS[node.kind].output : [];
   const recipe = node.recipeId ? RECIPES[node.recipeId] : undefined;
   if (recipe && node.kind === 'recycler') {

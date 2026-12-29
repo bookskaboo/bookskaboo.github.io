@@ -1,3 +1,5 @@
+import { drillProgress } from '../content/miningDrill';
+import { resourceConnectionHelp } from './resourceConnectionHelp';
 import { campStatus } from '../simulation/campStatus';
 import { modRule } from '../mods/modRules';
 import { ALPHA_AP, GROVE_GROWTH, FOUNDRY_INPUTS } from '../content/endgame';
@@ -20,7 +22,7 @@ import { isResearchCycleActive, researchCoreStorage } from '../simulation/resear
 import { productionExplanation } from '../renderer/productionVisuals';
 import { isStorageNode } from '../renderer/bufferSlots';
 import type { InteractionFailure } from './InteractionNotice';
-import { nodeCycleDuration } from '../renderer/playfieldNodeState';
+import { nodeCycleDuration, resourceReserveFraction } from '../renderer/playfieldNodeState';
 import { landmarkRecipe } from '../content/landmarks';
 import { nodeRecipeCycle } from './recipeGuide';
 import { recipeSeconds } from './recipePresentation';
@@ -48,20 +50,24 @@ export function NodeInspector({ node, game, engine, onClose, onConfigureRecipe, 
   const researchCosts = research ? getResearchCostsForState(research, game.research) : undefined;
   const constructing = Date.now() - node.constructedAt < node.constructionMs;
   const coreStorage = configuration === 'research' ? researchCoreStorage(node, game.research) : [];
-  const progress = node.kind === 'monster-camp' ? campStatus(node).fraction * 100 : configuration === 'research' && !isResearchCycleActive(node, game.research) ? 0 : Math.min(100, node.progressMs / (nodeCycleDuration(node, game.research.completed) || 1) * 100);
+  const progress = node.kind === 'miningDrill' ? drillProgress(node) * 100
+    : node.resourceItem ? resourceReserveFraction(node) * 100
+    : node.kind === 'monster-camp' ? campStatus(node).fraction * 100 : configuration === 'research' && !isResearchCycleActive(node, game.research) ? 0 : Math.min(100, node.progressMs / (nodeCycleDuration(node, game.research.completed) || 1) * 100);
   const roadMaterial = engine.getRoadTransportStatus(node.id);
   const sector = game.sectors[game.activeSectorId];
+  const connectionHelp = resourceConnectionHelp(node, game, sector);
   const production = productionExplanation(node, game, sector);
   const guardedCamp = node.guardedCampId ? sector.nodes.find(camp=>camp.id===node.guardedCampId) : undefined;
   const guardedDeposit = node.kind === 'monster-camp' ? sector.nodes.find(deposit=>deposit.guardedCampId===node.id) : undefined;
   const tributeCamp = game.worldRulesVersion === 2 ? undefined : node.kind === 'monster-camp' ? node : node.kind === 'goblinTribute' ? sector.nodes.find(camp => camp.id === node.tributeCampId && camp.kind === 'monster-camp') : undefined;
   const tributeNode = tributeCamp ? sector.nodes.find(candidate => candidate.kind === 'goblinTribute' && candidate.tributeCampId === tributeCamp.id) : undefined;
-  const status = node.disabled ? 'DISABLED' : constructing ? 'CONSTRUCTING' : roadMaterial?.fluid ? 'FLUID TRANSPORT DISABLED' : roadMaterial?.mixed ? 'MIXED MATERIALS · TRANSPORT BLOCKED' : node.processingPaused && definition.category !== 'Logistics' ? 'PROCESSING PAUSED' : configuration === 'recipe' && !recipe ? 'RECIPE REQUIRED' : '';
+  const status = node.disabled ? 'Disabled' : constructing ? 'Constructing' : roadMaterial?.fluid ? 'Fluid transport disabled' : roadMaterial?.mixed ? 'Mixed materials · transport blocked' : node.processingPaused && definition.category !== 'Logistics' ? 'Processing paused' : configuration === 'recipe' && !recipe ? 'Recipe required' : '';
   return <aside className="inspector glass" style={{ '--node-color': definition.accentCss } as React.CSSProperties}>
     <div className="panel-header"><div><small>{definition.category}</small><h2>{getNodeDisplayName(node)}</h2></div><button onClick={onClose} aria-label="Close inspector">×</button></div>
     <div className="node-hero"><i><NodeIcon kind={node.kind} node={node} completedResearch={game.research.completed} /></i><span>{node.infiniteResource ? 'An inexhaustible mineral reserve. Connect Extractors to the star output on any face.' : definition.description}{status && <b>{status}</b>}</span></div>
     {node.landmark === 'unknown' && <p className="field-help">{node.activeCore ? `Active: ${ITEM_NAMES[node.activeCore]}` : Object.values(node.output).reduce<number>((n,q)=>n+(q??0),0)>3 ? 'Output blocked' : 'Waiting'} · Waiting {Object.values(node.input).reduce<number>((n,q)=>n+(q??0),0)}/5 · Finished {Object.values(node.output).reduce<number>((n,q)=>n+(q??0),0)}/5</p>}
     <div className="inspector-body">
+      {connectionHelp && <p className="field-help" role="status">{connectionHelp}</p>}
       {(guardedCamp || guardedDeposit) && <p className="field-help" role="status">{guardedDeposit ? `${ITEM_NAMES[guardedDeposit.resourceItem!]} deposit` : `Guarded by ${guardedCamp!.name}`} · {isCampFullySuppressed(guardedCamp ?? node) ? 'Accessible' : 'Locked — fully suppress the settlement to extract resources'}. Stock, extraction progress and connections are retained when suppression lapses. The deposit refills while fully suppressed.</p>}
       {node.kind === 'lake' && game.worldRulesVersion === 2 && <p className="field-help">Connect Production Lake Intakes for Water. Intake limit: {game.research.completed.some(r=>['fluidLink6','fluidLink7'].includes(r))?4:game.research.completed.includes('fluidLink5')?3:2}. Moving this Lake also moves every directly connected Intake.</p>}
       {configuration === 'recipe' && <button className="inspector-configure" onClick={onConfigureRecipe}><span>Production recipe</span><b>{recipe?.name ?? 'Choose recipe'}</b></button>}

@@ -180,7 +180,7 @@ export function createPlayfieldInteractions(inputState: PlayfieldInteractionStat
     scene.propsRef.current.engine.getSector().nodes.filter((candidate) => movableIds.includes(candidate.id)).forEach((candidate) => origins.set(candidate.id, { x: candidate.x, y: candidate.y })); inputState.dragPointer = { x: event.global.x, y: event.global.y }; inputState.drag = { ids: movableIds, anchorId: node.id, anchorSize: getNodeSize(node), start: toWorld(event.global.x, event.global.y), origins, moved: false, valid: true };
   };
   const nodePointerUp = (node: MachineNode, event: FederatedPointerEvent) => {
-    if (event.button === 0 && inputState.drag?.ids.includes(node.id) && !inputState.drag.moved && getNodeModule(node.kind, node).controls.configuration === 'research') {
+    if (event.button === 0 && inputState.drag?.ids.includes(node.id) && !inputState.drag.moved && (node.kind==='expeditionCenter'||getNodeModule(node.kind, node).controls.configuration === 'research')) {
       scene.propsRef.current.onConfigure(node.id);
     }
     if (event.button === 2) {

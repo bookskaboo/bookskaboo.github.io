@@ -31,11 +31,11 @@ export function OptionsPanel({ game, engine, audioEngine, shortcutBars, onShortc
       <Toggle disabled={training} icon="!" label="Confirm deletion" description="Ask before deleting nodes." flavor="Enthusiasm has consequences." checked={game.preferences.confirmDelete} onChange={(confirmDelete) => engine.updatePreferences({ confirmDelete })} />
     </div>
     <div className="shortcut-visibility-options" role="group" aria-label="Shortcut bar visibility">{SHORTCUT_BAR_IDS.map((barId, index) => { const visible = shortcutBars[barId].visible; const category = ['Production', 'Logistics', 'Storage'][index]; return <button key={barId} disabled={training} className={visible ? 'active' : ''} aria-pressed={visible} aria-label={`Shortcut Bar ${index + 1}, ${visible ? 'visible' : 'hidden'}. Toggle visibility.`} onClick={() => onShortcutBars({ ...shortcutBars, [barId]: { ...shortcutBars[barId], visible: !visible } })}><i>☰</i><b>Shortcut Bar {index + 1}</b><small>{category}</small><strong><kbd>F{index + 1}</kbd>{visible ? 'Visible' : 'Hidden'}</strong></button>; })}</div>
-    <OptionAction icon="↺" label="Reset shortcut bars" description="Reset positions, size, rotation, locks, and assignments." flavor="Tidiness by decree." className="subtle" action="RESET" disabled={training} onClick={onResetShortcutBars} />
+    <OptionAction icon="↺" label="Reset shortcut bars" description="Reset positions, size, rotation, locks, and assignments." flavor="Tidiness by decree." className="subtle" action="Reset" disabled={training} onClick={onResetShortcutBars} />
   </div><div className="panel-note secure-note"><span>⌂</span><p><b>Local-only mode</b>Saves and shortcut layouts stay in this browser profile. Filing is your department.</p></div></Dialog></div>;
 }
 
-function OptionAction({ icon, label, description, flavor, onClick, disabled, className = '', action = 'OPEN' }: {
+function OptionAction({ icon, label, description, flavor, onClick, disabled, className = '', action = 'Open' }: {
   icon: ReactNode; label: string; description: string; flavor: string; onClick(): void; disabled?: boolean; className?: string; action?: string;
 }) {
   return <button className={`option-action ${className}`} disabled={disabled} onClick={onClick} aria-label={label}

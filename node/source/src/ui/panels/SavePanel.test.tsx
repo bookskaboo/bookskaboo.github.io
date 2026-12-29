@@ -29,11 +29,11 @@ describe('save-slot protection presentation', () => {
     expect(manual(html, 2)).toContain('Healthy C');
     expect(manual(html, 2)).not.toMatch(/<button[^>]*disabled/);
     const broken = manual(html, 1);
-    expect(broken).toContain('UNREADABLE');
-    expect(broken).not.toContain('EMPTY');
+    expect(broken).toContain('Unreadable');
+    expect(broken).not.toContain('Empty');
     expect(broken).toContain('Saving to another slot will keep its data.');
-    expect(broken).toMatch(/<button[^>]*disabled[^>]*>LOAD/);
-    expect(broken).toMatch(/<button>OVERWRITE/);
+    expect(broken).toMatch(/<button[^>]*disabled[^>]*>Load/);
+    expect(broken).toMatch(/<button>Overwrite/);
   });
 
   it('disables manual saves and autosave copies when the collection is unreadable', () => {
@@ -45,8 +45,8 @@ describe('save-slot protection presentation', () => {
     expect(html).toContain('Saved slots could not be read.');
     expect(html).toContain('Retry');
     for (let index = 0; index < 3; index++) {
-      expect(manual(html, index)).toContain('UNAVAILABLE');
-      expect(manual(html, index)).not.toContain('EMPTY');
+      expect(manual(html, index)).toContain('Unavailable');
+      expect(manual(html, index)).not.toContain('Empty');
       expect(manual(html, index).match(/<button[^>]*disabled/g)).toHaveLength(2);
     }
     const copyControls = html.match(/<div class="autosave-copy-actions">[\s\S]*?<\/div>/)![0];

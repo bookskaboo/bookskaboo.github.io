@@ -15,7 +15,7 @@ export function EndgameNotice({ game, engine }: { game: GameState; engine: GameE
   const close = () => rescue ? engine.acknowledgeRescue() : engine.acknowledgeVictory();
   return <div className="endgame-backdrop"><Dialog className={`endgame-notice ${rescue ? 'endgame-rescue' : ''}`} aria-labelledby="endgame-title" onDismiss={close}>
     <div className="endgame-orbit" aria-hidden="true">{rescue ? <span>✦</span> : <IconGlyph icon="final-core" className="endgame-core" />}<i/><i/><i/><i/></div>
-    <small>{rescue ? 'EMERGENCY PROCEDURE: SUCCESSFUL' : 'FINAL CORE ACCEPTED'}</small>
+    <small>{rescue ? 'Emergency procedure successful' : 'Final Core accepted'}</small>
     <h1 id="endgame-title">{title}</h1>
     {rescue ? <>
       {local ? <p>{rescue.amount} {rescue.resource[0].toUpperCase() + rescue.resource.slice(1)} restored to the deposit on this map. Enough to put progression back on the schedule.</p> : <>
@@ -23,7 +23,7 @@ export function EndgameNotice({ game, engine }: { game: GameState; engine: GameE
         <p>The {rescue.resource[0].toUpperCase() + rescue.resource.slice(1)} Golem at <strong>{rescue.sectorId}</strong> has received an administrative defeat. Its infinite reserve and a shortest route are open. Extraction and transport remain your department.</p>
         {stage === 3 && <p className="endgame-achievement">Achievement unlocked: Destructive Testing</p>}
       </>}
-      <div className="endgame-actions"><button onClick={() => { engine.switchSector(rescue.sectorId); close(); }}>SHOW RESERVE</button><button onClick={close}>CONTINUE</button></div>
+      <div className="endgame-actions"><button onClick={() => { engine.switchSector(rescue.sectorId); close(); }}>Show reserve</button><button onClick={close}>Continue</button></div>
     </> : <>
       <p className="endgame-subtitle">All four corners. One Final Core. A remarkably indirect way to finish a to-do list.</p>
       <p>I've now asked you to do everything I wanted this game to offer: tame the corners, connect the world, and persuade a very large factory to cooperate. I hope you had fun along the way. Thank you for playing.</p>
@@ -31,7 +31,7 @@ export function EndgameNotice({ game, engine }: { game: GameState; engine: GameE
       <p>Still need more? Perhaps visit a planet. Or two. Launch a few rockets. I'm told this is how small factory projects remain small.</p>
       <p>Alternatively, sign up with a very large company, travel to a perfectly good planet, and extract its resources. There will probably be a form confirming how satisfied you are.</p>
       <p className="endgame-subtitle">Your factory and progress are preserved. Keep building, keep improving, or just watch it work.</p>
-      <button onClick={close}>CONTINUE PLAYING</button><small>Optimization is now a personal problem.</small>
+      <button onClick={close}>Continue playing</button><small>Optimization is now a personal problem.</small>
     </>}
   </Dialog></div>;
 }

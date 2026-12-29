@@ -8,6 +8,7 @@ import type { GameState } from '../domain/types';
 import { getWorldFieldSize } from './worldGeneration';
 import { canPlaceNode } from './collisions';
 import { portFamiliesCompatible, connectionBlockedByWorld } from './connectionRules';
+import { designKind, hasBlueprints } from './blueprints';
 import { freshLayoutNode } from './nodeLayoutCopy';
 
 const clone = <T,>(value: T): T => structuredClone(value);
@@ -25,15 +26,15 @@ export class FactoryTemplateRuntime {
   private getSector() { return this.state.sectors[this.state.activeSectorId]; }
 
   saveFactoryTemplate(name:string,ids:string[]){
-    if(!this.state.research.completed.includes('factoryTemplates'))return false;
-    const nodes=this.getSector().nodes.filter(n=>ids.includes(n.id)&&!n.landmark&&isPlayerMovableNode(n.kind)&&!getNodeCapabilities(n.kind).globallyUnique&&!getNodeCapabilities(n.kind).pairedSectorPlacement&&!['storage','inventory'].includes(n.kind));
+    if(!hasBlueprints(this.state))return false;
+    const nodes=this.getSector().nodes.filter(n=>ids.includes(n.id)&&!n.landmark&&!n.protected&&designKind(n.kind));
     if(!nodes.length||!name.trim())return false;
     const minX=Math.min(...nodes.map(n=>n.x)),minY=Math.min(...nodes.map(n=>n.y)),selected=new Set(nodes.map(n=>n.id));
     const template={name:name.trim().slice(0,40),nodes:nodes.map(n=>({...clone(freshLayoutNode(n)),x:n.x-minX,y:n.y-minY,disabled:false,protected:false})),connections:clone(this.getSector().connections.filter(c=>selected.has(c.from)&&selected.has(c.to)))};
     this.checkpoint();const templates=this.state.factoryTemplates??=[];const index=templates.findIndex(t=>t.name===template.name);if(index<0)templates.push(template);else templates[index]=template;this.publish();return true;
   }
   getTemplatePreview(index:number,x:number,y:number){
-    const t=this.state.factoryTemplates?.[index];if(!t?.nodes.length||!this.state.research.completed.includes('factoryTemplates'))return undefined;
+    const t=this.state.factoryTemplates?.[index];if(!t?.nodes.length||!hasBlueprints(this.state))return undefined;
     // Sanitize again for templates saved before fresh-copy protection existed.
     const nodes=t.nodes.map((n,i)=>({...clone(freshLayoutNode(n)),id:`__template-${i}`,x:x+n.x,y:y+n.y}));
     const map=new Map(t.nodes.map((n,i)=>[n.id,nodes[i].id]));
@@ -45,7 +46,7 @@ export class FactoryTemplateRuntime {
       const recipeId = node.recipeId;
       const recipeUnavailable = recipeId && (!RECIPE_GROUPS[node.kind]?.includes(recipeId) ||
         !isRecipeUnlocked(recipeId, this.state.research.completed, this.state.research.legacyHalfRecipesUnlocked) || !worldRecipeAllowed(recipeId, this.state));
-      if (node.landmark || !isPlayerMovableNode(node.kind) || getNodeCapabilities(node.kind).pairedSectorPlacement || (unlock && !this.state.research.unlocked.includes(unlock)) ||
+      if (node.landmark || !designKind(node.kind) || !isPlayerMovableNode(node.kind) || getNodeCapabilities(node.kind).pairedSectorPlacement || (unlock && !this.state.research.unlocked.includes(unlock)) ||
         recipeUnavailable || !canPlaceNode(node, placed, field)) valid = false;
       placed.push(node);
     }

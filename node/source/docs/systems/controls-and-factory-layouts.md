@@ -21,11 +21,13 @@ The factory field supports direct placement, socket wiring, selection groups and
 | Grid snap | Hold A; Options can keep snapping enabled |
 | Recipe icons | Alt |
 | Research / Build / Journal / Options | Q / B / J / O |
-| Field minimap / full Node Map | M / Shift + M after Exploration |
+| Field minimap / full Node Map | M / Shift + M after Exploration. The minimap starts hidden. Use Show minimap in the expanded map or press M. Opening the full map preserves the previous field setting. |
 | Visit a Road's connected Map Node | Click the exterior Travel arrow or double-click the Road body away from sockets |
 | Reverse Road flow | Stationary right-click on either Road body; disconnects endpoint cables for rewiring |
 
 ## Dialog keyboard scopes
+
+When changing an existing production recipe would discard stock or progress, the warning opens with focus on Cancel. Enter on that button keeps the current recipe. The “Never show again” checkbox is reachable by keyboard. Change recipe confirms the replacement.
 
 Hint-linked tutorial invitations dismiss on backdrop click without dismissing the underlying Upgrades. Not now is initially focused; Escape/Close and dismissal restore Show me. Explicit practice entry returns to the same earned hint and research view through temporary UI return context.
 
@@ -36,6 +38,8 @@ Factory Delete/Backspace, Undo, layout copy/paste, rotation, quick placement and
 Sources and regression coverage: [dialog component](../../src/ui/components/Dialog.tsx), [focus controller](../../src/ui/dialogFocus.ts), [controller checks](../../src/ui/dialogFocus.test.ts), [shortcut boundary](../../src/ui/factoryKeyboard.ts), [shortcut checks](../../src/ui/factoryKeyboard.test.ts).
 
 ## Placement and socket arrangement
+
+In practice, a socket ring marks the drag endpoint and the label sits above its node. Dragging a Joint’s center begins a connection. Use the six-dot grip for movement and insertion. [Practice camera framing](../../src/tutorials/tutorialCamera.ts) reserves room for the lesson card and the upcoming target while leaving the campaign view unchanged.
 
 Travel through the Node Map or a Road retains the previous field’s zoom. Road double-click and the Travel button focus and highlight the paired Road on arrival, within camera bounds. Ordinary Node Map travel centers a new field and retains a revisited destination’s saved center. Tutorial practice keeps its authored camera.
 
@@ -50,6 +54,16 @@ or hovering a node reveals its secondary labels and buffers. View detail and
 visibility never pause production or alter delivery timing.
 
 ## Groups and templates
+
+After Exploration, select a line on the field and choose **Build → Save selection**. **Blueprints** opens this factory’s designs, the personal library and code import. A preview shows the footprint, node and cable counts, open input and output families and unmet requirements. Unrestricted sockets say **Any item**. **Back** returns from the import form or preview to the selected library without importing. The library title and close control stay visible while designs scroll. **Place here** starts the normal placement preview. Click a clear position to build the full layout or press Escape to cancel. Gold rings mark open sockets for manual wiring. Existing external cables stay untouched. Each machine occupies its usual space.
+
+**Blueprint Workshop** is [optional Automata research](research.md). Open a blank field from Build, use **Test selection**, or choose **Test in workshop** on a saved blueprint. Build and wire eligible machines using the current factory’s recipes, upgrades and unlocks. Test inputs infer material from connected sockets like Dev Source. Test outputs consume delivered materials. Pause the test, empty buffers to rerun the design, or clear the field. The ordinary field shows flow. **Pause factory while here** controls the [separate campaign clock](architecture-and-simulation.md).
+
+Selecting a Workshop node returns the tools pane to the top so its configuration is visible. At widths up to 900 CSS px the icons stack above the tool names. A Workshop Mining Drill stops at its Motor requirement and stays editable in the layout. **Empty buffers** resets paid Motors and unlocks the mineral selector. Saving or sharing keeps the chosen mineral and internal wiring. A placed campaign Drill starts unpaid and becomes a deposit after the full bill.
+
+**Save blueprint** captures the field, or **Save selection** captures the selected machines. Test equipment, its cables, world features, unique facilities, global Storage and Inventory, and Roads stay behind. **Place in factory** returns with a placement preview. Leaving discards the test field. [Personal copies and share codes](saves-and-compatibility.md) are independent of the workshop.
+
+See [Build controls](../../src/ui/FactoryTemplates.tsx), [library](../../src/ui/BlueprintLibrary.tsx), [workshop](../../src/ui/BlueprintWorkshop.tsx), [design validation](../../src/simulation/blueprints.ts) and [regressions](../../src/simulation/blueprints.test.ts).
 
 Control Groups persist membership and color. Clicking or dragging a member selects or moves the group. Double-click selects one member independently; holding the second click permits an individual drag. A down-right selection box expands touched groups, while up-left selection selects only the touched nodes. Group copies receive independent group IDs.
 

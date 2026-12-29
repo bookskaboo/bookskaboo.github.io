@@ -28,6 +28,7 @@ import type { CameraState, GameEvent, GameState, ItemId, NodeKind } from '../dom
 import type { SaveSlot } from '../persistence/saves';
 import { PixiPlayfield, type PlayfieldTooltip, type SelectionInfo } from '../renderer/PixiPlayfield';
 import { CONTROL_GROUP_COLORS } from '../domain/controlGroups';
+import { practiceBranch, tutorialCamera } from '../tutorials/tutorialCamera';
 import { startingCamera } from './startingCamera';
 import { snapNodePosition } from '../domain/nodeGrid';
 import { getNodeSize } from '../domain/nodeGeometry';
@@ -47,8 +48,11 @@ import { FilterPicker } from './FilterPicker';
 import { RoadFlowPanel } from './RoadFlowPanel';
 import { TributeResourcePicker } from './TributeResourcePicker';
 import { RecipesPanel } from './RecipesPanel';
+import { BlueprintWorkshop } from './BlueprintWorkshop';
+import { SocketRings } from './BlueprintLibrary';
 import { FactoryTemplates } from './FactoryTemplates';
 import { DiscoveryJournal } from './DiscoveryJournal';
+import { getResearchProject } from '../content/research';
 import { researchEventProject } from './unlockNavigation';
 import { ResearchPanel } from './ResearchPanel';
 import type { HintPanelContext } from './upgrades/hintPanelContext';
@@ -57,7 +61,7 @@ import { syncStatusHintHistory } from './upgrades/statusHints';
 import { PanelHeader } from './PanelHeader';
 import { InteractionNotice, type InteractionFailure } from './InteractionNotice';
 import { TutorialUnlockInvitation } from './TutorialUnlockInvitation';
-import { isTutorialUnlocked, nextTutorialInvitation } from '../tutorials/tutorialUnlocks';
+import { contextualTutorial, isTutorialUnlocked, nextTutorialInvitation, type ContextualTutorialKind } from '../tutorials/tutorialUnlocks';
 import { TutorialGuide, TutorialMenu, type TrainingSession } from './Tutorials';
 import { createTutorialState, correctTutorialPlacement, type TutorialStage, type TutorialPlacementTarget } from '../tutorials/tutorialRuntime';
 import type { TutorialKind } from '../tutorials/tutorialRuntime';
@@ -104,25 +108,28 @@ export function App({ engine: campaign = ENGINE, showWelcomeInitially = true }: 
   useEffect(() => campaign.subscribe(() => refreshMainFactory(value => value + 1)), [campaign]);
   const [welcome, setWelcome] = useState(showWelcomeInitially);
   const [training, setTraining] = useState<TrainingSession>();
-  const audio = useGameAudio(training?.engine ?? campaign, campaign);
+  const [workshop,openWorkshop] = useState<GameEngine>();
+  const [returnPaste, setReturnPaste] = useState(false);
+  const audio = useGameAudio(workshop ?? training?.engine ?? campaign, campaign);
   const [tutorialMenu, setTutorialMenu] = useState(false);
   const [hintReturn, setHintReturn] = useState<HintPanelContext>();
   const dwarvenDiscovery = !welcome && !training && !tutorialMenu ? firstSpottedDwarvenCamp(campaign.getState()) : undefined;
   const dismissDwarvenDiscovery = useCallback(() => { campaign.acknowledgeDwarvenDiscovery(); }, [campaign]);
   const tutorialInvitation = !welcome && !training && !tutorialMenu && !dwarvenDiscovery ? nextTutorialInvitation(campaign.getState()) : undefined;
   const dismissTutorialInvitation = useCallback(() => { if (tutorialInvitation) campaign.acknowledgeTutorialInvitation(tutorialInvitation); }, [tutorialInvitation, campaign]);
-  const startTutorial = (kind: TutorialKind, origin?: HintPanelContext) => { if (!isTutorialUnlocked(kind, campaign.getState())) return; setHintReturn(origin); if (kind === 'expansion' || kind === 'monster-camps') campaign.acknowledgeTutorialInvitation(kind); setTraining({ id: crypto.randomUUID(), kind, engine: new GameEngine(createTutorialState(kind), { autosave: false }) }); setTutorialMenu(false); };
+  const startTutorial = (kind: TutorialKind, origin?: HintPanelContext) => { if (!isTutorialUnlocked(kind, campaign.getState())) return; setHintReturn(origin); if (kind !== 'basic') campaign.acknowledgeTutorialInvitation(kind); setTraining({ id: crypto.randomUUID(), kind, engine: new GameEngine(createTutorialState(kind), { autosave: false }) }); setTutorialMenu(false); };
   const exitTutorial = () => { setTraining(undefined); setTutorialMenu(!hintReturn); };
   const finishTutorial = () => {
     setWelcome(false);
-    if (!hintReturn) campaign.switchSector('5,5');
+    if (!hintReturn && training?.kind === 'basic') campaign.switchSector('5,5');
     setTraining(undefined);
     setTutorialMenu(false);
   };
-  return <><FactoryApp key={training?.id ?? 'factory'} engine={training?.engine ?? campaign} audio={audio} audioPreferencesEngine={campaign} training={training} welcome={!training && welcome} onShowWelcome={() => setWelcome(true)} onCloseWelcome={() => setWelcome(false)} onTutorials={() => setTutorialMenu(true)} initialResearchContext={!training ? hintReturn : undefined} onResearchContextConsumed={() => setHintReturn(undefined)} onStartHintTutorial={startTutorial} onExitTutorial={exitTutorial} onFinishTutorial={finishTutorial} />{dwarvenDiscovery && <DwarvenDiscoveryNotice onDismiss={dismissDwarvenDiscovery} />}{tutorialMenu && <TutorialMenu game={campaign.getState()} onStart={startTutorial} onClose={() => setTutorialMenu(false)} />}{tutorialInvitation && <TutorialUnlockInvitation kind={tutorialInvitation} onStart={() => startTutorial(tutorialInvitation)} onLater={dismissTutorialInvitation} />}</>;
+  if (workshop) return <BlueprintWorkshop initial={workshop} campaign={campaign} onExit={paste=>{setReturnPaste(paste);openWorkshop(undefined)}}/>;
+  return <><FactoryApp onPractice={!welcome && !tutorialMenu && !training && !tutorialInvitation && !dwarvenDiscovery ? startTutorial : undefined} onWorkshop={openWorkshop} initialPaste={returnPaste && !training} onPasteReady={()=>setReturnPaste(false)} key={training?.id ?? 'factory'} engine={training?.engine ?? campaign} audio={audio} audioPreferencesEngine={campaign} training={training} welcome={!training && welcome} onShowWelcome={() => setWelcome(true)} onCloseWelcome={() => setWelcome(false)} onTutorials={() => setTutorialMenu(true)} initialResearchContext={!training ? hintReturn : undefined} onResearchContextConsumed={() => setHintReturn(undefined)} onStartHintTutorial={startTutorial} onExitTutorial={exitTutorial} onFinishTutorial={finishTutorial} />{dwarvenDiscovery && <DwarvenDiscoveryNotice onDismiss={dismissDwarvenDiscovery} />}{tutorialMenu && <TutorialMenu game={campaign.getState()} onStart={startTutorial} onClose={() => setTutorialMenu(false)} />}{tutorialInvitation && <TutorialUnlockInvitation kind={tutorialInvitation} onStart={() => startTutorial(tutorialInvitation)} onLater={dismissTutorialInvitation} />}</>;
 }
 
-export function FactoryApp({ engine, audio, audioPreferencesEngine, training, welcome, onShowWelcome, onCloseWelcome, onTutorials, onExitTutorial, onFinishTutorial, initialResearchContext, onResearchContextConsumed, onStartHintTutorial }: { initialResearchContext?: HintPanelContext; onResearchContextConsumed?(): void; onStartHintTutorial?(kind: TutorialKind, context: HintPanelContext): void; engine: GameEngine; audio?: GameAudio; audioPreferencesEngine?: GameEngine; training?: TrainingSession; welcome: boolean; onShowWelcome(): void; onCloseWelcome(): void; onTutorials(): void; onExitTutorial(): void; onFinishTutorial(): void }) {
+export function FactoryApp({ onPractice, engine, onWorkshop, initialPaste, onPasteReady, audio, audioPreferencesEngine, training, welcome, onShowWelcome, onCloseWelcome, onTutorials, onExitTutorial, onFinishTutorial, initialResearchContext, onResearchContextConsumed, onStartHintTutorial }: { onPractice?(kind: ContextualTutorialKind):void; onWorkshop?(lab:GameEngine):void; initialPaste?:boolean; onPasteReady?():void; initialResearchContext?: HintPanelContext; onResearchContextConsumed?(): void; onStartHintTutorial?(kind: TutorialKind, context: HintPanelContext): void; engine: GameEngine; audio?: GameAudio; audioPreferencesEngine?: GameEngine; training?: TrainingSession; welcome: boolean; onShowWelcome(): void; onCloseWelcome(): void; onTutorials(): void; onExitTutorial(): void; onFinishTutorial(): void }) {
   const fieldViewportRef = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     if (training || !needsStartingCamera || !fieldViewportRef.current) return;
@@ -130,6 +137,7 @@ export function FactoryApp({ engine, audio, audioPreferencesEngine, training, we
     needsStartingCamera = false;
   }, [engine, training]);
   const [, forceRender] = useState(0);
+  const [dispatchVisit,showDispatch] = useState(0);
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [selectionInfo, setSelectionInfo] = useState<SelectionInfo>();
   const [pendingGroupNodes, setPendingGroupNodes] = useState<string[]>();
@@ -143,19 +151,26 @@ export function FactoryApp({ engine, audio, audioPreferencesEngine, training, we
   const [selectedConnection, setSelectedConnection] = useState<string>();
   const [hoveredNodeId, setHoveredNodeId] = useState<string>();
   const [placing, setPlacement] = useState<NodeKind>();
-  const [pasting, setPasting] = useState(false);
+  const [pasting, setPasting] = useState(!!initialPaste);
+  const [blueprintIds,highlightBlueprint] = useState<string[]>([]);
+  useEffect(()=>{if(initialPaste)onPasteReady?.()},[initialPaste,onPasteReady]);
+  useEffect(()=>{highlightBlueprint([])},[engine.getState().activeSectorId]);
   const gridSnapHeld = useGridSnapKey();
   const snapToGrid = Boolean(engine.getState().preferences.snapToGrid || gridSnapHeld);
   const [tutorialNodePositions, setTutorialNodePositions] = useState<Record<string, { x: number; y: number }>>();
   const [tutorialStage, setTutorialStage] = useState<TutorialStage>('build-open');
   const [tutorialTarget, setTutorialTarget] = useState<TutorialPlacementTarget>();
-  const [placementCorrection, setPlacementCorrection] = useState<{ id: number; text: string }>();
+  const [placementCorrection, setPlacementCorrection] = useState<{ stage: TutorialStage; text: string }>();
   const correctionSequence = useRef(0);
   useEffect(() => {
     if (!placementCorrection) return;
+    if (tutorialStage !== placementCorrection.stage && !(tutorialStage === 'connect-resource' && placementCorrection.stage === 'build-place')) {
+      setPlacementCorrection(undefined);
+      return;
+    }
     const timer = window.setTimeout(() => setPlacementCorrection(undefined), 12000);
     return () => window.clearTimeout(timer);
-  }, [placementCorrection]);
+  }, [placementCorrection, tutorialStage]);
   const [buildCategory, setBuildCategory] = useState('All');
   const [confirmDelete, setConfirmDelete] = useState(false);
   const showRecipeIcons = useRecipeIconToggle(!training && !welcome && !confirmDelete && !pendingGroupNodes && !pendingDisbandGroup);
@@ -187,7 +202,7 @@ export function FactoryApp({ engine, audio, audioPreferencesEngine, training, we
     if (next) {
       if (welcome || pendingGroupNodes || pendingDisbandGroup || minimapHovered.current) return;
       const productionHint = next.nodeId && sector.nodes.some(node => node.id === next.nodeId && node.kind === 'botPlant');
-      if (!productionHint && next.eyebrow !== 'MULTI-CONNECTION PORT' && next.eyebrow !== 'CONNECTION') return;
+      if (!productionHint && next.eyebrow !== 'RESOURCE CONNECTIONS' && next.eyebrow !== 'MULTI-CONNECTION PORT' && next.eyebrow !== 'CONNECTION') return;
       if (next.eyebrow === 'MULTI-CONNECTION PORT' && game.preferences.skipMultiConnectionTooltip) return;
       setTooltip(next);
     } else if (!tooltipHovered.current) tooltipClearTimer.current = window.setTimeout(() => setTooltip(undefined), 250);
@@ -211,13 +226,14 @@ export function FactoryApp({ engine, audio, audioPreferencesEngine, training, we
   const viewport = useViewport();
   const dockLayout = shortcutDockLayout(shortcutBars, shortcutBarGroups, viewport, Boolean(training));
   const [showAllBuildNodes, setShowAllBuildNodes] = useState(false);
-  const [minimapVisible, setMinimapVisible] = useState(true);
+  const [minimapVisible, setMinimapVisible] = useState(false);
   const minimapHovered = useRef(false);
   const handleMinimapHover = useCallback((hovered: boolean) => { minimapHovered.current = hovered; if (hovered) { setTooltip(undefined); setHoveredNodeId(undefined); } }, []);
   const [camera, setCamera] = useState<CameraState>(() => ({ ...engine.getSector().camera }));
   const seenNoticeIds = useRef(recordedNoticeIds(engine.getState()));
   const noticeTimers = useRef(new Map<string, number>());
   const loadSave = (slot: SaveSlot) => {
+    setMinimapVisible(false);
     engine.replaceState(slot.state);
     seenNoticeIds.current = recordedNoticeIds(engine.getState());
     noticeTimers.current.forEach(timer => window.clearTimeout(timer));
@@ -249,6 +265,18 @@ export function FactoryApp({ engine, audio, audioPreferencesEngine, training, we
   const game = engine.getState();
   const mapAvailable = game.devMapSurveysRevealed === true || game.research.completed.includes('exploration');
   const sector = engine.getSector();
+  const branch = practiceBranch(training?.kind, tutorialStage, viewport.width);
+  const [practiceFocus, setPracticeFocus] = useState<{ camera: CameraState; nonce: number }>();
+  useLayoutEffect(() => {
+    const field = fieldViewportRef.current;
+    const card = field?.closest('.training-session')?.querySelector('.tutorial-callout');
+    if (!training || !field || !card) return;
+    const { right, bottom } = card.getBoundingClientRect();
+    const reserve = viewport.width <= 720 ? parseFloat(getComputedStyle(card).maxHeight) : 0;
+    const frame = tutorialCamera(training.kind, game, measureFieldViewport(field), { right, bottom, reserve }, branch);
+    engine.setCamera(frame);
+    setPracticeFocus(previous => ({ camera: frame, nonce: (previous?.nonce ?? 0) + 1 }));
+  }, [engine, training, game, sector.id, viewport.width, viewport.height, branch]);
   const selected = sector.nodes.filter((node) => selectedIds.includes(node.id));
   const selectedNode = selected.length === 1 ? selected[0] : undefined;
   const inspectingNode = inspectingNodeId ? sector.nodes.find(node => node.id === inspectingNodeId) : undefined;
@@ -268,12 +296,15 @@ export function FactoryApp({ engine, audio, audioPreferencesEngine, training, we
   }, [noticeSignature, training]);
   useEffect(() => () => { noticeTimers.current.forEach((timer) => window.clearTimeout(timer)); }, []);
 
-  const { panel, setPanel, returnPanel, setReturnPanel, unlockFocus, unlockVisit,
+  const { panel, setPanel, returnPanel, setReturnPanel, journalBehindResearch, unlockFocus, unlockVisit,
     closePanels, dismissPanel, openResearchRecipe, togglePanel, openSubPanel, openUnlock } = useFactoryPanels({
     engine, training, allowedPanel, mapAvailable, setInspectingNodeId, setConfiguringNodeId,
-    setPlacement, setPasting, setMinimapVisible, setBuildCategory,
+    setPlacement, setPasting, setBuildCategory,
   });
   useEffect(() => { if (initialResearchContext && !training) setPanel('research'); }, [initialResearchContext, training]);
+  const practiceOffer = onPractice && !panel && !placing && !pasting && !pendingGroupNodes && !pendingDisbandGroup && !confirmDelete && !notices.length
+    ? contextualTutorial(game, selected.filter(node => !node.groupId && isProductionMachine(node)).length >= 2)
+    : undefined;
   const requestDeleteNodes = useCallback((ids: string[]) => {
     const deletable = engine.getSector().nodes.filter(node => ids.includes(node.id) && canDeleteNode(node)).map(node => node.id);
     if (!deletable.length) return;
@@ -344,6 +375,7 @@ export function FactoryApp({ engine, audio, audioPreferencesEngine, training, we
     return () => { window.removeEventListener('pointerdown', cancelHeldNode, true); window.removeEventListener('contextmenu', blockContextMenu, true); };
   }, [placing, pasting]);
 
+  useEffect(() => { if (panel !== 'map') showDispatch(0); }, [panel]);
   const inventory = useInventoryTotals(game, panel === 'inventory');
 
   const travelToSector = (id: string, sourceRoadId?: string) => {
@@ -371,7 +403,7 @@ export function FactoryApp({ engine, audio, audioPreferencesEngine, training, we
       if (destination.corrected) {
         const asides = ['The floor plan has opinions.', 'A small victory for the highlighted square.', 'Close enough for enthusiasm. The diagram was more specific.'];
         const sequence = correctionSequence.current++;
-        setPlacementCorrection({ id: sequence, text: `${NODE_DEFINITIONS[kind].name} moved to the marked spot. ${asides[sequence % asides.length]}` });
+        setPlacementCorrection({ stage: tutorialStage, text: `${NODE_DEFINITIONS[kind].name} moved to the marked spot. ${asides[sequence % asides.length]}` });
       }
       setSelectedIds([id]);
       if (repeat && !training) return;
@@ -394,6 +426,7 @@ export function FactoryApp({ engine, audio, audioPreferencesEngine, training, we
   const configureNode = (id: string) => {
     const node = sector.nodes.find((candidate) => candidate.id === id);
     if (!node) return;
+    if (node.kind==='expeditionCenter' && (!training || tutorialStage === 'expansion-survey')) { showDispatch(v=>v+1);togglePanel('map');return; }
     const configuration = getNodeModule(node.kind, node).controls.configuration;
     if (training && choices?.recipeKind !== node.kind && !(configuration === 'research' && allowedPanel === 'research')) return;
     setSelectedIds([id]);
@@ -407,10 +440,11 @@ export function FactoryApp({ engine, audio, audioPreferencesEngine, training, we
       {!training && <AutosaveWarning engine={engine} />}
       <div className="ambient ambient-a" /><div className="ambient ambient-b" />
       <PixiPlayfield
-        viewportRef={fieldViewportRef}
+        viewportRef={fieldViewportRef} cameraFocus={practiceFocus}
         engine={engine} revision={game.revision} training={Boolean(training)} selectableNodeId={choices?.selectableNodeId} selectedIds={selectedIds} selectedConnection={selectedConnection} placing={placing} snapToGrid={snapToGrid} showRecipeIcons={showRecipeIcons}
         onPaste={pasting ? point => {
           const ids = engine.pasteNodes(point);
+          if (ids.length && engine.holdingBlueprint()) highlightBlueprint(ids);
           if (!ids.length) return;
           setPasting(false);
           setSelectedConnection(undefined);
@@ -445,11 +479,12 @@ export function FactoryApp({ engine, audio, audioPreferencesEngine, training, we
         onConnectionSelect={setSelectedConnection} onDeleteConnection={(id) => { engine.deleteConnection(id); setSelectedConnection(undefined); }}
         onDeleteNode={requestDeleteNode} onCycleInputPorts={(id) => engine.cycleNodeInputOrder(id)} onCycleOutputPorts={(id) => engine.cycleNodeOutputPosition(id)} onRotate={(id) => engine.rotateNode(id)} onConfigure={configureNode}
         onClonePlacement={(kind) => { if (isNodeUnlocked(kind, game.research.unlocked)) startPlacement(kind); }} onHoverNode={setHoveredNodeId} onTooltip={handleTooltip}
-        jointMoveHint={Boolean(training && tutorialStage === 'logistics-joint-move')}
+        jointMoveHint={Boolean(training && (tutorialStage === 'logistics-joint-move' || tutorialStage === 'logistics-joint-insert'))}
         onDragPreview={training || selected.length > 1 ? setTutorialNodePositions : undefined}
         onCamera={(nextCamera) => { engine.setCamera(nextCamera); setCamera(nextCamera); }}
       />
 
+      {!!blueprintIds.length && !placing && !pasting && !panel && !tutorialNodePositions && <SocketRings engine={engine} ids={blueprintIds}/>}
       {!training && selected.length > 1 && !tutorialNodePositions && !placing && !pasting && !welcome && !panel && !configuringNode && !pendingGroupNodes && !pendingDisbandGroup && !confirmDelete && <SelectionActions nodes={selected} camera={camera} viewport={viewport} dockHeight={dockLayout.height} onDelete={() => requestDeleteNodes(selectedIds)} />}
 
       <header className="topbar glass">
@@ -457,7 +492,7 @@ export function FactoryApp({ engine, audio, audioPreferencesEngine, training, we
           <span className="brand-mark"><i /><i /><i /></span>
           <span><b>NODE</b><small>Another Factory Game</small></span>
         </button>
-        <div className="sector-crumb"><span className="status-dot" /> <b>{sector.label}</b><span>/</span><strong>{sector.name}</strong><small>LVL {sectorDistance(sector.x, sector.y)}</small></div>
+        <div className="sector-crumb"><span className="status-dot" /> <b>{sector.label}</b><span className="sector-divider" aria-hidden="true">/</span><strong>{sector.name}</strong><small>Level {sectorDistance(sector.x, sector.y)}</small></div>
         <nav className="modal-trigger-strip" aria-label="Factory systems">
           {mapAvailable && <RailButton tone="map" icon="◎" label="Map" attention={cornerDiscoveryPending(game)} onInspect={() => engine.acknowledgeCornerDiscovery()} shortcut="⇧M" active={panel === 'map'} disabled={!canOpenPanel('map')} onClick={() => togglePanel('map')} />}
           <RailButton tone="research" icon="⌁" label={game.mod ? "Research" : "Upgrades"} shortcut="Q" active={panel === 'research'} disabled={!canOpenPanel('research')} onClick={() => togglePanel('research')} />
@@ -474,10 +509,11 @@ export function FactoryApp({ engine, audio, audioPreferencesEngine, training, we
         </div>
       </header>
 
-      {panel === 'build' && <BuildPanel training={Boolean(training)} extra={!training ? <FactoryTemplates game={game} engine={engine} selectedIds={selectedIds}/> : undefined} canBuild={canBuild} key={unlockVisit} focusKind={unlockFocus?.panel === 'build' ? unlockFocus.nodeKind : undefined} game={game} category={buildCategory} setCategory={setBuildCategory} showAllNodes={showAllBuildNodes} onChoose={startPlacement} onClose={dismissPanel} />}
+      {panel === 'build' && <BuildPanel training={Boolean(training)} extra={!training ? <FactoryTemplates engine={engine} selectedIds={selectedIds} onStart={onWorkshop} onPaste={()=>{closePanels();setPlacement(undefined);setSelectedIds([]);setPasting(true)}}/> : undefined} canBuild={canBuild} key={unlockVisit} focusKind={unlockFocus?.panel === 'build' ? unlockFocus.nodeKind : undefined} game={game} category={buildCategory} setCategory={setBuildCategory} showAllNodes={showAllBuildNodes} onChoose={startPlacement} onClose={dismissPanel} />}
       {panel === 'inventory' && <InventoryPanel inventory={inventory} onClose={dismissPanel} />}
       {panel === 'inventory' && game.research.completed.includes('autonomousLogistics') && <section className="global-pool-panel"><h3>Global transfer pool</h3><p>Storage deposits here; Inventory withdraws through Filters. Limit: {poolCapacity(game)} per item.</p>{Object.entries(game.globalPool??{}).map(([i,n])=><p key={i}>{ITEM_NAMES[i as ItemId]} <b>{n} / {poolCapacity(game)}</b></p>)}</section>}
-      {panel === 'journal' && <DiscoveryJournal game={game} onClose={dismissPanel} onOpen={(id, kind) => openUnlock(id, true, kind)} />}
+      {(panel === 'journal' || returnPanel === 'journal' || (panel === 'recipes' && journalBehindResearch)) &&
+        <div hidden={panel !== 'journal'}><DiscoveryJournal active={panel === 'journal'} game={game} onClose={dismissPanel} onOpen={(id, kind) => openUnlock(id, true, kind)} /></div>}
       {panel === 'options' && <OptionsPanel game={game} engine={engine} audioEngine={audioPreferencesEngine} shortcutBars={shortcutBars} onShortcutBars={changeShortcutBars} onResetShortcutBars={() => { changeShortcutBars(createDefaultShortcutBars(window.innerWidth, window.innerHeight)); changeShortcutBarGroups(DEFAULT_SHORTCUT_BAR_GROUPS); }} onJournal={() => openSubPanel('journal', 'options')} onSaveLoad={() => openSubPanel('save', 'options')} onMods={() => openSubPanel('mods', 'options')} onCommands={() => openSubPanel('commands', 'options')} onRecipes={() => openSubPanel('recipes', 'options')} onTutorials={onTutorials} training={Boolean(training)} onClose={dismissPanel} />}
       {panel === 'recipes' && <RecipesPanel key={unlockVisit} initialNode={unlockFocus?.panel === 'recipes' ? unlockFocus.nodeKind : undefined} initialRecipeId={unlockFocus?.panel === 'recipes' ? unlockFocus.recipeId : undefined} backToResearch={returnPanel === 'research'} game={game} onClose={dismissPanel} />}
       {(panel === 'research' || (panel === 'recipes' && returnPanel === 'research')) && <div hidden={panel !== 'research'}>
@@ -494,40 +530,63 @@ export function FactoryApp({ engine, audio, audioPreferencesEngine, training, we
       {panel === 'dev' && !training && <DevPanel game={game} engine={engine} showAllBuildNodes={showAllBuildNodes} onShowAllBuildNodes={setShowAllBuildNodes} onPlaceSource={() => startPlacement('devSource')} onClose={dismissPanel} />}
 
       <ShortcutBars training={Boolean(training)} dockLayout={dockLayout} canBuild={canBuild} bars={shortcutBars} groups={shortcutBarGroups} unlockedResearch={game.research.unlocked} completedResearch={game.research.completed} newAssignmentKeys={newShortcutAssignmentKeys} placing={placing} onChange={changeShortcutBars} onGroupsChange={changeShortcutBarGroups} onBuild={startPlacement} onBuildDragEnd={finishShortcutBuildDrag} onBuildDragCancel={() => setPlacement(undefined)} onAcknowledgeAssignment={acknowledgeShortcutAssignment} />
-      {mapAvailable && (panel === 'map' || (!training && minimapVisible)) && <NodeMinimap expanded={panel === 'map'} dockHeight={dockLayout.height} allowedSectorId={choices?.sectorId} game={game} engine={engine} onTravel={id => { travelToSector(id); if (panel === 'map') closePanels(); }} onOpenMap={() => togglePanel('map')} onClose={() => { if (panel === 'map') dismissPanel(); else setMinimapVisible(false); }} onHoverChange={handleMinimapHover} />}
+      {mapAvailable && (panel === 'map' || (!training && minimapVisible)) && <NodeMinimap onShowMinimap={!training && !minimapVisible ? () => { setMinimapVisible(true); dismissPanel(); } : undefined} dispatchVisit={dispatchVisit} onPlaceCenter={()=>{travelToSector('5,5');startPlacement('expeditionCenter')}} expanded={panel === 'map'} dockHeight={dockLayout.height} allowedSectorId={choices?.sectorId} game={game} engine={engine} onTravel={id => { travelToSector(id); if (panel === 'map') closePanels(); }} onOpenMap={() => togglePanel('map')} onClose={() => { if (panel === 'map') dismissPanel(); else setMinimapVisible(false); }} onHoverChange={handleMinimapHover} />}
       {configuringNode && configuringNode.kind === 'road' && !panel && !welcome && <RoadFlowPanel node={configuringNode} game={game} engine={engine} training={Boolean(training)} onClose={() => setConfiguringNodeId(undefined)} />}
       {inspectingNode && !training && !panel && !welcome && !configuringNode && <NodeInspector node={inspectingNode} game={game} engine={engine} onFailure={setInteractionFailure} onClose={() => setInspectingNodeId(undefined)} onConfigureRecipe={() => configureNode(inspectingNode.id)} onOpenResearch={() => togglePanel('research')} onDelete={() => requestDeleteNode(inspectingNode.id)} />}
 
-      {tooltip && !welcome && !pendingGroupNodes && !pendingDisbandGroup && !panel && !interactionFailure && <div ref={positionPlayfieldTooltip} className={`node-hover-tooltip ${tooltip.eyebrow === 'MULTI-CONNECTION PORT' ? 'multi-connection-tooltip' : ''}`} onPointerEnter={() => { tooltipHovered.current = true; window.clearTimeout(tooltipClearTimer.current); }} onPointerLeave={() => { tooltipHovered.current = false; setTooltip(undefined); }} style={{ '--tooltip-tone': tooltip.tone ?? '#87939b' } as React.CSSProperties}><small>{tooltip.eyebrow}</small><b>{tooltip.title}</b><span>{tooltip.detail}</span>{!training && tooltip.eyebrow === 'MULTI-CONNECTION PORT' && <button type="button" onPointerDown={event => event.stopPropagation()} onClick={() => { engine.updatePreferences({ skipMultiConnectionTooltip: true }); tooltipHovered.current = false; setTooltip(undefined); }}>Don't show this again</button>}</div>}
+      {tooltip && !welcome && !pendingGroupNodes && !pendingDisbandGroup && !panel && !interactionFailure && <div ref={positionPlayfieldTooltip} className={`node-hover-tooltip ${tooltip.eyebrow === 'MULTI-CONNECTION PORT' ? 'multi-connection-tooltip' : ''}`} onPointerEnter={() => { tooltipHovered.current = true; window.clearTimeout(tooltipClearTimer.current); }} onPointerLeave={() => { tooltipHovered.current = false; setTooltip(undefined); }} style={{ '--tooltip-tone': tooltip.tone ?? '#87939b' } as React.CSSProperties}><small>{tooltip.eyebrow && tooltip.eyebrow[0] + tooltip.eyebrow.slice(1).toLowerCase()}</small><b>{tooltip.title}</b><span>{tooltip.detail}</span>{!training && tooltip.eyebrow === 'MULTI-CONNECTION PORT' && <button type="button" onPointerDown={event => event.stopPropagation()} onClick={() => { engine.updatePreferences({ skipMultiConnectionTooltip: true }); tooltipHovered.current = false; setTooltip(undefined); }}>Don't show this again</button>}</div>}
       {!training && !welcome && <EndgameNotice game={game} engine={engine} />}
       {interactionFailure && <InteractionNotice failure={interactionFailure} onDismiss={dismissInteractionFailure} />}
       {!welcome && !pendingGroupNodes && !pendingDisbandGroup && <UiTooltipLayer />}
-      <div className="notification-stack" aria-live="polite">{notices.map((notice) => <article key={notice.id} className={`notification ${notice.tone}`} role={notice.tone === 'warning' ? 'alert' : undefined}><i>{notice.tone === 'warning' ? '!' : '⌁'}</i><button className="notification-content" disabled={!notice.projectId} aria-label={notice.projectId ? `View unlock: ${notice.message}` : undefined} onClick={() => { if (!notice.projectId) return; openUnlock(notice.projectId); const timer = noticeTimers.current.get(notice.id); if (timer) window.clearTimeout(timer); noticeTimers.current.delete(notice.id); setNotices(current => current.filter(candidate => candidate.id !== notice.id)); }}><small>{notice.label}</small><b>{notice.message}</b></button><button aria-label="Dismiss notification" onClick={() => { const timer = noticeTimers.current.get(notice.id); if (timer) window.clearTimeout(timer); noticeTimers.current.delete(notice.id); setNotices((current) => current.filter((candidate) => candidate.id !== notice.id)); }}>×</button><span /></article>)}</div>
+      <div className="notification-stack" aria-live="polite">
+        {practiceOffer && onPractice && <PracticeOffer key={practiceOffer} kind={practiceOffer} engine={engine} start={onPractice} />}
+        {notices.filter(notice => notice.tone === 'warning' || (!placing && !pasting)).map((notice) => <article key={notice.id} className={`notification ${notice.tone}`} role={notice.tone === 'warning' ? 'alert' : undefined}><i>{notice.tone === 'warning' ? '!' : '⌁'}</i><button className="notification-content" disabled={!notice.projectId} aria-label={notice.projectId ? `View unlock: ${notice.message}` : undefined} onClick={() => { if (!notice.projectId) return; openUnlock(notice.projectId); const timer = noticeTimers.current.get(notice.id); if (timer) window.clearTimeout(timer); noticeTimers.current.delete(notice.id); setNotices(current => current.filter(candidate => candidate.id !== notice.id)); }}><small>{notice.label}</small><b>{notice.message}</b></button><button aria-label="Dismiss notification" onClick={() => { const timer = noticeTimers.current.get(notice.id); if (timer) window.clearTimeout(timer); noticeTimers.current.delete(notice.id); setNotices((current) => current.filter((candidate) => candidate.id !== notice.id)); }}>×</button><span /></article>)}</div>
 
       {welcome && <WelcomeModal onClose={closeWelcome} onTutorials={onTutorials} />}
       {pendingGroupNodes && <div className="modal-backdrop control-group-backdrop"><Dialog className="modal glass control-group-modal" aria-labelledby="control-group-title" onDismiss={() => setPendingGroupNodes(undefined)}>
-        <PanelHeader eyebrow="CONTROL GROUPS" title="Choose a control group color" onClose={() => setPendingGroupNodes(undefined)} />
+        <PanelHeader eyebrow="Control groups" title="Choose a control group color" onClose={() => setPendingGroupNodes(undefined)} />
         <span id="control-group-title" className="control-group-sr-label">Choose a control group color</span>
         <p>{pendingGroupNodes.length} nodes will select and move together. They have agreed to cooperate.</p>
         <div className="control-group-palette" role="group" aria-label="Control group colors">{CONTROL_GROUP_COLORS.map(color => <button key={color.name} aria-label={`Create ${color.name} control group`} style={{ '--group-color': color.value } as React.CSSProperties} onClick={() => { const group = engine.createControlGroup(pendingGroupNodes, color.value); if (group) selectNodes(group.nodeIds); setPendingGroupNodes(undefined); }}><i /><b>{color.name}</b></button>)}</div>
         <p>Click or drag a member to control the group. Double-click to control one node. Right-click to disband.</p>
         <button className="primary-cta" onClick={() => setPendingGroupNodes(undefined)}>Cancel</button>
       </Dialog></div>}
-      {pendingDisbandGroup && <ConfirmModal title="Disband this control group?" body={`The ${sector.controlGroups?.find(group => group.id === pendingDisbandGroup)?.colorName ?? 'selected'} group will be removed. Its nodes, cables, and positions stay unchanged. An administrative separation.`} confirm="DISBAND" onCancel={() => setPendingDisbandGroup(undefined)} onConfirm={() => { engine.disbandControlGroup(pendingDisbandGroup); setPendingDisbandGroup(undefined); }} />}
+      {pendingDisbandGroup && <ConfirmModal title="Disband this control group?" body={`The ${sector.controlGroups?.find(group => group.id === pendingDisbandGroup)?.colorName ?? 'selected'} group will be removed. Its nodes, cables, and positions stay unchanged. An administrative separation.`} confirm="Disband" onCancel={() => setPendingDisbandGroup(undefined)} onConfirm={() => { engine.disbandControlGroup(pendingDisbandGroup); setPendingDisbandGroup(undefined); }} />}
       {training && <TutorialGuide researchLayout={game.mod ? "current" : "upgrades"} session={training} game={game} camera={camera} nodePositions={tutorialNodePositions} onStageChange={setTutorialStage} onPlacementTarget={setTutorialTarget} placementCorrection={placementCorrection?.text} panel={panel} placing={placing} selectedIds={selectedIds} selectionInfo={selectionInfo} onPanel={value => { setPanel(value); setReturnPanel(null); setSelectedIds([]); setPlacement(undefined); }} onExit={onExitTutorial} onFinish={onFinishTutorial} />}
       {configuringNode?.kind === 'botPlant' && <BotPlantInspector node={configuringNode} completed={game.research.completed} onClose={() => setConfiguringNodeId(undefined)} />}
       {configuringNode && getNodeModule(configuringNode.kind, configuringNode).controls.configuration === 'recipe' && <NodeRecipePicker key={configuringNode.id} requiredRecipeId={training ? tutorialRecipeChoice(training.kind, configuringNode, sector.nodes) : undefined} game={game} engine={engine} node={configuringNode} skipWarnings={skipRecipeWarnings} onSkipWarnings={setSkipRecipeWarnings} onClose={() => setConfiguringNodeId(undefined)} />}
       {configuringNode?.kind === 'filter' && !panel && !welcome && <FilterPicker key={configuringNode.id} engine={engine} node={configuringNode} onClose={() => setConfiguringNodeId(undefined)} />}
       {configuringNode?.kind === 'goblinTribute' && <TributeResourcePicker key={configuringNode.id} game={game} engine={engine} node={configuringNode} onClose={() => setConfiguringNodeId(undefined)} />}
-      {confirmDelete && <ConfirmModal title="Decommission selection?" body={`${selectedIds.length} node${selectedIds.length === 1 ? '' : 's'} will be dismantled. Attached cables will also be removed.`} confirm="DECOMMISSION" onCancel={() => setConfirmDelete(false)} onConfirm={doDelete} />}
+      {confirmDelete && <ConfirmModal title="Decommission selection?" body={`${selectedIds.length} node${selectedIds.length === 1 ? '' : 's'} will be dismantled. Attached cables will also be removed.`} confirm="Decommission" onCancel={() => setConfirmDelete(false)} onConfirm={doDelete} />}
     </main>
   );
+}
+
+function PracticeOffer({ kind, engine, start }: { kind: ContextualTutorialKind; engine: GameEngine; start(kind: ContextualTutorialKind): void }) {
+  const [reading, setReading] = useState(false);
+  const name = kind === 'logistics' ? 'Logistics' : 'Control Groups';
+  useEffect(() => {
+    if (reading) return;
+    const timer = window.setTimeout(() => engine.acknowledgeTutorialInvitation(kind), 15000);
+    return () => window.clearTimeout(timer);
+  }, [kind, engine, reading]);
+  return <article className="notification research" onMouseEnter={() => setReading(true)} onMouseLeave={() => setReading(false)}
+    onFocus={() => setReading(true)} onBlur={() => setReading(false)}>
+    <i aria-hidden="true">?</i>
+    <button className="notification-content" aria-label={`Start ${name} practice`} onClick={() => start(kind)}>
+      <small>Start {name} practice</small>
+      <b>{kind === 'logistics' ? 'Split a supply line or merge matching materials.' : 'Group selected machines to move them together.'}</b>
+    </button>
+    <button aria-label={`Dismiss ${name} tip`} onClick={() => engine.acknowledgeTutorialInvitation(kind)}>×</button>
+  </article>;
 }
 
 function eventNotice(event: GameEvent, game: GameState): Notice {
   const tier = !game.mod ? BOT_UPGRADES.findIndex(upgrade => upgrade.id === event.projectId) : -1;
   if (tier >= 0) return { id: event.id, label: `${BOT_UPGRADES[tier].label} complete`, message: `${STAGES[tier + 1].role}. ${botUpgradeBenefits(BOT_UPGRADES[tier].id, true)}`, tone: 'research', projectId: event.projectId };
-  if (event.type === 'DepositDepleted') return { id: event.id, message: event.message, label: 'RESOURCE DEPLETED', tone: 'warning' };
-  return { id: event.id, message: event.message, label: event.projectId === 'mithrilTools' ? 'NEW RECIPES DISCOVERED' : 'RESEARCH COMPLETE', tone: 'research', projectId: researchEventProject(event) };
+  const project = getResearchProject(researchEventProject(event));
+  if (project?.trigger) return { id: event.id, label: 'New discovery', message: project.unlock, tone: 'research', projectId: project.id };
+  if (event.type === 'DepositDepleted') return { id: event.id, message: event.message, label: 'Resource depleted', tone: 'warning' };
+  return { id: event.id, message: event.message, label: event.projectId === 'mithrilTools' ? 'New recipes discovered' : 'Research complete', tone: 'research', projectId: researchEventProject(event) };
 }
 

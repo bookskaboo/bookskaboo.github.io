@@ -1,14 +1,28 @@
 # Saves and compatibility
 
+The [combined save regression](../../src/simulation/blueprints.test.ts) loads a current factory through both the manual slot and file paths. A stored factory blueprint remains placeable with its internal wiring while a Local Survey resumes from its saved countdown and pays once.
+
+The optional [Expedition Center](map-nodes-and-exploration.md#expedition-center-prototype) stores supplies in the Home node and persists orders, elapsed time, targets, repeat flags, intake policy, pauses, route counts and reports under `research.expeditions`. Old factories stay on their existing pricing path until placement. Loading checks for a single Home Center paired with dispatch data, unlocked routes, queue capacity, remaining awards, mutually exclusive Map Point research, targets, progress, counts and report shapes. Supply reservations are derived from stock and running orders on reload. Invalid dispatch records fail import. Valid selected map upgrades continue through the shared research queue.
+
 [System index](README.md)
+
+New factories save `research.resourceSocketVersion = 1`. Factories without this field keep their original shared resource outputs, including existing branches. Leave the marker absent on legacy load. Completed projects, repeat ranks, applied rules and saved cable indices determine [resource capacity](connections-and-routing.md#finite-resource-outputs). The star retains prior cable indices without reassigning material or granting ranks.
 
 Expanded [mod packages](mods.md) remain version-one data with strictly validated additive fields. The factory independently saves accepted structural distribution as modLayoutSettings, so removing a package never rerolls terrain, borders or encounter/landmark selection. landmarkModContents marks dormant package-generated natural contents for safe regeneration under current rules when first entered. Source dispatch overrides save the last successful dispatch time on the node. Old saves/packages inherit base defaults; loading does not opt legacy worlds into terrain or landmarks. Invalid configuration/failed application preserves factory state and Undo history.
 
 NODE stores game state locally in the browser. Three manual slots and an autosave retain the factory, world, research and applied mod. Undo uses a separate in-memory command history.
 
+[Blueprints](controls-and-factory-layouts.md#groups-and-templates) default to the save’s existing `factoryTemplates` array. The research ID stays `factoryTemplates`. The campaign preference `pauseDuringWorkshop` defaults to off and survives Undo. Test fields never autosave. Personal copies stay in this browser profile and origin across loads, new games and Undo. Save exports include the factory's designs only. Duplicate names get a numbered suffix. Storage errors leave the previous list intact.
+
+**Share** exports one `NODEBP1.<payload>.<checksum>` string. [The codec](../../src/simulation/blueprints.ts) uses compact UTF-8 JSON, unpadded Base64URL and an eight-digit hexadecimal checksum for copy errors. It carries relative positions, recipes, rotation, mirroring, socket order, Filter settings, Drill targets and internal links by local index. Open sockets are derived. No stock, research, mod definitions, paid work or world identifiers travel. Preview before importing an independent copy.
+
+Validation bounds the code to 500,000 characters plus limited whitespace, 40 characters per name, 500 nodes and 1,500 cables. It rebuilds from the receiver’s catalog, validates settings, overlap and cables, and checks current unlocks and world recipe restrictions before testing or placement. Missing or incompatible content can prevent import. Compatible locked designs can be kept for later. The [personal library](../../src/persistence/blueprintLibrary.ts) retains incompatible codes for re-sharing. The [isolated prototype](../../previews/blueprints/README.md) uses separate storage. Campaign import also reads its shorter version-one records.
+
 Audio settings are additive factory preferences: Music and Sound effects each retain a 0–100 volume and independent mute flag. Missing/invalid levels normalize to 50%; Undo keeps the current channel settings. The retired `sound` placeholder does not mute the new channels. Slots, autosaves, copies and exported/imported saves retain the settings, while practice reads the campaign's channel preferences. See [Audio](audio.md) for gain scaling and lifecycle.
 
 ## Persistence boundaries
+
+[Autosave](../../src/persistence/autosave.ts) records the wall-clock timestamp with the snapshot. [Save / Load](../../src/ui/panels/SavePanel.tsx) pairs it with elapsed game time. Old undated snapshots show **Date unknown**. Reading the snapshot never refreshes its date.
 
 | Data | Storage |
 | --- | --- |
@@ -16,6 +30,7 @@ Audio settings are additive factory preferences: Music and Sound effects each re
 | Autosave | `factorinode.temporary-save.v1` |
 | Shortcut assignments, geometry and attachments | Dedicated `factorinode.shortcut-*` keys |
 | Node Map layout | `factorinode.node-map-layout.v1` |
+| Personal blueprint library | `node.blueprints.personal.v1` |
 | Unapplied mod draft | `nodefactory.mod-draft.v1` |
 
 New-game autosave defaults to five minutes. Slot metadata includes name, saved time, game time and sector name. The Save / Load panel handles slot actions and file interchange. Browser storage is local to its origin/profile, so different development ports or the published URL can have separate saves.

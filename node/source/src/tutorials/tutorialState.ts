@@ -1,12 +1,28 @@
+import { newExpeditions } from '../content/expeditions';
 import { NODE_DEFINITIONS } from '../content/nodes';
 import type { GameState, MachineNode, NodeKind } from '../domain/types';
 import { createInitialState } from '../simulation/engine';
 import { generateSector, getWorldFieldSize } from '../simulation/worldGeneration';
-import { type TutorialKind, EXPANSION_OUTPOST, CONTROL_GROUP_NODE_IDS, TUTORIAL_NAMES } from './tutorialDefinitions';
+import { type TutorialKind, expansionDelivered, EXPANSION_HOME, EXPANSION_OUTPOST, CONTROL_GROUP_NODE_IDS, TUTORIAL_NAMES } from './tutorialDefinitions';
 
 export function tutorialNode(kind: NodeKind, id: string, x: number, y: number, extra: Partial<MachineNode> = {}): MachineNode {
   return { id, kind, name: NODE_DEFINITIONS[kind].name, x, y, rotation: 0, input: {}, output: {}, progressMs: 0, cycleMs: kind === 'extractor' ? 5000 : 1000, constructedAt: 0, constructionMs: 0, ...extra };
 }
+/** Keep the working Road. Only the last Wood must come from the player's outpost. */
+export function preparePracticeSurvey(game: GameState) {
+  if (!game.isTraining || game.research.expeditions || !expansionDelivered(game)) return;
+  const state = structuredClone(game);
+  state.research.expeditions = newExpeditions();
+  const home = state.sectors[EXPANSION_HOME];
+  home.nodes.push(
+    tutorialNode('expeditionCenter', 'expansion-center', 1100, 350, { input: { wood: 9 } }),
+    tutorialNode('woodenChest', 'expansion-plates-cart', 450, 690, {
+      name: 'Copper Plates', capacity: 20, output: { 'copper-plate': 8 },
+    }),
+  );
+  return state;
+}
+
 export function createTutorialState(kind: TutorialKind, board = ''): GameState {
   const state = createInitialState(1);
   state.isTraining=true;
@@ -36,7 +52,7 @@ export function createTutorialState(kind: TutorialKind, board = ''): GameState {
       add('extractor', 'tutorial-extractor-b', 650, 680);
       add('merger', 'tutorial-merger', 1010, 440);
       add('kiln', 'tutorial-kiln-a', 1330, 440, { recipeId: 'charcoal' });
-      link(forest.id, 'tutorial-extractor-a'); link(forest.id, 'tutorial-extractor-b');
+      link(forest.id, 'tutorial-extractor-a'); link(forest.id, 'tutorial-extractor-b', 1);
     } else {
       sector.nodes.find(n => n.id === 'tutorial-extractor-a')!.x = 1100;
       add('joint', 'tutorial-joint', 680, 340);

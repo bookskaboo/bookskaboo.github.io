@@ -22,7 +22,7 @@ function priceBand(tier: number) {
 
 export function usesDestinationMapPricing(game: GameState) {
   const override = game.mod?.research?.mapNode;
-  return game.mapResearchMode !== 'points' && !game.isTraining && override?.costs === undefined && !override?.costGrowth;
+  return !game.research.expeditions && game.mapResearchMode !== 'points' && !game.isTraining && override?.costs === undefined && !override?.costGrowth;
 }
 
 export function isMapFrontier(game: GameState, x: number, y: number) {

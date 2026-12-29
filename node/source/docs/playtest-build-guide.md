@@ -1,5 +1,12 @@
 # Working factories to reuse in future playtests
 
+## Expedition Center opening
+
+When Home runs out of Copper, try a Foot Patrol from a Wood-rich neighbor. On Coast seed 3788779996, three Extractors at W2 fed a Cart, then Roads through W1 to the Home Center. Five patrols helped finish the main routes. Disconnect the shipment and reuse the same Wood Cart for the Hydro line at W2. Resume patrols when a Road channel is free. Queue the Hydro trip before shipping Hydraulic Actuators. This keeps the default intake filter open for the delivery.
+
+If Road research is still running, use Splitters until Carts unlock. In the [fresh browser campaign](reviews/campaign-tutorials.md) two Copper lines supplied Simple Cores. Split one Kiln’s Charcoal between Copper and Iron, and split the second Copper Plate line between Copper Gears and a Basic Core Assembler supplied with Iron Wire. After Exploration, split the first line’s Wood before the Kiln and its Copper Plates before the Refiner. Connect both spare outputs to the Center. This supplied the first Local Survey while Road continued. Expect slower Simple Core deliveries while the Center takes Plates.
+
+
 Recorded November 5, 2026. Read this with [browser playtest startup](browser-playtest.md) before a new run. This is a build reference, not a starter factory, save injection or proof that an old layout fits a new seed.
 
 ## What the last run actually verified

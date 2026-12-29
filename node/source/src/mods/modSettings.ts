@@ -1,6 +1,7 @@
 /** Data-only numeric controls, shared by validation, defaults and the editor. */
 const setting = (category: 'production' | 'logistics' | 'obstructions' | 'maps' | 'connections', label: string, base: number, min: number, max: number, integer = true) => ({ category, label, base, min, max, integer });
 export const EXTRA_MOD_SETTINGS = {
+  resourceConnections: setting('connections', 'Starting connections per finite resource (0 = unlimited)', 2, 0, 16),
   pumpWater: setting('production', 'Pump Water per base cycle', 4, 1, 10000),
   lakeIntakes: setting('production', 'Lake Intake limit', 2, 1, 16),
   lakeIntakesRank5: setting('production', 'Lake Intake limit with Pump rank 2', 3, 1, 16),

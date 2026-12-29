@@ -15,7 +15,7 @@ function BorderSymbol({ kind, horizontal = false }: { kind: BorderObstruction; h
   return <svg viewBox={flat ? '0 0 26 10' : '0 0 10 26'} aria-hidden="true" className={`border-symbol ${flat ? 'mountain-flat' : horizontal ? 'horizontal' : ''}`}><path d={flat ? 'M1 9L5 1L9 9M9 9L13 1L17 9M17 9L21 1L25 9' : paths[kind]} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 }
 export function discoveredBorderObstructions(game: GameState) {
-  return game.borderObstructionVersion === 1 ? (game.borderObstructions ?? []).filter(edge => game.sectors[edge.from]?.visited || game.sectors[edge.to]?.visited) : [];
+  return game.borderObstructionVersion === 1 ? (game.borderObstructions ?? []).filter(edge => (game.research.expeditions&&game.research.completed.includes('expBorders')) || game.sectors[edge.from]?.visited || game.sectors[edge.to]?.visited) : [];
 }
 export function MapBorderMarkers({ game }: { game: GameState }) {
   const { min } = worldGridBounds(worldGridSize(game));
@@ -29,6 +29,6 @@ export function MapBorderMarkers({ game }: { game: GameState }) {
 }
 export function mapBorderPointsOfInterest(game: GameState, id: string) {
   if (game.borderObstructionVersion !== 1) return [];
-  const edges = sectorBorderObstructions(game, id).filter(edge => game.sectors[edge.from]?.visited || game.sectors[edge.to]?.visited);
+  const edges = sectorBorderObstructions(game, id).filter(edge => (game.research.expeditions&&game.research.completed.includes('expBorders')) || game.sectors[edge.from]?.visited || game.sectors[edge.to]?.visited);
   return edges.map(edge => ({ name: `${SIDE_LABELS[borderSide(id, edge.from === id ? edge.to : edge.from)]} · ${BORDER_NAMES[edge.kind]}` }));
 }

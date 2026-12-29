@@ -25,11 +25,12 @@ export function createInitialState(seed = Math.floor(Math.random() * 2 ** 31)): 
     mapTerrains: generateMapTerrains(seed),
     borderObstructionVersion: 1,
     borderObstructions: generateBorderObstructions(seed),
-    research: { endgameUnlockVersion: 1, unlocked: ['extractor'], contributed: {}, completed: [], mapPoints: 0, repeatableCompletions: {}, queue: [], paused: false },
+    research: { resourceSocketVersion: 1, endgameUnlockVersion: 1, unlocked: ['extractor'], contributed: {}, completed: [], mapPoints: 0, repeatableCompletions: {}, queue: [], paused: false },
     paused: false, playTimeMs: 0, achievements: [],
     preferences: { autosaveMinutes: 5, confirmDelete: true, particles: true, showGrid: true, snapToGrid: false, sound: false, ...DEFAULT_AUDIO_PREFERENCES },
     tutorialStep: 0, events: [], revision: 1, produced: {}, extracted: {}, hasCreatedConnection: false, inFlightTransfers: [],
   };
+  activateMod(undefined, state.research);
   initializeLandmarks(state);
   return state;
 }

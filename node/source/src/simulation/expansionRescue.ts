@@ -60,6 +60,7 @@ export function createResourcePotential() {
 }
 
 export function nextExpansionShortages(state: GameState): Resource[] {
+  if (state.research.expeditions) return []; // Foot Patrol only consumes renewable Wood.
   if(state.isTraining||state.mod||Object.values(state.sectors).some(s=>s.unlocked&&s.nodes.some(n=>n.kind==='devSource')))return [];
   const project = getResearchProject('mapNode')!;
   if (state.rescue?.pending || state.research.mapPoints > 0 || !isResearchAvailable(project,state.research.completed) || !remainingMapNodePurchases(state)) return [];

@@ -447,6 +447,11 @@ export function getEncounterLayoutVersion(state: GameState): 1 | 2 {
   return state.encounterLayoutVersion ?? (Object.values(state.sectors).some(sector => sectorDistance(sector.x, sector.y) > 0) ? 1 : 2);
 }
 
+/** Match the actual seeded layout without activating or materializing locked maps. */
+export function expeditionLayout(state:GameState) {
+  return getMapLayout(state.seed,getGolemPlacementTier(state),getEncounterLayoutVersion(state)===2,worldGridSize(state),state.modLayoutSettings);
+}
+
 export function sectorForState(state: GameState, x: number, y: number): SectorState {
   const saved = !state.isTraining && worldGridSize(state) === 11 && state.landmarkVersion === 1
     ? state.landmarkLayout?.find(entry => entry.sector.id === sectorId(x,y)) : undefined;

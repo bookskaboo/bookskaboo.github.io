@@ -3,15 +3,28 @@ import { TUTORIAL_CORE_COST, type TutorialStage } from './tutorialDefinitions';
 
 const corePayment = `${TUTORIAL_CORE_COST} Simple ${TUTORIAL_CORE_COST === 1 ? 'Core' : 'Cores'}`;
 
+const deliveryPrompts: Partial<Record<TutorialStage, string>> = {
+  'make-charcoal': 'Wait for the Kiln to make Charcoal.',
+  'mine-copper': 'Wait for the first Copper to reach the Extractor output.',
+  'make-plates': 'Wait for the Smelter to make a Copper Plate.',
+  'make-gears': 'Wait for the Refiner to turn two Plates into a Copper Gear.',
+  'make-core': 'Wait for two Copper Gears to become a Simple Core.',
+  'deliver-core': 'Wait for the Simple Core to reach the Research Center.',
+};
+
+export function deliveryPrompt(stage: TutorialStage, connected: boolean) {
+  return connected ? deliveryPrompts[stage] : undefined;
+}
+
 const adaptations: Partial<Record<TutorialStage, Partial<{ title: string; body: string; instruction: string }>>> = {
   'expansion-intro': {
     title: 'Bring Wood Home',
-    body: 'Roads need a Cart, Truck, or Train directly connected at each end. Road and Exploration are already researched. You have 1 Map Point.',
+    body: 'Spend your first Map Point on a Wood outpost, then ship Wood Home to earn the next one. A Road needs a Cart, Truck or Train directly at each end.',
     instruction: 'Continue to set up the delivery.',
   },
   'expansion-map-open': {
     title: 'Open the Node Map',
-    body: 'Exploration grants your first Map Point. Research Extra Map Point to earn more.',
+    body: 'Exploration gives you 1 Map Point. Spend it to activate a neighboring map. You can decide when to travel there.',
     instruction: 'Open Map or press Shift + M.',
   },
   'expansion-activate': {
@@ -21,7 +34,7 @@ const adaptations: Partial<Record<TutorialStage, Partial<{ title: string; body: 
   },
   'expansion-travel': {
     title: 'Visit the outpost',
-    body: 'Travel between activated maps is free. A rare administrative success.',
+    body: 'When a Forest runs out of free sockets, another map can supply Wood. Travel between activated maps is free.',
     instruction: 'Click Travel to node.',
   },
   'expansion-return': {
@@ -31,12 +44,12 @@ const adaptations: Partial<Record<TutorialStage, Partial<{ title: string; body: 
   },
   'expansion-outpost': {
     title: 'Return to the sending map',
-    body: 'A Road initially sends from the map where you place it.',
+    body: 'A Road starts on the sending map. Each pair carries one solid material. Trucks and Trains move larger loads.',
     instruction: 'Open Map and travel to W1.',
   },
   'expansion-road-place': {
     title: 'Build a Road pair',
-    body: 'Both endpoints need clear space. In your factory, right-click either Road to reverse the route. This disconnects both endpoints’ cables; reconnect them for the new direction.',
+    body: 'Research Road to unlock Roads and Carts in your factory. Leave space at both ends. Right-click a Road to reverse it, then reconnect both ends.',
     instruction: 'Open Build, choose Road, and place it at the highlighted east edge.',
   },
   'expansion-road-feed': {
@@ -54,10 +67,30 @@ const adaptations: Partial<Record<TutorialStage, Partial<{ title: string; body: 
     body: 'The arrow’s tail marks the input side. Put routing nodes after the Cart. At Cart level the Road moves one item every five seconds.',
     instruction: 'Drag directly from the Road output to the Cart input.',
   },
+  'expansion-wood': {
+    title: 'Supply the Expedition Center',
+    body: 'Wood arrived. This practice Center already holds 9 of the 10 Wood for a Local Survey. Your Road supplies the last one.',
+    instruction: 'Drag from the Home Cart output to the Expedition Center’s star.',
+  },
+  'expansion-plates': {
+    title: 'Share the star',
+    body: 'One star takes several cables. The practice Cart below holds 8 Copper Plates. Both Carts wait until you queue a trip.',
+    instruction: 'Connect the lower Cart to the same star. Keep the Wood cable.',
+  },
+  'expansion-survey': {
+    title: 'Send a Local Survey',
+    body: 'By default the Center takes only queued supplies. Your Motor line gets to keep its Gears. Short on Copper in your factory? Foot Patrol uses only Wood.',
+    instruction: 'Open Map → Expeditions and click Queue trip for Local Survey.',
+  },
+  'expansion-reports': {
+    title: 'You earned 1 Map Point',
+    body: 'Later trips can scout for settlements, landmarks and Golems. Use Show on map to find a report. You still need to reach the site and visit it.',
+    instruction: 'In your factory, check the next supply order before turning on Repeat. Costs rise separately for each route.',
+  },
   'expansion-complete': {
-    title: 'Wood reached the Home Cart',
-    body: 'Each Road pair carries one solid material. Truck and Train upgrades raise capacity and freight rates.',
-    instruction: '',
+    title: 'Choose how to explore',
+    body: 'You can keep researching Extra Map Point. A permanent Center switches your factory to deliveries and keeps your saved points. Map upgrades still use Cores.',
+    instruction: 'To switch after Exploration, open Map → Expeditions → Place at Home in an unmodded factory. Practice leaves your factory unchanged.',
   },
   'build-open': {
     title: 'Make your first Simple Core',
@@ -83,7 +116,7 @@ const adaptations: Partial<Record<TutorialStage, Partial<{ title: string; body: 
   },
   'mine-copper': {
     title: 'Gather Copper',
-    body: 'Like the Forest, the Copper deposit needs its own Extractor.',
+    body: 'Each deposit has its own connections. Resource Connections upgrades add one to every reserve. At five, the circles become a shared star.',
     instruction: 'Place a second Extractor and connect the Copper deposit to it.',
   },
   'make-plates': {
@@ -126,15 +159,18 @@ const adaptations: Partial<Record<TutorialStage, Partial<{ title: string; body: 
   shortcuts: { instruction: 'Inspect the shortcut bars, then continue.' },
   'options-explain': {
     body: 'In your factory, Options has Commands for controls, Recipes for ingredients, and Tutorials for practice.',
-    instruction: '',
+    instruction: 'Finish tutorial to return to your factory.',
   },
   'logistics-joint-connect': {
-    body: 'A Joint bends a cable. Its input and output share the center socket.',
+    body: 'A Joint bends one extraction route. Its input and output share the center socket. You still need one Forest socket per Extractor.',
     instruction: 'Connect Forest → Joint → Extractor.',
   },
   'logistics-joint-move': {
     body: 'The cables stay attached when the Joint moves.',
     instruction: 'Hover over the Joint, then drag its six-dot grip to the target.',
+  },
+  'logistics-joint-insert': {
+    instruction: 'Hover over the Joint. Drag its six-dot grip to the marked spot on the cable.',
   },
   'logistics-joint-complete': {
     body: 'The item keeps its original travel time through the Joint.',
@@ -162,6 +198,7 @@ const adaptations: Partial<Record<TutorialStage, Partial<{ title: string; body: 
   },
   'logistics-splitter-complete': { instruction: 'Continue to insert a Splitter.' },
   'logistics-merger-complete': { instruction: 'Continue to insert a Merger.' },
+  'control-group-complete': { instruction: 'That covers the Control Groups tutorial.' },
   'control-group-click': {
     body: 'One click, three opinions.',
     instruction: 'Single-click one grouped Extractor.',
@@ -185,7 +222,7 @@ const adaptations: Partial<Record<TutorialStage, Partial<{ title: string; body: 
   },
   'monster-camp-boundary': {
     title: 'Inspect the camp',
-    body: 'Give the border some room. Machines caught inside it shut down.',
+    body: 'Machines inside the border shut down. Fully suppress the camp to use a guarded deposit. Automatic refills leave its extraction sockets free.',
     instruction: 'Check the border, then continue.',
   },
   'monster-camp-suppression': {
@@ -212,11 +249,11 @@ const upgradeResearchCopy: Partial<Record<TutorialStage, Partial<{ title: string
   'cores-explain': {
     title: 'Process the research Cores',
     body: `The Research Center processes ${corePayment} one at a time. Selecting a card alone does not pay for it.`,
-    instruction: 'Wait for research to complete. Resume research or the simulation if paused.',
+    instruction: 'Wait for Assembler research to finish.',
   },
   'cores-complete': {
     title: 'Research complete',
-    body: 'In your factory, queue up to four projects with Queue research or by double-clicking cards. Enable Simple upgrade to unlock the Basic Core recipe; Exploration needs Simple and Basic Cores.',
+    body: 'In your factory, queue up to four projects with Queue research or by double-clicking cards. Enable Simple upgrade to unlock the Basic Core recipe. Exploration needs Simple and Basic Cores.',
   },
 };
 

@@ -1,10 +1,18 @@
 # Research and Upgrades
 
+## Research after Expedition Center placement
+
+In the [Expedition Center](map-nodes-and-exploration.md#expedition-center-prototype), Map upgrades exposes existing Road, crossing, expansion, relocation and landfill research alongside twelve additional projects. The Research Center still processes the same shared queue, pause and Core payments. Expeditions have their own queue and neither consume lab cycles nor advance Extra Map Point prices. The map-only projects are looked up separately from the base and mod project catalog in [research.ts](../../src/content/research.ts).
+
+Each additional project requires Exploration and the corresponding tier. Pay five of each Core through that tier. Basic unlocks Goblin survey. Automata unlocks Lake survey, Expedition Storage I (100 per item) and Expedition Planning (six orders). Hydro unlocks Dwarven survey and Efficient Packing. Shiny unlocks Border survey, Expedition Storage II (160 per item after I) and Advanced Reconnaissance (up to two matches per trip). Complex unlocks Landmark survey and Parallel Expeditions (after Planning, the first order and the first different route may advance together). Final production unlocks Golem survey. [Definitions](../../src/content/expeditions.ts) include the complete prices and gates.
+
 [System index](README.md) · [Complete research catalog](catalogs/research.md)
 
 Applied [Mods](mods.md) retain their Research screen and can edit category, rank caps, supported automatic conditions, discovery text and completed node processing/capacity effects. Paid research explicitly removes an automatic trigger; automatic mod conditions honor prerequisites. Existing efficiency-rank factors can be overridden. Effects read the owning factory’s current earned ranks, including after save/load and Undo. Character-upgrade mod pricing remains deferred; built-in non-machine side effects still follow their project IDs.
 
 Unmodded factories use **Upgrades** (Q) for character progression and ordinary research. The robot uses this world's resources to manufacture Cores and upgrade itself. The single Research Center stays anchored at Home and processes synchronized Core sets. Applied-mod factories retain the existing Research screen/catalog while support for the new progression is deferred.
+
+Exploration includes saving, sharing and placing [blueprints](controls-and-factory-layouts.md#groups-and-templates). The optional [Blueprint Workshop](catalogs/research.md#research-factoryTemplates) follows [Basic upgrade](catalogs/research.md#research-automataCore) at Automata and costs 5 Simple, 5 Basic and 5 Automata Cores. The existing `factoryTemplates` project ID preserves completed research and contributions. Older factories with this project already complete retain access to both tools.
 
 ## Character progression
 
@@ -27,7 +35,22 @@ Simple upgrade is selectable at the start. Every later upgrade becomes selectabl
 
 Stable recipe project IDs represent their preceding character upgrade: basicCore is Simple upgrade, through finalCore as Complex upgrade. finalBotUpgrade is the new Final character upgrade. The [catalog transform](../../src/content/botUpgrades.ts) applies only to the unmodded runtime catalog; the preserved base catalog still supports deferred applied-mod factories. Existing completed recipe projects and payments migrate without repayment; [save policy](saves-and-compatibility.md#migration-policy) owns this boundary.
 
+## Resource Connections
+
+These optional projects add one extraction connection per [finite reserve](connections-and-routing.md#finite-resource-outputs). Each requires the previous purchase and its own milestone. Unlocking the tier makes the project available. Completing its payment increases capacity. The effect changes neither extraction speed nor reserves.
+
+| Project | Earliest availability | Standard bill | Result |
+| --- | --- | --- | --- |
+| Resource Connections 1 | Basic upgrade opens Automata | 5 each through Basic | 3 circles |
+| Resource Connections 2 | Shiny upgrade opens Complex | 10 each through Automata | 4 circles |
+| Resource Connections 3 | Complex upgrade opens Final assembly | 15 each through Shiny | Shared star with 5 connections |
+| Resource Connection Capacity | First Final Core produced | 1 each of all seven Cores for the first rank | 6, then +1 per rank |
+
+Repeat ranks use the ordinary growth formula, rounding 1.5 raised to the number of purchased ranks up to a whole number of each Core. The first five bills are 1, 2, 3, 4 and 6 of each. There is no standard rank cap. The first repeat costs the same set as [victory](endgame-and-victory.md#halves-and-final-core). Both are independently selectable. These projects are omitted from the ordinary catalogs of legacy and unlimited factories.
+
 ## Discoveries and ordinary projects
+
+Automatic milestones are labeled discoveries in notifications and the Journal. The Suppression Bot trigger uses the same [encounter](../../src/domain/encounters.ts) as Monster Camps practice. An activated, unvisited sector does not qualify. Selecting a locked project in Upgrades shows the pending requirement and disables Queue research until it is satisfied.
 
 [Landmarks](landmarks.md) extend Resource Relocation to every landmark type. Its post-victory-research gate and one-time price of one of each of the seven Core types are unchanged. Moves remain within the current Map Node and have no additional material fee; no separate landmark project is added.
 
@@ -48,6 +71,7 @@ The right column orders mutually exclusive Production nodes/Node upgrades filter
 <a id="optional-queue-and-research-pause"></a>
 
 ## Queue and priority
+
 
 Single-click selects a card. Double-click or Queue research appends it. Four distinct cards, including the active queued project, run FIFO. Duplicate, unavailable and full-queue attempts explain the result. Completion removes the card and starts the next eligible project. Each repeatable appears at most once at a time. Removing a project retains its paid contributions.
 

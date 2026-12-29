@@ -82,7 +82,7 @@ export const RESEARCH_FLAVOR: Record<string, string> = {
   mineralRegeneration2: 'A slightly less geological timescale.',
   highPressureIntakes: 'The Lake has received a larger request.',
   endgameTheory: 'Completion remains a working theory.',
-  factoryTemplates: 'Repeat your successes. Also your layout.',
+  factoryTemplates: 'A controlled environment for uncontrolled experimentation.',
   powerDistribution: 'A distribution plan for your latest shortage.',
   treePlanter1: 'The apology is being expedited.',
   mineralRecovery1: 'Same rubbish. Shorter meeting.',

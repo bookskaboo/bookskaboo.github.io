@@ -1,3 +1,4 @@
+import { expeditionOrders, expeditionStatus } from '../simulation/expeditions';
 import { groveProgress } from './groveProgress';
 import { BOT_FRAMES, BOT_GUNS } from '../content/botAssembly';
 import { ALPHA_AP, CORNER_ITEMS, FOUNDRY_INPUTS, GROVE_GROWTH, RECLAMATION_QUOTAS } from '../content/endgame';
@@ -56,6 +57,7 @@ export function productionExplanation(node: MachineNode, game: GameState, sector
   else if (recipe?.unlockResearch && !isRecipeUnlocked(recipe.id, game.research.completed, game.research.legacyHalfRecipesUnlocked)) summary = 'Required recipe research is incomplete.';
   else if (recipe && requiredRoom > 0 && used + requiredRoom > capacity) summary = `Output/waste buffer full: ${used}/${capacity} stored; next batch needs ${requiredRoom} free spaces. Drain the output or waste route.${botBuild ? ` Next build: ${botBuild.recipe.name}.` : ''}`;
   else if (missing.length) summary = `Waiting for ${missing.map(input => `${node.kind === 'recycler' ? materialTypeName(input.item) : ITEM_NAMES[input.item]} (${input.available}/${input.required})`).join(', ')}.`;
+  else if (node.kind === 'expeditionCenter') summary = expeditionStatus(game.research, node) + '. Click to manage expeditions on the Node Map.';
   else if (getNodeCapabilities(node.kind).behavior === 'research') summary = researchCenterView(node, game).summary;
   else if (recipe) summary = `${node.progressMs > 0 ? 'Producing' : 'Ready to produce'} ${recipe.name}.`;
   else if (node.landmark === 'tri' && cue.blockedOutputs.length) summary = 'Output branch full. Each outlet holds up to 5 items; the shared cycle waits for all three.';
@@ -109,6 +111,9 @@ export function productionVisual(node: MachineNode, game: GameState, sector: Sec
     if (!source || source.disabled || (source.kind !== 'devSource' && (!source.resourceItem || (!source.infiniteResource && (source.resourceRemaining ?? 0) <= 0)))) visual.missingInputs = [0];
     if (node.landmark === 'tri') visual.blockedOutputs = (node.triOutput??[0,0,0]).flatMap((count,index)=>count>=5?[index]:[]);
     else if (total(node.output) >= (modNode(node.kind)?.capacity ?? 5)) visual.blockedOutputs = [0];
+  } else if (behavior === 'expedition') {
+    if (!game.research.expeditions?.paused && expeditionOrders(game.research,node).some(order => order.missing.length)) visual.missingInputs = [0];
+    return visual;
   } else if (behavior === 'research') {
     const required = outstandingResearchCores(game.research);
     if (!required.length) return visual;

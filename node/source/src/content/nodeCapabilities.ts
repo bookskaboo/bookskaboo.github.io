@@ -8,7 +8,7 @@ export type NodeBehavior =
   | 'dev-source'
   | 'landmark' | 'golem'
   | 'resource' | 'lake' | 'extractor' | 'recipe' | 'bot-assembly' | 'router'
-  | 'buffer' | 'storage' | 'research' | 'generator' | 'planter'
+  | 'expedition' | 'buffer' | 'storage' | 'research' | 'generator' | 'planter'
   | 'inventory' | 'filter' | 'road' | 'mining-drill'
   | 'monster-camp' | 'tribute' | 'big-hole';
 
@@ -84,6 +84,7 @@ export const NODE_CAPABILITIES: Record<NodeKind, NodeCapabilities> = {
 
   charcoalGenerator: capability('generator', { inputCapacity: 5, defaultCapacity: 100, multiOutput: true }),
   treePlanter: capability('planter', { inputCapacity: 10, perItemInputCapacity: true, efficiencyFamily: 'treePlanter' }),
+  expeditionCenter: capability('expedition', { inputCapacity:60, perItemInputCapacity:true, multiInput:true, globallyUnique:true, duplicateAllowed:false }),
   researchCenter: capability('research', { inputCapacity: 5, perItemInputCapacity: true, multiInput: true, efficiencyFamily: 'researchCenter', globallyUnique: true, duplicateAllowed: false }),
 
   'monster-camp': capability('monster-camp', { worldObstacle: true, duplicateAllowed: false }),

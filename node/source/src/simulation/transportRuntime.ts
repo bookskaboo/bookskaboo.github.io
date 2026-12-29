@@ -1,3 +1,5 @@
+import { remainingMapNodePurchases } from '../content/research';
+import { expeditionIntake } from '../content/expeditions';
 import { ITEM_NAMES } from '../content/items';
 import { WASTE_ITEMS } from '../content/progression';
 import { FOUNDRY_INPUTS } from '../content/endgame';
@@ -33,6 +35,11 @@ export class TransportRuntime {
   private get state() { return this.getState(); }
 
   inputCapacity(node: MachineNode, item: ItemId) {
+    if (node.kind === 'miningDrill') {
+      const capacity = modNode(node.kind)?.inputCapacity ?? getNodeCapabilities(node.kind).inputCapacity ?? 5;
+      return Math.min(capacity, Math.max(0,modRule('drillMotors') - (node.miningProgress ?? 0)));
+    }
+    if (node.kind==='expeditionCenter') return remainingMapNodePurchases(this.state) ? expeditionIntake(this.state.research,item) : 0;
     if (isCartKind(node.kind)) return Math.max(0, Math.min(modNode(node.kind)?.inputCapacity ?? Infinity, cartCapacity(node) - sum(node.output)));
     if(node.kind==='cornerChallenge')return node.cornerType==='foundry'?(FOUNDRY_INPUTS[item]??0):100;
     if (node.kind === 'road') return 0;

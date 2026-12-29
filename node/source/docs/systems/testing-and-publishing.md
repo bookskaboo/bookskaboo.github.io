@@ -1,5 +1,15 @@
 # Testing and publishing
 
+Use the [browser playtest checklist](../browser-playtest.md#what-to-look-for-while-playing) to check node names, material requests, legibility, hidden controls and state changes alongside actual deliveries. Compare Workshop Test inputs and normal campaign wiring. [Drill inspector tests](../../src/ui/drillInspector.test.tsx) check the switch from installation to remaining reserve. [Expedition panel tests](../../src/ui/ExpeditionPanel.test.tsx) distinguish active loads from future prices, verify labeled supply bars and check that a funded map stops asking for cargo. [Blueprint preview checks](../../src/ui/BlueprintLibrary.test.tsx) cover readable open sockets, counts and Build selection guidance.
+
+[Tutorial layout checks](../../src/tutorials/tutorialCamera.test.ts) cover compact Basics targets, the east Road, the Home supply Carts and production instructions. In browser practice drag the actual cables, confirm that the lower Cart is clear of the card, and check the point award. Verify movement with the Joint grip, both selection directions, the research payment count and full camp suppression. See the [browser review](../typography-style-review.md#guided-practice-browser-review).
+
+[Campaign invitation checks](../reviews/campaign-tutorials.md#node-0921-retest) need a fresh factory with no Dev unlocks. Check optional practice after multi-selection and the first Simple Core. Compare the library before and after the final Exploration payment, then separate activation from first travel. Check Bot Plant availability at both points. After practice compare Finish, Exit, another visit and the real camp’s AP. Reopen Save / Load twice while paused to compare the timestamp on the same autosave. Test placement under an active discovery notice. Check the Journal filter, focused link and scroll position after returning from Build.
+
+[Build tests](../../src/ui/panels/BuildPanel.test.tsx) check the displayed research name and locked state. [Save tests](../../src/ui/panels/SavePanel.test.tsx) check unavailable and unreadable slots. [Dialog tests](../../src/ui/components/Dialog.test.tsx) check Cancel precedes a destructive action. In the browser, verify keyboard focus on Cancel when a checkbox comes first. At phone width scroll Options, Dev controls and populated Stock overview to their final rows and check the [panel layout rules](../node-ui-style-guide.md#panels-and-controls).
+
+[Expedition regressions](../../src/simulation/expeditions.test.ts) cover all 64 ordered route pairs, repeat limits, interrupted deliveries, point and cargo reservations, and paused queues. [Workshop checks](../../src/simulation/blueprints.test.ts) cover transferable Drills, current research, isolation and placement. [Expansion practice](../../src/tutorials/tutorialRuntime.test.ts) includes disconnecting and restoring the Copper Plate cable after queuing.
+
 [System index](README.md)
 
 Verification should match the change: catalog consistency, simulation behavior, browser interaction, normal-play balance and live publication establish different things. Keep those claims separate in history and reports.

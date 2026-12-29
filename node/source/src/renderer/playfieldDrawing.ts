@@ -20,6 +20,17 @@ const CANVAS_FONTS = {
   mono: ['Cascadia Mono', 'Consolas', 'ui-monospace', 'monospace'],
 };
 
+// Shared playfield roles for Research and Expedition Centers.
+export const centerStatusLabel = () => label('', 12, 0xbec8ce, '500');
+export const centerMaterialLabel = (color: number) => label('', 11, color, 'normal');
+export const nodeProgressLabel = (value: string) => label(value, 12, 0xf0f2f4, 'normal', 'mono');
+
+export function drawCenterStatus(plate: Graphics, top: number, width: number, active: boolean) {
+  plate.roundRect(0, top, width, 22, 5)
+    .fill({ color: active ? 0x302d23 : 0x242a2f, alpha: .98 })
+    .stroke({ color: active ? 0x8b7949 : 0x67747e, width: 1, alpha: .85 });
+}
+
 export function label(text: string, size: number, color: number, weight: TextStyle['fontWeight'] = 'normal', family: keyof typeof CANVAS_FONTS = 'ui') {
   const rendered = new Text({
     text,

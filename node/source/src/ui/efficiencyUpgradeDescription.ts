@@ -1,3 +1,6 @@
+import { isSocketProject, resourceCapacity } from '../content/resourceSockets';
+import { isResearchAvailable } from '../content/research';
+import { atResearchCap } from '../content/endgame';
 import { getEfficiencyMultiplier } from '../content/efficiency';
 import { efficiencyFactors, hasForestryCapacity, MACHINE_EFFICIENCY } from '../content/machineEfficiency';
 import { isRecipeUnlocked, RECIPES, RECIPE_GROUPS } from '../content/recipes';
@@ -10,6 +13,12 @@ const seconds = (ms: number, factor: number) => `${recipeSeconds(ms * factor)} s
 
 /** Compare with the owned rank without changing research, recipe costs or simulation. */
 export function efficiencyUpgradeDescription(project: ResearchProject, game: GameState): string | undefined {
+  if (isSocketProject(project.id)) {
+    const current = resourceCapacity(game.research);
+    const complete = atResearchCap(project, game.research) || (!project.repeatable && game.research.completed.includes(project.id));
+    const change = complete || !isResearchAvailable(project, game.research.completed) ? '' : `Connections per reserve: ${current} → ${current + 1}. `;
+    return change + (project.description || project.unlock);
+  }
   // Applied mods retain their authored descriptions and may change rates/recipes.
   if (game.mod) return undefined;
   const definition = MACHINE_EFFICIENCY.find(({ family, start }) =>

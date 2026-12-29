@@ -1,3 +1,5 @@
+import { validExpeditions, routes, queueSize } from '../content/expeditions';
+import { expeditionBudget } from '../simulation/expeditions';
 import { validateMod } from '../mods/modValidation';
 import { audioPreferences } from '../domain/audioPreferences';
 import { isWorldGridSize, worldGridSize } from '../domain/worldGrid';
@@ -180,6 +182,7 @@ function normalizeGameState(value: GameState) {
   if (value.worldGridSize !== undefined && !isWorldGridSize(value.worldGridSize)) return null;
   if (value.worldRulesVersion !== undefined && value.worldRulesVersion !== 1 && value.worldRulesVersion !== 2) return null;
   const state = structuredClone(value);
+  if (state.research.expeditions !== undefined && !validExpeditions(state.research.expeditions)) return null;
   try { validateLayoutSettings(state); } catch { return null; }
   try { validateLandmarks(state); } catch { return null; }
   if (state.researchHintHistory !== undefined) {
@@ -198,6 +201,15 @@ function normalizeGameState(value: GameState) {
   state.produced ??= {}; state.extracted ??= {}; state.hasCreatedConnection ??= false; state.research.completed ??= []; state.research.repeatableCompletions ??= {};
   migrateCoreResearch(state);
   migrateUpgrades(state);
+  const dispatch = state.research.expeditions;
+  const centers = Object.entries(state.sectors).flatMap(([id,sector]) =>
+    sector.nodes.filter(n => n.kind === 'expeditionCenter').map(() => id));
+  if (dispatch) {
+    if (centers.length !== 1 || centers[0] !== '5,5' || dispatch.queue.length > queueSize(state.research) ||
+        dispatch.queue.some(trip => !state.research.completed.includes(routes[trip.route].gate)) ||
+        state.research.selected === 'mapNode' || state.research.queue?.includes('mapNode')) return null;
+    if (dispatch.queue.length !== expeditionBudget(state).awards.size) return null;
+  } else if (centers.length) return null;
   if (!borderRoadPermissionsValid(state)) return null;
   state.preferences ??= { autosaveMinutes: 5, confirmDelete: true, particles: true, showGrid: true, snapToGrid: false, sound: false };
   Object.assign(state.preferences, audioPreferences(state.preferences));

@@ -135,7 +135,13 @@
   .tutorial-callout { --tutorial-action-height: 32px; padding: 12px 14px; }
 }
 @media (max-width: 720px) {
-  .training-session { --tutorial-reserve: 160px; }
+  .training-session { --tutorial-reserve: 196px; }
+  /* Let an open lesson panel use the space occupied by inactive shortcuts. */
+  .training-session:has(.modal-backdrop) { --hud-bottom: var(--hud-gap); }
+  .training-session:has(.modal-backdrop) .shortcut-bars-layer { display:none; }
+  .training-session .tutorial-layer[data-stage="control-group-move"] .tutorial-placement-target span {
+    top:50%; left:-6px; transform:translate(-100%, -50%);
+  }
   .training-session:has(.tutorial-callout.details-expanded) { --tutorial-reserve: min(38dvh, 230px); }
   .training-session .tutorial-callout { right: var(--hud-gap); width: auto; max-height: var(--tutorial-reserve); }
   .training-session .modal-backdrop { padding-inline: var(--hud-gap); padding-bottom: calc(var(--hud-bottom) + var(--tutorial-reserve)); }
@@ -174,14 +180,17 @@
   .welcome-points { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 700px) and (max-height: 760px) {
-  :root, .game-shell { --hud-height: 90px; --hud-button-height: 40px; --tutorial-reserve: 145px; }
+  :root, .game-shell { --hud-height: 90px; --hud-button-height: 40px; }
   .topbar { grid-template-rows: 28px 40px; padding: 5px; gap: 5px; }
   .brand-mark { scale: .65; }
   .modal-trigger-strip .pause-button { inset: 5px 5px auto auto; height: 28px; }
   .shortcut-bars-layer[data-stacked="true"] .node-shortcut-bar { height: 39px; padding-block: 3px; }
   .shortcut-bars-layer[data-stacked="true"] .shortcut-slot > button { width: 33px; height: 33px; flex-basis: 33px; }
   .shortcut-bars-layer[data-stacked="true"] .shortcut-slot > button > i .node-icon { width: 24px; height: 24px; }
-  .training-session .tutorial-callout { padding: 9px 11px; }
+  .training-session .tutorial-callout { padding: 9px 11px; gap:4px; }
+  .training-session .tutorial-heading h2 { font:var(--ui-section-font); }
+  .training-session .tutorial-button { padding-inline:8px; }
+  .training-session .tutorial-instruction { padding:3px 7px; }
   .training-session .modal .panel-header { min-height: 44px; padding-block: 5px; }
   .training-session .category-tabs { padding-block: 5px; }
   .training-session .category-tabs button { min-height: 30px; padding-block: 5px; }

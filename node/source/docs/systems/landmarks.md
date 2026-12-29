@@ -11,7 +11,7 @@ New standard 11×11 campaigns contain seventeen permanent Production landmarks, 
 | Landmark | Count | Operation |
 | --- | ---: | --- |
 | Rapid machines | 6 | Two Refiners, two Smelters, one Assembler and one Fabricator. Fixed family; ordinary ingredients and yields; 10% base recipe time. Speed research does not stack. |
-| Tri Extractor | 6 | One shared ordinary five-second extraction cycle consumes one reserve unit and adds one identical item to each of three independent five-item output buffers. Ordinary Extractor upgrades apply. Any full branch pauses the shared cycle. |
+| Tri Extractor | 6 | Uses one [reserve connection](connections-and-routing.md#finite-resource-outputs). One shared ordinary five-second extraction cycle consumes one reserve unit and adds one identical item to each of three independent five-item output buffers. Ordinary Extractor upgrades apply. Any full branch pauses the shared cycle. |
 | Doubler | 3 | One Refiner, one Assembler and one Fabricator. Ordinary ingredients, cycle times and family speed upgrades; double every resolved output, including waste. |
 | Reclaimer | 1 | Ordinary unlocked Recycler recipes with no Water socket, buffer or ingredient cost. Fixed 25% base cycle time; Recycler speed research does not stack. |
 | Unknown Device | 1 | Accepts any of the seven Core tiers. Consumes the oldest waiting Core and produces two of its tier after a fixed five seconds. No recipe, original ingredient bill or speed upgrades. |

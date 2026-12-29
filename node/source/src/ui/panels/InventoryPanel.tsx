@@ -7,9 +7,9 @@ import { Dialog } from '../components/Dialog';
 
 export function InventoryPanel({ inventory, onClose }: { inventory: Partial<Record<ItemId, number>>; onClose(): void }) {
   const entries = Object.entries(inventory).filter(([, count]) => (count ?? 0) > 0) as [ItemId, number][];
-  return <div className="modal-backdrop"><Dialog panel className="modal inventory-modal glass" aria-label="Inventory" onDismiss={onClose}>
+  return <div className="modal-backdrop"><Dialog panel className="modal inventory-modal glass" aria-label="Stock overview" onDismiss={onClose}>
     <PanelHeader title="Stock overview" onClose={onClose} />
-    <div className="inventory-summary"><b>{entries.reduce((total, [, count]) => total + count, 0)}</b><span>items in buffers</span></div>
+    <div className="inventory-summary"><b>{entries.reduce((total, [, count]) => total + count, 0).toLocaleString()}</b><span>items in buffers</span></div>
     <div className="inventory-grid">
       {entries.map(([item, count]) => {
         const color = itemColorCss(item);

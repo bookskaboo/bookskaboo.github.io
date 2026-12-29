@@ -40,6 +40,11 @@ export function lessonSatisfied(stage: TutorialStage, state: GameState, panel: s
     case 'expansion-road-place': return state.activeSectorId === EXPANSION_OUTPOST && nodes.some(node => node.kind === 'road' && node.roadMode === 'export' && node.pairedSectorId === EXPANSION_HOME);
     case 'expansion-road-feed': return expansionCable(sector, true)?.connected ?? false;
     case 'expansion-deliver': return state.activeSectorId === EXPANSION_HOME && expansionDelivered(state);
+    case 'expansion-wood': return link('expansion-home-chest', 'expansion-center');
+    case 'expansion-plates': return link('expansion-home-chest', 'expansion-center') &&
+      link('expansion-plates-cart', 'expansion-center');
+    case 'expansion-survey': return (state.research.expeditions?.completed.local ?? 0) > 0 &&
+      state.research.mapPoints > 0;
     case 'build-open': return panel === 'build';
     case 'build-explain': return placing === 'extractor';
     case 'build-place': return has('extractor');
@@ -71,4 +76,4 @@ export function lessonSatisfied(stage: TutorialStage, state: GameState, panel: s
   }
 }
 
-export const MANUAL_STAGES = new Set<TutorialStage>(['logistics-splitter-inserted', 'logistics-merger-inserted', 'options-open', 'control-group-created', 'control-group-click-complete', 'control-group-double-click-complete', 'control-group-moved', 'control-group-forward-complete', 'control-group-reverse-complete', 'control-group-complete', 'research-explain', 'cores-complete', 'shortcuts', 'options-explain', 'logistics-joint-complete', 'logistics-splitter-complete', 'logistics-merger-complete', 'monster-camp-boundary', 'monster-camp-growth', 'expansion-intro', 'expansion-complete']);
+export const MANUAL_STAGES = new Set<TutorialStage>(['logistics-splitter-inserted', 'logistics-merger-inserted', 'options-open', 'control-group-created', 'control-group-click-complete', 'control-group-double-click-complete', 'control-group-moved', 'control-group-forward-complete', 'control-group-reverse-complete', 'control-group-complete', 'research-explain', 'cores-complete', 'shortcuts', 'options-explain', 'logistics-joint-complete', 'logistics-splitter-complete', 'logistics-merger-complete', 'monster-camp-boundary', 'monster-camp-growth', 'expansion-intro', 'expansion-reports', 'expansion-complete']);

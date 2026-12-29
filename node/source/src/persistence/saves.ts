@@ -87,6 +87,11 @@ export function parseSaveFile(text: string): SaveSlot {
 }
 
 export function readAutosave(): SaveSlot | null {
-  try { const parsed = JSON.parse(localStorage.getItem(AUTOSAVE_KEY) ?? 'null'); return normalizeSlot(parsed) ?? (normalizeLegacy(parsed) ? normalizeSlot({ state: parsed, savedAt: Date.now() }) : null); }
+  try {
+    const parsed = JSON.parse(localStorage.getItem(AUTOSAVE_KEY) ?? 'null');
+    const slot = record(parsed);
+    // Raw snapshots before timestamp support have no reliable wall-clock date.
+    return normalizeSlot(slot.state || slot.data ? slot : { state: parsed, savedAt: number(slot.savedAt, 0) });
+  }
   catch { return null; }
 }

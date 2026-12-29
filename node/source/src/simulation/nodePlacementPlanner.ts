@@ -25,7 +25,7 @@ export interface RoadPlacementTarget {
 /** Plans are used immediately by the engine; previews never mutate factory state. */
 export class NodePlacementPlanner {
   constructor(private readonly getState: () => GameState, private readonly getSector: () => SectorState,
-    private readonly makeId: (prefix: string) => string) {}
+    private readonly makeId: (prefix: string) => string, private readonly workshop = () => false) {}
   private get state() { return this.getState(); }
 
   planNodePlacement(kind: NodeKind, x: number, y: number, preview = false) {
@@ -33,13 +33,19 @@ export class NodePlacementPlanner {
     if (kind === 'fluidRoad' || DEFERRED_POWER_NODES.has(kind)) return;
     if (!def || (def.hidden && !def.legacyAlias && kind !== 'devSource')) return;
     if (modNode(kind)?.template && !isNodeUnlocked(kind, this.state.research.unlocked) && !preview) return;
-    const lockedStorage = (def.category === 'Storage' || isCartKind(kind)) && !isNodeUnlocked(kind, this.state.research.unlocked);
+    const testOutput = kind === 'storage' && this.workshop();
+    const lockedStorage = !testOutput && (def.category === 'Storage' || isCartKind(kind)) && !isNodeUnlocked(kind, this.state.research.unlocked);
     const lockedBotPlant = kind === 'botPlant' && !isNodeUnlocked(kind, this.state.research.unlocked);
     if ((lockedStorage || lockedBotPlant) && !preview) return;
     const capabilities = getNodeCapabilities(kind);
+    if (kind==='expeditionCenter') {
+      const r=this.state.research;
+      if (this.workshop() || this.state.isTraining || this.state.mod || !r.completed.includes('exploration') ||
+        r.queue?.includes('mapNode') || r.selected==='mapNode' || Object.values(r.projectContributions?.mapNode??{}).some(Boolean)) return;
+    }
     if(capabilities.globallyUnique&&this.state.activeSectorId!=='5,5')return;
-    if((kind==='storage'||kind==='inventory')&&Object.values(this.state.sectors).flatMap(s=>s.nodes).filter(n=>n.kind===kind).length>=placementLimit(this.state,kind))return;
-    const uniqueNodeBlocked = capabilities.globallyUnique && Object.values(this.state.sectors).some((sector) => sector.nodes.some((node) => getNodeCapabilities(node.kind).globallyUnique));
+    if(!testOutput&&(kind==='storage'||kind==='inventory')&&Object.values(this.state.sectors).flatMap(s=>s.nodes).filter(n=>n.kind===kind).length>=placementLimit(this.state,kind))return;
+    const uniqueNodeBlocked = capabilities.globallyUnique && Object.values(this.state.sectors).some((sector) => sector.nodes.some((node) => getNodeCapabilities(node.kind).globallyUnique && getNodeCapabilities(node.kind).behavior===capabilities.behavior));
     if (uniqueNodeBlocked && !preview) return;
     const roadPair = capabilities.pairedSectorPlacement ? this.findRoadPair(x, y) : undefined;
     const crossingRequirement = roadPair ? borderCrossingFailure(this.state, this.getSector().id, roadPair.sector.id) : undefined;

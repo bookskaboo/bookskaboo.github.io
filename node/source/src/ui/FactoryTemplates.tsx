@@ -1,10 +1,30 @@
 import {useState} from 'react';
-import type {GameState} from '../domain/types';
 import type {GameEngine} from '../simulation/engine';
-export function FactoryTemplates({game,engine,selectedIds}:{game:GameState;engine:GameEngine;selectedIds:string[]}){
- const[name,setName]=useState('Factory module'),[index,setIndex]=useState(0),[x,setX]=useState(700),[y,setY]=useState(500),[message,setMessage]=useState('');
- if(!game.research.completed.includes('factoryTemplates'))return null;
- const preview=engine.getTemplatePreview(index,x,y),nodes=preview?.nodes??[];
- const minX=Math.min(x,...nodes.map(n=>n.x)),minY=Math.min(y,...nodes.map(n=>n.y)),maxX=Math.max(x+400,...nodes.map(n=>n.x+260)),maxY=Math.max(y+200,...nodes.map(n=>n.y+240));
- return <details className="factory-template-controls"><summary>Factory templates</summary><p>Save machines and their internal cables. Roads, the lab, and global-pool nodes stay behind. They have commitments.</p><label>Name <input value={name} maxLength={40} onChange={e=>setName(e.target.value)}/></label><button disabled={!selectedIds.length} onClick={()=>setMessage(engine.saveFactoryTemplate(name,selectedIds)?'Template saved.':'Select eligible machines first.')}>Save selection</button><label>Layout <select value={index} onChange={e=>setIndex(+e.target.value)}>{game.factoryTemplates?.map((t,i)=><option key={t.name} value={i}>{t.name}</option>)}</select></label><label>World X <input type="number" value={x} onChange={e=>setX(+e.target.value)}/></label><label>World Y <input type="number" value={y} onChange={e=>setY(+e.target.value)}/></label>{preview&&<><svg viewBox={`${minX-140} ${minY-120} ${maxX-minX+280} ${maxY-minY+240}`} width="100%" height="160" aria-label="Batch placement preview">{preview.connections.map(c=>{const a=nodes.find(n=>n.id===c.from)!,b=nodes.find(n=>n.id===c.to)!;return <line key={c.id} x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="#8ec8bd" strokeWidth="8"/>;})}{nodes.map(n=><rect key={n.id} x={n.x-120} y={n.y-90} width="240" height="180" fill={preview.valid?'#337d70':'#a34d4d'} stroke="#ced8d5" strokeWidth="5"/>)}</svg><p>{nodes.length} nodes · {preview.connections.length} links · {preview.valid?'Fits here':'Blocked or outside field'}</p><button disabled={!preview.valid} onClick={()=>setMessage(engine.placeFactoryTemplate(index,x,y)?'Layout placed.':'Placement blocked.')}>Place layout</button></>}<p role="status">{message}</p></details>;
+import {captureDesign,hasBlueprints,hasWorkshop,type Blueprint} from '../simulation/blueprints';
+import {createWorkshop} from '../simulation/blueprintWorkshop';
+import {BlueprintLibrary} from './BlueprintLibrary';
+
+export function FactoryTemplates({engine,selectedIds,onStart,onPaste}:{
+  engine:GameEngine;selectedIds:string[];onStart?(lab:GameEngine):void;onPaste():void
+}){
+  const [library,show]=useState<true|Blueprint>();
+  const [message,say]=useState('');
+  const game=engine.getState();
+  if(!hasBlueprints(game))return null;
+  const start=(plan?:Blueprint)=>onStart?.(createWorkshop(game,plan));
+  const attempt=(fn:()=>void)=>{try{say('');fn()}catch(err){say((err as Error).message)}};
+  const capture=()=>captureDesign(engine.getSector(),selectedIds,'Factory line');
+  return <div className="bp-launch">
+    <div className="bp-row">
+      <button className="bp-main" data-tooltip="Blueprints" data-tooltip-detail="Place a saved layout or import a blueprint code." onClick={()=>show(true)}>Blueprints</button>
+      <button disabled={!selectedIds.length} data-tooltip="Save selection" data-tooltip-detail={selectedIds.length?'Save the selected nodes and their internal cables.':'Select nodes on the field first.'} onClick={()=>attempt(()=>show(capture()))}>Save selection</button>
+      {hasWorkshop(game)&&onStart&&<>
+        <button data-tooltip="Blueprint Workshop" data-tooltip-detail="Build and test a layout with your unlocked machines." onClick={()=>attempt(()=>start())}>Blueprint Workshop</button>
+        {!!selectedIds.length&&<button data-tooltip="Test selection" data-tooltip-detail="Open a copy of this selection in the Workshop." onClick={()=>attempt(()=>start(capture()))}>Test selection</button>}
+      </>}
+    </div>
+    {message&&<p role="status">{message}</p>}
+    {library&&<BlueprintLibrary campaign={engine} initial={library===true?undefined:library} onClose={()=>show(undefined)}
+      onPlace={t=>{engine.holdBlueprint(t);onPaste()}} onWorkshop={onStart?start:undefined}/>}
+  </div>
 }

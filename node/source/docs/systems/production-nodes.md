@@ -10,7 +10,7 @@ Production nodes gather resources, process recipes, assemble bots or create Fore
 
 | Node | Role and configuration |
 | --- | --- |
-| Extractor | Connect a natural reserve; the source determines the resource. Base cycle is 5 seconds with a five-item output buffer. |
+| Extractor | Each Extractor uses one [reserve connection](connections-and-routing.md#finite-resource-outputs). The source determines the resource. Base cycle is 5 seconds with a five-item output buffer. Split or merge after extraction. |
 | Lake Intake / Pump | Connect directly to a Lake; draws Water on its own rate. Uses serialized kind `fluidLink`. |
 | Kiln | Runs Charcoal in the base game. |
 | Smelter | Select Iron, Copper or unlocked Mythril Plate production before wiring. |
@@ -22,7 +22,7 @@ Production nodes gather resources, process recipes, assemble bots or create Fore
 | Bot Plant | Feed one frame and one gun through their marked sockets; their combination selects the build automatically. |
 | Recycler | Incoming recyclable material selects the recipe; supply Water separately. |
 | Tree Planter | Fund growth with Wood, Iron Plate and Stone; connect the dedicated growth output to a Forest or Elder Grove. |
-| Mining Drill | Select the target mineral; consume 20 Motors, then become a deposit. The Build catalog retains its Extraction category. |
+| Mining Drill | Choose the target mineral. Field and inspector progress show installed Motors divided by the full bill. After 20 Motors by default the campaign Drill becomes a deposit and its Motor cables disconnect. The inspector switches to reserve percentage, matching the field. In the [Blueprint Workshop](controls-and-factory-layouts.md#groups-and-templates) the completed Drill stays available to save. |
 
 The [recipe catalog](catalogs/recipes.md) lists actual machine assignments. Names such as Assembler II, Separator and Hydro Processor in older documents refer to Fabricator, Synthesizer and Hydro Plant respectively.
 

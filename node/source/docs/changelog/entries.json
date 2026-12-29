@@ -11670,7 +11670,7 @@
       "date": "2026-11-08",
       "dateBasis": "chat",
       "kind": "changed",
-      "state": "implemented",
+      "state": "superseded",
       "delivery": "published",
       "publishedBy": "19dc40f",
       "title": "Price Factory Templates at 45 Cores",
@@ -29866,6 +29866,518 @@
         "docs/systems/testing-and-publishing.md"
       ],
       "validation": "2,607 workspace tests passed with one existing skip; 1,811 exact candidate tests passed. Site build, browser edit/review/apply smoke, catalogs/local links and history checks pass. Successful Pages deployment; all 32 build files and 31 preceding files match SHA-256. No new balance, full-campaign, participant comprehension or performance claim."
+    },
+    {
+      "id": "NODE-0909",
+      "date": "2026-12-27",
+      "dateBasis": "chat",
+      "kind": "added",
+      "state": "implemented",
+      "delivery": "local",
+      "title": "Give finite reserves two starting connections and a shared star at five",
+      "summary": "Purchase the third and fourth sockets at Automata and Complex and the five-connection star at Final assembly. After producing a Final Core, buy more connections one rank at a time.",
+      "details": [
+        "Implement the chosen NODE-0902 variant for new factories. Preserve earlier saves, existing cable geometry, Lake Intake limits and infinite Golem reserves. Keep raw routes separate until extraction.",
+        "Start repeat pricing at one of every Core and use 1.5× growth. Keep formal victory independent under NODE-0904. Update practice, capacity hints, inspector, research, Mods presets and mod validation.",
+        "The three fixed projects add 115 optional Cores to the all-project analysis. Update its expected material totals without changing recipes."
+      ],
+      "topics": [
+        "Progression",
+        "Research",
+        "Logistics",
+        "Tutorials",
+        "Mods",
+        "Saves",
+        "Documentation"
+      ],
+      "sources": [
+        "chat-current",
+        "local-code"
+      ],
+      "evidence": [
+        "src/content/resourceSockets.ts",
+        "src/content/research.ts",
+        "src/simulation/connectionRules.ts",
+        "src/simulation/connectionMaterials.ts",
+        "src/simulation/resourceSockets.test.ts",
+        "scripts/progression.test.ts",
+        "src/renderer/PixiPlayfield.tsx",
+        "src/ui/resourceConnectionHelp.ts",
+        "src/ui/ModsModal.tsx",
+        "src/mods/modRuntime.ts",
+        "src/tutorials/tutorialState.ts",
+        "docs/master-plan/24-resource-sockets.md",
+        "docs/systems/research.md",
+        "docs/systems/connections-and-routing.md",
+        "docs/systems/saves-and-compatibility.md",
+        "docs/systems/tutorials-and-discovery.md",
+        "docs/mods.md",
+        "docs/node-ui-style-guide.md",
+        "docs/typography-style-review.md"
+      ],
+      "validation": "Nine focused tests and workspace suite passed (2620 passed, one skipped, five workers, 30-second timeout). Production build passed with Vite's large-chunk warning. Disposable local browser checks covered circles, star conversion, fifth cable, seven-slot hover with generic tips disabled, and Mods defaults, unlimited draft and Research fields. No fresh balance run, human evaluation or publication."
+    },
+    {
+      "id": "NODE-0910",
+      "date": "2026-12-27",
+      "dateBasis": "chat",
+      "kind": "added",
+      "state": "implemented",
+      "delivery": "local",
+      "title": "Unlock blueprints with Exploration and add the optional Blueprint Workshop",
+      "summary": "Save a selection in Build, share it by code or personal library, test its flow in isolation and place it at full size with open sockets marked for manual wiring.",
+      "details": [
+        "Keep existing factoryTemplates designs, payments and completed research. The optional workshop follows Basic upgrade at Automata and costs 5 Simple, 5 Basic and 5 Automata Cores. Update all-project totals.",
+        "Rebuild settings and internal cables with the receiver’s catalog. Preview a NODEBP1 import before saving. Keep locked designs for later and leave test equipment, stock, paid work and global facilities behind.",
+        "Use normal field flow with automatic test supplies and consuming outputs. Keep the campaign running by default, respect an existing pause and save the option to suspend it during visits.",
+        "Record the request to mute music and effects for browser playtests in the startup guide."
+      ],
+      "topics": [
+        "Progression",
+        "Research",
+        "Logistics",
+        "Saves",
+        "Documentation"
+      ],
+      "sources": [
+        "chat-current",
+        "local-code"
+      ],
+      "supersedes": [
+        "NODE-0370"
+      ],
+      "evidence": [
+        "src/content/research.ts",
+        "src/content/progression.ts",
+        "src/simulation/blueprints.ts",
+        "src/simulation/blueprintWorkshop.ts",
+        "src/simulation/engine.ts",
+        "src/simulation/blueprints.test.ts",
+        "src/persistence/blueprintLibrary.ts",
+        "src/ui/FactoryTemplates.tsx",
+        "src/ui/BlueprintLibrary.tsx",
+        "src/ui/BlueprintWorkshop.tsx",
+        "src/ui/App.tsx",
+        "scripts/progression.test.ts",
+        "docs/master-plan/02-gameplay-and-systems.md",
+        "docs/systems/controls-and-factory-layouts.md",
+        "docs/systems/saves-and-compatibility.md",
+        "docs/systems/research.md",
+        "docs/systems/architecture-and-simulation.md",
+        "docs/systems/interface-and-assets.md",
+        "docs/node-ui-style-guide.md",
+        "docs/typography-style-review.md",
+        "docs/browser-playtest.md"
+      ],
+      "validation": "Production build passed with the Vite chunk-size warning. Workspace suite passed with 2,632 tests and one skip using five workers and a 30-second timeout. Disposable local desktop campaign with developer unlocks verified preview code import, Refiner supply, exclusion of test equipment, preserved pause, blocked and clear placement, open rings, saving again and both audio mute controls. No balance run, narrow-screen campaign check or live release."
+    },
+    {
+      "id": "NODE-0913",
+      "date": "2026-12-28",
+      "dateBasis": "chat",
+      "kind": "added",
+      "state": "implemented",
+      "delivery": "local",
+      "title": "Supply expeditions from Home and scout from the Node Map",
+      "summary": "An optional Expedition Center replaces Extra Map Point research with deliveries. Choose a target, plan repeating trips and inspect unvisited reports in the Node Map. Map upgrades use the Research Center. New Centers limit intake to queued supplies.",
+      "details": [
+        "Exploration still awards one point. Placement preserves banked points and protects prior payments. Eight routes include a Wood-only fallback. Prices rise independently with repeat use. Twelve prototype projects add storage, planning, packing, parallel dispatch, scouting and surveys.",
+        "All three adaptive campaigns achieved paid victory with advance stocking. First Final times were 6:55:06.8, 6:54:08.0 and 7:23:26.4. On Ridge, a Dwarven report cut the first Camp visit from reveal 34 to 17 but did not save elapsed time to that encounter.",
+        "In six controlled openings, queued intake produced 45 Motors and three Basic trips versus zero of both with advance stocking on each seed. The option is on by default. Other cost adjustments remain unplayed proposals."
+      ],
+      "topics": [
+        "Progression",
+        "Logistics",
+        "Research",
+        "Playtesting",
+        "Documentation"
+      ],
+      "sources": [
+        "chat-current",
+        "local-code"
+      ],
+      "evidence": [
+        "src/content/expeditions.ts",
+        "src/simulation/expeditions.ts",
+        "src/simulation/engine.ts",
+        "src/simulation/transportRuntime.ts",
+        "src/simulation/researchRuntime.ts",
+        "src/ui/ExpeditionPanel.tsx",
+        "src/ui/NodeMinimap.tsx",
+        "src/simulation/expeditions.test.ts",
+        "src/ui/ExpeditionPanel.test.tsx",
+        "docs/systems/map-nodes-and-exploration.md",
+        "docs/systems/research.md",
+        "docs/systems/saves-and-compatibility.md",
+        "docs/node-ui-style-guide.md",
+        "docs/typography-style-review.md",
+        "docs/playtest-build-guide.md"
+      ],
+      "validation": "Production build succeeded with the bundle-size warning. Workspace tests passed 2,641 with one skipped. Headless Edge checked map controls and report navigation in a component fixture. Checked three paid victories and six matched openings. Campaign waits include rerouting and interruptions. Default intake received opening tests only. No human playtest or publication."
+    },
+    {
+      "id": "NODE-0914",
+      "date": "2026-12-28",
+      "dateBasis": "chat",
+      "kind": "added",
+      "state": "implemented",
+      "delivery": "local",
+      "title": "Earn a Map Point in Expansion practice",
+      "summary": "The Expansion lesson continues after the first Wood shipment. Connect two Carts to a practice Expedition Center, queue a Local Survey and watch the point arrive. Closing guidance explains repeat costs, scouting and the optional campaign switch.",
+      "details": [
+        "The practice Center starts with nine Wood. A Cart holds eight Copper Plates. The final Wood comes from the player's working Road. Restart clears the exercise and leaves the campaign intact.",
+        "The guided Map limits the trip to one Local Survey. Updated the tutorial invitation, library description, port targets and live shortage guidance."
+      ],
+      "topics": [
+        "Tutorials",
+        "Logistics",
+        "Progression",
+        "Documentation"
+      ],
+      "sources": [
+        "chat-current",
+        "local-code"
+      ],
+      "evidence": [
+        "src/tutorials/tutorialDefinitions.ts",
+        "src/tutorials/tutorialState.ts",
+        "src/tutorials/tutorialDialogue.ts",
+        "src/tutorials/tutorialProgress.ts",
+        "src/tutorials/tutorialChoices.ts",
+        "src/ui/Tutorials.tsx",
+        "src/ui/TutorialUnlockInvitation.tsx",
+        "src/ui/NodeMinimap.tsx",
+        "src/ui/ExpeditionPanel.tsx",
+        "src/ui/App.tsx",
+        "src/styles/interaction.css",
+        "src/tutorials/tutorialRuntime.test.ts",
+        "src/tutorials/tutorialChoices.test.ts",
+        "src/ui/ExpeditionPanel.test.tsx",
+        "docs/systems/tutorials-and-discovery.md",
+        "docs/systems/map-nodes-and-exploration.md",
+        "docs/systems/interface-and-assets.md",
+        "docs/node-ui-style-guide.md",
+        "docs/typography-style-review.md"
+      ],
+      "validation": "Production build passed with a bundle-size warning. Workspace tests passed 2,641 with one skipped. A headless Edge component fixture exercised the Map and countdown through completion at two sizes with programmatic cables. No manual drag test or publication."
+    },
+    {
+      "id": "NODE-0915",
+      "date": "2026-12-28",
+      "dateBasis": "chat",
+      "kind": "fixed",
+      "state": "implemented",
+      "delivery": "local",
+      "title": "Reserve expedition supplies and keep tested Mining Drills in blueprints",
+      "summary": "Trips reserve remaining Map Points in queue order and running routes reserve complete supply orders. Workshop Drills stay in the layout after testing. The Golem survey names the first Final Core requirement.",
+      "details": [
+        "Repeat stops at the remaining point budget. Completing the map closes intake. A final partial award still costs a full order. Canceling releases reservations and keeps delivered stock.",
+        "Shrinking the grid or funding it through developer controls reconciles paused queues immediately. Undo restores the queue. Current saves require one Home Center for dispatch data and valid, fundable orders.",
+        "Workshop tests exclude campaign dispatch data. Empty buffers resets Motor progress. A placed campaign Drill still pays the full cost to become a deposit.",
+        "The regression review covers current-build save and reload. Backward compatibility with older prototypes was explicitly excluded from this pass."
+      ],
+      "topics": [
+        "Logistics",
+        "Progression",
+        "Tutorials",
+        "Documentation"
+      ],
+      "sources": [
+        "chat-current",
+        "local-code"
+      ],
+      "evidence": [
+        "src/simulation/expeditions.ts",
+        "src/simulation/engine.ts",
+        "src/simulation/transportRuntime.ts",
+        "src/simulation/blueprintWorkshop.ts",
+        "src/renderer/productionVisuals.ts",
+        "src/persistence/legacyMigration.ts",
+        "src/ui/ExpeditionPanel.tsx",
+        "src/ui/BlueprintWorkshop.tsx",
+        "src/simulation/expeditions.test.ts",
+        "src/simulation/blueprints.test.ts",
+        "src/ui/ExpeditionPanel.test.tsx",
+        "src/mods/worldGrid.test.ts",
+        "src/tutorials/tutorialRuntime.test.ts",
+        "docs/systems/map-nodes-and-exploration.md",
+        "docs/systems/controls-and-factory-layouts.md",
+        "docs/systems/testing-and-publishing.md",
+        "docs/node-ui-style-guide.md",
+        "docs/typography-style-review.md"
+      ],
+      "validation": "All 64 ordered route pairs, parallel shortages, Repeat, pause, interrupted cargo, grid changes, Undo, Workshop isolation, Drill reset and placement, and tutorial reconnection checked. Workspace tests passed 2,654 with one skipped. Production build passed with a bundle-size warning. System catalogs and local links verified. Automated simulation and component checks only. No manual browser playthrough or publication."
+    },
+    {
+      "id": "NODE-0916",
+      "date": "2026-12-28",
+      "dateBasis": "chat",
+      "kind": "fixed",
+      "state": "implemented",
+      "delivery": "local",
+      "title": "Show current expedition orders on the field and correct Mining Drill feedback",
+      "summary": "The larger Expedition Center shows the full name, current supplies and dispatch state with shared Research Center typography. Mining Drill progress follows installed Motors and campaign conversion retires the delivery cable.",
+      "details": [
+        "The Map separates active quantities from upcoming prices. Changing routes clears the draft Repeat setting. The field distinguishes the first survey preview, active routes, idle and funded states.",
+        "The Workshop reveals selected tools, keeps the mineral control separate from reset help and fits names in a narrow tray. A paid Workshop Drill remains available to save at 100%. Campaign delivery stops at the Motor bill and the inspector switches to remaining reserve.",
+        "Browser playtests now explicitly check legibility, hidden controls, state changes and agreement between Workshop and campaign behavior."
+      ],
+      "topics": [
+        "Logistics",
+        "Progression",
+        "Documentation"
+      ],
+      "sources": [
+        "chat-current",
+        "local-code"
+      ],
+      "evidence": [
+        "src/domain/nodeGeometry.ts",
+        "src/renderer/expeditionCenterView.ts",
+        "src/renderer/expeditionReadout.ts",
+        "src/renderer/playfieldDrawing.ts",
+        "src/renderer/PixiPlayfield.tsx",
+        "src/content/miningDrill.ts",
+        "src/simulation/transportRuntime.ts",
+        "src/simulation/engine.ts",
+        "src/ui/ExpeditionPanel.tsx",
+        "src/ui/BlueprintWorkshop.tsx",
+        "src/ui/NodeInspector.tsx",
+        "src/styles/workshop.css",
+        "src/simulation/expeditions.test.ts",
+        "src/simulation/blueprints.test.ts",
+        "src/ui/ExpeditionPanel.test.tsx",
+        "src/ui/drillInspector.test.tsx",
+        "docs/browser-playtest.md",
+        "docs/node-ui-style-guide.md",
+        "docs/typography-style-review.md",
+        "docs/systems/map-nodes-and-exploration.md",
+        "docs/systems/controls-and-factory-layouts.md",
+        "docs/systems/production-nodes.md",
+        "docs/systems/connections-and-routing.md",
+        "docs/systems/interface-and-assets.md",
+        "docs/systems/testing-and-publishing.md"
+      ],
+      "validation": "Local browser checks covered Cart-fed Local Surveys, pausing and repeating, report navigation, blueprint capture, import and placement, Drill completion using Test input and normal Cart delivery, and labels at multiple zoom levels. Checked the Workshop at 1266 × 941 and 880 × 660. Used developer construction unlocks and some upstream supplies. Parallel readouts, funded state and corrected reserve percentage checked by automated tests. Workspace tests passed 2,656 with one skipped. Production build passed with a bundle-size warning. No balance claim or publication."
+    },
+    {
+      "id": "NODE-0917",
+      "date": "2026-12-28",
+      "dateBasis": "chat",
+      "kind": "fixed",
+      "state": "implemented",
+      "delivery": "local",
+      "title": "Align Expedition and Blueprint panels with the NODE style guide",
+      "summary": "The Map, dispatch, reports, upgrade costs, Build actions, Blueprint library and Workshop use shared type roles and clearer status and confirmation layouts. The funded Map stops requesting deliveries.",
+      "details": [
+        "Apply regular tabular counts, material icons, labeled supply bars and short Core badges. Keep report pins inside cells and scroll compact details and actions together. Keep route totals, reports and stored stock after funding.",
+        "Use player-facing open socket names, fixed library headers, readable confirmation copy, regular technical code text, consistent tooltips and visible keyboard focus. Back leaves the import flow without saving.",
+        "Expedition pricing, research, production, blueprint encoding and save rules are unchanged."
+      ],
+      "topics": [
+        "Logistics",
+        "Progression",
+        "Documentation"
+      ],
+      "sources": [
+        "chat-current",
+        "local-code"
+      ],
+      "evidence": [
+        "src/ui/ExpeditionPanel.tsx",
+        "src/ui/expeditionPanel.css",
+        "src/ui/MapNodeDetails.tsx",
+        "src/ui/NodeMinimap.tsx",
+        "src/styles/node-map.css",
+        "src/ui/FactoryTemplates.tsx",
+        "src/ui/BlueprintLibrary.tsx",
+        "src/ui/BlueprintWorkshop.tsx",
+        "src/styles/blueprints.css",
+        "src/styles/workshop.css",
+        "src/ui/components/UiTooltipLayer.tsx",
+        "src/ui/BlueprintLibrary.test.tsx",
+        "src/ui/ExpeditionPanel.test.tsx",
+        "docs/node-ui-style-guide.md",
+        "docs/typography-style-review.md",
+        "docs/systems/interface-and-assets.md",
+        "docs/systems/controls-and-factory-layouts.md",
+        "docs/systems/map-nodes-and-exploration.md",
+        "docs/systems/testing-and-publishing.md"
+      ],
+      "validation": "Local browser checks from 320 to 1280 CSS px included measured type styles, seven-Core wrapping, reports, queue, launchers, previews, import errors, Workshop tools and warnings. Setup, guided survey and fully funded states used static panel renders with production CSS. No full campaign, complete tutorial replay or publication. Production build passed with a chunk-size warning. Workspace tests passed 2,657 with one skipped."
+    },
+    {
+      "id": "NODE-0918",
+      "date": "2026-12-28",
+      "dateBasis": "chat",
+      "kind": "fixed",
+      "state": "implemented",
+      "delivery": "local",
+      "title": "Align remaining factory panels, field prompts and confirmations with the UI guide",
+      "summary": "Options, Dev controls and Stock overview now reserve room for wrapped text and scroll to the last row. Build, Recipes, saves, inspectors and notices use shared text roles. Recipe changes open on Cancel.",
+      "details": [
+        "Show readable project names and sentence-case statuses in Build, replace tiny monospace badges and discovery actions, and keep keyboard focus visible on recipe cards.",
+        "Match the names of Stock overview and Research tree to the visible headings. Keep the sector divider with its name. Apply sentence case to placement guidance, shortcut controls, notifications, save statuses and confirmation actions.",
+        "Keep the explicit Import Save and Export Save labels, branding, technical notation and horizontally scrolling recipes. Production, progression and save rules are unchanged."
+      ],
+      "topics": [
+        "Interface",
+        "Typography",
+        "Testing",
+        "Documentation"
+      ],
+      "sources": [
+        "chat-current",
+        "local-code"
+      ],
+      "evidence": [
+        "src/styles/readability.css",
+        "src/styles/cards.css",
+        "src/styles/dialogs.css",
+        "src/styles/node-map.css",
+        "src/ui/App.tsx",
+        "src/ui/NodeRecipePicker.tsx",
+        "src/ui/panels/BuildPanel.tsx",
+        "src/ui/panels/BuildPanel.test.tsx",
+        "src/ui/panels/SavePanel.test.tsx",
+        "src/ui/components/Dialog.test.tsx",
+        "src/ui/Tutorials.tsx",
+        "docs/node-ui-style-guide.md",
+        "docs/typography-style-review.md",
+        "docs/systems/interface-and-assets.md",
+        "docs/systems/controls-and-factory-layouts.md",
+        "docs/systems/tutorials-and-discovery.md",
+        "docs/systems/testing-and-publishing.md"
+      ],
+      "validation": "Measured 37 isolated UI examples with production CSS at 1280 × 800, 880 × 660 and 360 × 640. Checked live local menus, scrolling, HUD and navigation. Verified locked card requirements and keyboard cancellation in isolated panels. Build passed with a chunk-size warning. Workspace tests passed 2,658 with one skipped. No complete campaign, full tutorial replay, exhaustive mod or screen reader pass, or publication."
+    },
+    {
+      "id": "NODE-0919",
+      "date": "2026-12-28",
+      "dateBasis": "chat",
+      "kind": "fixed",
+      "state": "implemented",
+      "delivery": "local",
+      "title": "Keep practice targets clear and show when tutorial deliveries are working",
+      "summary": "A browser pass through all five lessons exposed an obscured Copper Plate Cart, overlapping socket prompts, clipped small-screen instructions and ambiguous waits. Practice now frames the working area and keeps guided map actions visible.",
+      "details": [
+        "Position practice boards beside or above the guide. Follow active Basics branches at narrow widths and keep labels above their nodes. In compact guided travel show the permitted destination, point balance and action together.",
+        "Show production waits after wiring, count paid Simple Cores and explain how to resume research. Limit placement feedback to its task. Show the Joint grip for insertion and clarify the wait for full camp suppression.",
+        "Keep simulation costs, unlock conditions, tutorial completion checks and campaign camera rules unchanged."
+      ],
+      "topics": [
+        "Interface",
+        "Tutorials",
+        "Testing",
+        "Documentation"
+      ],
+      "sources": [
+        "chat-current",
+        "local-code"
+      ],
+      "evidence": [
+        "src/ui/App.tsx",
+        "src/ui/Tutorials.tsx",
+        "src/tutorials/tutorialCamera.ts",
+        "src/tutorials/tutorialCamera.test.ts",
+        "src/tutorials/tutorialDialogue.ts",
+        "src/styles/interaction.css",
+        "src/styles/readability.css",
+        "src/styles/responsive.css",
+        "src/ui/expeditionPanel.css",
+        "docs/node-ui-style-guide.md",
+        "docs/typography-style-review.md",
+        "docs/systems/tutorials-and-discovery.md",
+        "docs/systems/interface-and-assets.md",
+        "docs/systems/controls-and-factory-layouts.md",
+        "docs/systems/map-nodes-and-exploration.md",
+        "docs/systems/testing-and-publishing.md"
+      ],
+      "validation": "Completed 62 steps across five local browser lessons with real production and delivery. Used Dev controls only in disposable campaigns to expose gated lessons. Retested affected interactions, including the full 360 × 640 Expansion route and 1280 × 800 supply delivery. Production build passed with the chunk-size warning. Workspace tests passed 2,663 with one skipped. No physical touch, full campaign unlock path, automatic invitation or publication check."
+    },
+    {
+      "id": "NODE-0921",
+      "date": "2026-12-28",
+      "dateBasis": "chat",
+      "kind": "changed",
+      "state": "implemented",
+      "delivery": "local",
+      "title": "Align camp discovery, offer contextual practice and restore campaign navigation",
+      "summary": "Resolved the opening campaign findings from NODE-0920. Logistics and Control Groups offer optional practice in context. Suppression Bot and Monster Camps wait for travel, and finishing the camp lesson keeps the player at the encounter.",
+      "details": [
+        "Retain the NODE-0040 Home return for Basics. Keep other lessons in the originating sector, preserve hint returns, focus Maybe later and name Road research in Expansion.",
+        "Distinguish automatic discoveries from paid research. Consolidate same-named Journal rows, preserve the filtered return path, show locked prerequisites, date autosaves on write and leave the minimap hidden until requested.",
+        "Clear unlock messages during placement and blueprint paste after a missed Kiln placement. Retest the overlap and locked double-click guidance in a second opening."
+      ],
+      "topics": [
+        "Tutorials",
+        "Research",
+        "Interface",
+        "Playtesting",
+        "Documentation"
+      ],
+      "sources": [
+        "chat-current",
+        "local-code"
+      ],
+      "evidence": [
+        "docs/reviews/campaign-tutorials.md",
+        "docs/node-ui-style-guide.md",
+        "docs/typography-style-review.md",
+        "docs/systems/tutorials-and-discovery.md",
+        "docs/systems/research.md",
+        "docs/systems/saves-and-compatibility.md",
+        "docs/systems/encounters-and-obstructions.md",
+        "docs/systems/map-nodes-and-exploration.md",
+        "docs/systems/controls-and-factory-layouts.md",
+        "docs/systems/interface-and-assets.md",
+        "docs/systems/testing-and-publishing.md",
+        "src/domain/encounters.ts",
+        "src/simulation/researchRuntime.ts",
+        "src/tutorials/tutorialUnlocks.test.ts",
+        "src/ui/App.tsx",
+        "src/ui/DiscoveryJournal.test.tsx",
+        "src/simulation/engine.autosave.test.ts",
+        "src/ui/ResearchPanel.tsx",
+        "src/ui/NodeMinimap.tsx"
+      ],
+      "validation": "Fresh normal-speed browser seed 1431654038 through 9:16.58, a Local Survey, first camp, practice completion and revisit. Focused second opening after final adjustments. Build passed with bundle size warning. A seeded border test exceeded five seconds on the first run. Full reruns with four workers and a 20-second timeout passed 2,666 with one skipped. No browser reload, later tiers or publication."
+    },
+    {
+      "id": "NODE-0922",
+      "date": "2026-12-29",
+      "dateBasis": "chat",
+      "kind": "changed",
+      "state": "implemented",
+      "delivery": "local",
+      "title": "Use the Expeditions tab name throughout and verify both features through reload",
+      "summary": "Remove the setup-only Prototype suffix. Verify a saved blueprint and an active survey together, and complete a fresh campaign with queued-only deliveries.",
+      "details": [
+        "Restore the factory from a manual slot and exported file five seconds into a Local Survey. Place four machines with three internal links and verify one on-time payout and one cargo charge.",
+        "Coast seed 3788779996 completed four challenges, made a Final Core at 6:18:58 and paid for victory at 6:19:04.4. Thirty trips earned 51 Map Points. All 44 activations and eight remaining points reconcile with the Exploration award."
+      ],
+      "topics": [
+        "Interface",
+        "Testing",
+        "Exploration",
+        "Blueprints"
+      ],
+      "sources": [
+        "chat-current",
+        "local-code"
+      ],
+      "evidence": [
+        "src/ui/NodeMinimap.tsx",
+        "src/simulation/blueprints.test.ts",
+        "docs/node-ui-style-guide.md",
+        "docs/typography-style-review.md",
+        "docs/systems/map-nodes-and-exploration.md",
+        "docs/systems/saves-and-compatibility.md",
+        "docs/systems/testing-and-publishing.md",
+        "docs/playtest-build-guide.md",
+        "outputs/node-release-2026-12-29/campaign.json"
+      ],
+      "validation": "Workspace site build passed with chunk size warning. 2,667 tests passed and one was skipped. Matching candidate site build and 1,591 game and blueprint tests passed. Engine save test with in-memory slot storage, no browser reload. Single adaptive headless run with setup time excluded, no balance comparison or general performance claim."
     }
   ]
 }

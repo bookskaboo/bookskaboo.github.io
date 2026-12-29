@@ -30,5 +30,5 @@ export function statusResearchList(game: GameState, filter: ResearchListFilter, 
       return (filter === 'upgrades' ? family && nextUpgrades.get(family) === project.id : !family)
         && (!matches || matches.has(project.id));
     });
-  return { active: catalog.active, mapProject: getResearchProject('mapNode'), projects };
+  return { active: catalog.active, mapProject: game.research.expeditions?undefined:getResearchProject('mapNode'), projects };
 }

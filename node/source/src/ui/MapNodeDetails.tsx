@@ -1,3 +1,4 @@
+import { SupplyStatus } from './ExpeditionPanel';
 import { useEffect, useState } from 'react';
 import { PALETTE as TERRAIN_PALETTE } from '../art/mapTerrainArt';
 import { mapBorderPointsOfInterest } from './MapBorderObstructions';
@@ -12,7 +13,8 @@ import { MaterialIcon } from './MaterialIcon';
 import { destinationMapCosts, isMapFrontier, pendingMapPayment, mapPurchaseProtected } from '../simulation/mapExpansion';
 
 /** Inspection and actions for the expanded state of the minimap. */
-export function MapNodeDetails({ game, engine, selectedId, cornerName, allowedSectorId, onActivate, borderPointsOfInterest }: {
+export function MapNodeDetails({ trips,game, engine, selectedId, cornerName, allowedSectorId, onActivate, borderPointsOfInterest }: {
+  trips?():void;
   game: GameState; engine: GameEngine; selectedId: string | null;
   cornerName?: string; allowedSectorId?: TutorialChoice; onActivate(): void;
   borderPointsOfInterest?: Array<{ name: string }>;
@@ -41,7 +43,7 @@ export function MapNodeDetails({ game, engine, selectedId, cornerName, allowedSe
     ...(explored ? obstructions : cornerName ? [{ name: cornerName }] : []),
     ...(borderPointsOfInterest ?? mapBorderPointsOfInterest(game, displayId)),
   ];
-  return <div className="map-info">
+  return <div className="map-info" key={displayId}>
     <div className="map-info-scroll">
       <div className="map-coordinates"><b>{mapNodePosition(selectedX, selectedY)}</b></div>
       {selectedId && explored && <div className="map-node-editor">
@@ -50,6 +52,7 @@ export function MapNodeDetails({ game, engine, selectedId, cornerName, allowedSe
         <button disabled={allowedSectorId !== undefined || draftName.trim() === selectedName && draftLabel.trim().toUpperCase() === selected.label} onClick={() => engine.renameSector(draftName, draftLabel, selectedId)}>Save name</button>
       </div>}
       {cornerName && !selectedUnlocked && <p className="map-unexplored">Location revealed. Reach it through adjacent maps; ordinary expansion costs still apply.</p>}
+      {!selected?.visited&&game.research.expeditions?.reports[displayId]&&<p className="map-report"><span aria-hidden="true">◆ </span>{game.research.expeditions.reports[displayId].join(' · ')}</p>}
       <hr />
       {price && <section className="map-survey-list" aria-label="Core cost">
         <h3>Core cost</h3>
@@ -76,6 +79,7 @@ export function MapNodeDetails({ game, engine, selectedId, cornerName, allowedSe
       )}
     </div>
     <div className="map-action-footer">
+      {trips&&<div className="exp-shortcut"><SupplyStatus game={game}/><button onClick={trips}>Manage expeditions</button></div>}
       <div className="map-points"><span>Map Points</span><b>{game.research.mapPoints}</b></div>
       <button className="map-primary-action" disabled={!selectedId || !permitsTutorialChoice(allowedSectorId, selectedId) || selectedActive || (!selectedUnlocked && (!selectedAdjacent || (!hasPoint && (!price || funding || anotherPayment))))} onClick={onActivate}>
         {action}

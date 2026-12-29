@@ -24,6 +24,8 @@ body,button,input,select,textarea {
   text-rendering: inherit;
   -webkit-font-smoothing: inherit;
 }
+.sector-crumb b, .sector-crumb small { font:var(--ui-meta-font); letter-spacing:normal; }
+.sector-crumb small { color:#acbdca; }
 .brand small, .canvas-help, .local-badge { color:#adbcc8; font:var(--ui-meta-font); }
 .factory-template-controls,.global-pool-panel { position:fixed; right:24px; bottom:24px; width:340px; max-height:55vh; overflow:auto; padding:18px; background:#202a31; border:1px solid #6e9a91; border-radius:12px; z-index:1200; color:#e3e6e2; box-shadow:0 12px 40px #0008; }
 .factory-template-controls label { display:block; margin:8px 0; }
@@ -46,6 +48,7 @@ body,button,input,select,textarea {
 .save-local-note b,
 .save-slot-copy > :is(strong, input, label),
 .autosave-frequency b,
+.recipe-picker-group h3, .filter-picker-outlet strong, .research-active-empty strong,
 .recipe-guide-group-heading strong,
 .recipes-modal .recipe-guide-title strong,
 .mods-category-grid b,
@@ -123,11 +126,14 @@ body,button,input,select,textarea {
 .tutorial-step-tools,
 .research-tree-tools :is(label, input, small),
 .research-tree-legend,
+.control-group-palette b, .tutorial-unlock-actions .primary-cta, .control-group-modal .primary-cta,
+.welcome-modal .welcome-node-label, .inspector .inspector-configure,
 .welcome-actions .primary-cta,
 .confirm-modal button {
   font: var(--ui-control-font);
 }
 
+.recipes-modal .recipes-dialog-header h2,
 .modal .panel-header h2 { margin:0; font:var(--ui-title-font); letter-spacing:normal; }
 .modal .panel-header small { display:block; margin-block-end:var(--modal-label-gap); }
 .inspector .panel-header h2, .recipe-picker-panel .recipe-picker-header h2,
@@ -158,7 +164,7 @@ body,button,input,select,textarea {
 .research-requirement-filters .research-requirement-filter { flex-basis:76px; }
 .research-search-field input::placeholder { color:#a4b9c8; }
 .research-project-detail > p { font:var(--modal-copy-font); }
-.research-project-detail > .research-flavor { font:italic 400 11px/1.45 var(--ui-font-family); }
+.research-project-detail > .research-flavor { font:var(--modal-copy-font); font-style:italic; }
 .research-detail-action { font:400 12px/1.3 var(--ui-font-family); }
 .research-modal .research-core-badge { font-weight:400; }
 .research-detail-total { font:400 15px/1.3 var(--ui-mono-family); }
@@ -171,8 +177,8 @@ body,button,input,select,textarea {
 
 .factory-template-controls p, .tutorial-intro, .tutorial-unlock-copy,
 .tutorial-card-copy p, .tutorial-callout p,
-.confirm-modal p, .interaction-explanation p { font:var(--modal-reading-font); }
-.tutorial-placement-target span, .tutorial-port-target span { font:var(--ui-control-font); letter-spacing:normal; }
+.control-group-modal > p, .confirm-modal p, .interaction-explanation p { font:var(--modal-reading-font); }
+.tutorial-placement-target span, .tutorial-port-label { font:var(--ui-control-font); letter-spacing:normal; }
 
 .node-hover-tooltip, .ui-hover-tooltip { width:max-content; max-width:min(320px, calc(100vw - 16px)); }
 .node-hover-tooltip b, .ui-hover-tooltip b { font:600 14px/1.3 var(--ui-font-family); text-transform:none; letter-spacing:normal; }
@@ -232,7 +238,19 @@ kbd, .modal-trigger-strip .rail-button kbd, .command-row kbd { font:400 12px/1.2
 
 .discovery-time, .save-slot-copy p, .save-slot-copy em, .autosave-copy-actions > span,
 .autosave-frequency > strong, .autosave-frequency > i { font:var(--ui-meta-font); font-variant-numeric:tabular-nums; }
-.save-slot-index span { text-transform:none; }
+.build-card em, .inventory-summary span, .discovery-summary b, .save-slot-copy em {
+  font:var(--ui-meta-font);
+}
+.inventory-summary span, .inventory-row b small, .recipe-guide-group-heading span,
+.save-slot-copy em.empty, .autosave-frequency > i { color:#acbdca; }
+.build-card em, .inventory-summary span, .inventory-row b small, .discovery-summary b,
+.save-slot-index, .save-slot-index span, .save-slot-copy label, .save-slot-copy em,
+.autosave-copy-actions > span, .option-action > strong, .shortcut-visibility-options button strong,
+.recipe-guide-group-heading :is(strong,span), .endgame-notice small, .endgame-notice button,
+.control-group-modal .primary-cta, .tutorial-unlock-actions .primary-cta {
+  text-transform:none; letter-spacing:normal;
+}
+.recipes-modal .recipe-guide-card:focus-visible { outline:2px solid #d5b666; outline-offset:-2px; }
 .save-slot-copy time { overflow-wrap:anywhere; white-space:normal; }
 .mods-modal textarea[readonly], .mods-modal textarea[placeholder^="NODEMOD"],
 .mods-port-row > span, .dev-report { font:400 12px/1.5 var(--ui-mono-family); }
@@ -268,9 +286,32 @@ kbd, .modal-trigger-strip .rail-button kbd, .command-row kbd { font:400 12px/1.2
   }
 }
 @media (max-width: 700px) {
-  .modal .panel-header h2 { font:var(--ui-panel-title-font); }
+  .recipes-modal .recipes-dialog-header h2, .modal .panel-header h2 { font:var(--ui-panel-title-font); }
 }
 
+/* Guided travel has one allowed destination. Keep it and the action in one view. */
+@media (max-width:720px) {
+  .training-session .world-node-minimap.expanded .map-content {
+    grid-template-rows:minmax(134px, 1fr) auto;
+  }
+  .training-session .world-node-minimap.expanded .map-info { min-height:0; }
+  .training-session .world-node-minimap.expanded .map-info-scroll { display:none; }
+  .training-session .world-node-minimap.expanded .map-action-footer {
+    display:flex; align-items:center; gap:10px; padding:6px 10px;
+  }
+  .training-session .world-node-minimap.expanded .map-action-footer .map-points { gap:6px; white-space:nowrap; }
+  .training-session .world-node-minimap.expanded .map-action-footer .map-points b { font:var(--ui-section-font); }
+  .training-session .world-node-minimap.expanded .map-primary-action { flex:1; margin:0; }
+  .training-session .world-node-minimap.expanded button.node-map-sector:enabled {
+    padding:0; z-index:2; overflow:visible;
+  }
+  .training-session .world-node-minimap.expanded button.node-map-sector:enabled > strong {
+    position:absolute; left:50%; top:50%; transform:translate(-50%, -50%);
+    display:grid; place-items:center; min-width:32px; min-height:28px; border-radius:5px;
+    color:#ffe9ac; border:1px solid #f0dca2; background:#293235; font:var(--ui-control-font);
+  }
+  .training-session .world-node-minimap.expanded button.node-map-sector:enabled::before { display:none; }
+}
 .welcome-copy > p, .endgame-notice p { font:var(--modal-reading-font); }
 .welcome-copy h1 { margin:0; }
 .welcome-copy h1 > span, .endgame-notice h1, .welcome-copy > p, .endgame-notice p { margin:var(--modal-paragraph-gap) 0 0; }

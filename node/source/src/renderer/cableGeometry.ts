@@ -1,4 +1,4 @@
-import { getEffectiveNodeInputFamilies, NODE_DEFINITIONS } from '../content/nodes';
+import { getEffectiveNodeInputFamilies, getEffectiveNodeOutputFamilies, NODE_DEFINITIONS } from '../content/nodes';
 import type { Connection, InFlightTransfer, MachineNode } from '../domain/types';
 import { getConnectionControlPoints, getPortSide } from '../simulation/connectionRules';
 import { getPortAnchor } from '../domain/nodeGeometry';
@@ -6,7 +6,7 @@ import type { CurveMotionSample } from './playfieldTypes';
 
 export function connectionPoints(connection: Connection, nodes: Map<string, MachineNode>, connections: Connection[]) {
   const from = nodes.get(connection.from); const to = nodes.get(connection.to); if (!from || !to) return undefined;
-  const outputCount = Math.max(1, NODE_DEFINITIONS[from.kind].output.length);
+  const outputCount = Math.max(1, getEffectiveNodeOutputFamilies(from).length);
   const outputIndex = Math.min(outputCount - 1, Math.max(0, connection.fromPort ?? connections.filter(candidate => candidate.from === from.id).findIndex(candidate => candidate.id === connection.id)));
   const inputCount = to.kind === 'cornerChallenge' ? getEffectiveNodeInputFamilies(to, []).length : NODE_DEFINITIONS[to.kind].input.length;
   const inputIndex = Math.min(Math.max(0, inputCount - 1), Math.max(0, connection.toPort ?? 0));

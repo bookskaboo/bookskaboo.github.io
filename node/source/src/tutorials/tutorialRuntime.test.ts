@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { GameEngine, createInitialState } from '../simulation/engine';
-import { createTutorialState, lessonSatisfied, PRODUCTION_TARGETS, TARGETS, EXPANSION_HOME, EXPANSION_OUTPOST, tutorialNode, BASIC_STAGES, LOGISTICS_STAGES, MANUAL_STAGES } from './tutorialRuntime';
+import { createTutorialState, preparePracticeSurvey, lessonSatisfied, PRODUCTION_TARGETS, TARGETS, EXPANSION_HOME, EXPANSION_OUTPOST, tutorialNode, BASIC_STAGES, LOGISTICS_STAGES, MANUAL_STAGES } from './tutorialRuntime';
 import { correctTutorialPlacement, tutorialPlacementTarget, basicTutorialPlacementKind } from './tutorialRuntime';
 import { getNodeSize } from '../renderer/nodeLayout';
 import { getPortAnchor } from '../renderer/nodeLayout';
@@ -74,13 +74,15 @@ describe('imported tutorial practice', () => {
     expect(correctTutorialPlacement('kiln',{x:900,y:300})).toEqual({x:900,y:300,corrected:false});
     expect(correctTutorialPlacement('extractor',TARGETS.extractor,{kind:'extractor',...TARGETS.extractor}).corrected).toBe(false);
   });
-  it('activates, visits, and returns before physically shipping outpost Wood Home through a new Road pair', () => {
+  it('activates, visits, and returns before shipping Wood over a new Road and completing a Local Survey', () => {
     const engine = new GameEngine(createTutorialState('expansion'), { autosave: false });
     const game = engine.getState();
     expect(game.research.mapPoints).toBe(1);
     expect(EXPANSION_OUTPOST).toBe('4,5');
     const home = game.sectors[EXPANSION_HOME], outpost = game.sectors[EXPANSION_OUTPOST];
     expect(outpost.x).toBeLessThan(home.x);
+    expect(preparePracticeSurvey(game)).toBeUndefined();
+    expect(lessonSatisfied('expansion-survey', game, null)).toBe(false);
     for (const cable of outpost.connections) {
       const from = outpost.nodes.find(node => node.id === cable.from)!;
       const to = outpost.nodes.find(node => node.id === cable.to)!;
@@ -137,6 +139,39 @@ describe('imported tutorial practice', () => {
     run(engine, 5);
     expect(lessonSatisfied('expansion-deliver', game, null)).toBe(true);
     expect(game.sectors[EXPANSION_HOME].nodes.find(node => node.id === 'expansion-home-lab')!.input).toEqual({});
+
+    const exercise = preparePracticeSurvey(game)!;
+    expect(game.research.expeditions).toBeUndefined();
+    engine.replaceState(exercise);
+    const practice = engine.getState();
+    const center = engine.getSector().nodes.find(n=>n.kind === 'expeditionCenter')!;
+    expect(preparePracticeSurvey(practice)).toBeUndefined();
+    expect(engine.connect(homeChest.id, center.id)).toBe(true);
+    expect(lessonSatisfied('expansion-wood', practice, null)).toBe(true);
+    expect(lessonSatisfied('expansion-plates', practice, null)).toBe(false);
+    expect(engine.connect('expansion-plates-cart', center.id)).toBe(true);
+    expect(lessonSatisfied('expansion-plates', practice, null)).toBe(true);
+    run(engine, 4);
+    expect(center.input).toEqual({wood:9});
+    expect(engine.queueExpedition('local')).toBe(true);
+    const plates=engine.getSector().connections.find(c=>c.from==='expansion-plates-cart')!;
+    engine.deleteConnection(plates.id);
+    run(engine, 18);
+    expect(lessonSatisfied('expansion-survey',practice,'map')).toBe(false);
+    expect(practice.research.expeditions!.queue[0].elapsed).toBe(0);
+    expect(engine.connect('expansion-plates-cart',center.id)).toBe(true);
+    run(engine, 14);
+    expect(practice.research.mapPoints).toBe(0);
+    expect(lessonSatisfied('expansion-survey', practice, 'map')).toBe(false);
+    run(engine, 18);
+    expect(lessonSatisfied('expansion-survey', practice, null)).toBe(true);
+    expect(practice.research.mapPoints).toBe(1);
+    expect(practice.research.expeditions?.completed.local).toBe(1);
+    expect(center.input).toEqual({wood:0,'copper-plate':0});
+    expect(engine.getSector().nodes.find(n=>n.id==='expansion-plates-cart')!.output['copper-plate']).toBeFalsy();
+    engine.replaceState(createTutorialState('expansion'));
+    expect(engine.getState().research.expeditions).toBeUndefined();
+    expect(engine.getSector().nodes.some(n=>n.id===center.id)).toBe(false);
   });
 
   it('restarts Expansion with a fresh Map Point and never autosaves its practice progress', () => {

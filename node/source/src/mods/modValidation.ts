@@ -1,3 +1,4 @@
+import { isSocketProject } from '../content/resourceSockets';
 import type { NodeKind } from '../domain/types';
 import { FINAL_CORE_PRODUCTION } from '../content/endgame';
 import { DEFAULT_WORLD_GRID_SIZE, isWorldGridSize, MAX_WORLD_GRID_SIZE } from '../domain/worldGrid';
@@ -178,6 +179,10 @@ export function validateMod(input: unknown): GameMod {
     if (value.prerequisites !== undefined) references(value.prerequisites, researchIds, id);
     if (value.costGrowth !== undefined) number(value.costGrowth, id, [1, 10]);
     if (value.repeatable !== undefined && typeof value.repeatable !== 'boolean') fail(id, 'repeatable must be on or off.');
+    if (isSocketProject(id) && value.repeatable !== undefined && value.repeatable !== Boolean(byId.get(id)?.repeatable)) {
+      fail(id, 'Only Resource Connection Capacity repeats. Set its maximum rank to limit purchases.');
+    }
+    if (id === 'resourceSocketCapacity' && value.trigger) fail(id, 'Repeatable resource capacity requires paid research.');
     if (value.category !== undefined) string(value.category, `${id} category`, 80, false);
     if (value.maxRank !== undefined) number(value.maxRank, `${id} rank cap`, [1, 10000], true);
     if (value.efficiencyMultiplier !== undefined) number(value.efficiencyMultiplier, `${id} efficiency multiplier`, [.01, 100]);

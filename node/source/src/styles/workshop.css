@@ -1,0 +1,66 @@
+.bp{--top:72px;--bottom:34px;--side:0px;--hud-clear:var(--top);--green:#91e5c6;--hair:#33434e;--sheet:#16222b;--sub:#adbfcb;color:#eaf2f6;font:var(--modal-copy-font);height:100%;background:#111b23}
+.bp.expanded{--side:246px}
+.bp>header,.bp>footer,.bp .panels h2,.bp .float,.bp .actions,.bp .row,.bp .controls,.bp .brandline,.bp .seg,.bp .toast{display:flex;align-items:center;gap:8px}
+.bp>header,.bp>footer,.bp .panels h2,.bp .float{justify-content:space-between}
+.bp>header,.bp>footer,.bp>.workshop-tools{position:absolute;background:var(--sheet);z-index:3}
+.bp>header{inset:0 0 auto;height:var(--top);padding:0 20px;border-bottom:1px solid var(--hair)}
+.bp>footer{inset:auto 0 0;height:var(--bottom);padding:0 16px;color:var(--sub);border-top:1px solid var(--hair);font:var(--ui-meta-font)}
+.bp h1,.bp .panels h2,.bp p{margin:0}
+.bp h1{font:var(--ui-title-font)}
+.bp .panels h2{font:var(--ui-section-font);margin-bottom:12px}
+.bp small,.bp p{color:var(--sub);font:var(--modal-copy-font)}
+.bp p{margin:10px 0 0}
+.bp .brandline{gap:12px}
+.bp .brandline>div{display:flex;align-items:baseline;gap:4px 12px;flex-wrap:wrap}
+.bp .brandline small{font:var(--ui-meta-font)}
+.bp .workshop-drill small{font-variant-numeric:tabular-nums}
+.bp .panels select:disabled{opacity:1;color:#c5d3db;cursor:default}
+.bp .panels button:disabled{cursor:default}
+.bp .brandline svg{color:var(--green)}
+.bp :is(.float,.panels,.actions,.toast) button,.bp .panels input,.bp textarea,.bp .panels select{background:#243441;color:#e0ebf1;min-height:34px;border:1px solid #405463;padding:8px 12px;font:var(--ui-control-font);border-radius:7px;cursor:pointer}
+.bp :is(.float,.panels,.actions,.toast) button:hover,.bp :is(.float,.panels,.actions,.toast) button[aria-pressed=true]{background:#304958;border-color:#7aafa9;color:white}
+.bp :is(.float,.panels,.actions,.toast) button.primary{background:var(--green);border-color:var(--green);color:#112820}
+.bp :is(.float,.panels,.actions,.toast) button.primary:hover{background:#b5f7df}
+.bp :is(.float,.panels,.actions,.toast) button:disabled{opacity:.5}
+.bp .field{position:absolute;inset:var(--top) var(--side) var(--bottom) 0;overflow:hidden;background:#101b23}
+.bp .playfield-viewport{inset:0}
+.bp .pixi-host{top:calc(-1 * var(--top))}
+.bp .float{position:absolute;inset:14px 14px auto;z-index:2;pointer-events:none}
+.bp .float button,.bp .controls{pointer-events:auto;background:#17232ceb;box-shadow:0 3px 15px #060b1030}
+.bp .controls{border:1px solid #435560;border-radius:8px;gap:0}
+.bp .controls button{border:none;background:none;box-shadow:none}
+.bp .controls button:hover{background:#2c4351}
+.bp .live,.bp .idle{display:inline-block;background:#83e8b5;border-radius:50%;width:7px;height:7px;margin-right:8px}
+.bp .idle{background:#efcd92}
+.bp .marks,.bp .drop{position:absolute;inset:calc(-1 * var(--top)) 0 0;width:100%;height:calc(100% + var(--top));pointer-events:none}
+.bp .drop{pointer-events:auto;cursor:crosshair;touch-action:none}
+.bp .toast{position:absolute;inset:auto auto 12px 50%;translate:-50%;width:max-content;max-width:95%;padding:6px 12px;font:var(--modal-card-font);background:#172832f5;border:1px solid #6f9c99;border-radius:8px;box-shadow:0 5px 16px #0003;animation:none;pointer-events:none}
+.bp .toast button{pointer-events:auto}
+@media(max-width:360px){.bp>footer{line-height:1.2}.bp .brandline>div{column-gap:6px}.bp>header{padding-inline:4px}}
+.bp>.workshop-tools{inset:var(--top) 0 var(--bottom) auto;width:var(--side);border-left:1px solid var(--hair);overflow:auto;overflow-anchor:none;scrollbar-width:thin}
+.bp .panels>section{padding:14px 12px;border-bottom:1px solid var(--hair)}
+.bp .panels h2{margin-bottom:9px}
+.bp .panels .tool{gap:5px;padding:7px 5px;min-height:38px}
+.bp .tools{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.bp .tool{display:flex;align-items:center;gap:6px;padding:9px 6px;min-height:42px;text-align:left;background:#1c2b36;border-color:#354754}
+.bp .tool .node-icon{width:21px;height:21px;flex-shrink:0}
+.bp .row{flex-wrap:wrap;margin-top:10px}
+.bp label{display:block;font:var(--ui-control-font);margin-bottom:12px;color:#cfdee6}
+.bp label.check{display:flex;gap:7px;align-items:center}
+.bp .panels input[type=checkbox]{min-height:0;margin:0;accent-color:var(--green)}
+.bp .row button{padding:6px 9px;min-height:30px}
+@media(max-width:900px){.bp.expanded{--side:218px}.bp>header{padding:0 10px}.bp .brandline{gap:6px}.bp h1{font:var(--ui-panel-title-font)}.bp .panels>section{padding:13px 10px}.bp .tool{gap:4px;padding:7px 4px}.bp>footer span:last-child{display:none}.bp .seg button{padding:6px 9px}}
+@media(max-width:800px){.bp{--top:100px}.bp>header{flex-wrap:wrap;gap:2px;padding:8px 12px}.bp>header .seg{order:3;width:100%}.bp .seg button{flex:1}.bp .field{right:0}.bp>.workshop-tools{top:calc(var(--top) + 60px);border-top:1px solid var(--hair);border-radius:12px 0 0;box-shadow:-4px 10px 22px #0004}.bp .actions button{padding:6px}.bp .float{inset:10px 8px auto}.bp .toast{min-width:0;width:max-content}.bp>footer{padding:0 8px}.bp .controls button{padding:6px 9px}}
+@media(max-width:480px){.bp .brandline svg{display:none}.bp .brandline>div{column-gap:7px}.bp .actions{gap:4px}.bp .diagram{width:74px}.bp article{gap:9px}.bp>footer{font:var(--ui-meta-font)}.bp .controls button{padding:6px}.bp .float>button{padding:6px}}
+
+
+.bp .field .bp-rings {top:calc(-1 * var(--top));height:calc(100% + var(--top))}
+.bp .brandline .node-icon {width:32px;height:32px}
+.bp .tool {overflow-wrap:anywhere;min-width:0}
+.bp .panels label.check{margin:0}
+.bp .workshop-drill label{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.bp .workshop-drill small{display:block;margin-bottom:12px}
+.bp .panels .tool .node-icon{width:18px;height:18px}
+@media(max-width:900px){.bp .panels .tool{flex-direction:column;justify-content:center;text-align:center}}
+.bp .tools {grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:800px){.bp>header{justify-content:center;align-content:center}.bp>header .actions{width:100%;justify-content:center}.bp .brandline small{display:inline}.bp h1{max-width:none;display:inline}.bp .brandline>div{justify-content:center}.bp>header .actions button{padding:5px 7px}.bp .brandline .node-icon{display:none}}

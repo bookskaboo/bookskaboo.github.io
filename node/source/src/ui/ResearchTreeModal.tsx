@@ -65,7 +65,7 @@ export function ResearchTreeModal({ game, focusProjectId, onInspect, onClose }: 
   }, []);
   useEffect(() => { scroll.current?.scrollTo({ top: 0 }); }, [query]);
   return <div className="modal-backdrop research-tree-backdrop" onMouseDown={event => { if (event.target === event.currentTarget) onClose(); }}>
-    <Dialog ref={modal} className="modal research-tree-modal glass" aria-label="Research dependency tree" onDismiss={onClose} initialFocus={() => search.current}>
+    <Dialog ref={modal} className="modal research-tree-modal glass" aria-label="Research tree" onDismiss={onClose} initialFocus={() => search.current}>
       <PanelHeader title="Research tree" onClose={onClose} />
       <div className="research-tree-tools">
         <div className="research-tree-tools-actions">

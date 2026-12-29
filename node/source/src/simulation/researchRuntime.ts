@@ -1,3 +1,6 @@
+import { hasEncounteredCamp } from '../domain/encounters';
+import { finishSurvey } from './expeditions';
+import { isExpeditionProject } from '../content/expeditions';
 import { atResearchCap, reconcileHole, FINAL_CORE_PRODUCTION } from '../content/endgame';
 import { getResearchCostsForState, getResearchProject, isResearchAvailable, mapNodePricingPhaseForState, remainingMapNodePurchases, RESEARCH_PROJECTS } from '../content/research';
 import { NODE_DEFINITIONS } from '../content/nodes';
@@ -49,6 +52,7 @@ export class ResearchRuntime {
   }
 
   private queueProjectValid(id: string) {
+    if (this.state.research.expeditions ? id==='mapNode' : isExpeditionProject(id)) return false;
     const project = getResearchProject(id);
     return Boolean(project && !project.trigger && !atResearchCap(project, this.state.research)
       && (project.repeatable || !this.state.research.completed.includes(id))
@@ -125,6 +129,7 @@ export class ResearchRuntime {
     } else if (!this.state.research.completed.includes(projectId)) {
       this.state.research.completed.push(projectId);
     }
+    finishSurvey(this.state,projectId);
     if (projectId === 'trucks' || projectId === 'trains' || projectId === 'trainFreightCapacity') applyCartUpgrades(this.state);
     if (projectId === 'areaExpansion1' || projectId === 'areaExpansion2') this.onAreaExpanded(projectId);
     if (projectId === 'efficientLandfill') for (const sector of Object.values(this.state.sectors)) for (const node of sector.nodes) if(node.kind==='big-hole') reconcileHole(node,this.state);
@@ -138,7 +143,8 @@ export class ResearchRuntime {
     for (const definition of Object.values(NODE_DEFINITIONS)) {
       if (!definition.hidden && definition.unlockResearch === projectId) (this.state.discoveryTimes ??= {})[definition.kind] ??= elapsedMs;
     }
-    this.event('ResearchCompleted', `${project.name} research complete. ${opened ? 'Map node unlocked.' : project.unlock}`, projectId, elapsedMs);
+    const outcome = project.trigger ? `${project.name} unlocked.` : `${project.name} research complete.`;
+    this.event('ResearchCompleted', `${outcome} ${opened ? 'Map node unlocked.' : project.unlock}`, projectId, elapsedMs);
     if (this.state.research.queue) this.state.research.queue = this.state.research.queue.filter(id => id !== projectId);
     this.advanceQueue();
   }
@@ -172,7 +178,7 @@ export class ResearchRuntime {
         : project.trigger.id === 'plate-produced' ? (produced['iron-plate'] ?? 0) + (produced['copper-plate'] ?? 0) + (produced['mythril-plate'] ?? 0) > 0
         : project.trigger.id === 'refiner-unlocked' ? this.state.research.completed.includes('refiner')
         : project.trigger.id === 'refiner-produced' ? Boolean(this.state.hasProducedWithRefiner)
-        : project.trigger.id === 'monster-camp' ? nodes.some((node) => node.kind === 'monster-camp')
+        : project.trigger.id === 'monster-camp' ? hasEncounteredCamp(this.state)
         : false;
       if (complete) this.completeResearch(project.id, elapsedMs);
     }
@@ -235,6 +241,7 @@ export class ResearchRuntime {
   }
 
   selectResearch(id?: string, fromQueue = false) {
+    if (id && (this.state.research.expeditions ? id==='mapNode' : isExpeditionProject(id))) return;
     const research = this.state.research;
     const current = research.selected;
     const project = getResearchProject(id);

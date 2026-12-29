@@ -64,7 +64,7 @@ export function getResearchMilestones(game: GameState, options: { allCandidates?
     return project && ['available', 'active'].includes(researchSection(project, game));
   };
   const visit = (id: string, title: string, detail: string) => goal(title, detail, { kind: 'sector', id });
-  const expansion = (hint: ResearchMilestone): ResearchMilestone => game.research.mapPoints > 0 || visited.length < sectors.length || !remainingMapNodePurchases(game)
+  const expansion = (hint: ResearchMilestone): ResearchMilestone => game.research.expeditions || game.research.mapPoints > 0 || visited.length < sectors.length || !remainingMapNodePurchases(game)
     ? hint
     : { ...hint, action: { kind: 'research', id: 'mapNode' } };
   const knownDwarves = visited.flatMap(sector => sector.nodes.filter(node => node.lizardSettlement)

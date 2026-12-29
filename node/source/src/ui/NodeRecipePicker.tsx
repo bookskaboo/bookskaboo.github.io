@@ -1,4 +1,4 @@
-import { useState, type CSSProperties } from 'react';
+import { useRef, useState, type CSSProperties } from 'react';
 import { Dialog } from './components/Dialog';
 import { itemColorCss, ITEM_NAMES } from '../content/items';
 import { NODE_DEFINITIONS } from '../content/nodes';
@@ -24,6 +24,7 @@ export function NodeRecipePicker({ game, engine, node, requiredRecipeId, skipWar
   onClose(): void;
   persistView?: boolean;
 }) {
+  const cancelChange = useRef<HTMLButtonElement>(null);
   const [pending, setPending] = useState<string>();
   const { compact: iconsOnly, toggle } = useRecipeIconView(persistView);
   const compact = requiredRecipeId === undefined && iconsOnly;
@@ -102,12 +103,12 @@ export function NodeRecipePicker({ game, engine, node, requiredRecipeId, skipWar
         </div>
       </aside>
     {pending && <div className="modal-backdrop recipe-change-confirm" onMouseDown={(event) => { if (event.target === event.currentTarget) setPending(undefined); }}>
-      <Dialog className="confirm-modal glass" aria-label={`Change ${machineName} recipe?`} onDismiss={() => setPending(undefined)}>
+      <Dialog className="confirm-modal glass" initialFocus={() => cancelChange.current} aria-label={`Change ${machineName} recipe?`} onDismiss={() => setPending(undefined)}>
         <span className="warning-icon">!</span>
         <h2>Change {machineName} recipe?</h2>
         <p>Changing recipes destroys all ingredients, completed output, and current progress stored in this machine. Incompatible cables will be disconnected.</p>
         <label className="recipe-warning-suppression"><input type="checkbox" checked={skipWarnings} onChange={(event) => onSkipWarnings(event.target.checked)} /><span><b>Never show again</b><small>Change recipes immediately, including the losses. Fewer interruptions, same consequences.</small></span></label>
-        <div><button onClick={() => setPending(undefined)}>CANCEL</button><button className="danger-button" onClick={() => apply(pending)}>CONFIRM</button></div>
+        <div><button ref={cancelChange} onClick={() => setPending(undefined)}>Cancel</button><button className="danger-button" onClick={() => apply(pending)}>Change recipe</button></div>
       </Dialog>
     </div>}
   </>;

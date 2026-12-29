@@ -14,17 +14,17 @@ interface PanelActions {
   setConfiguringNodeId: Dispatch<SetStateAction<string | undefined>>;
   setPlacement: Dispatch<SetStateAction<NodeKind | undefined>>;
   setPasting: Dispatch<SetStateAction<boolean>>;
-  setMinimapVisible: Dispatch<SetStateAction<boolean>>;
   setBuildCategory: Dispatch<SetStateAction<string>>;
 }
 
 /** Own panel/recipe return state while Dialog retains focus and top-dialog policy. */
 export function useFactoryPanels({ engine, training, allowedPanel, mapAvailable, setInspectingNodeId,
-  setConfiguringNodeId, setPlacement, setPasting, setMinimapVisible, setBuildCategory }: PanelActions) {
+  setConfiguringNodeId, setPlacement, setPasting, setBuildCategory }: PanelActions) {
   const [panel, setPanel] = useState<Panel>(null);
   const [returnPanel, setReturnPanel] = useState<Exclude<Panel, null> | null>(null);
   const [unlockFocus, setUnlockFocus] = useState<UnlockDestination>();
   const [unlockVisit, setUnlockVisit] = useState(0);
+  const journalParent = useRef<Panel>(null);
   const researchRecipeParent = useRef<Panel>(null);
   const researchRecipeFocus = useRef<HTMLElement | null>(null);
   const researchRecipeScroll = useRef(0);
@@ -32,6 +32,7 @@ export function useFactoryPanels({ engine, training, allowedPanel, mapAvailable,
   const closePanels = useCallback(() => { setPanel(null); setReturnPanel(null); setInspectingNodeId(undefined); setConfiguringNodeId(undefined); }, []);
   const dismissPanel = useCallback(() => {
     if (panel === 'recipes' && returnPanel === 'research') { setPanel('research'); setReturnPanel(researchRecipeParent.current); researchRecipeParent.current = null; }
+    else if (returnPanel === 'journal') { setPanel('journal'); setReturnPanel(journalParent.current); journalParent.current = null; }
     else if (returnPanel) { setPanel(returnPanel); setReturnPanel(null); }
     else setPanel(null);
   }, [panel, returnPanel]);
@@ -54,11 +55,12 @@ export function useFactoryPanels({ engine, training, allowedPanel, mapAvailable,
   }, [panel]);
   const togglePanel = useCallback((next: Exclude<Panel, null>) => {
     if (training && allowedPanel !== next) return;
-    if (next === 'map') { setMinimapVisible(true); engine.acknowledgeCornerDiscovery(); }
+    if (next === 'map') engine.acknowledgeCornerDiscovery();
     setUnlockFocus(undefined); setReturnPanel(null); setPanel((current) => current === next ? null : next); setPlacement(undefined); setPasting(false); setInspectingNodeId(undefined); setConfiguringNodeId(undefined);
   }, [training, allowedPanel, engine]);
   const openSubPanel = useCallback((next: Exclude<Panel, null>, parent: Exclude<Panel, null>) => { setUnlockFocus(undefined); setReturnPanel(parent); setPanel(next); }, []);
   const openUnlock = (projectId: string, fromJournal = false, nodeKind?: NodeKind) => {
+    if (fromJournal) journalParent.current = returnPanel;
     const destination = unlockDestination(projectId, nodeKind);
     setUnlockFocus(destination); setUnlockVisit(value => value + 1);
     setPlacement(undefined); setConfiguringNodeId(undefined);
@@ -66,6 +68,6 @@ export function useFactoryPanels({ engine, training, allowedPanel, mapAvailable,
     if (destination.panel === 'build') setBuildCategory('All');
   };
 
-  return { panel, setPanel, returnPanel, setReturnPanel, unlockFocus, unlockVisit,
+  return { journalBehindResearch: returnPanel === 'research' && researchRecipeParent.current === 'journal', panel, setPanel, returnPanel, setReturnPanel, unlockFocus, unlockVisit,
     closePanels, dismissPanel, openResearchRecipe, togglePanel, openSubPanel, openUnlock };
 }

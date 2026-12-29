@@ -43,7 +43,7 @@
   .tutorial-choice { grid-template-columns: minmax(0, 1fr); }
   .tutorial-choice-actions { grid-template-columns: minmax(0, 1fr); }
 }
-.tutorial-layer { position: fixed; inset: 0; pointer-events: none; z-index: 100; }
+.tutorial-layer { user-select: none; position: fixed; inset: 0; pointer-events: none; z-index: 100; }
 .tutorial-callout { position: absolute; display: flex; flex-direction: column; gap: var(--modal-paragraph-gap); overflow: hidden; pointer-events: auto; border: 1px solid #d5b66670; border-radius: 14px; box-shadow: 0 10px 36px #0009; background: linear-gradient(160deg,#2a2d31,#1c1e21 72%); }
 .tutorial-heading { display: flex; gap: var(--modal-paragraph-gap); justify-content: space-between; align-items: flex-start; flex: 0 0 auto; }
 .tutorial-heading h2 { margin: 0; overflow-wrap: anywhere; }
@@ -57,7 +57,7 @@
 .tutorial-footer > button:first-child { margin-inline-end: auto; }
 .tutorial-callout .tutorial-correction { padding: 10px 12px; border-left: 2px solid #93b8a1; background: #93b8a10c; color: #c5d6ca; font-style: italic; }
 .tutorial-placement-target { position: absolute; border: 2px dashed #e6cb7c; border-radius: 12px; background: #e6cb7c12; box-shadow: 0 0 18px #e6cb7c30; }
-.tutorial-placement-target span { position: absolute; bottom: -24px; left: 0; right: 0; text-align: center; color: #e6cb7c; font-size: 10px; letter-spacing: 1px; }
+.tutorial-placement-target span { position: absolute; top: calc(100% + 6px); left: 50%; transform: translateX(-50%); white-space: nowrap; color: #e6cb7c; }
 .game-shell:has(.modal-backdrop) .tutorial-placement-target,
 .game-shell:has(.modal-backdrop) .tutorial-port-target { display: none; }
 .training-session:has([data-stage="build-open"]) .build-trigger,
@@ -68,6 +68,9 @@
 .training-session:has([data-stage="cores-open"]) [data-start-research="assembler"] { outline: 3px solid #f2d585; box-shadow: 0 0 20px #e6cb7c80; }
 .training-session .dev-trigger { display: none; }
 .training-session .canvas-help { display: none; }
+.training-session:has([data-stage="expansion-survey"]) .map-trigger,
+.training-session:has([data-stage="expansion-survey"]) .exp-tabs button:nth-child(2)[aria-pressed="false"],
+.training-session:has([data-stage="expansion-survey"]) .exp-primary:enabled,
 .training-session:has([data-stage="expansion-map-open"]) .map-trigger,
 .training-session:has([data-stage="expansion-activate"]) [data-map-sector="4,5"],
 .training-session:has([data-stage="expansion-travel"]) .map-primary-action,
@@ -98,7 +101,7 @@
 @media (max-width: 420px) { .control-group-palette { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 400px) { .welcome-actions { grid-template-columns: 1fr; } }
 .tutorial-port-target { position: absolute; width: 28px; height: 28px; transform: translate(-50%, -50%); border: 2px solid #ffe197; border-radius: 50%; box-shadow: 0 0 16px #ffe19799; }
-.tutorial-port-target span { position: absolute; top: -27px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 9px; color: #ffe197; background: #20272f; padding: 4px; border-radius: 3px; }
+.tutorial-port-label { position: absolute; transform: translate(-50%, -100%); white-space: nowrap; color: #ffe197; background: #20272f; padding: 4px; border-radius: 3px; }
 .research-sections { overflow-y: auto; min-height: 0; padding: 12px 22px 24px; overscroll-behavior: contain; }
 .research-section { padding: 14px 0; border-bottom: 1px solid #ffffff18; }
 .research-section > h3, .research-section > summary { margin: 0 0 8px; font-size: 15px; color: #e0ca8e; }

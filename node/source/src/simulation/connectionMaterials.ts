@@ -1,3 +1,4 @@
+import { resourceSocketLimit } from '../content/resourceSockets';
 import { ITEM_NAMES } from '../content/items';
 import { getNodeCapabilities } from '../content/nodeCapabilities';
 import { getEffectiveNodeInputFamilies, getEffectiveNodeOutputFamilies } from '../content/nodes';
@@ -6,8 +7,30 @@ import { expandPortFamily, inputPortAcceptsItem } from './connectionRules';
 import { filterOutlet } from '../domain/filterRouting';
 import { RECIPES } from '../content/recipes';
 
+/** A raw resource route may bend, but cannot pool or multiply extraction rights. */
+export function extractionRouteFailure(nodes: Map<string, MachineNode>, incoming: Map<string, Connection[]>, outgoing: Map<string, Connection[]>) {
+  for (const [id, feeds] of incoming) {
+    const node = nodes.get(id);
+    if (!node || !getNodeCapabilities(node.kind).passThrough || (feeds.length === 1 && (outgoing.get(id)?.length ?? 0) <= 1)) continue;
+    const pending = feeds.map(edge => edge.from);
+    const seen = new Set<string>();
+    while (pending.length) {
+      const next = pending.pop()!;
+      if (seen.has(next)) continue;
+      seen.add(next);
+      const source = nodes.get(next);
+      if (!source) continue;
+      if (Number.isFinite(resourceSocketLimit(source))) return {
+        title: 'Extract before branching',
+        detail: 'Each resource connection serves one Extractor. Use a Joint for bends. Split or merge material after extraction.',
+      };
+      if (getNodeCapabilities(source.kind).passThrough) for (const edge of incoming.get(next) ?? []) pending.push(edge.from);
+    }
+  }
+}
+
 /** Validate actual upstream materials even when a logistics socket is generic. */
-export function routedConnectionFailure(candidate: Pick<Connection, 'from' | 'to' | 'fromPort' | 'toPort'>, nodes: readonly MachineNode[], connections: readonly Connection[], completed: readonly string[], removed: ReadonlySet<string>) {
+export function routedConnectionFailure(candidate: Pick<Connection, 'from' | 'to' | 'fromPort' | 'toPort'>, nodes: readonly MachineNode[], connections: readonly Connection[], completed: readonly string[], removed: ReadonlySet<string>, automatic = false) {
   const cable: Connection = { ...candidate, id: '__material-check__', createdAt: 0 };
   const proposed = [...connections.filter(connection => !removed.has(connection.id)), cable];
   const byId = new Map(nodes.map(node => [node.id, node]));
@@ -16,6 +39,11 @@ export function routedConnectionFailure(candidate: Pick<Connection, 'from' | 'to
     incoming.set(edge.to, [...incoming.get(edge.to) ?? [], edge]);
     outgoing.set(edge.from, [...outgoing.get(edge.from) ?? [], edge]);
   }
+  // A failed fork must not fall back to silently replacing the working branch.
+  const retaining = automatic && removed.size ? connections.filter(edge => edge.from === candidate.from && removed.has(edge.id)) : [];
+  const routes = retaining.length ? new Map(outgoing).set(candidate.from, [...outgoing.get(candidate.from) ?? [], ...retaining]) : outgoing;
+  const routeFailure = extractionRouteFailure(byId, incoming, routes);
+  if (routeFailure) return routeFailure;
   const outputItems = (node: MachineNode, port: number, seen = new Set<string>()): Set<ItemId> | undefined => {
     const key = `${node.id}:${port}`;
     if (seen.has(key)) return;

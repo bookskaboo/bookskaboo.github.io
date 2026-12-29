@@ -1,3 +1,4 @@
+import { expeditionProjects } from './expeditions';
 import { ENDGAME_RESEARCH, SEVEN_CORES } from './endgame';
 import type { GameState, ItemId, MapNodePricingPhase, ResearchProject, ResearchState } from '../domain/types';
 import { LATE_RESEARCH } from './progression';
@@ -39,6 +40,29 @@ const MACHINE_EFFICIENCY_RESEARCH = MACHINE_EFFICIENCY.flatMap(({ family, name, 
 
 /** Complete research catalog and player-facing copy from the source game. */
 export const RESEARCH_PROJECTS: ResearchProject[] = [
+  {
+    id: 'resourceSockets1', name: 'Resource Connections 1', category: 'Logistics', prerequisite: 'automataCore',
+    description: 'Add one extraction connection to every Forest and finite mineral deposit. Existing cables stay attached.',
+    unlock: 'One additional connection per finite resource.', costs: basic(5),
+  },
+  {
+    id: 'resourceSockets2', name: 'Resource Connections 2', category: 'Logistics', prerequisite: 'resourceSockets1', prerequisites: ['complexCore'],
+    description: 'Add another extraction connection to each finite resource, including those on other maps.',
+    unlock: 'One additional connection per finite resource.', costs: mixed(10),
+  },
+  {
+    id: 'resourceSockets3', name: 'Resource Connections 3', category: 'Logistics', prerequisite: 'resourceSockets2', prerequisites: ['finalCore'],
+    description: 'Add one extraction connection per finite resource. At five connections the sockets become a shared star. Hover over it to check capacity.',
+    unlock: 'One additional connection per finite resource. Existing routes stay attached.',
+    costs: Object.fromEntries(SEVEN_CORES.slice(0, 5).map(core => [core, 15])),
+  },
+  {
+    id: 'resourceSocketCapacity', name: 'Resource Connection Capacity', category: 'Endgame',
+    prerequisite: 'resourceSockets3', prerequisites: ['finalCoreProduction'], repeatable: true, costGrowth: 1.5,
+    description: 'Add one connection to every finite resource per rank. Each rank spends Final Cores, also needed for victory.',
+    unlock: 'One additional connection per finite resource per rank.',
+    costs: Object.fromEntries(SEVEN_CORES.map(core => [core, 1])),
+  },
   ...ENDGAME_RESEARCH,
   ...LATE_RESEARCH.filter(project => !DEFERRED_POWER_RESEARCH.has(project.id) && !RETIRED_RESEARCH.has(project.id)
     && !MACHINE_EFFICIENCY.some(({ family }) => project.id !== family && project.id.replace(/\d+$/, '') === family))
@@ -62,7 +86,7 @@ export const RESEARCH_PROJECTS: ResearchProject[] = [
   { id: 'splitter', name: 'Splitter', category: 'Milestone', description: 'Alternate incoming items between two outputs.', unlock: 'Unlocks the Splitter node', costs: {}, trigger: trigger('simple-core-produced', 'Produce 1 Simple Core', 'First Simple Core produced') },
   { id: 'merger', name: 'Merger', category: 'Milestone', description: 'Combine two matching item streams into one output.', unlock: 'Unlocks the Merger node', costs: {}, trigger: trigger('simple-core-produced', 'Produce 1 Simple Core', 'First Simple Core produced') },
   { id: 'suppressionBot', name: 'Suppression Bot', category: 'Defense', description: 'Feed a Basic Frame and Basic Gun into a Bot Plant to make a Suppression Bot for Monster Camps.', unlock: 'Unlocks the Bot Plant and the Assembler recipes for Basic Frame and Basic Gun.', costs: {}, trigger: trigger('monster-camp', 'Encounter a Monster Camp', 'Monster Camp encountered') },
-  { id: 'exploration', name: 'Exploration', category: 'World', description: 'Open the world map and gain 1 Map Point to unlock a neighboring map.', unlock: 'Unlocks the Map and awards 1 Map Point', flavorText: 'The world is flat.', costs: { 'simple-core': 5, 'basic-core': 5 } },
+  { id: 'exploration', name: 'Exploration', category: 'World', description: 'Open the world map, gain 1 Map Point and save or place blueprints in Build.', unlock: 'Unlocks the Map and blueprints and awards 1 Map Point.', flavorText: 'The world is flat.', costs: { 'simple-core': 5, 'basic-core': 5 } },
   { id: 'mapNode', name: 'Extra Map Point', category: 'Repeatable', description: 'Subsequent Map Points cost more Cores.', unlock: 'Awards 1 Map Point.', costs: simple(5), prerequisite: 'exploration', repeatable: true },
   { id: 'road', name: 'Road', category: 'World', description: 'Ship items between adjacent maps. Connect a freight vehicle directly to each end of the Road. Each map starts with one Road slot per side.', unlock: 'Unlocks Roads and Carts.', costs: basic(5) },
   { id: 'riverBridges', name: 'River Bridges', category: 'Logistics', description: 'Allow ordinary Roads across every river border. Place each Road as usual.', unlock: 'Roads can cross rivers worldwide.', flavorText: 'The water may continue underneath.', costs: Object.fromEntries(SEVEN_CORES.slice(0, 4).map(core => [core, 5])), prerequisites: ['road', 'hydroCore'] },
@@ -170,7 +194,7 @@ export function refreshResearchLookup() {
 
 /** Stable catalog lookup shared by simulation, persistence, and the interface. */
 export function getResearchProject(id: string | undefined) {
-  return id === undefined ? undefined : researchById.get(id);
+  return id === undefined ? undefined : researchById.get(id) ?? expeditionProjects.find(p=>p.id===id);
 }
 
 export const BASE_RESEARCH_PROJECTS = structuredClone(RESEARCH_PROJECTS);

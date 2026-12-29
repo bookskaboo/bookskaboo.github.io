@@ -1,5 +1,7 @@
 import type { GameState, ItemId } from '../domain/types';
 import { isCustomContentId, type GameMod } from './modTypes';
+import { isSocketProject, resourceSocketLimit, socketProjectsEnabled } from '../content/resourceSockets';
+import { extractionRouteFailure } from '../simulation/connectionMaterials';
 import { activateMod, BASE_MOD_CONTENT } from './modContent';
 import { nodeInsideField, nodesOverlap } from '../simulation/collisions';
 import { getSectorWorldSize } from '../simulation/worldGeneration';
@@ -26,6 +28,10 @@ export function modCompatibilityError(state: GameState, mod?: GameMod): string |
   try {
     const research = state.research;
     const payments = { ...research.projectContributions, ...(research.selected ? { [research.selected]: research.contributed } : {}) };
+    if (!socketProjectsEnabled(research) && (research.queue?.some(isSocketProject) || Object.entries(payments).some(([id, paid]) =>
+      isSocketProject(id) && (id === research.selected || Object.values(paid).some(amount => Number(amount) > 0))))) {
+      return 'Finish or remove queued Resource Connections research before switching to unlimited connections.';
+    }
     const paidProject = Object.entries(payments).find(([id, bag]) => isCustomContentId(id) && !getResearchProject(id) && Object.values(bag).some(count => (count ?? 0) > 0));
     if (paidProject) return `Research has already received payment for ${paidProject[0]}. Keep that project in the mod.`;
     const missingItem = (item: string) => isCustomContentId(item) && !Object.hasOwn(ITEM_NAMES, item);
@@ -71,6 +77,11 @@ export function modCompatibilityError(state: GameState, mod?: GameMod): string |
         }
         const inputs = incoming.get(node.id) ?? [];
         const outputs = outgoing.get(node.id) ?? [];
+        const sockets = resourceSocketLimit(node);
+        if (sockets !== undefined && (outputs.length > sockets || (sockets < 5 &&
+            new Set(outputs.map(edge => edge.fromPort ?? 0)).size !== outputs.length))) {
+          return `${node.name} on ${sector.id} needs separate sockets for ${outputs.length} cables. Disconnect or reroute them before changing capacity.`;
+        }
         if ((patch?.maxInputConnections !== undefined && inputs.length > patch.maxInputConnections) || (patch?.maxOutputConnections !== undefined && outputs.length > patch.maxOutputConnections)) return `${node.name} on ${sector.id} has more cables than this mod allows. Remove the extra cables first.`;
         for (const [direction, cables] of [['input', inputs], ['output', outputs]] as const) {
           const multi = patch?.[direction === 'input' ? 'multiInput' : 'multiOutput'];
@@ -81,6 +92,8 @@ export function modCompatibilityError(state: GameState, mod?: GameMod): string |
           }
         }
       }
+      const invalidRoute = extractionRouteFailure(nodes, incoming, outgoing);
+      if (invalidRoute) return `Map ${sector.id}. ${invalidRoute.detail}`;
       for (const cable of sector.connections) {
         const source = nodes.get(cable.from), target = nodes.get(cable.to);
         if (!source || !target) continue;

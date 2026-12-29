@@ -55,6 +55,9 @@ describe('tutorial choices', () => {
       expect(permitsTutorialChoice(target, '6,5')).toBe(false);
     }
     expect(tutorialChoices('expansion', 'expansion-return', game).sectorId).toBe(EXPANSION_HOME);
+    expect(tutorialChoices('expansion', 'expansion-wood', game).panel).toBeUndefined();
+    expect(tutorialChoices('expansion', 'expansion-plates', game).panel).toBeUndefined();
+    expect(tutorialChoices('expansion', 'expansion-survey', game)).toMatchObject({panel:'map',sectorId:EXPANSION_HOME});
     expect(tutorialChoices('expansion', 'expansion-outpost', game).sectorId).toBe(EXPANSION_OUTPOST);
     game.activeSectorId = EXPANSION_OUTPOST;
     expect(tutorialChoices('expansion', 'expansion-road-place', game).buildKind).toBe('road');

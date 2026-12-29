@@ -1,3 +1,4 @@
+import { isSocketProject } from '../content/resourceSockets';
 import { useState, type ReactNode } from 'react';
 import type { ItemId, NodeKind, PortFamily } from '../domain/types';
 import { FINAL_CORE_PRODUCTION, ENDGAME_CAPS } from '../content/endgame';
@@ -102,7 +103,8 @@ export function EntryEditor({ category, id, draft, update, onRemove }: { categor
       <BagEditor options={itemOptions} label="Research costs" value={(patch.costs ?? base.costs) as Partial<Record<ItemId, number>>} onChange={v => set('costs', v)} reset={reset('costs')} />
       <Field label="Primary prerequisite" reset={patch.prerequisite !== undefined ? () => set('prerequisite', undefined) : undefined}><Select value={String(patch.prerequisite ?? base.prerequisite ?? '')} options={researchOptions} emptyLabel="None" onChange={v => set('prerequisite', v)} /></Field>
       <ListEditor label="Additional prerequisites" value={(patch.prerequisites ?? base.prerequisites ?? []) as string[]} options={researchOptions} onChange={v => set('prerequisites', v)} reset={patch.prerequisites !== undefined ? () => set('prerequisites', undefined) : undefined} />
-      {bool('repeatable', 'Repeatable project', Boolean(base.repeatable))}{numeric('costGrowth', 'Repeatable cost multiplier', (base.costGrowth as number) ?? 1, '1 = fixed price; 2 = double after each completion. Existing research effects and caps still apply.', 1, 10, 'any')}
+      {isSocketProject(id) && <p className="mods-help">Each purchase adds one connection per finite reserve. Starting capacity is in Connections &amp; construction. At five, the outlets share a star. The last project repeats after the first Final Core.</p>}
+      {!isSocketProject(id) && bool('repeatable', 'Repeatable project', Boolean(base.repeatable))}{numeric('costGrowth', 'Repeatable cost multiplier', (base.costGrowth as number) ?? 1, '1 = fixed price; 2 = double after each completion. Existing research effects and caps still apply.', 1, 10, 'any')}
       {numeric('maxRank', 'Maximum completed ranks', ENDGAME_CAPS[id] ?? 10000, 'Blank keeps the base cap. Existing earned ranks and payments remain intact.', 1, 10000)}
       {efficiencyRank && numeric('efficiencyMultiplier', 'Machine efficiency multiplier', efficiencyFactors(efficiencyRank.start)[Number(id.match(/\d+$/)![0]) - efficiencyRank.start], 'Replaces this machine efficiency rank’s base cycle-time factor.', .01, 100, 'any')}
       <ResearchExtras id={id} draft={draft} update={update} />
@@ -116,6 +118,7 @@ export function EntryEditor({ category, id, draft, update, onRemove }: { categor
       {numeric('cycleMultiplier', 'Processing time multiplier', 1, '0.5 = twice as fast; 2 = half as fast. Applies to timed processing, not passive routing.', 0.01, 100, 'any')}
       {numeric('capacity', 'Output / vehicle capacity', capabilities.defaultCapacity ?? 5, 'Existing stock is retained when lowering capacity; output waits for room.', 1)}
       {numeric('inputCapacity', 'Input buffer capacity', capabilities.inputCapacity ?? 5, 'Overrides this node’s input limit. Existing stock is retained.', 1)}
+      {capabilities.behavior === 'resource' && <p className="mods-help">Use Connections &amp; construction for starting capacity. Explicit sockets or a socket sharing override replace the research progression for this reserve.</p>}
       {bool('customSockets', 'Use explicit sockets instead of dynamic recipe / resource sockets', false)}
       <PortEditor options={families} label="Input connections" value={(patch.input ?? base.input) as PortFamily[]} onChange={v => set('input', v)} reset={patch.input !== undefined ? () => set('input', undefined) : undefined} />
       <PortEditor options={families} label="Output connections" value={(patch.output ?? base.output) as PortFamily[]} onChange={v => set('output', v)} reset={patch.output !== undefined ? () => set('output', undefined) : undefined} />
@@ -165,12 +168,12 @@ function ResearchExtras({ id, draft, update }: { id: string; draft: GameMod; upd
     project.effects![index] = next as Effect;
   });
   return <>
-    <Field label="Completion condition" hint="Inherit keeps the original condition. Paid research uses the Research Center; automatic discoveries complete when their condition is met.">
+    {id !== 'resourceSocketCapacity' && <Field label="Completion condition" hint="Inherit keeps the original condition. Paid research uses the Research Center; automatic discoveries complete when their condition is met.">
       <Select value={!Object.hasOwn(patch, 'trigger') ? 'inherit' : trigger?.id ?? 'paid'} options={[['inherit', 'Inherit'], ['paid', 'Paid research'], ...DISCOVERY_CONDITIONS]} onChange={value => edit(project => {
         if (value === 'inherit') delete project.trigger;
         else project.trigger = value === 'paid' ? null : { id: value as NonNullable<typeof trigger>['id'], pending: DISCOVERY_CONDITIONS.find(([key]) => key === value)?.[1] ?? '', complete: 'Discovery complete.', ...(value === 'encounter' ? { kinds: ['forest'] as NodeKind[] } : {}) };
       })} />
-    </Field>
+    </Field>}
     {trigger && <>
       <Field label="Discovery requirement text"><input value={trigger.pending} maxLength={2000} onChange={e => edit(project => { project.trigger = { ...trigger, pending: e.target.value }; })} /></Field>
       <Field label="Discovery completed text"><input value={trigger.complete} maxLength={2000} onChange={e => edit(project => { project.trigger = { ...trigger, complete: e.target.value }; })} /></Field>
@@ -219,7 +222,7 @@ function WorldSpawnEditor({ custom, kind, rule, onChange }: { custom: boolean; k
 
 function ListEditor({ label, value, options, onChange, reset }: { label: string; value: string[]; options: ReadonlyArray<readonly string[]>; onChange(value: string[]): void; reset?: () => void }) {
   const [choice, setChoice] = useState('');
-  return <fieldset className="mods-bag"><legend>{label}</legend>{reset && <button onClick={reset}>Reset {label.toLowerCase()}</button>}{value.map(id => <div className="mods-list-row" key={id}><span>{options.find(([key]) => key === id)?.[1] ?? id}</span><button aria-label={`Remove ${id} from ${label}`} onClick={() => onChange(value.filter(key => key !== id))}>×</button></div>)}<div className="mods-actions"><Select label={`Add to ${label}`} value={choice} options={options.filter(([id]) => !value.includes(id))} emptyLabel="Choose an entry…" onChange={setChoice} /><button disabled={!choice || value.includes(choice)} onClick={() => { onChange([...value, choice]); setChoice(''); }}>+ Add</button></div></fieldset>;
+  return <fieldset className="mods-bag"><legend>{label}</legend>{reset && <button onClick={reset}>Reset {label.toLowerCase()}</button>}{value.map(id => <div className="mods-list-row" key={id}><span>{options.find(([key]) => key === id)?.[1] ?? id}</span><button aria-label={`Remove ${options.find(([key]) => key === id)?.[1] ?? id} from ${label}`} onClick={() => onChange(value.filter(key => key !== id))}>×</button></div>)}<div className="mods-actions"><Select label={`Add to ${label}`} value={choice} options={options.filter(([id]) => !value.includes(id))} emptyLabel="Choose an entry…" onChange={setChoice} /><button disabled={!choice || value.includes(choice)} onClick={() => { onChange([...value, choice]); setChoice(''); }}>+ Add</button></div></fieldset>;
 }
 function ChanceEditor({ value, options, onChange, reset }: { options: ModOption[]; value: Array<{ item: ItemId; amount: number; probability: number }>; onChange(value: Array<{ item: ItemId; amount: number; probability: number }>): void; reset?: () => void }) {
   return <fieldset className="mods-bag"><legend>Chance products</legend>{reset && <button onClick={reset}>Reset chance products</button>}{value.map((chance, index) => <div className="mods-chance-row" key={index}><Select label={`Chance product ${index + 1} item`} value={chance.item} options={options} onChange={v => onChange(value.map((c, i) => i === index ? { ...c, item: v as ItemId } : c))} /><label>Amount<input type="number" min={1} max={1000000} value={chance.amount} onChange={e => onChange(value.map((c, i) => i === index ? { ...c, amount: Number(e.target.value) } : c))} /></label><label>Chance (0–1)<input type="number" min={0} max={1} step={0.01} value={chance.probability} onChange={e => onChange(value.map((c, i) => i === index ? { ...c, probability: Number(e.target.value) } : c))} /></label><button aria-label={`Remove chance product ${index + 1}`} onClick={() => onChange(value.filter((_, i) => i !== index))}>×</button></div>)}<button disabled={value.length >= 16} onClick={() => onChange([...value, { item: 'stone', amount: 1, probability: 0.5 }])}>+ Add chance product</button></fieldset>;

@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { readAutosave } from '../persistence/saves';
 import { AUTOSAVE_KEY } from '../persistence/storageKeys';
 import { createInitialState, GameEngine } from './engine';
 
@@ -24,6 +25,16 @@ beforeEach(() => {
 afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 
 describe('automatic save recovery', () => {
+  it('dates a snapshot on write and leaves undated snapshots unknown', () => {
+    const engine = setup();
+    blocked = false;
+    vi.spyOn(Date, 'now').mockReturnValue(123456);
+    expect(engine.retryAutosave()).toBe(true);
+    vi.mocked(Date.now).mockReturnValue(654321);
+    expect(readAutosave()?.savedAt).toBe(123456);
+    memory.set(AUTOSAVE_KEY, JSON.stringify(engine.getState()));
+    expect(readAutosave()?.savedAt).toBe(0);
+  });
   it('contains quota failures, preserves the previous payload and continues simulation without retrying each tick', () => {
     const engine = setup();
     expect(() => advance(engine, 60)).not.toThrow();

@@ -33,7 +33,7 @@ Current local implementation reference, established November 18, 2026. Use these
 
 | System | Covers |
 | --- | --- |
-| [Controls and factory layouts](controls-and-factory-layouts.md) | Placement, grid, groups, recipe copy, shortcuts and templates |
+| [Controls and factory layouts](controls-and-factory-layouts.md) | Placement, grid, groups, recipe copy, shortcuts, blueprints and workshop |
 | [Tutorials and discovery](tutorials-and-discovery.md) | Practice lessons, milestone invitations, journal and research hints |
 | [Saves and compatibility](saves-and-compatibility.md) | Slots, autosave, imports, undo, migrations and serialized IDs |
 | [Mods](mods.md) | Data content, profiles, validation, activation and share codes |

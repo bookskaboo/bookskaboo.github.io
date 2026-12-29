@@ -1,3 +1,5 @@
+import { expeditionBudget,simulateExpeditions,startDispatch } from './expeditions';
+import { newExpeditions } from '../content/expeditions';
 import { applyExpansionRescue } from './expansionRescue';
 import type { FeedbackCue, PlayerFeedback } from '../domain/playerFeedback';
 import { BOT_UPGRADES } from '../content/botUpgrades';
@@ -21,6 +23,7 @@ import { usesNewWorldRules, syncGuardedResources, guardedResourceAccessible } fr
 import { regenerateGuardedResources, isDwarvenGuardedDeposit } from './guardedResources';
 import type { GameMod } from '../mods/modTypes';
 import { FactoryTemplateRuntime } from './factoryTemplateRuntime';
+import { hasBlueprints, rebuildBlueprint, unavailable, type Blueprint } from './blueprints';
 import { RoadCommandRuntime } from './roadCommandRuntime';
 import { TransportRuntime } from './transportRuntime';
 import { planNodeDeletion } from './nodeDeletion';
@@ -48,14 +51,14 @@ import { canonicalNodeName } from '../content/displayNameChanges';
 import { planControlGroupCreation, planControlGroupDisband, copyControlGroups, normalizeControlGroups, regroupControlNodes } from '../domain/controlGroups';
 import type { Connection, GameEvent, GameState, InFlightTransfer, ItemId, MachineNode, NodeKind, SectorState } from '../domain/types';
 import { getEncounterLayoutVersion, getGolemPlacementTier, getWorldFieldSize, normalizeWorldFieldSize, sectorDistance, sectorForState, sectorId, syncCornerLayouts } from './worldGeneration';
-import { isTutorialUnlocked, type ProgressiveTutorialKind } from '../tutorials/tutorialUnlocks';
+import { isTutorialUnlocked, type ContextualTutorialKind, type ProgressiveTutorialKind } from '../tutorials/tutorialUnlocks';
 import { nodeInsideField, nodesOverlap } from './collisions';
 import { applyCartUpgrades, cartCapacity, isCartKind, vehiclePayload, vehicleDispatchMs } from '../content/cartUpgrades';
 import { updateCampEncroachment } from './campEffects';
 import { obstructedConnections } from './obstructedConnections';
 import { devExtractorMaterial, supplyDevInputs } from './devSource';
 import { dispatchRoadItem, recoverRoadStock } from './roadTransport';
-import { connectionBlockedByWorld, nonItemFamilies, inputPortAcceptsItem, portFamiliesCompatible } from './connectionRules';
+import { connectionBlockedByWorld, nonItemFamilies, inputPortAcceptsItem, portFamiliesCompatible, markTestOutput } from './connectionRules';
 import { getNodeModule, isPlayerMovableNode } from '../content/nodeModules';
 import { CONNECTOR_MIRRORING_RESEARCH, isProductionMachine } from '../content/productionNodes';
 
@@ -88,9 +91,9 @@ import { createInitialState } from './createInitialState';
 import { simulateExtendedRecipe, simulateSimpleRecipe } from './recipeProduction';
 
 export class GameEngine {
-  private readonly connectionPlanner = new ConnectionPlanner(() => this.state, () => this.getSector());
+  private readonly connectionPlanner = new ConnectionPlanner(() => this.state, () => this.getSector(), () => !!this.options.workshop);
   private readonly nodeMovementPlanner = new NodeMovementPlanner(() => this.state, () => this.getSector());
-  private readonly nodePlacementPlanner = new NodePlacementPlanner(() => this.state, () => this.getSector(), makeId);
+  private readonly nodePlacementPlanner = new NodePlacementPlanner(() => this.state, () => this.getSector(), makeId, () => !!this.options.workshop);
   private readonly transport = new TransportRuntime(
     () => this.state, makeId, (type, message) => this.event(type, message),
   );
@@ -117,6 +120,7 @@ export class GameEngine {
   private history: GameState[] = [];
   private developerMapRevealUndo = new WeakSet<GameState>();
   private copiedLayout?: NodeLayoutCopy;
+  private blueprintHeld = false;
   private transferAccumulator = 0;
   private publishAccumulator = 0;
   private autosaveAccumulator = 0;
@@ -129,7 +133,7 @@ export class GameEngine {
   private visibleTransferSectorId?: string;
   private visibleTransfers: InFlightTransfer[] = [];
 
-  constructor(initial?: GameState, private readonly options: { autosave?: boolean } = {}) {
+  constructor(initial?: GameState, private readonly options: { autosave?: boolean; workshop?: boolean } = {}) {
     this.state = initial ? clone(initial) : createInitialState();
     if (this.state.mod) this.state.mod = validateMod(this.state.mod);
     activateMod(this.state.mod, this.state.research);
@@ -181,6 +185,8 @@ export class GameEngine {
       if (gridSize !== undefined) {
         const changed = gridSize !== worldGridSize(this.state);
         this.state.worldGridSize = gridSize;
+        const trips = this.state.research.expeditions;
+        if (trips) trips.queue.length = expeditionBudget(this.state).awards.size;
         if (gridSize !== 11) { this.state.landmarkVersion = 0; delete this.state.landmarkLayout; }
         if ((changed || layoutChanged) && this.state.borderObstructionVersion === 1) this.state.borderObstructions = generateBorderObstructions(this.state.seed, gridSize, this.state.modLayoutSettings);
         if ((changed || layoutChanged) && this.state.mapTerrainVersion === 1) this.state.mapTerrains = generateMapTerrains(this.state.seed, gridSize, this.state.endgame?.cornerOrder, this.state.modLayoutSettings);
@@ -201,6 +207,10 @@ export class GameEngine {
       if (!this.state.research.mapNodeQuote?.destination) delete this.state.research.mapNodeQuote;
       this.transferAccumulator = 0;
       this.research.reconcileResearchSelection();
+      if (this.blueprintHeld) {
+        this.copiedLayout = undefined;
+        this.blueprintHeld = false;
+      }
       this.publish();
     } catch (caught) {
       for (const key of Object.keys(original)) delete (original as unknown as Record<string, unknown>)[key];
@@ -317,7 +327,7 @@ export class GameEngine {
     ledger[item] = (ledger[item] ?? 0) + amount;
   }
 
-  private evaluateMilestones() { this.research.evaluateMilestones(); }
+  private evaluateMilestones() { if (!this.options.workshop) this.research.evaluateMilestones(); }
 
   startRealtimeClock() {
     this.realtimeTickAt = performance.now();
@@ -350,6 +360,23 @@ export class GameEngine {
     }
   }
 
+  queueExpedition(route:string,target?:string,repeat=false) {
+    if (!startDispatch(this.state,route,target,repeat)) return false;
+    this.publish(); return true;
+  }
+
+  editExpedition(action:'pause'|'cancel'|'repeat'|'intake',index=0) {
+    const e=this.state.research.expeditions;
+    if (!e) return;
+    if (action==='intake') e.queuedOnly=!e.queuedOnly;
+    else if (action==='pause') e.paused=!e.paused;
+    else if (e.queue[index]) {
+      if (action==='cancel') e.queue.splice(index,1);
+      else e.queue[index].repeat=!e.queue[index].repeat;
+    }
+    this.publish();
+  }
+
   tick(deltaMs: number) {
     activateMod(this.state.mod, this.state.research);
     if (this.state.paused) return;
@@ -374,6 +401,10 @@ export class GameEngine {
       if (launched) this.publish();
     }
     if (publishImmediately || this.publishAccumulator >= 750) { this.publishAccumulator %= 750; this.publish(); }
+    if (this.options.workshop) {
+      this.state.globalPool = {};
+      return;
+    }
     if (this.options.autosave !== false && this.autosaveAccumulator >= this.state.preferences.autosaveMinutes * 60000) {
       this.retryAutosave();
     }
@@ -394,10 +425,14 @@ export class GameEngine {
     const filledHoles: MachineNode[] = [];
     const checkedCamps: MachineNode[] = [];
     for (const node of sector.nodes) {
+      if (this.options.workshop && node.kind === 'storage') {
+        node.input = {}; node.output = {}; node.inputQueue = []; continue;
+      }
       const dt = baseDt / (modNode(node.kind)?.cycleMultiplier ?? 1);
       if (node.disabled || Date.now() - node.constructedAt < node.constructionMs) continue;
       if (NODE_DEFINITIONS[node.kind].category === 'Logistics') node.processingPaused = false;
       if (node.processingPaused) continue;
+      if (node.kind==='expeditionCenter') { simulateExpeditions(this.state,node,baseDt); continue; }
       if (node.landmark === 'unknown') { simulateUnknownDevice(this.state, node, baseDt); continue; }
       if (node.landmark && !isNodeUnlocked(node.kind, this.state.research.unlocked)) continue;
       if(node.kind==='cornerChallenge'){simulateCorner(this.state,sector,node);continue;}
@@ -492,7 +527,12 @@ export class GameEngine {
             node.miningProgress = (node.miningProgress ?? 0) + 1;
           }
         }
-        if ((node.miningProgress ?? 0) >= modRule('drillMotors')) {
+        // A completed test must still be editable and transferable as a Drill.
+        if (!this.options.workshop && (node.miningProgress ?? 0) >= modRule('drillMotors')) {
+          // Deposits have no Motor input. Only retire the final leg of a routed delivery.
+          const inputs = new Set(sector.connections.filter(c => c.to === node.id).map(c => c.id));
+          this.cancelTransfers(inputs);
+          sector.connections = sector.connections.filter(c => !inputs.has(c.id));
           const target = node.miningTarget ?? 'iron';
           node.kind = target === 'stone' ? 'stoneDeposit' : target;
           node.name = `${target[0].toUpperCase()}${target.slice(1)}`;
@@ -842,7 +882,16 @@ export class GameEngine {
     this.checkpoint();
     if (plan.roadPair && plan.pairedNode) plan.roadPair.sector.nodes.push(plan.pairedNode);
     const node = plan.node;
+    if (this.options.workshop && (kind === 'devSource' || kind === 'storage')) {
+      markTestOutput(node);
+      node.name = kind === 'storage' ? 'Test output' : 'Test input';
+      node.constructionMs = 0;
+    }
     this.getSector().nodes.push(node);
+    if (kind==='expeditionCenter') {
+      delete this.state.research.mapNodeQuote;
+      this.state.research.expeditions ??= newExpeditions();
+    }
     if (kind === 'devSource') this.state.devTutorialPromptsSuppressed = true;
     this.insertNodeOnCable(node);
     this.evaluateMilestones();
@@ -1134,7 +1183,54 @@ export class GameEngine {
     const layout = this.captureNodeLayout(ids);
     if (!layout) return false;
     this.copiedLayout = layout;
+    this.blueprintHeld = false;
     return true;
+  }
+
+  storeBlueprint(design: Blueprint) {
+    if (!hasBlueprints(this.state)) throw Error('Complete Exploration to save blueprints.');
+    const clean = rebuildBlueprint(this.getState(), design);
+    const list = this.state.factoryTemplates ?? [];
+    let suffix = 2;
+    const base = clean.name;
+    while (list.some(t => t.name === clean.name)) {
+      const end = ' (' + suffix++ + ')';
+      clean.name = base.slice(0, 40 - end.length) + end;
+    }
+    this.checkpoint();
+    this.state.factoryTemplates = [...list, clean];
+    this.publish();
+    return clean.name;
+  }
+
+  removeBlueprint(design: Blueprint) {
+    const list = this.state.factoryTemplates;
+    if (!list?.includes(design) || !hasBlueprints(this.state)) return;
+    this.checkpoint();
+    this.state.factoryTemplates = list.filter(t => t !== design);
+    this.publish();
+  }
+
+  holdBlueprint(design: Blueprint) {
+    if (!hasBlueprints(this.state)) throw Error('Complete Exploration to place blueprints.');
+    const clean = rebuildBlueprint(this.getState(), design);
+    const missing = unavailable(this.state, clean);
+    if (missing.length) throw Error('Unavailable here: ' + missing.join(', '));
+    this.copiedLayout = clean;
+    this.blueprintHeld = true;
+  }
+  holdingBlueprint() { return this.blueprintHeld; }
+
+  emptyWorkshopBuffers() {
+    if (!this.options.workshop) return;
+    this.checkpoint();
+    const sector = this.getSector();
+    for (const node of sector.nodes) Object.assign(node, freshLayoutNode(node));
+    for (const wire of sector.connections) wire.batchCredit = 0;
+    this.state.inFlightTransfers = [];
+    this.state.globalPool = {};
+    this.transferAccumulator = 0;
+    this.publish();
   }
 
   hasCopiedNodes() { return this.copiedLayout !== undefined; }
@@ -1150,10 +1246,16 @@ export class GameEngine {
     const unlocked = layout.nodes.every(({ kind, recipeId }) => isNodeUnlocked(kind, this.state.research.unlocked) &&
       (!recipeId || (RECIPE_GROUPS[kind]?.includes(recipeId) && isRecipeUnlocked(recipeId, this.state.research.completed, this.state.research.legacyHalfRecipesUnlocked) &&
         worldRecipeAllowed(recipeId, this.state))));
-    return { nodes, connections: layout.connections, valid: unlocked && this.canPlaceNodeLayout(nodes, layout.connections) };
+    const allowed = !this.blueprintHeld || (hasBlueprints(this.state) && !unavailable(this.state, layout).length);
+    return { nodes, connections: layout.connections, valid: allowed && unlocked && this.canPlaceNodeLayout(nodes, layout.connections) };
   }
 
   pasteNodes(center: { x: number; y: number }) {
+    // Upgrades and active recipes may have changed while the ghost was held.
+    if (this.blueprintHeld && this.copiedLayout) {
+      try { this.holdBlueprint({ ...this.copiedLayout, name: 'Blueprint' }); }
+      catch { return []; }
+    }
     const preview = this.getPastePreview(center);
     return preview?.valid && this.copiedLayout ? this.placeNodeLayout(this.copiedLayout, preview.nodes) : [];
   }
@@ -1310,7 +1412,7 @@ export class GameEngine {
     (this.state.tutorialPromptsSeen ??= []).push(DWARVEN_DISCOVERY_PROMPT);
     this.publish(); return true;
   }
-  acknowledgeTutorialInvitation(kind: ProgressiveTutorialKind) {
+  acknowledgeTutorialInvitation(kind: ProgressiveTutorialKind | ContextualTutorialKind) {
     if (!isTutorialUnlocked(kind, this.state) || this.state.tutorialPromptsSeen?.includes(kind)) return false;
     (this.state.tutorialPromptsSeen ??= []).push(kind);
     this.publish();
@@ -1351,6 +1453,7 @@ export class GameEngine {
     this.state.research.selected = undefined;
     this.state.research.contributed = {};
     this.state.research.mapPoints = Math.max(this.state.research.mapPoints, worldGridSize(this.state) ** 2);
+    if (this.state.research.expeditions) this.state.research.expeditions.queue = [];
     this.research.resetResearchCycles();
     applyCartUpgrades(this.state);
     expandMapsAroundCenter(this.state,previousField,getWorldFieldSize(this.state));
@@ -1372,6 +1475,7 @@ export class GameEngine {
     this.state.devMapSurveysRevealed = true;
     discoverActiveSector(this.state);
     this.state.research.mapPoints = Math.max(this.state.research.mapPoints, size ** 2);
+    if (this.state.research.expeditions) this.state.research.expeditions.queue = [];
     this.publish();
   }
   setTutorialStep(step: number) { this.state.tutorialStep = step; this.publish(); }
@@ -1383,6 +1487,7 @@ export class GameEngine {
     try {
       this.moveOrigin = undefined;
       this.state = previous;
+      if (this.options.workshop) this.getSector().nodes.forEach(markTestOutput);
       if (this.realtimeTickAt !== undefined) this.startRealtimeClock();
       activateMod(this.state.mod, this.state.research); initializeProgression(this.state); applyCartUpgrades(this.state); applyModNames(this.state); this.evaluateMilestones();
     } finally { this.feedbackBlocked = false; }
@@ -1395,6 +1500,8 @@ export class GameEngine {
     this.moveOrigin = undefined;
     try {
       this.state = next;
+      this.copiedLayout = undefined;
+      this.blueprintHeld = false;
       if (this.realtimeTickAt !== undefined) this.startRealtimeClock();
       activateMod(this.state.mod, this.state.research);
       applyModNames(this.state);

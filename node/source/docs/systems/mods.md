@@ -1,5 +1,7 @@
 # Mods
 
+The [Expedition Center](map-nodes-and-exploration.md#expedition-center-prototype) is opt-in before applying a package. A package cannot create an expedition route, change its quote or reward, or enable placement while active. An installed Center continues to supply Map Points. A smaller grid at Home retains only the queue prefix that can still earn points, including while dispatch is paused. Undo restores the prior grid and queue. The Mods compatibility notice explains this boundary.
+
 [System index](README.md) · [Full mod authoring guide](../mods.md)
 
 Options → Mods edits a data package for the current factory. Supported fields change existing catalogs or create custom entries based on supported behaviors. Applying a draft changes the active factory after validation; editing a draft alone does not activate it.
@@ -15,6 +17,8 @@ Review resolves entry and reference names from the draft plus the frozen base ca
 The recipe flag is labeled **Recovery recipe**: it groups recipes under Waste recovery in the Recycler chooser, without an additional speed multiplier. Machine upgrades/mod processing times and fixed landmark exceptions retain their existing rules. See [efficiency](efficiency.md) and [waste](waste-and-recycling.md).
 
 ## Content and rules
+
+The connection profile's `resourceConnections` setting controls the default extraction outlets of each finite reserve in new factories. The default is 2. Zero enables unlimited sharing and hides the associated projects. Positive values from 1 to 16 grow with purchases. Explicit socket or output-sharing overrides use their own rules. The [author guide](../mods.md#resource-connections) covers costs, caps, compatibility and validation.
 
 The first [landmark layout](landmarks.md) applies to new standard 11×11 campaigns. Larger-map support and count scaling remain deferred; supported larger-world gameplay is unchanged. New-game eligibility permits restoring the standard layout if setup switches to a larger grid and back before generating beyond Home. Old saves never gain eligibility. World-spawn mods still generate natural contents normally, with valid placement for the selected landmark.
 

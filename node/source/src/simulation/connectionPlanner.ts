@@ -1,3 +1,4 @@
+import { resourceSocketLimit } from '../content/resourceSockets';
 import type { Connection, GameState, ItemId, MachineNode, SectorState } from '../domain/types';
 import { getEffectiveNodeInputFamilies, getEffectiveNodeOutputFamilies } from '../content/nodes';
 import { getNodeCapabilities, hasNodeBehavior, needsRecipeSelection } from '../content/nodeCapabilities';
@@ -8,12 +9,12 @@ import { connectionLimit } from './progression';
 import { cablesUnderNode } from './cableInsertion';
 import { roadConnectionError } from './roadMaterials';
 import { routedConnectionFailure } from './connectionMaterials';
-import { connectionBlockedByWorld, connectionObstruction, inputPortAcceptsItem, portFamilyAcceptsItem,
+import { connectionBlockedByWorld, connectionObstruction, inputPortAcceptsItem, portFamilyAcceptsItem, resourceConnectionFailure,
   portFamiliesCompatible, resolveConnectionPlan, resolveExactConnectionPlan, roadVehicleError } from './connectionRules';
 
 /** Read-only connection plans preserve command and explanation validation order separately. */
 export class ConnectionPlanner {
-  constructor(private readonly getState: () => GameState, private readonly getSector: () => SectorState) {}
+  constructor(private readonly getState: () => GameState, private readonly getSector: () => SectorState, private readonly workshop = () => false) {}
   private get state() { return this.getState(); }
 
   planAutomaticConnection(from: string, to: string) {
@@ -23,7 +24,9 @@ export class ConnectionPlanner {
     const targetNode = sector.nodes.find((node) => node.id === to);
     if (!sourceNode || !targetNode) return;
     if(!this.canAddProgressionConnection(sourceNode,targetNode,sector.connections))return;
-    const plan = resolveConnectionPlan(sourceNode, targetNode, sector.connections, this.state.research.completed, plan => !routedConnectionFailure({ from, to, fromPort: plan.fromPort, toPort: plan.toPort }, sector.nodes, sector.connections, this.state.research.completed, new Set(plan.replace)));
+    const plan = resolveConnectionPlan(sourceNode, targetNode, sector.connections, this.state.research.completed, plan =>
+      (resourceSocketLimit(sourceNode) === undefined || !connectionBlockedByWorld(sourceNode, targetNode, plan, sector.nodes))
+      && !routedConnectionFailure({ from, to, fromPort: plan.fromPort, toPort: plan.toPort }, sector.nodes, sector.connections, this.state.research.completed, new Set(plan.replace), true));
     if (!plan || connectionBlockedByWorld(sourceNode, targetNode, plan, sector.nodes)) return;
     return { fromPort: plan.fromPort, toPort: plan.toPort };
   }
@@ -77,6 +80,8 @@ export class ConnectionPlanner {
       return { title: 'Incompatible socket', detail: `${target.name}'s selected input requires ${name}. Choose the matching output and input, or use a Filter to select a material.` };
     }
     const connections = sector.connections.filter(c => c.id !== replaceConnectionId);
+    const resourceError = resourceConnectionFailure(source, fromPort, connections);
+    if (resourceError) return resourceError;
     if (!this.canAddProgressionConnection(source, target, connections)) return { title: 'Connection limit reached', detail: 'This node has reached its researched connection limit. Remove a connection or research more capacity.' };
     const plan = resolveExactConnectionPlan(source, fromPort, target, toPort, connections, this.state.research.completed);
     if (!plan) return { title: 'Connection unavailable', detail: 'These sockets are already connected or the receiving Merger holds a different material. Drain that material or choose another socket.' };
@@ -122,7 +127,7 @@ export class ConnectionPlanner {
       if (new Set(connectedPumps.map(c => c.to)).size >= lakeIntakeLimit(this.state)) return false;
     }
     if(source.kind==='inventory'&&connections.filter(c=>c.from===source.id).length>=connectionLimit(this.state,'inventory'))return false;
-    if(target.kind==='storage'&&connections.filter(c=>c.to===target.id).length>=connectionLimit(this.state,'storage'))return false;
+    if(target.kind==='storage'&&!this.workshop()&&connections.filter(c=>c.to===target.id).length>=connectionLimit(this.state,'storage'))return false;
     return true;
   }
 }

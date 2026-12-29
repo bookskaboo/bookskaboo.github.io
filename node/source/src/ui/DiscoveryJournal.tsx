@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Dialog } from './components/Dialog';
 import { BUILDABLE_NODES, isNodeUnlocked } from '../content/nodes';
 import { getResearchProject, RESEARCH_PROJECTS } from '../content/research';
@@ -39,8 +39,9 @@ function JournalTime({ elapsedMs }: { elapsedMs?: number }) {
 
 // Adapted from the original Discovery Journal in Node Game/app/page.tsx:
 // discovered node count, category filters, newest discoveries, achievements.
-export function DiscoveryJournal({ game, onClose, onOpen }: { game: GameState; onClose(): void; onOpen(projectId: string, nodeKind?: NodeKind): void }) {
+export function DiscoveryJournal({ game, active = true, onClose, onOpen }: { active?: boolean; game: GameState; onClose(): void; onOpen(projectId: string, nodeKind?: NodeKind): void }) {
   const [category, setCategory] = useState<JournalCategory>('All');
+  const lastLink = useRef<HTMLButtonElement | null>(null);
   const logs = [...(game.researchLog ?? []), ...game.events.filter(event => event.type === 'ResearchCompleted')]
     .filter((event, index, all) => !DEFERRED_POWER_RESEARCH.has(researchEventProject(event) ?? '') && all.findIndex(other => other.id === event.id) === index);
   const logged = new Set(logs.map(researchEventProject));
@@ -54,12 +55,13 @@ export function DiscoveryJournal({ game, onClose, onOpen }: { game: GameState; o
     }
   }
   const nodes = BUILDABLE_NODES.filter(node => isNodeUnlocked(node.kind, game.research.unlocked));
+  const linkedNodes = new Set(nodes.filter(node => getResearchProject(node.unlockResearch)?.name === node.name).map(node => node.unlockResearch));
   const entries = [
     ...nodes.map((node): JournalEntry => {
       const group = node.category === 'Logistics' || node.category === 'Storage' ? node.category : 'Production';
       return {
         key: `node:${node.kind}`, category: group, label: group, title: node.name,
-        description: node.description, note: getResearchProject(node.unlockResearch)?.name,
+        description: node.description, note: linkedNodes.has(node.unlockResearch) ? undefined : getResearchProject(node.unlockResearch)?.name,
         nodeKind: node.kind, projectId: node.unlockResearch,
         elapsedMs: game.discoveryTimes?.[node.kind] ?? (node.unlockResearch ? firstCompletion.get(node.unlockResearch) : 0),
       };
@@ -68,13 +70,13 @@ export function DiscoveryJournal({ game, onClose, onOpen }: { game: GameState; o
       const projectId = researchEventProject(event);
       const project = getResearchProject(projectId);
       return {
-        key: `event:${event.id}`, category: 'Research', label: 'Research completed', glyph: '⌁',
+        key: `event:${event.id}`, category: 'Research', label: project?.trigger ? 'Automatic discovery' : 'Research completed', glyph: '⌁',
         title: project?.name ?? 'Research', description: project?.unlock ?? event.message,
         elapsedMs: event.elapsedMs, at: event.at, projectId,
       };
     }),
     ...olderProjects.map((project): JournalEntry => ({
-      key: `research:${project.id}`, category: 'Research', label: 'Previously completed', glyph: '✓',
+      key: `research:${project.id}`, category: 'Research', label: project.trigger ? 'Automatic discovery' : 'Previously completed', glyph: '✓',
       title: project.name, description: project.unlock, projectId: project.id,
     })),
     ...game.achievements.map((id): JournalEntry => ({
@@ -84,10 +86,12 @@ export function DiscoveryJournal({ game, onClose, onOpen }: { game: GameState; o
       note: id === 'oops' ? 'The ground has filed a complaint.' : id === 'destructive-testing' ? 'Thank you. We have enough data.' : undefined,
       elapsedMs: game.achievementTimes?.[id],
     })),
-  ].filter(entry => category === 'All' || entry.category === category)
+  ].filter(entry => category === 'All'
+    ? !(entry.category === 'Research' && entry.projectId && linkedNodes.has(entry.projectId) && !getResearchProject(entry.projectId)?.repeatable)
+    : entry.category === category)
     .sort((a, b) => (recordedTime(b.elapsedMs) ?? -1) - (recordedTime(a.elapsedMs) ?? -1) || (b.at ?? 0) - (a.at ?? 0));
 
-  return <div className="modal-backdrop"><Dialog panel className="modal journal-modal glass discovery-journal" aria-label="Discovery Journal" onDismiss={onClose}>
+  return <div className="modal-backdrop"><Dialog active={active} initialFocus={() => lastLink.current} panel className="modal journal-modal glass discovery-journal" aria-label="Discovery Journal" onDismiss={onClose}>
     <header className="panel-header"><div><h2>Discovery Journal</h2></div><button aria-label="Close journal" onClick={onClose}>×</button></header>
     <p className="discovery-intro">A record of discoveries. Memory has other commitments.</p>
     <div className="discovery-summary">Discovered nodes <b>{nodes.length} / {BUILDABLE_NODES.length}</b></div>
@@ -104,7 +108,7 @@ export function DiscoveryJournal({ game, onClose, onOpen }: { game: GameState; o
           </div>
           <div className="discovery-entry-actions">
             <JournalTime elapsedMs={elapsedMs} />
-            {projectId && <button onClick={() => onOpen(projectId, nodeKind)}>View unlock →</button>}
+            {projectId && <button onClick={event => { lastLink.current = event.currentTarget; onOpen(projectId, nodeKind); }}>View unlock →</button>}
           </div>
         </article>
       ))}

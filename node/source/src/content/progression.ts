@@ -880,17 +880,17 @@ export const LATE_RESEARCH = [
   },
   {
     "id": "factoryTemplates",
-    "name": "Factory Templates",
+    "name": "Blueprint Workshop",
     "category": "Logistics",
-    "description": "Save factory layouts as templates and preview the whole layout before placing it.",
-    "unlock": "Unlocks factory templates.",
+    "description": "Test blueprints with automatic inputs and outputs in a separate workshop. Your factory keeps its floor space.",
+    "unlock": "Unlocks the Blueprint Workshop in Build.",
     "costs": {
-      "simple-core": 15,
-      "basic-core": 15,
-      "automata-core": 15
+      "simple-core": 5,
+      "basic-core": 5,
+      "automata-core": 5
     },
     "prerequisites": [
-      "hydraulicAssembly"
+      "automataCore"
     ]
   },
   {

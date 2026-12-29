@@ -6,7 +6,7 @@ import { basicTutorialPlacementKind, basicTutorialRefinerRecipe, CONTROL_GROUP_N
 /** undefined permits normal play; null disables choices when the lesson needs none. */
 export type TutorialChoice = string | null | undefined;
 export const permitsTutorialChoice = (allowed: TutorialChoice, choice: string) => allowed === undefined || allowed === choice;
-const mapSteps: TutorialStage[] = ['expansion-map-open', 'expansion-activate', 'expansion-travel', 'expansion-return', 'expansion-outpost', 'expansion-home-receive'];
+const mapSteps: TutorialStage[] = ['expansion-map-open', 'expansion-activate', 'expansion-travel', 'expansion-return', 'expansion-outpost', 'expansion-home-receive', 'expansion-survey'];
 
 export function tutorialChoices(kind: TutorialKind, stage: TutorialStage, game: GameState) {
   const nodes = game.sectors[game.activeSectorId].nodes;

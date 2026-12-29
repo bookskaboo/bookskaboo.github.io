@@ -8,6 +8,8 @@ New worlds use the guarded-deposit and obstruction rules below. Existing worlds,
 
 ## Settlements and guarded deposits
 
+[Camp discovery](../../src/domain/encounters.ts) uses the recorded encounter or a visited, activated camp sector. The same check enables Suppression Bot research and Monster Camps practice. Generating a sector for activation does not count as a visit.
+
 Standard worlds contain five each of Goblin Camps, Villages and Kingdoms, and five each of the Dwarven equivalents: fifteen per faction, thirty total. New games retain encounter layout 2 and the prior tier distribution. Settlements keep their recurring suppression checks, growth, AP credit/retry rules and protected maximum-growth space. Suppression succeeds at the 10% minimum after a passed check; it does not remove the settlement.
 
 | Settlement | AP per normal 60-second check | Base reserve regeneration per 5 seconds |

@@ -1,8 +1,38 @@
 # NODE UI Style Guide
 
+## Node Map tabs
+
+Use **Expeditions** before and after the Expedition Center is placed. Keep setup instructions in the panel. Use the same tab name in Expansion practice and in the campaign.
+
+## Campaign discoveries and practice
+
+Use **New discovery** for automatic unlocks and **Research complete** for paid projects. In the Journal, label the trigger **Automatic discovery** in Research and show a single same-named unlock in All. Preserve list position, the active filter and the originating action when returning. Use the shared notification metadata and message styles for optional practice. Put the literal action first, such as **Start Logistics practice**, followed by the task. Keep a separate dismiss button. Leave keyboard focus on the factory for a field tip and on **Maybe later** for an automatic lesson dialog.
+
+Name separate research prerequisites before teaching the action. Expansion identifies Road as the way to unlock Roads and Carts. Show missing research requirements with the queue controls and visibly disable unavailable actions. Use **Date unknown** for an undated autosave. Keep the minimap opt-in and expose **Show minimap** in the full map. Clear discovery notices during node placement and blueprint paste so the player can click the preview. Keep warnings visible.
+
+## Expedition Center and Node Map
+
+Keep trip management and Map upgrades inside the expanded map. Use the shared sans-serif control, title, section, card and reading roles. Put the reward beside the route, current stock beside the requirement and missing quantities in text at the star and on the map. Use a diamond plus a named report for unvisited sites. Give the action a literal destination, such as **Show on map**. A short aside can follow the instructions. Keep it out of prices, timers and warnings.
+
+Use **All points queued** while orders reserve the remaining awards and **All points funded** once the points are earned. Show the actual award in each queue row. Warn that a clipped reward still costs a full order. Name milestone actions in plain language, such as **Produce your first Final Core**. Use the existing Workshop help role for installed Motors and the **Empty buffers** reset instruction.
+
+Keep the full **Expedition Center** title inside its body. Pair each active route with its state and show material names alongside available and required counts, such as **Wood 10 / 10**. Use the same Pixi helpers as the Research Center for the status plate, 12-unit medium sans-serif route and state, and 11-unit regular sans-serif materials. Reserve the regular 12-unit monospace progress role for numeric counts. Apply the shared camera text scale to all three roles. Bars supplement the numbers. Give parallel trips separate headings. Label idle examples **Preview** and separate **Current trip** from **Next order** on the Map.
+
+For a Mining Drill, show the share of all Motors installed on both progress bars. Keep the mineral selector visible on selection. Put installed Motors and reset help on separate lines below the selector. Stack Workshop icons above tool names at narrow widths so words stay intact.
+
+Use the dialog title role for the expanded Node Map and the section role for Expedition Center, route details, dispatch queue and Map upgrades. Use regular tabular metadata for the point bank, awards, capacities, timers and supply counts. Pair the material name with its item art and a labeled progress bar. Give project costs the shared Core badge shape, tier colors and short tier names. Show paid and required amounts at regular weight. Keep the badges readable when they wrap.
+
+Keep report diamonds inside their cells. When coordinates no longer fit, retain the marker, location tooltip and accessible name. In compact layouts let players scroll through the report and its actions together. On a funded map, keep completed trip totals, reports and stored supplies available without requesting new deliveries.
+
+During Expansion practice, label the source by material and the destination **SHARED STAR**. Show the exact current order, remaining shortages and dispatch time. Keep the next action in the instruction line so it stays visible when Details collapses. Mark practice supplies explicitly. Explain the permanent switch before directing players to **Place at Home**.
+
 PROJECT REFERENCE  •  NOVEMBER 9 2026
 
 Use this guide when creating a new screen, panel, control, tooltip, tutorial, or playfield label for NODE. Start with an existing component and choose a shared text role based on what the player needs to read or do.
+
+## Resource sockets
+
+Use round outlets for one cable each. Show a star at five and label the used/limit count in the technical monospace role, for example `4/5`. At normal Home zoom keep the count at least 12 screen pixels high and clear of the hover ring. At distant zoom show it during hover or wiring. State remaining capacity in words on hover, including a full-state alternative. Keep reserve quantities, connection counts and research bills distinct. The generic star tutorial preference must leave live capacity visible.
 
 ## Current Upgrades screen
 
@@ -21,6 +51,12 @@ Fit the modal below the toolbar and keep document width within the viewport. Sta
 Use Segoe UI Variable Text, Segoe UI, Inter, Arial, then sans-serif for interface text. Use Cascadia Mono, Consolas, ui-monospace, then monospace for keycaps, code, exports, and fixed-width technical readouts. Use italic sans-serif for flavor. Use tabular digits in UI sans when changing numbers need to stay aligned.
 
 Use 400 for paragraphs and metadata, 500 for labels and controls, and 600 for headings and warnings that need emphasis. The fill, spacing, and position of the primary button should identify the action. Use a heavier weight only when it adds a useful distinction.
+
+### Blueprints and Blueprint Workshop
+
+Use the shared 20 px title, 15 px tool headings, 12 px controls and compact guidance in [Blueprint Workshop](../src/ui/BlueprintWorkshop.tsx). Use named mono for share strings. Keep **This factory** and **Personal library** distinct. Label actions directly, including **Save selection**, **Test in workshop** and **Place in factory**. Show the campaign status beside the workshop title. Keep the test pause button on the field and **Pause factory while here** in the tools. Use ordinary field graphics for flow and gold rings for open sockets. Keep messages clear of the placement ghost. The [isolated preview](../previews/blueprints/README.md) retains its separate test-factory tab.
+
+Use the shared panel header and keep Close visible when the library body scrolls. Use the card label role for design names. Wrap full names and display open sockets in ordinary language, for example **Inputs · Wood, Any item**. Keep blueprint codes at regular 12 px in the named monospace stack. Use the 14 px reading role for delete, clear and leave confirmations. Give destructive actions a distinct warning color and an explicit verb. Use the shared hover and focus tooltips for Build and Workshop help. Keep the Workshop title at 20 px on desktop or 18 px in compact space, with the factory clock status beside it.
 
 ### Shared text roles
 
@@ -124,6 +160,10 @@ Use a 15 px semibold title and a fixed 12 px regular description with 1.45 line 
 
 ### Panels and controls
 
+Use the regular 12 px metadata role for Build and Locked badges, save states, stock units and the sector label. Use the medium 12 px control role for actions such as “Noted.”, “Clear slot” and “Change recipe”. Write tutorial prompts, notifications and confirmations in sentence case. Preserve proper names, keyboard shortcuts, technical codes and the specified Import Save and Export Save actions. Show the research name on a locked card, for example “Research required: Mining Drill”. Keep the full building name visible even if it wraps.
+
+Size scrolling lists from the space left by the header and any wrapped note or summary. A footer must have its own space. Let each row grow to fit its description. At 360 × 640, scroll to the last control and check the entire row, including its focus outline. In a recipe change warning, start on Cancel and keep the loss explanation above the choices.
+
 For Roads in the main game and workshop, show a red directional arrow with Travel above it in the unplayable area outside the field boundary. Give north, south, east and west arrows the same 32 × 32 CSS pixel footprint and a consistent label gap. Use the shared UI sans stack at 12 CSS px / 500 for Travel and retain its screen size while zooming. The arrow indicates the adjacent travel destination independently of the Road’s gold shipment arrow. Omit the Road gear. Stationary plain right-click reverses flow; right-drag pans.
 
 Keep field zoom consistent when traveling through the Node Map or a Road. Road arrival focuses and highlights the paired endpoint within camera bounds. Ordinary Node Map travel centers a new field and retains a revisited field’s saved center; tutorial practice retains authored views.
@@ -164,13 +204,17 @@ The Tutorials modal lists each available lesson with its description and a singl
 
 ### Guided practice
 
+Use the 12 px control role for single-line target labels. Center cable instructions above the two node bodies so they leave names, amounts and sockets visible. Keep the rings on the sockets themselves. Name the six-dot grip when teaching Joint movement and insertion. Once wiring is complete, say what output to wait for. Show paid Simple Cores in the lesson card during Assembler research. Placement corrections belong only to the immediate action.
+
+Frame the practice board clear of the lesson card, toolbar and shortcut bars. On narrow screens frame the active Basics branch and use the compact section heading on short cards. Give an open panel the space occupied by the disabled shortcut dock. In guided map travel, keep the one permitted destination labeled beside the visible point cost and action. Preserve regular play and its full map details.
+
 Logistics adds an automatic observation step after each Splitter/Merger rotation: “Wait for both Kilns to produce Charcoal.” and “Wait for the Kiln to produce Charcoal.” Keep the instructions in the shared reading-body role, retain Restart/Exit while waiting, and show the existing completion explanation only after the required outputs exist. Do not offer Continue during these checks. Keep connection, rotation and insertion instructions separate; the sixteen-stage count includes the two observation steps.
 
 Monster Camps asks: “Connect the stocked Cart to the camp’s center input and keep it supplied until the camp is fully suppressed.” Keep the three-stage lesson and short final reward hint. The live status says Check passed after a successful check above minimum size and Fully suppressed only at the real full-suppression state. Reuse the shared reading-body and metadata roles; keep the normal check interval and Restart/Exit access while waiting.
 
 Expansion distinguishes ordinary factory controls from the constrained exercise. Use the exact gesture and explain its cable consequence: “Both endpoints need clear space. In your factory, right-click either Road to reverse the route. This disconnects both endpoints’ cables; reconnect them for the new direction.” Keep this explanation in the shared reading-body role; the active instruction remains Road placement. Practice keeps reversal disabled and uses its authored Map travel sequence.
 
-In the unmodded game and author study, adapt Basics to “Select Assembler, then press Queue research.” Show only that project and one queue slot during practice, retaining the hidden Selected project card. Disable unrelated choices and preserve pause/resume and lesson navigation. Introduce the regular four-card queue after actual research completion. This optional copy applies to Upgrades; the current main-game screen keeps its matching Start-based instructions.
+In the unmodded game and author study, adapt Basics to “Select Assembler, then press Queue research.” Show only that project and one queue slot during practice, retaining the hidden Selected project card. Disable unrelated choices and preserve pause/resume and lesson navigation. Introduce the regular four-card queue after actual research completion. The unmodded game uses Queue research. Keep the Start instructions for the legacy research layout only.
 
 Anchor the practice card at the bottom left, above the shortcut dock. Keep the recipe picker on the right. Stack the current modal above the card at narrow widths. Keep the current action, step number, and navigation visible while the explanation scrolls. Enable the controls the instruction names. Keep Restart, Exit practice, Continue, and Finish tutorial available when they apply. In Upgrades practice, show only the project the lesson uses, such as Joint or Assembler; keep Selected project details hidden and unrelated controls disabled.
 

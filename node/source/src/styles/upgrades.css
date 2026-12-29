@@ -59,7 +59,8 @@
 .status-filter-bar { display:flex; align-items:center; flex-wrap:wrap; gap:8px 12px; }
 .status-filters { display:flex; flex-wrap:wrap; gap:5px; }
 .upgrades-modal-scope .status-filters .queue-research-button { border-color:#739d77; background:#294b37; color:#d5ead8; }
-.upgrades-modal-scope .status-filters .queue-research-button:hover { border-color:#a6d2aa; background:#396447; color:#eef8ef; }
+.upgrades-modal-scope .status-filters .queue-research-button:disabled { cursor:not-allowed; background:transparent; color:#abb6bd; border-color:var(--line); }
+.upgrades-modal-scope .status-filters .queue-research-button:not(:disabled):hover { border-color:#a6d2aa; background:#396447; color:#eef8ef; }
 .upgrades-modal-scope .status-filters .pause-research-toggle { display:grid; place-items:center; width:31px; padding:5px; }
 .pause-research-toggle svg { display:block; width:15px; height:15px; fill:currentColor; }
 .research-queue { flex:none; margin:0 22px; padding:12px 0; border-bottom:1px solid #53616a66; }

@@ -81,13 +81,17 @@ function UpgradesPanel({ game, engine, focusProjectId, allowedProjectId, showMil
     if (list) list.scrollTop = resume.scrollTop;
     onContextConsumed?.();
   }, [resume]);
+  const selection = selected && !isBot(selected) ? getResearchProject(selected) : undefined;
+  const details = selection && researchCardDetails(selection, game);
+  const blocked = selection && details && !details.complete && !details.selectable
+    ? researchTriggerCopy(selection, game)?.pending ?? details.status : '';
   const enqueue = (id?: string) => {
     if (!id || isBot(id)) { setMessage('Select a research card from the list first.'); return; }
     if (!canInspect(id)) return;
     const project = getResearchProject(id);
     if (!project) return;
     const details = researchCardDetails(project, game);
-    if (!details.selectable) { setMessage(researchTriggerCopy(project, game)?.pending ?? details.status); return; }
+    if (!details.selectable) { inspect(id); return; }
     const result = engine.queueResearch(id, { adoptSelected: !isBot(game.research.selected) });
     setMessage(result === 'added' ? '' : result === 'full' ? 'Queue full. Remove a project to add another.'
       : result === 'duplicate' ? 'That project is already queued.' : 'This research is not available yet.');
@@ -122,14 +126,14 @@ function UpgradesPanel({ game, engine, focusProjectId, allowedProjectId, showMil
             <div className="status-filter-bar"><div className="status-filters" role="group" aria-label="Research view">
               <button disabled={guided} aria-pressed={filter === 'nodes'} onClick={() => setFilter('nodes')}>Production nodes</button>
               <button disabled={guided} aria-pressed={filter === 'upgrades'} onClick={() => setFilter('upgrades')}>Node upgrades</button>
-              <button disabled={guided && allowedProjectId !== 'assembler'} className="queue-research-button" aria-controls="research-queue-panel" aria-description="Add the selected research card to the queue. You can also double-click a card." onClick={() => enqueue(selected)}>Queue research</button>
+              <button disabled={!!blocked || details?.complete || (guided && allowedProjectId !== 'assembler')} aria-describedby="research-queue-instructions" className="queue-research-button" aria-controls="research-queue-panel" aria-description="Add the selected research card to the queue. You can also double-click a card." onClick={() => enqueue(selected)}>Queue research</button>
               <button disabled={guided && allowedProjectId !== 'assembler'} className="pause-research-toggle" aria-label={game.research.paused ? 'Resume research' : 'Pause research'} title={game.research.paused ? 'Resume research' : 'Pause research'} aria-pressed={Boolean(game.research.paused)} onClick={() => { engine.setResearchPaused(!game.research.paused); setMessage(''); }}>
                 <svg viewBox="0 0 16 16" aria-hidden="true">{game.research.paused ? <path d="M4 2L14 8L4 14Z" /> : <><rect x="3" y="2" width="3" height="12" /><rect x="10" y="2" width="3" height="12" /></>}</svg>
               </button>
             </div>{filter === 'nodes' && <label className="completed-toggle"><input type="checkbox" disabled={guided && allowedProjectId !== 'joint'} checked={showCompleted} onChange={event => setShowCompleted(event.target.checked)} /> Show completed projects</label>}</div>
             <label className="research-search-field"><span aria-hidden="true">⌕</span><input type="search" disabled={guided} aria-label="Search research projects" placeholder="Search research or upgrades..." value={query} onChange={event => setQuery(event.target.value)} /></label>
           </div>
-          {(!guided || allowedProjectId === 'assembler') && <ResearchQueue practice={guided} game={game} engine={engine} message={message} />}
+          {(!guided || allowedProjectId === 'assembler') && <ResearchQueue practice={guided} game={game} engine={engine} message={blocked || message} />}
           <div className="status-stage-list status-project-list" role="list" aria-label="Research projects">
             {!guided && mapProject && <ResearchListRow project={mapProject} game={game} selected={selected} highlighted={highlight === mapProject.id} onInspect={inspect} onQueue={enqueue} onOpenRecipe={onOpenRecipe} />}
             {listed.map(project => <ResearchListRow key={project.id} project={project} game={game} selected={selected} highlighted={highlight === project.id} onInspect={inspect} onQueue={enqueue} onOpenRecipe={onOpenRecipe} disabled={!canInspect(project.id)} tutorialChoice={guided && allowedProjectId === project.id} recipesDisabled={guided} />)}

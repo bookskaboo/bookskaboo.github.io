@@ -1,3 +1,4 @@
+import { ExpeditionPanel,MapProjects } from './ExpeditionPanel';
 import { NODE_MAP_LAYOUT_KEY as LAYOUT_KEY } from '../persistence/storageKeys';
 import { Dialog } from './components/Dialog';
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type PointerEvent as ReactPointerEvent } from 'react';
@@ -23,6 +24,8 @@ import { MAP_LANDMARKS, mapCornerMarkers, mapLandmarkSurvey, mapNodeHoverDetails
 const landmarkOrder = Object.keys(MAP_LANDMARKS) as MapLandmark[];
 
 interface Props {
+  dispatchVisit?:number;
+  onPlaceCenter?():void;
   persistLayout?: boolean;
   mapOverlay?: ReactNode;
   sectorPointsOfInterest?(id: string): Array<{ name: string }>;
@@ -33,6 +36,7 @@ interface Props {
   engine: GameEngine;
   onTravel(id: string): void;
   onOpenMap(): void;
+  onShowMinimap?(): void;
   onClose(): void;
   onHoverChange(hovered: boolean): void;
 }
@@ -46,8 +50,15 @@ function readLayout(): { position?: Point; size: number } {
   } catch { return { size: 276 }; }
 }
 
-export function NodeMinimap({ game, engine, allowedSectorId, dockHeight = 0, expanded = false, persistLayout = true, mapOverlay, sectorPointsOfInterest, onTravel, onOpenMap, onClose, onHoverChange }: Props) {
+export function NodeMinimap({ dispatchVisit=0,onPlaceCenter,game, engine, allowedSectorId, dockHeight = 0, expanded = false, persistLayout = true, mapOverlay, sectorPointsOfInterest, onTravel, onOpenMap, onShowMinimap, onClose, onHoverChange }: Props) {
   useEffect(() => () => onHoverChange(false), [onHoverChange]);
+  const [tab,setTab]=useState<'map'|'trips'|'projects'>('map');
+  const reports=game.research.expeditions?.reports;
+  const practiceSurvey = game.isTraining && !!reports;
+  const tabs = expanded && (practiceSurvey || (allowedSectorId === undefined && !game.isTraining &&
+    (!!reports || (!game.mod && !!onPlaceCenter && game.research.completed.includes('exploration')))));
+  useEffect(()=>{if(dispatchVisit&&expanded)setTab('trips')},[dispatchVisit]);
+  useEffect(()=>{if(!expanded)setTab('map')},[expanded]);
   const [selected, setSelected] = useState<string | null>(null);
   const [filters, setFilters] = useState<ReadonlySet<MapLandmark>>(() => new Set());
   const [compactZoom, setCompactZoom] = useState(1);
@@ -66,7 +77,7 @@ export function NodeMinimap({ game, engine, allowedSectorId, dockHeight = 0, exp
     const observer = new ResizeObserver(([entry]) => setExpandedGridSize(Math.min(entry.contentRect.width, entry.contentRect.height)));
     observer.observe(field);
     return () => observer.disconnect();
-  }, [expanded]);
+  }, [expanded,tab]);
   const dragRef = useRef<{ pointerId: number; start: Point; origin: Point } | undefined>(undefined);
   const resizeRef = useRef<{ pointerId: number; start: Point; size: number } | undefined>(undefined);
   const gridSize = worldGridSize(game);
@@ -134,8 +145,16 @@ export function NodeMinimap({ game, engine, allowedSectorId, dockHeight = 0, exp
         <button aria-label={`Reset map zoom, currently ${Math.round(zoom * 100)}%`} onClick={() => setZoom(1)}>{Math.round(zoom * 100)}%</button>
         <button aria-label="Zoom in" onClick={() => setZoom(value => Math.min(2.5, +(value + .15).toFixed(2)))}>+</button>
       </div>}
-      <button className="minimap-close" aria-label={expanded ? 'Close expanded Node Map' : 'Hide Node Map'} onClick={onClose} data-tooltip={expanded ? 'Close expanded Node Map' : 'Hide Node Map'} data-tooltip-detail={expanded ? 'Return to the minimap.' : 'Press M to show it again.'}>×</button>
+      {expanded && onShowMinimap && <button className="minimap-open" aria-label="Show minimap" onClick={onShowMinimap} data-tooltip="Show minimap" data-tooltip-detail="Return to the factory with the minimap open. Press M to toggle it.">↘</button>}
+      <button className="minimap-close" aria-label={expanded ? 'Close expanded Node Map' : 'Hide Node Map'} onClick={onClose} data-tooltip={expanded ? 'Close expanded Node Map' : 'Hide Node Map'} data-tooltip-detail={expanded ? 'Return to the factory. Press M to toggle the minimap.' : 'Press M to show it again.'}>×</button>
     </header>
+    {tabs&&<nav className="exp-tabs" aria-label="Exploration">
+      <button aria-pressed={tab==='map'} onClick={()=>setTab('map')}>Map</button>
+      <button aria-pressed={tab==='trips'} onClick={()=>setTab('trips')}>Expeditions</button>
+      {reports&&!practiceSurvey&&<button aria-pressed={tab==='projects'} onClick={()=>setTab('projects')}>Map upgrades</button>}
+      <span>{game.research.mapPoints} Map Point{game.research.mapPoints===1?'':'s'}</span>
+    </nav>}
+    {tabs&&tab==='trips'?<ExpeditionPanel inspect={id=>{setSelected(id);setTab('map')}} game={game} engine={engine} home={()=>onTravel(HOME_SECTOR_ID)} place={onPlaceCenter}/>:tabs&&tab==='projects'?<MapProjects game={game} engine={engine}/>:<>
     {allowedSectorId === undefined && expanded && availableFilters.length > 0 && <div className="node-map-filters" role="group" aria-label="Map landmark filters">
       <span>Show on map</span>
       {availableFilters.map(landmark => <button key={landmark} type="button" className={`map-landmark-${landmark}`}
@@ -156,7 +175,7 @@ export function NodeMinimap({ game, engine, allowedSectorId, dockHeight = 0, exp
           const nodePrice = isAvailable && !hasPoint ? destinationMapCosts(game, cx, cy) : undefined;
           const priceText = nodePrice ? Object.entries(nodePrice).map(([core, amount]) => `${amount} ${ITEM_NAMES[core as ItemId]}`).join(' · ') : undefined;
           const location = mapNodePosition(cx, cy);
-          const locationLabel = gridSize > DEFAULT_WORLD_GRID_SIZE && location.includes('.')
+          const locationLabel = (gridSize > DEFAULT_WORLD_GRID_SIZE || (expandedGridSize > 0 && expandedGridSize * zoom <= 480)) && location.includes('.')
             ? <strong>{location.split('.').map(direction => <span key={direction}>{direction}</span>)}</strong>
             : <strong>{location}</strong>;
           const name = known ? mapNodeName(known) : location;
@@ -174,7 +193,8 @@ export function NodeMinimap({ game, engine, allowedSectorId, dockHeight = 0, exp
             {camps.some(camp => camp.lizardSettlement) && <IconGlyph icon={MAP_LANDMARKS.camps.icon} className="map-landmark-camps map-landmark-dwarven" />}
             {markers.filter(landmark => landmark !== 'camps').map(landmark => <IconGlyph key={landmark} icon={MAP_LANDMARKS[landmark].icon} className={`map-landmark-${landmark}${landmark === 'landmarks' && known.nodes.some(node=>node.landmark==='unknown') ? ' map-landmark-unknown' : ''}`} />)}
           </span>;
-          const markerClass = (icons ? ' has-landmarks' : '') + (cornerGlowing ? ' corner-discovery-pending' : '');
+          const clue=expanded&&!known?.visited?reports?.[id]?.join(' · '):undefined;
+          const markerClass = (clue?' scouted':'')+(icons ? ' has-landmarks' : '') + (cornerGlowing ? ' corner-discovery-pending' : '');
           const tooltipDetails = !expanded && corner !== '???' && (isUnlocked || isAvailable) ? [
             ...(isActive ? ['Current Node'] : []),
             ...(depletionPending ? ['Resource depleted'] : []),
@@ -182,17 +202,17 @@ export function NodeMinimap({ game, engine, allowedSectorId, dockHeight = 0, exp
             ...(!isUnlocked ? [hasPoint ? 'Double-click to activate for 1 Map Point' : priceText ?? 'Requires 1 Map Point'] : []),
             ...markers.filter(landmark => landmark !== 'camps').map(landmark => MAP_LANDMARKS[landmark].label),
           ].join('\n') : undefined;
-          return isUnlocked || isAvailable || (expanded && corner) ? <button key={id} data-map-sector={id}
+          return isUnlocked || isAvailable || clue || (expanded && corner) ? <button key={id} data-map-sector={id}
             data-map-terrain={terrain} style={terrainStyle}
-            aria-label={`Map Node ${location}: ${isUnlocked ? isActive ? 'current map' : 'travel available' : isAvailable ? priceText ?? 'activate for 1 Map Point' : 'locked'}${depletionPending ? ' · Resource depleted' : ''}${markerNames ? ` · ${markerNames}` : ''}${cornerPending ? ' · Newly revealed corner' : ''}`}
+            aria-label={`Map Node ${location}: ${clue?clue+" · ":""}${isUnlocked ? isActive ? 'current map' : 'travel available' : isAvailable ? priceText ?? (hasPoint?'activate for 1 Map Point':'requires 1 Map Point') : 'locked'}${depletionPending ? ' · Resource depleted' : ''}${markerNames ? ` · ${markerNames}` : ''}${cornerPending ? ' · Newly revealed corner' : ''}`}
             disabled={!permitsTutorialChoice(allowedSectorId, id)} type="button"
             className={`node-map-sector ${id === HOME_SECTOR_ID ? 'home' : isUnlocked ? 'explored' : isAvailable ? 'adjacent' : 'uncharted'} ${isActive ? 'current' : ''} ${isSelected ? 'selected' : ''}${markerClass}${depletionPending ? ' resource-depleted' : ''}`}
             onPointerEnter={inspectCorner} onPointerMove={inspectCorner} onFocus={inspectCorner} onClick={() => { inspectCorner(); setSelected(id); }}
             onDoubleClick={() => { inspectCorner(); setSelected(id); if (isUnlocked && !isActive) { onTravel(id); setSelected(null); } else if (isAvailable && game.research.mapPoints > 0 && engine.unlockSector(cx, cy) && !expanded) setSelected(null); }}
-            data-tooltip={corner ?? (expanded ? undefined : name)}
+            data-tooltip={clue ? `${location} · ${clue}` : corner??(expanded ? undefined : name)}
             data-tooltip-detail={tooltipDetails}>
             {expanded ? locationLabel : <strong>{known?.label ?? (isSelected ? '●' : '?')}</strong>}
-            {icons}
+            {clue&&<span className="trip-pin" aria-hidden="true"/>}{icons}
           </button> : <i key={id} className={`node-map-sector uncharted${markerClass}`} data-tooltip={corner} data-map-terrain={terrain} style={terrainStyle}
             onPointerEnter={inspectCorner} onPointerMove={inspectCorner} onFocus={inspectCorner} tabIndex={corner ? 0 : undefined} role={corner ? 'img' : undefined} aria-label={corner ? `Map Node ${location}: ${corner}${cornerPending ? ' · Newly revealed corner' : ''}` : undefined}>
             {expanded && locationLabel}
@@ -213,7 +233,8 @@ export function NodeMinimap({ game, engine, allowedSectorId, dockHeight = 0, exp
         })}
         {mapOverlay ?? <MapBorderMarkers game={game} />}
       </div>
-    </div>{expanded && <MapNodeDetails game={game} engine={engine} selectedId={selected} cornerName={cornerMarkers.get(selectedKey)} allowedSectorId={allowedSectorId} onActivate={activate} borderPointsOfInterest={sectorPointsOfInterest?.(selectedKey)} />}</div>
+    </div>{expanded && <MapNodeDetails trips={tabs&&reports?()=>setTab('trips'):undefined} game={game} engine={engine} selectedId={selected} cornerName={cornerMarkers.get(selectedKey)} allowedSectorId={allowedSectorId} onActivate={activate} borderPointsOfInterest={sectorPointsOfInterest?.(selectedKey)} />}</div>
+    </>}
     {!expanded && <footer><span>{!selected ? 'Select a Map Node' : active ? 'Current node' : sector ? mapNodeName(sector) : mapNodePosition(x, y)}</span><button className={selected && ((!active && unlocked) || (available && hasPoint) || price) ? 'ready' : ''} disabled={!selected || !permitsTutorialChoice(allowedSectorId, selected) || active || (!unlocked && (!available || (!hasPoint && !price)))} onClick={price ? onOpenMap : activate}>{!selected ? 'Select a Node' : active ? 'Current Node' : unlocked ? 'Travel' : available && hasPoint ? 'Activate · 1' : price ? 'View price' : 'Select a Node'}</button></footer>}
     {!expanded && <button className="node-map-resize" aria-label="Resize Node Map" onPointerDown={beginResize} onPointerMove={moveResize} onPointerUp={endResize} onPointerCancel={endResize} />}
   </Dialog></div>;

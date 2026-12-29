@@ -73,6 +73,7 @@ export const NODE_MODULES: Record<NodeKind, NodeModule> = {
   storage: module('storage'),
   charcoalGenerator: module('zap'),
   treePlanter: module('sprout'),
+  expeditionCenter: module('compass','standard',{ deletable:false, pauseable:false }),
   researchCenter: module('flask', 'research', { configuration: 'research', pauseable: false }),
   'monster-camp': module('goblin-camp', 'camp', worldControls),
   goblinTribute: module('package', 'standard', { ...worldControls, configuration: 'tribute' }),

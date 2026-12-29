@@ -6,6 +6,8 @@ Mod activation binds the current factory's research state before engine work. Th
 
 React owns the interface, PixiJS renders the active factory field, and the simulation operates on plain game state independently of either renderer. Persistence and content modules provide separate boundaries for saving and customization.
 
+[Blueprint Workshop](../../src/simulation/blueprintWorkshop.ts) uses a separate GameEngine on an empty Home field. It copies earned research, excludes the campaign expedition queue and reports, and refreshes upgrades after campaign research or test Undo. Test nodes, payments, production, milestones, deliveries and Undo are isolated. The workshop clock replaces the normal field timer for the visit. It advances the test and, by default, the campaign independently. **Pause factory while here** suspends the campaign clock without changing its pause flag or accumulating catch-up time. Campaign autosave follows its own running clock. Only explicitly saved designs and preferences pass back to the campaign.
+
 ## Module ownership
 
 | Layer | Main location | Responsibility |

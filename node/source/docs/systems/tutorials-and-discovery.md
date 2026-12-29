@@ -1,18 +1,30 @@
 # Tutorials and discovery
 
+Expansion teaches the first point, a working Wood shipment and a Local Survey. Once a campaign uses [expeditions](map-nodes-and-exploration.md#expedition-center-prototype), expansion hints lead to the map. Scouting does not satisfy visit or encounter triggers.
+
 [System index](README.md)
 
 Tutorials teach controls in constrained practice states. The Discovery Journal and research hints track progress in the player's world. A practice lesson is not a normal-play balance run.
 
 ## Lessons
 
+[Practice framing](../../src/tutorials/tutorialCamera.ts) fits the authored nodes and placement targets beside or above the lesson card. The guide follows the active Basics branch at 720 CSS px and below. Changes to the practice view leave campaign camera positions and factory geometry alone. On short screens, Details expands the reading area. An open guided panel can use the shortcut dock space.
+
+Basics changes the instruction to a production wait when the required cables are attached. The Assembler card counts processed Cores and names the resume action when paused. Logistics uses the Joint’s six-dot grip for both movement and insertion. After wiring the stocked Cart, Monster Camps asks players to keep it attached while the boundary shrinks. An individual successful check can leave more work to do.
+
+Basics accepts either free practice Forest socket and introduces the [shared star at five](connections-and-routing.md#finite-resource-outputs) when teaching Copper. Logistics uses one socket through a Joint, splits extracted Wood and seeds both Merger boards with two different Forest outputs. Expansion uses an outpost delivery to earn another Map Point. Monster Camps distinguishes suppression and automatic refill from extraction capacity. Control Groups uses unconnected examples. Practice stays independent of campaign progress and Mods.
+
 | Lesson | Main interactions |
 | --- | --- |
 | Basics | Placement, extraction, Charcoal, Plates, Gears, Simple Cores and lab delivery |
 | Logistics | Joint placement/insertion, Splitter routing, Merger behavior and actual downstream Charcoal production |
-| Expansion | Actual Wood production and Cart → Road pair → Cart delivery between practice sectors |
+| Expansion | Activate and visit W1, ship Wood through a Road with a Cart at both ends, supply a practice Expedition Center and queue a Local Survey |
 | Control Groups | Selection, creation, movement, independent selection and disbanding |
 | Monster Camps | Obstruction boundaries and supplying bots until full suppression |
+
+After the first Wood reaches the Home Cart, [preparePracticeSurvey](../../src/tutorials/tutorialState.ts) preserves that Road and adds a practice Center with nine Wood and a second Cart with eight Copper Plates. The player connects both Carts to the shared star. The guided map allows one Local Survey and keeps the current order visible. The lesson waits for the engine to consume ten Wood and eight Copper Plates and credit the earned point. Restart restores the original one-point practice board. No Center or earned point carries into the campaign.
+
+The closing cards cover the choice between Extra Map Point research and a permanent Center, the Core-funded Map upgrades, repeat prices and the difference between a report and a visit. The practice Center is provided. Its placement rules remain unchanged in the campaign.
 
 Definitions describe stages and target positions. Placement and choice guards restrict actions to the current lesson. Progress checks inspect actual state, so connecting a route without delivering its required output is insufficient where a lesson requires delivery. Dialogue and highlighting guide the same permitted action.
 
@@ -23,6 +35,12 @@ Guided Build, Options, Upgrades and expanded Map panels use the shared dialog fo
 ## Discovery and guidance
 
 Gameplay milestones unlock tools and tutorial invitations. Visited map sectors populate encounter discovery. The journal keeps research completion timing, resource observations and saved discovery information rather than relying only on the short transient event list.
+
+[Campaign availability](../../src/tutorials/tutorialUnlocks.ts) starts with Basics, Logistics and Control Groups. Completing Exploration invites Expansion and explains the separate Road research. Monster Camps and [Suppression Bot research](../../src/simulation/researchRuntime.ts) share the [encounter check](../../src/domain/encounters.ts). Activation and scouting alone do not reveal a camp. Travel records it permanently. Outside hint entry, [Finish](../../src/ui/App.tsx) returns Basics to Home and keeps other lessons at the originating sector. Exit opens the library without switching sectors.
+
+Logistics offers optional practice once Splitter and Merger are both unlocked. Selecting two or more ungrouped Production machines offers Control Groups. These are field notifications. They wait for other unlock notices and stay out of panels and placement. Start, dismissal or 15 seconds of unattended display acknowledges the offer in the campaign. Starting the lesson from the library also acknowledges it. Automatic prompt suppression applies. Manual access remains available.
+
+The Journal combines a same-named node and nonrepeatable unlock in All. Specific category filters retain their own entries. Opening an unlock and returning restores the filter, focused action and list position. Closing a Journal opened through Options returns to Options.
 
 Research hints react to research completion, first production, visited sectors and corner-piece availability. They give a next useful clue while recipe, research and encounter panels retain exact requirements. The Dwarven discovery notice introduces the Mythril supply route without renaming the saved settlement fields.
 
@@ -38,6 +56,8 @@ The adopted title/body wording rule (NODE-0856, NODE-0864) avoids repeated meani
 The reviewed suggestive hint titles are adopted in the unmodded Upgrades bubble (NODE-0864), sharing the presentation map with the author page. Examples: Research Center → Room for thought, Hydrochemistry → Liquid assets, Suppression Bot → A staffing solution, Complex upgrade → Promotion pending, and Final Core → A complete picture. Five upgrade/production pairs use distinct headings. Keep canonical saved title/detail keys unchanged and transform only display; unknown titles and stored custom copy survive. Actual project/lesson names remain literal in action labels, research rows, Upgrade tooltips and Start controls. Author Current retains the canonical reference.
 
 ## Maintaining lessons and copy
+
+Field targets use the shared 12 px control role. Write gestures in sentence case (“Drag from here”, “Move group here”) and preserve material names such as Copper Plates. Keep directional arrows on box selection cues.
 
 ### Practice completion and scope
 
