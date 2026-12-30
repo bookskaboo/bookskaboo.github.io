@@ -33,7 +33,14 @@ export type NodeKind = CustomContentId
 export type PortFamily = 'FLUID' | 'WASTE' | 'ANY' | 'RESOURCE' | 'METAL' | 'PLATE' | 'GEAR' | 'CORE' | 'ROBOT_FRAME' | 'ROBOT_WEAPON' | 'ATTACK_POWER' | 'POWER' | ItemId;
 
 export interface Recipe { id: string; name: string; inputs: Partial<Record<ItemId, number>>; outputs: Partial<Record<ItemId, number>>; cycleMs: number; unlockResearch?: string; recovery?: boolean; chanceOutputs?: Array<{item: ItemId; amount: number; probability: number}>; }
+export interface WorkshopCounter {
+  role: 'out';
+  startedAtMs?: number;
+  totals: Partial<Record<ItemId, number>>;
+  recent: { at: number; item: ItemId; amount: number }[];
+}
 export interface MachineNode {
+  workshop?: { role: 'in' } | WorkshopCounter;
   /** Seeded, non-buildable production variants. The ordinary kind fixes the family. */
   landmark?: 'rapid' | 'tri' | 'doubler' | 'reclaimer' | 'unknown';
   triOutput?: [number, number, number];

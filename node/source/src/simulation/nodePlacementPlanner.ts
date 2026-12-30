@@ -1,5 +1,6 @@
 import type { GameState, MachineNode, NodeKind, SectorState } from '../domain/types';
-import { NODE_DEFINITIONS, isNodeUnlocked } from '../content/nodes';
+import { NODE_DEFINITIONS, isNodeUnlocked, workshopTool } from '../content/nodes';
+import { newWorkshopCounter } from './workshopCounter';
 import { getNodeCapabilities, hasNodeBehavior } from '../content/nodeCapabilities';
 import { RECIPES } from '../content/recipes';
 import { DEFERRED_POWER_NODES } from '../content/deferredPower';
@@ -64,6 +65,12 @@ export class NodePlacementPlanner {
       ...(capabilities.defaultFilterItem ? { filterItem: capabilities.defaultFilterItem } : {}),
       ...(capabilities.defaultMiningTarget ? { miningTarget: capabilities.defaultMiningTarget, miningProgress: 0 } : {}),
     };
+    const tool = this.workshop() && workshopTool(kind);
+    if (tool) {
+      node.name = tool.name;
+      node.workshop = testOutput ? newWorkshopCounter() : { role: 'in' };
+      node.constructionMs = 0;
+    }
     if (isCartKind(kind)) Object.assign(node, cartUpgrade(this.state.research.completed,endgameRank(this.state,'trainFreightCapacity')));
     node.constructionMs = modNode(kind)?.constructionMs ?? node.constructionMs * modRule('constructionMultiplier');
     if (modNode(kind)?.name) node.name = modNode(kind)!.name!;

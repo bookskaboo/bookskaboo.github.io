@@ -63,4 +63,14 @@
 .bp .panels .tool .node-icon{width:18px;height:18px}
 @media(max-width:900px){.bp .panels .tool{flex-direction:column;justify-content:center;text-align:center}}
 .bp .tools {grid-template-columns:repeat(2,minmax(0,1fr))}
+.bp .panels .tool.equipment{justify-content:center;color:var(--equipment);border-color:#965577;background:#352435}
+.bp .panels .tool.equipment:is(:hover,[aria-pressed=true]){background:#562f48;border-color:var(--equipment);color:#fff}
+.bp .panels .tool.equipment .node-icon{margin:0;color:var(--equipment)}
+.bp .out-counter{margin-bottom:12px}
+.bp .out-counter table{border-collapse:collapse;width:100%;font:var(--ui-control-font);font-variant-numeric:tabular-nums}
+.bp .out-counter :is(th,td){padding:5px 0 5px 5px;text-align:right;border-bottom:1px solid var(--hair);white-space:nowrap}
+.bp .out-counter th{color:var(--equipment);font:var(--ui-meta-font)}
+.bp .out-counter :is(th,td):first-child{text-align:left;padding-left:0;white-space:normal;overflow-wrap:anywhere}
+.bp .out-counter button,.bp .reset-all-counters{margin-top:10px}
+.bp .out-counter .out-estimate{color:var(--equipment);font:var(--ui-meta-font);font-variant-numeric:tabular-nums}
 @media(max-width:800px){.bp>header{justify-content:center;align-content:center}.bp>header .actions{width:100%;justify-content:center}.bp .brandline small{display:inline}.bp h1{max-width:none;display:inline}.bp .brandline>div{justify-content:center}.bp>header .actions button{padding:5px 7px}.bp .brandline .node-icon{display:none}}

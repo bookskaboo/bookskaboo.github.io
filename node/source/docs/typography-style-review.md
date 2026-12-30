@@ -1,5 +1,17 @@
 # NODE Typography Style Review
 
+## Workshop measurements and compact displays
+
+NODE-0940 keeps active rows visible, shows elapsed seconds during the first minute and separates individual resets from the group action. Two long Suppression Bot names initially looked identical on the field. The revised labels preserve 25 AP and 10 AP. A field total of 12.3M is shown as 12345678 in Tools. The inspector uses the existing metadata and control roles with tabular figures.
+
+Checked the actual Workshop component locally at 320, 390 and 840 CSS px wide with two Out nodes and synthetic readings for overflow, long names and large totals. The three active materials preceded three idle rows. Verified full names, accessible controls, Fit view, group reset and restoration of both counters with one Undo. At 1280 × 720, placed and connected a Kiln line, rejected a direct cable in both directions, checked camera stability and verified that the sample label disappeared after a full minute. A transient difference between the field and Tools prompted a change to inspector notifications. Rechecked the running rate on a fresh line and tested delivery, estimate and expiry notifications in the engine. This was an isolated interface check with unlocked equipment.
+
+## Workshop In and Out
+
+NODE-0927 gives the pair a pink accent from the tools through placement. The inherited auto margin pushed the two short names against the button edge. Centering each icon and name together fixed the gap. Out uses shared field text and right-aligned numeric columns. The inspector keeps full names and a separate reset action.
+
+Checked the local game at 1280 × 720 with research unlocked through Dev. Inspected both placement previews, the empty and active Out, the In tooltip, paired buttons and mixed Iron and Charcoal readings. The panel and field matched at pause. Reset and Undo restored the expected displays. A fresh Workshop verified the mixed-cable fix. Overflow beyond three materials and compact widths were not visually checked in this pass.
+
 ## Expedition tab
 
 NODE-0922 removes the pre-placement Prototype suffix in NodeMinimap. Both states use the same Expeditions label, tab control and typography. Checked the shared tab in source and the production build. This change did not introduce a new type role.

@@ -17,6 +17,8 @@ export function devInputItems(target: MachineNode, port: number, wiring: Wiring,
   if (seen.has(key) || needsRecipeSelection(target)) return [];
   const family = getEffectiveNodeInputFamilies(target, state?.research.completed ?? [])[port];
   if (!family) return [];
+  // Out has no recipe. Deliveries from other lines are never a supply request.
+  if (target.workshop?.role === 'out') return [];
   if (family in ITEM_NAMES) return [family as ItemId];
   if (family === 'POWER') return ['power'];
   if (getNodeCapabilities(target.kind).behavior === 'research') return state ? outstandingResearchCores(state.research) : [];

@@ -2,7 +2,7 @@
 
 A searchable record of completed changes, design decisions, and relevant review findings. Stable NODE IDs can be cited in chats and searched in the repository.
 
-**889 records · 2026-10-12–2026-12-29 · America/Los_Angeles**
+**893 records · 2026-10-12–2026-12-29 · America/Los_Angeles**
 
 [Open searchable history](<docs/changelog/index.html>) · [How to review and maintain it](<docs/changelog/README.md>) · [Sources and coverage gaps](<docs/changelog/sources.md>)
 
@@ -12,6 +12,7 @@ Latest confirmed game publication: [9f621a3](https://github.com/bookskaboo/books
 
 | ID | Change | Topics |
 | --- | --- | --- |
+| [NODE-0940](<docs/changelog/2026-12.md#node-0940>) | Keep Workshop production measurements readable and comparable | Blueprints, Interface, Logistics, Playtesting |
 | [NODE-0858](<docs/changelog/2026-11.md#node-0858>) | Give the piano action palette gentler phrasing against the cello | Audio, Interface, Testing, Documentation |
 | [NODE-0856](<docs/changelog/2026-11.md#node-0856>) | Avoid repeated words between preview hint titles and bodies | Interface, Prototypes, Documentation, Testing |
 | [NODE-0854](<docs/changelog/2026-11.md#node-0854>) | Draft more suggestive hint titles in the implementation preview | Interface, Prototypes, Tutorials, Documentation, Testing |
@@ -157,7 +158,7 @@ Latest confirmed game publication: [9f621a3](https://github.com/bookskaboo/books
 
 ## Dated history
 
-- [2026-12](<docs/changelog/2026-12.md>) — 23 records
+- [2026-12](<docs/changelog/2026-12.md>) — 27 records
 - [2026-11](<docs/changelog/2026-11.md>) — 848 records
 - [2026-10](<docs/changelog/2026-10.md>) — 18 records
 
@@ -216,7 +217,7 @@ A record marked “Published by” was known in that snapshot and may have appea
 - [Art](<docs/changelog/index.html?topic=Art>) (28)
 - [Audio](<docs/changelog/index.html?topic=Audio>) (32)
 - [Balance](<docs/changelog/index.html?topic=Balance>) (128)
-- [Blueprints](<docs/changelog/index.html?topic=Blueprints>) (1)
+- [Blueprints](<docs/changelog/index.html?topic=Blueprints>) (4)
 - [Bots](<docs/changelog/index.html?topic=Bots>) (1)
 - [Building](<docs/changelog/index.html?topic=Building>) (1)
 - [Camera](<docs/changelog/index.html?topic=Camera>) (8)
@@ -236,9 +237,9 @@ A record marked “Published by” was known in that snapshot and may have appea
 - [Endgame](<docs/changelog/index.html?topic=Endgame>) (8)
 - [Exploration](<docs/changelog/index.html?topic=Exploration>) (55)
 - [Extraction](<docs/changelog/index.html?topic=Extraction>) (1)
-- [Interface](<docs/changelog/index.html?topic=Interface>) (399)
+- [Interface](<docs/changelog/index.html?topic=Interface>) (402)
 - [Landmarks](<docs/changelog/index.html?topic=Landmarks>) (14)
-- [Logistics](<docs/changelog/index.html?topic=Logistics>) (133)
+- [Logistics](<docs/changelog/index.html?topic=Logistics>) (136)
 - [Map](<docs/changelog/index.html?topic=Map>) (8)
 - [Map exploration](<docs/changelog/index.html?topic=Map%20exploration>) (2)
 - [Maps](<docs/changelog/index.html?topic=Maps>) (2)
@@ -254,7 +255,7 @@ A record marked “Published by” was known in that snapshot and may have appea
 - [Persistence](<docs/changelog/index.html?topic=Persistence>) (47)
 - [Placement](<docs/changelog/index.html?topic=Placement>) (4)
 - [Planning](<docs/changelog/index.html?topic=Planning>) (240)
-- [Playtesting](<docs/changelog/index.html?topic=Playtesting>) (62)
+- [Playtesting](<docs/changelog/index.html?topic=Playtesting>) (66)
 - [Power](<docs/changelog/index.html?topic=Power>) (2)
 - [Production](<docs/changelog/index.html?topic=Production>) (148)
 - [Progression](<docs/changelog/index.html?topic=Progression>) (228)
@@ -269,7 +270,7 @@ A record marked “Published by” was known in that snapshot and may have appea
 - [Responsive](<docs/changelog/index.html?topic=Responsive>) (2)
 - [Roads](<docs/changelog/index.html?topic=Roads>) (26)
 - [Save compatibility](<docs/changelog/index.html?topic=Save%20compatibility>) (3)
-- [Saves](<docs/changelog/index.html?topic=Saves>) (65)
+- [Saves](<docs/changelog/index.html?topic=Saves>) (66)
 - [Search](<docs/changelog/index.html?topic=Search>) (2)
 - [Shortcuts](<docs/changelog/index.html?topic=Shortcuts>) (12)
 - [Simulation](<docs/changelog/index.html?topic=Simulation>) (8)

@@ -65,6 +65,10 @@ export function roadVehicleError(source: MachineNode, target: MachineNode) {
   if (source.kind === 'road' && !isCartKind(target.kind)) return 'Connect the receiving Road directly to a Cart, Truck, or Train.';
 }
 
+export function directWorkshopLink(source: MachineNode, target: MachineNode) {
+  return source.workshop?.role === 'in' && target.workshop?.role === 'out';
+}
+
 export function portFamiliesCompatible(source: MachineNode, fromPort: number, target: MachineNode, toPort: number, completedResearch: readonly string[] = []) {
   if(target.landmark==='tri'&&(source.guardedCampId||source.infiniteResource||source.resourceItem&&!['wood','stone','iron','copper'].includes(source.resourceItem)))return false;
   if (source.guardedCampId && source.guardedLocked !== false) return false;
@@ -72,6 +76,7 @@ export function portFamiliesCompatible(source: MachineNode, fromPort: number, ta
   if (roadVehicleError(source, target)) return false;
   const output = getEffectiveNodeOutputFamilies(source)[fromPort]; const input = getEffectiveNodeInputFamilies(target, completedResearch)[toPort];
   if (!output || !input) return false;
+  if (directWorkshopLink(source, target)) return false;
   if (source.kind === 'devSource' || testOutputs.has(target)) return true;
   if ((hasNodeBehavior(source.kind, 'resource') || source.infiniteResource) && !hasNodeBehavior(target.kind, 'extractor') && !getNodeCapabilities(target.kind).passThrough) return false;
   if (hasNodeBehavior(source.kind, 'inventory') && !hasNodeBehavior(target.kind, 'filter')) return false;

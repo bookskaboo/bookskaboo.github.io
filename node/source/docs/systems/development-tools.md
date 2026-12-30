@@ -8,6 +8,10 @@ Development tools inspect or prepare game states for debugging. They are separat
 
 Dev Source is a hidden, movable and saveable supplier placed from the developer panel rather than the normal Build catalog. Its outgoing cables infer demand from their destination sockets. Recipe inputs receive their ingredients, research receives required Core types, and bot/encounter inputs receive appropriate supply. Generic inputs inspect downstream demand or fall back to Iron. Unconfigured recipe machines wait for a recipe; one generic socket does not receive every unrelated material at once. Declared mod reserve materials participate in Extractor inference.
 
+[Blueprint Workshop](controls-and-factory-layouts.md#groups-and-templates) uses this demand logic for **In**. **Out** makes no downstream request. The Workshop rejects direct In → Out cables. [In](../../src/simulation/devSource.ts) also supplies nothing directly to Out during simulation.
+
+To measure an Extractor, wire **In → Extractor → Out**. For a transport test use **In → Joint → Out**. The campaign Dev Source retains its ordinary Storage behavior.
+
 Extractors connected to a Dev Source use a virtual infinite reserve on their ordinary extraction cycle. Production and research still use normal timing and prerequisites. Obstruction rules still apply. For a Road shipment, supply the sending freight vehicle, then use the normal Road pair and receiving vehicle.
 
 Dev supply uses the engine’s input-capacity grouping, including independent Ancient Foundry ingredient quotas. One cable per Foundry input can fund all three requirements without one material occupying another’s buffer. Direct Recycler supply selects the normal automatic material recipe, with Water on its separate inlet. All selectable recipe ingredients and all 25 Bot Plant part combinations are covered by the supply checks.

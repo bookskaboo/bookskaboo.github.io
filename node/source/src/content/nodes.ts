@@ -137,7 +137,14 @@ export function getBuildNodeDefinition(kind: NodeKind, completedResearch: readon
   return { ...definition, name, description: `A freight vehicle that stores up to ${capacity} solid items of any tier. Carts, Trucks, and Trains ship up to 1, 2, and 4 items at a time, respectively. Connect it directly to a Road to load or unload cargo. The wheels are implied.` };
 }
 
+export const WORKSHOP_ACCENT = accentFields(0xff83bc);
+export function workshopTool(kind: NodeKind) {
+  if (kind === 'devSource') return { name: 'In', description: 'Supplies the item your line requests. Put a machine or routing node before Out.' };
+  if (kind === 'storage') return { name: 'Out', description: 'Consumes deliveries. Select Out to see every item and reset its counter.' };
+}
+
 export const getNodeDisplayDefinition = (node: MachineNode): NodeDefinition => {
+  if (node.workshop) return { ...NODE_DEFINITIONS[node.kind], ...workshopTool(node.kind), ...WORKSHOP_ACCENT };
   if (node.landmark) return { ...NODE_DEFINITIONS[node.kind], name: landmarkName(node), description: landmarkDescription(node),
     ...accentFields(node.landmark === 'unknown' ? LANDMARK_COLORS.unknown : LANDMARK_COLORS.ordinary) };
   if (modNode(node.kind)?.accentCss) return NODE_DEFINITIONS[node.kind];

@@ -1,10 +1,11 @@
 import {modRule} from '../mods/modRules';
 import {useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {getNodeModule} from '../content/nodeModules';
-import {BUILDABLE_NODES, getBuildNodeDefinition, isNodeUnlocked} from '../content/nodes';
+import {BUILDABLE_NODES, getBuildNodeDefinition, isNodeUnlocked, workshopTool, WORKSHOP_ACCENT} from '../content/nodes';
+import {workshopEstimate,workshopReadings} from '../simulation/workshopCounter';
 import {isProductionMachine} from '../content/productionNodes';
 import {getNodeSize} from '../domain/nodeGeometry';
-import type {CameraState,NodeKind} from '../domain/types';
+import type {CameraState,NodeKind,WorkshopCounter} from '../domain/types';
 import {PixiPlayfield} from '../renderer/PixiPlayfield';
 import {captureDesign,designKind,type Blueprint} from '../simulation/blueprints';
 import {createWorkshop,workshopClocks} from '../simulation/blueprintWorkshop';
@@ -35,6 +36,11 @@ export function BlueprintWorkshop({campaign,initial,onExit}:Props){
   const main=campaign.getState(),pause=!!main.preferences.pauseDuringWorkshop;
   const game=lab.getState(),s=lab.getSector(),node=s.nodes.find(n=>n.id===config);
   const chosen=s.nodes.find(n=>selected.length===1&&n.id===selected[0]);
+  const counter=chosen?.workshop?.role==='out'?chosen.workshop:undefined;
+  const readings=counter&&workshopReadings(counter,game.playTimeMs);
+  const estimate=counter&&workshopEstimate(counter,game.playTimeMs);
+  const canReset=(c:WorkshopCounter)=>c.startedAtMs!==undefined&&(c.startedAtMs<game.playTimeMs||c.recent.length>0);
+  const canResetAll=s.nodes.some(n=>n.workshop?.role==='out'&&canReset(n.workshop));
   const toolPane=useRef<HTMLElement>(null);
   useLayoutEffect(()=>{
     if(tray && selected.length && toolPane.current) toolPane.current.scrollTop=0;
@@ -47,15 +53,18 @@ export function BlueprintWorkshop({campaign,initial,onExit}:Props){
     const rect=field.current!.getBoundingClientRect(),world=getWorldFieldSize(lab.getState());
     const nodes=lab.getSector().nodes;
     const ext=(axis:'x'|'y',sign:number)=>nodes.map(n=>n[axis]+sign*getNodeSize(n)[axis==='x'?'w':'h']/2);
-    const left=nodes.length?Math.min(...ext('x',-1)):world.width/2-840;
-    const right=nodes.length?Math.max(...ext('x',1)):world.width/2+840;
-    const top=nodes.length?Math.min(...ext('y',-1)):world.height/2-490;
-    const bottom=nodes.length?Math.max(...ext('y',1)):world.height/2+490;
-    const zoom=Math.max(.15,Math.min(.9,(rect.width-50)/(right-left+180),Math.max(100,rect.height-120)/(bottom-top+180)));
+    const left=nodes.length?Math.min(...ext('x',-1)):world.width/2;
+    const right=nodes.length?Math.max(...ext('x',1)):world.width/2;
+    const top=nodes.length?Math.min(...ext('y',-1)):world.height/2;
+    const bottom=nodes.length?Math.max(...ext('y',1)):world.height/2;
+    const zoom=nodes.length
+      ? Math.max(.15,Math.min(.9,(rect.width-50)/(right-left+180),Math.max(100,rect.height-120)/(bottom-top+180)))
+      : Math.max(.55,Math.min(.8,rect.width/1100));
     const camera={zoom,x:rect.width/2-(right+left)*zoom/2,y:rect.top+rect.height/2+20-(bottom+top)*zoom/2};
     lab.setCamera(camera);setFocus(old=>({camera,nonce:(old?.nonce??0)+1}));
   };
-  useLayoutEffect(()=>{fit();const observer=new ResizeObserver(fit);observer.observe(field.current!);return()=>observer.disconnect()},[lab]);
+  // Frame the initial layout once. Showing tools or placing nodes must not reframe the line.
+  useLayoutEffect(()=>{fit()},[lab]);
   useEffect(()=>lab.subscribe(redraw),[lab]);
   useEffect(()=>campaign.subscribe(redraw),[campaign]);
   useEffect(()=>workshopClocks(campaign,lab,pause),[campaign,lab,pause]);
@@ -66,7 +75,7 @@ export function BlueprintWorkshop({campaign,initial,onExit}:Props){
   const inspect=(id:string)=>{
     const n=s.nodes.find(n=>n.id===id);
     if(!n)return;
-    if(n.kind==='miningDrill'){expand(true);return}
+    if(n.kind==='miningDrill'||n.workshop?.role==='out'){expand(true);return}
     if(n.kind==='filter'||n.kind==='botPlant'||getNodeModule(n.kind,n).controls.configuration==='recipe')configure(id);
   };
   useEffect(()=>{
@@ -80,11 +89,14 @@ export function BlueprintWorkshop({campaign,initial,onExit}:Props){
     return()=>window.removeEventListener('keydown',key);
   });
   const begin=(k:NodeKind)=>{reset();place(placing===k?undefined:k);if(innerWidth<=800)expand(false)};
-  const tool=(kind:NodeKind)=><button key={kind} className="tool"
-    data-tooltip={kind==='devSource'?'Test input':kind==='storage'?'Test output':undefined}
-    data-tooltip-detail={kind==='devSource'?'Supplies the material requested by the connected input.':kind==='storage'?'Consumes incoming items so the line can keep running.':undefined}
-    aria-pressed={placing===kind} onClick={()=>begin(kind)}>
-    <NodeIcon kind={kind} completedResearch={game.research.completed}/>{kind==='devSource'?'Test input':kind==='storage'?'Test output':getBuildNodeDefinition(kind,game.research.completed).name}</button>;
+  const tool=(kind:NodeKind)=>{
+    const equipment=workshopTool(kind);
+    return <button key={kind} className={equipment?'tool equipment':'tool'}
+      data-tooltip={equipment?.name} data-tooltip-detail={equipment?.description}
+      aria-pressed={placing===kind} onClick={()=>begin(kind)}>
+      <NodeIcon kind={kind} inheritColor={!!equipment} completedResearch={game.research.completed}/>
+      {equipment?.name??getBuildNodeDefinition(kind,game.research.completed).name}</button>;
+  };
   const tools=BUILDABLE_NODES.filter(n=>designKind(n.kind)&&isNodeUnlocked(n.kind,main.research.unlocked));
   function save(){
     try{show(captureDesign(s,saveSelection?selected:s.nodes.map(n=>n.id),'Factory line'))}
@@ -120,7 +132,11 @@ export function BlueprintWorkshop({campaign,initial,onExit}:Props){
           if(!repeat){place(undefined);select([id]);inspect(id)}
         }}
         onPaste={paste?p=>{const ids=lab.pasteNodes(p);if(ids.length){cancel();mark(ids);say('Drag cables to the highlighted sockets.')}}:undefined}
-        onConnect={(a,b,i,j,replace)=>lab.connectPorts(a,i,b,j,replace)} onConnectionRejected={f=>say(f.detail)}
+        onConnect={(a,b,i,j,replace)=>{
+          const connected=lab.connectPorts(a,i,b,j,replace);
+          if(connected)say('');
+          return connected;
+        }} onConnectionRejected={f=>say(f.detail)}
         onDeleteConnection={id=>{lab.deleteConnection(id);setCable(undefined)}} onDeleteNode={id=>{lab.deleteNodes([id]);select([])}}
         onCycleInputPorts={id=>lab.cycleNodeInputOrder(id)} onCycleOutputPorts={id=>lab.cycleNodeOutputPosition(id)}
         onRotate={id=>lab.rotateNode(id)} onConfigure={inspect} onClonePlacement={k=>{if(tools.some(n=>n.kind===k)||k==='devSource'||k==='storage')begin(k)}}
@@ -133,8 +149,18 @@ export function BlueprintWorkshop({campaign,initial,onExit}:Props){
       </div><button onClick={()=>expand(!tray)} aria-expanded={tray}>{tray?'Hide tools':'Show tools'}</button></div>
       {(message||placing||paste)&&<div className="toast" role="status">{message||(paste?'Place blueprint':'Click to place')}{(paste||placing)&&<button onClick={cancel}>Cancel</button>}</div>}
     </section>
-    {tray&&<aside ref={toolPane} className="workshop-tools"><div className="panels">
+    {tray&&<aside ref={toolPane} className="workshop-tools"><div className="panels" style={{'--equipment':WORKSHOP_ACCENT.accentCss} as React.CSSProperties}>
       {!!(selected.length||cable)&&<section><h2>{cable?'Cable':chosen?.name??selected.length+' nodes'}<button onClick={reset}>Done</button></h2>
+        {chosen&&counter&&readings&&!cable&&<div className="out-counter">
+          {readings.length?<table aria-label="Out deliveries">
+            <thead><tr><th>Item</th><th>Qty</th><th>Items/min</th></tr></thead>
+            <tbody>{readings.map(row=><tr key={row.item}><td>{row.name}</td><td>{row.count}</td><td>{row.rate}</td></tr>)}</tbody>
+          </table>:<p>Waiting for deliveries.</p>}
+          {estimate&&<p className="out-estimate">{estimate}</p>}
+          <p>Rates use the last minute of running test time.</p>
+          <button disabled={!canReset(counter)} data-tooltip="Reset counter" data-tooltip-detail="Restart counts and rates for this Out. Items on cables keep moving."
+            onClick={()=>lab.resetWorkshopCounter(chosen.id)}>Reset counter</button>
+        </div>}
         {chosen?.kind==='miningDrill'&&<div className="workshop-drill">
           <label>Mineral<select aria-describedby="drill-help" disabled={!!chosen.miningProgress} value={chosen.miningTarget} onChange={ev=>{if(!lab.setMiningTarget(chosen.id,ev.target.value as 'iron'|'copper'|'stone'))say('Mining has already started.')}}>{['iron','copper','stone'].map(k=><option value={k} key={k}>{k[0].toUpperCase()+k.slice(1)}</option>)}</select></label>
           <small id="drill-help">Motors installed · {chosen.miningProgress??0} / {modRule('drillMotors')}<br/>
@@ -142,7 +168,9 @@ export function BlueprintWorkshop({campaign,initial,onExit}:Props){
         </div>}
         <button className="bp-danger" onClick={remove}>Delete</button></section>}
       <section><h2>Test equipment</h2><div className="tools">{tool('devSource')}{tool('storage')}</div>
-      <p>Inputs supply what you connect. Outputs consume it. Neither comes along for the ride.</p></section>
+      <p>In supplies your line. Out counts and consumes deliveries. Neither comes along for the ride.</p>
+      <button className="reset-all-counters" disabled={!canResetAll} data-tooltip="Reset all counters" data-tooltip-detail="Restart every Out at the same time. Keep stock, cables and items in transit."
+        onClick={()=>{lab.resetAllWorkshopCounters();say('All counters reset.')}}>Reset all counters</button></section>
       <section><button data-tooltip="Empty buffers" data-tooltip-detail="Reset test stock and installed Motors. Keep the layout and cables." disabled={!s.nodes.length} onClick={()=>{lab.emptyWorkshopBuffers();say('Buffers emptied. Cables and settings kept.')}}>Empty buffers</button></section>
       <section><label className="check"><input type="checkbox" checked={pause} onChange={ev=>campaign.updatePreferences({pauseDuringWorkshop:ev.target.checked})}/>Pause factory while here</label></section>
       {[true,false].map(production=><section key={String(production)}><h2>{production?'Production':'Logistics and storage'}</h2>

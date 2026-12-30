@@ -10,7 +10,7 @@ import { cablesUnderNode } from './cableInsertion';
 import { roadConnectionError } from './roadMaterials';
 import { routedConnectionFailure } from './connectionMaterials';
 import { connectionBlockedByWorld, connectionObstruction, inputPortAcceptsItem, portFamilyAcceptsItem, resourceConnectionFailure,
-  portFamiliesCompatible, resolveConnectionPlan, resolveExactConnectionPlan, roadVehicleError } from './connectionRules';
+  directWorkshopLink, portFamiliesCompatible, resolveConnectionPlan, resolveExactConnectionPlan, roadVehicleError } from './connectionRules';
 
 /** Read-only connection plans preserve command and explanation validation order separately. */
 export class ConnectionPlanner {
@@ -46,7 +46,7 @@ export class ConnectionPlanner {
     const replaced = new Set([...plan.replace, ...(replaceConnectionId ? [replaceConnectionId] : [])]);
     if (routedConnectionFailure({ from, to, fromPort, toPort }, sector.nodes, sector.connections, this.state.research.completed, replaced)) return;
     if (roadConnectionError(this.state, sector, { id: '__road-validation', from, to, fromPort, toPort, createdAt: 0 }, replaced)) return;
-    return { sector, sourceNode, replaced };
+    return { sector, sourceNode, targetNode, replaced };
   }
 
   getRoadConnectionError(from: string, fromPort: number, to: string, toPort: number, replaceConnectionId?: string) {
@@ -65,6 +65,7 @@ export class ConnectionPlanner {
     const source = sector.nodes.find(n => n.id === from), target = sector.nodes.find(n => n.id === to);
     if (!source || !target) return { title: 'Socket unavailable', detail: 'Choose an output and an input on existing nodes.' };
     if (source === target) return { title: 'Choose another node', detail: 'A cable must connect two different nodes.' };
+    if (directWorkshopLink(source, target)) return { title: 'Test a line', detail: 'Connect a machine or routing node between In and Out.' };
     if (source.disabled || target.disabled) return { title: 'Node disabled', detail: 'Enable both nodes before connecting them.' };
     if (source.guardedCampId && !guardedResourceAccessible(source, sector.nodes)) return { title: 'Deposit guarded', detail: 'Fully suppress the linked settlement before connecting extraction.' };
     if (source.kind === 'lake' && usesNewWorldRules(this.state) && target.kind !== 'fluidLink') return { title: 'Lake Intake required', detail: 'Connect the Lake to a Lake Intake, then route its Water to the factory.' };

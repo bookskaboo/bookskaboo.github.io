@@ -26,6 +26,8 @@ Reuse the shared typography roles in `src/styles/readability.css`. Use sans-seri
 
 # Browser playtests
 
+Skip save compatibility work and save or reload testing unless the user specifically requests it. Preserve existing player data.
+
 Read `docs/browser-playtest.md` before starting or recovering browser playtests. It records the verified browser discovery and recovery procedure. Follow current tool documentation if it differs from a recorded example. Preserve the current game during browser recovery.
 
 Before a new run, read `docs/playtest-build-guide.md` and reuse its verified functional node/connection plans through normal gameplay. Preserve successful supply branches while scaling; keep unverified routing experiments separate and update the guide after later verified improvements.

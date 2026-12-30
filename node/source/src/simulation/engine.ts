@@ -31,6 +31,7 @@ import { ConnectionPlanner } from './connectionPlanner';
 import { NodeMovementPlanner } from './nodeMovementPlanner';
 import { NodePlacementPlanner } from './nodePlacementPlanner';
 import { freshLayoutNode } from './nodeLayoutCopy';
+import { consumeWorkshopOutput, newWorkshopCounter } from './workshopCounter';
 import { writeAutosave } from '../persistence/autosave';
 import { ResearchRuntime } from './researchRuntime';
 import type { QueueResearchOptions } from '../content/researchQueue';
@@ -398,13 +399,17 @@ export class GameEngine {
       let launched = false;
       const routingLookups = new SimulationLookups(this.state);
       sectors.forEach((sector) => { launched = this.routeSector(sector, this.state.playTimeMs, routingLookups) || launched; });
-      if (launched) this.publish();
+      if (launched && this.options.workshop) publishImmediately = true;
+      else if (launched) this.publish();
+    }
+    if (this.options.workshop) {
+      for (const node of this.getSector().nodes) {
+        if (node.kind === 'storage' && consumeWorkshopOutput(node, this.state.playTimeMs, dt)) publishImmediately = true;
+      }
+      this.state.globalPool = {};
     }
     if (publishImmediately || this.publishAccumulator >= 750) { this.publishAccumulator %= 750; this.publish(); }
-    if (this.options.workshop) {
-      this.state.globalPool = {};
-      return;
-    }
+    if (this.options.workshop) return;
     if (this.options.autosave !== false && this.autosaveAccumulator >= this.state.preferences.autosaveMinutes * 60000) {
       this.retryAutosave();
     }
@@ -425,9 +430,7 @@ export class GameEngine {
     const filledHoles: MachineNode[] = [];
     const checkedCamps: MachineNode[] = [];
     for (const node of sector.nodes) {
-      if (this.options.workshop && node.kind === 'storage') {
-        node.input = {}; node.output = {}; node.inputQueue = []; continue;
-      }
+      if (this.options.workshop && node.kind === 'storage') continue;
       const dt = baseDt / (modNode(node.kind)?.cycleMultiplier ?? 1);
       if (node.disabled || Date.now() - node.constructedAt < node.constructionMs) continue;
       if (NODE_DEFINITIONS[node.kind].category === 'Logistics') node.processingPaused = false;
@@ -882,11 +885,7 @@ export class GameEngine {
     this.checkpoint();
     if (plan.roadPair && plan.pairedNode) plan.roadPair.sector.nodes.push(plan.pairedNode);
     const node = plan.node;
-    if (this.options.workshop && (kind === 'devSource' || kind === 'storage')) {
-      markTestOutput(node);
-      node.name = kind === 'storage' ? 'Test output' : 'Test input';
-      node.constructionMs = 0;
-    }
+    if (this.options.workshop) markTestOutput(node);
     this.getSector().nodes.push(node);
     if (kind==='expeditionCenter') {
       delete this.state.research.mapNodeQuote;
@@ -1035,11 +1034,12 @@ export class GameEngine {
   connectPorts(from: string, fromPort: number, to: string, toPort: number, replaceConnectionId?: string) {
     const plan = this.connectionPlanner.planConnection(from, fromPort, to, toPort, replaceConnectionId);
     if (!plan) return false;
-    const { sector, sourceNode, replaced } = plan;
+    const { sector, sourceNode, targetNode, replaced } = plan;
     this.checkpoint();
     this.cancelTransfers(replaced);
     sector.connections = sector.connections.filter((connection) => !replaced.has(connection.id));
     sector.connections.push({ id: makeId('cable'), from, to, fromPort, toPort, item: concreteOutputItem(sourceNode, fromPort), createdAt: Date.now() });
+    if (targetNode.workshop?.role === 'out') targetNode.workshop.startedAtMs ??= this.state.playTimeMs;
     this.reconcileSectorExtractorStorage(sector);
     this.state.hasCreatedConnection = true;
     this.evaluateMilestones();
@@ -1220,6 +1220,27 @@ export class GameEngine {
     this.blueprintHeld = true;
   }
   holdingBlueprint() { return this.blueprintHeld; }
+
+  resetWorkshopCounter(id: string) {
+    this.resetWorkshopCounters(id);
+  }
+
+  resetAllWorkshopCounters() {
+    this.resetWorkshopCounters();
+  }
+
+  private resetWorkshopCounters(id?: string) {
+    if (!this.options.workshop) return;
+    const { nodes, connections } = this.getSector();
+    const outputs = nodes.filter(n => n.workshop?.role === 'out' && (id === undefined || n.id === id));
+    if (!outputs.length) return;
+    const wired = new Set(connections.map(c => c.to));
+    this.checkpoint();
+    for (const node of outputs) {
+      node.workshop = newWorkshopCounter(wired.has(node.id) ? this.state.playTimeMs : undefined);
+    }
+    this.publish();
+  }
 
   emptyWorkshopBuffers() {
     if (!this.options.workshop) return;

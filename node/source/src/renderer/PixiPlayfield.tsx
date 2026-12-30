@@ -15,6 +15,7 @@ import { createCampNodeStatus, updateCampNodeStatus } from './campNodeStatus';
 import { createCornerCampStatus, drawCornerCamp, updateCornerCampStatus } from './cornerCampView';
 import { campStatus } from '../simulation/campStatus';
 import { groveProgress } from './groveProgress';
+import { createOutReadout } from './workshopReadout';
 import { createExpeditionReadout, updateExpeditionReadout } from './expeditionReadout';
 import { researchCenterView, researchCoreGrid } from './researchCenterView';
 import { researchConsumptionGlow } from './researchConsumptionGlow';
@@ -258,7 +259,7 @@ export function PixiPlayfield(props: Props) {
       const inaccessible = node.disabled || guardedResourceLocked(node);
       body.roundRect(-size.w / 2, -size.h / 2, size.w, size.h, radius).fill({ color: inaccessible ? 0x351d21 : THEME.body }).stroke({ color: selected ? THEME.selected : THEME.border, width: selected ? 3 : 1.25 });
       const headerHeight = nodeHeaderHeight(node);
-      header.roundRect(-size.w / 2 + 1, -size.h / 2 + 1, size.w - 2, headerHeight, Math.max(2, radius - 1)).fill({ color: inaccessible ? 0x542a2f : THEME.header });
+      header.roundRect(-size.w / 2 + 1, -size.h / 2 + 1, size.w - 2, headerHeight, Math.max(2, radius - 1)).fill({ color: inaccessible ? 0x542a2f : node.workshop ? 0x482a3d : THEME.header });
       header.rect(-size.w / 2 + 1, -size.h / 2 + headerHeight - 1, size.w - 2, 1).fill({ color: 0xffffff, alpha: .06 });
       header.roundRect(-size.w / 2 + 10, -size.h / 2 - .5, size.w - 20, 2.5, 2).fill({ color: inaccessible ? THEME.danger : definition.accent });
     };
@@ -472,6 +473,8 @@ export function PixiPlayfield(props: Props) {
       const isExpedition = node.kind === 'expeditionCenter';
       const expeditionReadout = isExpedition && !placementPreview ? createExpeditionReadout(node) : undefined;
       if (expeditionReadout) root.addChild(expeditionReadout.root);
+      const outReadout = node.workshop?.role === 'out' && !placementPreview ? createOutReadout(node) : undefined;
+      if (outReadout) root.addChild(outReadout.root);
       const progress = new Graphics(); const progressTrack = new Graphics(); let progressLabel: Text | undefined; let bufferLabel: Text | undefined; let bufferSquares: Graphics | undefined; let inputSquares: Graphics | undefined; let coreStorageLabels: Text[] | undefined; let coreStorageSquares: Graphics[] | undefined;
       if (!compact && !isOrganicNode(node)) {
         const progressWidth = size.w - (isResourceNode(node) ? 32 : 26); const progressY = size.h / 2 - (isResourceNode(node) ? 26 : 22);
@@ -503,7 +506,7 @@ export function PixiPlayfield(props: Props) {
             bufferLabel.position.set(0, progressY - (node.infiniteResource ? 30 : 21));
             root.addChild(bufferLabel);
             readabilityLabels.push(bufferLabel);
-          } else if (!isExpedition && outputCapacity(node) > 0 && !isProductionMachine(node)) {
+          } else if (!isExpedition && !node.workshop && outputCapacity(node) > 0 && !isProductionMachine(node)) {
             bufferSquares = new Graphics(); bufferSquares.eventMode = 'none'; root.addChild(bufferSquares);
           }
         }
@@ -558,7 +561,7 @@ export function PixiPlayfield(props: Props) {
       overviewWarning.position.set(size.w / 2 - 18, -size.h / 2 + 18); root.addChild(overviewWarning);
       const flash = new Graphics(); const marqueeHighlight = new Graphics(); const invalidOverlay = new Graphics(); root.addChild(flash, marqueeHighlight, invalidOverlay);
       if (!placementPreview) {
-        const nodeTooltip = (event: FederatedPointerEvent) => { const obstruction = isOrganicNode(node); const engine = propsRef.current.engine; const live = engine.getSector().nodes.find(n => n.id === node.id) ?? node; const production = productionExplanation(live, engine.getState(), engine.getSector()); const detail = node.kind === 'lake' ? 'Water source · Fixed world obstruction · Connect from any output socket.' : node.kind === 'big-hole' ? `${Math.floor(node.resourceRemaining ?? 0)} Stone required · Fixed world obstruction.` : node.kind === 'monster-camp' ? `Threat ${live.campStrength ?? 25}% · ${campStatus(live).apLabel} per check · ${campStatus(live).checkLabel}.` : production.summary || `Click to select${movable ? ' · Drag to move' : ''}.`; showTooltip(event, getNodeDisplayName(live), resourceConnectionHelp(live, engine.getState(), engine.getSector()) ?? detail, definition.accentCss, resourceSocketLimit(live) !== undefined ? 'RESOURCE CONNECTIONS' : obstruction ? 'WORLD OBSTRUCTION' : definition.category.toUpperCase(), node.id); };
+        const nodeTooltip = (event: FederatedPointerEvent) => { const obstruction = isOrganicNode(node); const engine = propsRef.current.engine; const live = engine.getSector().nodes.find(n => n.id === node.id) ?? node; const production = productionExplanation(live, engine.getState(), engine.getSector()); const detail = node.kind === 'lake' ? 'Water source · Fixed world obstruction · Connect from any output socket.' : node.kind === 'big-hole' ? `${Math.floor(node.resourceRemaining ?? 0)} Stone required · Fixed world obstruction.` : node.kind === 'monster-camp' ? `Threat ${live.campStrength ?? 25}% · ${campStatus(live).apLabel} per check · ${campStatus(live).checkLabel}.` : production.summary || `Click to select${movable ? ' · Drag to move' : ''}.`; showTooltip(event, getNodeDisplayName(live), node.workshop ? definition.description : resourceConnectionHelp(live, engine.getState(), engine.getSector()) ?? detail, definition.accentCss, resourceSocketLimit(live) !== undefined ? 'RESOURCE CONNECTIONS' : node.workshop ? 'TEST EQUIPMENT' : obstruction ? 'WORLD OBSTRUCTION' : definition.category.toUpperCase(), node.id); };
         root.on('pointerenter', () => { if (!propsRef.current.placing) enterNodeHover(node.id); }); root.on('pointermove', (event) => { if (!inputState.drag && !propsRef.current.placing && event.target === root) nodeTooltip(event); });
         root.on('pointerleave', () => { inputState.controlHover.leave(node.id, performance.now(), node.kind === 'joint' ? JOINT_CONTROL_GRACE_MS : 0); if (inputState.hoveredNodeId === node.id) { inputState.hoveredNodeId = undefined; propsRef.current.onHoverNode?.(); } clearTooltip(); });
         root.on('pointerdown', (event: FederatedPointerEvent) => interactions.nodePointerDown(node, movable, jointMoveHandle, event));
@@ -570,13 +573,13 @@ export function PixiPlayfield(props: Props) {
       const travelControl = travelTarget ? createRoadTravelControl(travelTarget.x-sector.x, travelTarget.y-sector.y, () => tryRoadTravel(node.id, sector.id)) : undefined;
       if (travelControl) root.addChild(travelControl);
       const detailChildren = [...readabilityLabels.filter(text => text !== golemApLabel && !(node.infiniteResource && text === bufferLabel)), ...[bufferSquares, inputSquares].filter((child): child is Graphics => Boolean(child))];
-      const overviewArtwork = !isExpedition && !placementPreview && !isOrganicNode(node) && !isResourceNode(node) && !node.infiniteResource && !['joint', 'cornerTribute', 'extractor'].includes(node.kind) && getNodeCapabilities(node.kind).behavior !== 'research'
+      const overviewArtwork = !node.workshop && !isExpedition && !placementPreview && !isOrganicNode(node) && !isResourceNode(node) && !node.infiniteResource && !['joint', 'cornerTribute', 'extractor'].includes(node.kind) && getNodeCapabilities(node.kind).behavior !== 'research'
         ? root.children.filter(child => ![progress, progressTrack, productionCue, overviewWarning, flash, marqueeHighlight, invalidOverlay, ...detailChildren].includes(child as Graphics) && child.label !== 'node-control' && child !== travelControl && child !== jointMoveHandle && child !== researchStatus?.root)
         : undefined;
       if (overviewArtwork) root.hitArea = new Rectangle(-size.w / 2, -size.h / 2, size.w, size.h);
       if (travelControl && travelTarget) root.hitArea = positionRoadTravelControl(travelControl, size, travelTarget.x-sector.x, travelTarget.y-sector.y, camera.zoom);
       const overviewKey = overviewArtwork ? [nodeDrawingKey({ ...node, name: '' }), controlGroup && controlGroup.color, ...root.children.filter(child => child.label?.startsWith('socket:')).map(child => child.label)].join('|') : '';
-      return { root, expeditionReadout, campPortOverlay, overviewArtwork, overviewKey, detailChildren, overviewWarning, campStatus: campView, golemApLabel, cornerCampStatus, cornerTributeLabel, jointMoveHandle, researchStatus, productionRecipeIcon, productionCue, progress, progressTrack, progressLabel, bufferLabel, bufferSquares, inputSquares, coreStorageLabels, coreStorageSquares, readabilityLabels, flash, marqueeHighlight, invalidOverlay, invalidVisible: false, displayedProgress: initialProgress };
+      return { root, outReadout, expeditionReadout, campPortOverlay, overviewArtwork, overviewKey, detailChildren, overviewWarning, campStatus: campView, golemApLabel, cornerCampStatus, cornerTributeLabel, jointMoveHandle, researchStatus, productionRecipeIcon, productionCue, progress, progressTrack, progressLabel, bufferLabel, bufferSquares, inputSquares, coreStorageLabels, coreStorageSquares, readabilityLabels, flash, marqueeHighlight, invalidOverlay, invalidVisible: false, displayedProgress: initialProgress };
     };
 
     const drawInsertionPreview = (node?: MachineNode, valid = true) => {
@@ -1161,6 +1164,10 @@ export function PixiPlayfield(props: Props) {
             }
             if (view.bufferLabel && (details || node.infiniteResource)) view.bufferLabel.text = node.resourceItem ? resourceCapacityReadout(node) : `${outputTotal(node)} / ${outputCapacity(node)}`;
             if (details) { updateBufferSquares(view, node); updateInputSquares(view, node); }
+          }
+          if (view.outReadout && dataChanged && node.workshop?.role === 'out') {
+            view.outReadout.root.visible = details;
+            if (details) view.outReadout.update(node.workshop, gameState.playTimeMs, readabilityScale);
           }
           if (view.expeditionReadout && dataChanged) {
             view.expeditionReadout.root.visible = details;

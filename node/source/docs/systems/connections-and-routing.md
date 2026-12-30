@@ -16,6 +16,8 @@ Lakes, infinite Golem reserves, Dev Source and factories predating this rule ret
 
 Applied [Mods](mods.md) can set special fluid/waste/Tribute batch rates, ordinary payload, per-material payload, source dispatch/travel/payload overrides and additional cable time per straight-line world unit. A material payload uses ordinary in-flight delivery instead of its special immediate batch path and takes precedence over source/vehicle/global ordinary payload. Reservations still protect receiver space; old cargo retains deadlines. Changed material families or geometry cannot invalidate existing attached cables/freight silently.
 
+In the [Blueprint Workshop](controls-and-factory-layouts.md#groups-and-templates), In must feed a machine or routing node before Out. Both automatic and manual wiring reject a direct In → Out link. A rejected replacement keeps the original cable intact.
+
 Connections join compatible output and input sockets within a Map Node. Socket families describe accepted materials; validation also follows concrete materials through existing routing chains and buffers.
 
 ## Socket rules

@@ -10,6 +10,8 @@ import {expeditionCenter} from './expeditions';
 import {personalDesigns,savePersonal,deletePersonal} from '../persistence/blueprintLibrary';
 import {captureDesign,decodeBlueprint,encodeBlueprint,hasBlueprints,hasWorkshop,openSockets,rebuildBlueprint,unavailable} from './blueprints';
 import {createWorkshop,workshopClocks} from './blueprintWorkshop';
+import {newWorkshopCounter,workshopEstimate,workshopReadings} from './workshopCounter';
+import {getNodeDisplayDefinition,NODE_DEFINITIONS,WORKSHOP_ACCENT} from '../content/nodes';
 import {createInitialState,GameEngine} from './engine';
 import {example,capture,encode} from '../../previews/blueprints/model';
 
@@ -24,6 +26,165 @@ function sample(){
   const demo=example();
   return captureDesign(demo.getSector(),demo.getSector().nodes.map(n=>n.id),'Line Ω');
 }
+
+function meter(lab:GameEngine,id:string){
+  const counter=lab.getSector().nodes.find(n=>n.id===id)?.workshop;
+  if(counter?.role!=='out')throw Error('Expected an Out node');
+  return workshopReadings(counter,lab.getState().playTimeMs);
+}
+
+it('uses distinctive In and Out names and accents from preview through placement only in the Workshop',()=>{
+  const e=campaign(),lab=createWorkshop(e.getState());
+  for(const [kind,name,x] of [['devSource','In',400],['storage','Out',900]] as const){
+    const preview=lab.getNodePlacementPreview(kind,x,400)!.node;
+    const id=lab.placeNode(kind,x,400);
+    for(const n of [preview,lab.getSector().nodes.find(n=>n.id===id)!]){
+      expect(n.name).toBe(name);
+      expect(getNodeDisplayDefinition(n)).toMatchObject({name,...WORKSHOP_ACCENT});
+    }
+    expect(getNodeDisplayDefinition(e.getNodePlacementPreview(kind,x,400)!.node)).toEqual(NODE_DEFINITIONS[kind]);
+  }
+  expect(Object.values(NODE_DEFINITIONS).some(d=>d.accent===WORKSHOP_ACCENT.accent)).toBe(false);
+});
+
+it('measures mixed batches per Out in running time and expires old rates without losing counts',()=>{
+  const lab=createWorkshop(campaign().getState());
+  const a=lab.placeNode('storage',900,400)!, b=lab.placeNode('storage',1400,400)!;
+  const [first,second]=lab.getSector().nodes;
+  first.input={wood:3,'simple-core':2};second.input={wood:1};
+  lab.tick(1000);
+  expect(first.input).toEqual({});
+  expect(meter(lab,a)[0].rate).toBe('—');
+  for(let i=0;i<30;i++)lab.tick(1000);
+  const expected=[{item:'wood',name:'Wood',count:3,rate:'6.0'},{item:'simple-core',name:'Simple Core',count:2,rate:'4.0'}];
+  expect(meter(lab,a)).toEqual(expected);
+  lab.togglePause();
+  for(let i=0;i<60;i++)lab.tick(1000);
+  expect(meter(lab,a)).toEqual(expected);
+  lab.emptyWorkshopBuffers();
+  expect(meter(lab,a)).toEqual(expected);
+  lab.resetWorkshopCounter(a);
+  expect(meter(lab,a)).toEqual([]);
+  expect(meter(lab,b)[0]).toMatchObject({count:1,rate:'2.0'});
+  lab.undo();
+  expect(meter(lab,a)).toEqual(expected);
+  lab.togglePause();
+  for(let i=0;i<30;i++)lab.tick(1000);
+  expect(meter(lab,a)).toEqual(expected.map(row=>({...row,rate:'0.0'})));
+});
+
+it.each([100,200])('rejects a direct In bypass and keeps the Extractor delivering at %i ms ticks',dt=>{
+  const lab=createWorkshop(campaign().getState());
+  const input=lab.placeNode('devSource',400,400)!,extractor=lab.placeNode('extractor',900,400)!,out=lab.placeNode('storage',1400,400)!;
+  lab.getSector().nodes[1].constructionMs=0;
+  expect(lab.connect(input,extractor)).toBe(true);
+  expect(lab.connect(extractor,out)).toBe(true);
+  const wire=lab.getSector().connections[1];
+  expect(lab.connect(input,out)).toBe(false);
+  expect(lab.connectPorts(input,0,out,0,wire.id)).toBe(false);
+  expect(lab.getConnectionFailure(input,0,out,0)?.detail).toContain('between In and Out');
+  expect(lab.getSector().connections[1]).toBe(wire);
+  for(let i=0;i<120000;i+=dt)lab.tick(dt);
+  expect(lab.getState().extracted?.iron).toBe(24);
+  expect(meter(lab,out)).toEqual([{item:'iron',name:'Iron',count:23,rate:'12.0'}]);
+});
+
+it('still permits a routing test and ordinary Dev Source to Storage connections',()=>{
+  const e=campaign(),g=e.getState();
+  g.research.completed.push('autonomousLogistics');
+  g.research.unlocked.push('autonomousLogistics');
+  const lab=createWorkshop(g);
+  expect(e.connect(e.placeNode('devSource',400,400)!,e.placeNode('storage',900,400)!)).toBe(true);
+  const a=lab.placeNode('devSource',400,400)!,j=lab.placeNode('joint',900,400)!,b=lab.placeNode('storage',1400,400)!;
+  lab.getSector().nodes[1].constructionMs=0;
+  expect(lab.connect(a,j)).toBe(true);
+  expect(lab.connect(j,b)).toBe(true);
+  for(let i=0;i<100;i++)lab.tick(100);
+  expect(meter(lab,b)[0].count).toBeGreaterThan(0);
+});
+
+it('promotes active materials above three idle ones while retaining every count',()=>{
+  const lab=createWorkshop(campaign().getState()),id=lab.placeNode('storage',400,400)!;
+  const out=lab.getSector().nodes[0];
+  out.input={wood:4,iron:2,stone:3};
+  lab.tick(100);
+  for(let i=0;i<59;i++)lab.tick(1000);
+  out.input={charcoal:12,'simple-core':4};
+  lab.tick(1000);
+  expect(meter(lab,id).map(r=>[r.item,r.count,r.rate])).toEqual([
+    ['charcoal',12,'12.0'],['simple-core',4,'4.0'],['wood',4,'0.0'],['iron',2,'0.0'],['stone',3,'0.0']
+  ]);
+});
+
+it('labels partial minutes, including zero, and drops the estimate at exactly one minute',()=>{
+  expect(workshopEstimate(newWorkshopCounter(),90000)).toBe('');
+  const counter=newWorkshopCounter(5000);
+  expect(workshopEstimate(counter,5000)).toBe('Estimating · 0/60 s');
+  expect(workshopEstimate(counter,64999)).toBe('Estimating · 59/60 s');
+  expect(workshopEstimate(counter,65000)).toBe('');
+});
+
+it('publishes the same live sample to Tools on delivery, estimate updates and expiry',()=>{
+  const lab=createWorkshop(campaign().getState()),id=lab.placeNode('storage',400,400)!;
+  const out=lab.getSector().nodes[0];
+  let observed:ReturnType<typeof meter>=[];
+  const stop=lab.subscribe(()=>{observed=meter(lab,id)});
+  out.input={wood:3};
+  lab.tick(100);
+  expect(observed[0].count).toBe(3);
+  for(let i=0;i<601;i++){
+    lab.tick(100);
+    expect(observed).toEqual(meter(lab,id));
+  }
+  expect(observed[0].rate).toBe('0.0');
+  stop();
+});
+
+it('resets all wired counters together and restores all readings with one Undo',()=>{
+  const lab=createWorkshop(campaign().getState());
+  const a=lab.placeNode('kiln',400,400)!,b=lab.placeNode('kiln',400,900)!;
+  const x=lab.placeNode('storage',900,400)!,y=lab.placeNode('storage',900,900)!;
+  lab.placeNode('storage',1400,400);
+  const s=lab.getSector();
+  s.nodes[0].constructionMs=s.nodes[1].constructionMs=0;
+  expect(lab.connect(a,x)).toBe(true);
+  lab.tick(1000);
+  expect(lab.connect(b,y)).toBe(true);
+  s.nodes[2].input={charcoal:3};s.nodes[3].input={charcoal:5};
+  s.nodes[0].output={charcoal:2};
+  for(let i=0;i<20&&!lab.getState().inFlightTransfers?.length;i++)lab.tick(100);
+  lab.togglePause();
+  const before=[meter(lab,x),meter(lab,y)];
+  const transfers=structuredClone(lab.getState().inFlightTransfers);
+  expect(transfers?.length).toBeGreaterThan(0);
+  const now=lab.getState().playTimeMs;
+  lab.resetAllWorkshopCounters();
+  expect([meter(lab,x),meter(lab,y)]).toEqual([[],[]]);
+  expect(s.nodes.slice(2).map(n=>n.workshop)).toEqual([newWorkshopCounter(now),newWorkshopCounter(now),newWorkshopCounter()]);
+  expect(lab.getState().inFlightTransfers).toEqual(transfers);
+  expect(s.nodes[0].output.charcoal).toBe(1);
+  expect(s.connections).toHaveLength(2);
+  lab.undo();
+  expect([meter(lab,x),meter(lab,y)]).toEqual(before);
+});
+
+it('only counts arrivals and keeps in-flight deliveries and wiring across a reset',()=>{
+  const lab=createWorkshop(campaign().getState());
+  const kiln=lab.placeNode('kiln',400,400)!,out=lab.placeNode('storage',900,400)!;
+  const source=lab.getSector().nodes[0];
+  source.constructionMs=0;
+  source.output={charcoal:2};
+  expect(lab.connectPorts(kiln,0,out,0)).toBe(true);
+  for(let i=0;i<20&&!lab.getState().inFlightTransfers?.length;i++)lab.tick(100);
+  expect(lab.getState().inFlightTransfers?.length).toBeGreaterThan(0);
+  expect(meter(lab,out)).toEqual([]);
+  lab.resetWorkshopCounter(out);
+  for(let i=0;i<100;i++)lab.tick(100);
+  expect(meter(lab,out)).toEqual([{item:'charcoal',name:'Charcoal',count:2,rate:'12.0'}]);
+  lab.resetWorkshopCounter(out);
+  expect(meter(lab,out)).toEqual([]);
+  expect(lab.getSector().connections).toHaveLength(1);
+});
 afterEach(()=>{vi.useRealTimers();vi.unstubAllGlobals()});
 it('restores a usable blueprint and finishes a partly dispatched survey once from a slot or file',()=>{
   const storage = new Map<string,string>();

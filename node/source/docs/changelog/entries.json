@@ -30430,6 +30430,143 @@
         "docs/systems/testing-and-publishing.md"
       ],
       "validation": "Successful GitHub Pages deployment 52559591790. Both site builds matched. Workspace tests passed 2,667 with one skipped. Release source passed 1,591 game and blueprint tests. Slot and file reloads were checked in the engine. Fresh queued-only seed 3788779996 paid for victory at 6:19:04.4. No live gameplay, legacy save or broad balance claim."
+    },
+    {
+      "id": "NODE-0927",
+      "date": "2026-12-29",
+      "dateBasis": "chat",
+      "kind": "changed",
+      "state": "superseded",
+      "delivery": "local",
+      "title": "Measure deliveries at each Blueprint Workshop Out",
+      "summary": "In and Out now use matching names and a dedicated pink accent in tools, previews and the field. Each Out shows delivered quantities and items per minute by material. Select Out for all readings and Reset counter.",
+      "details": [
+        "Addresses the equipment names and delivery feedback in NODE-0926. The rolling minute uses running Workshop time. Reset leaves buffers, cables, other counters and pending items alone.",
+        "A direct In cable now supplies Iron without duplicating a Kiln's Charcoal when both feed the same Out."
+      ],
+      "topics": [
+        "Blueprints",
+        "Interface",
+        "Logistics",
+        "Playtesting"
+      ],
+      "sources": [
+        "chat-current",
+        "local-code"
+      ],
+      "evidence": [
+        "src/simulation/workshopCounter.ts",
+        "src/simulation/engine.ts",
+        "src/simulation/devSource.ts",
+        "src/simulation/nodePlacementPlanner.ts",
+        "src/renderer/workshopReadout.ts",
+        "src/ui/BlueprintWorkshop.tsx",
+        "src/simulation/blueprints.test.ts",
+        "docs/systems/controls-and-factory-layouts.md",
+        "docs/node-ui-style-guide.md",
+        "docs/typography-style-review.md"
+      ],
+      "validation": "Local 1280 × 720 browser with Dev research unlock. Verified In → Kiln → Out, pause, reset, Undo and a direct Iron feed alongside 5 Charcoal at 40.0/min, then 3 at 40.5/min after reset. Compact and overflow layouts were not visually tested. Production build passed with a chunk-size warning. Workspace tests passed 2,671 with one skipped. Verified six catalogs and local links. No publication."
+    },
+    {
+      "id": "NODE-0928",
+      "date": "2026-12-29",
+      "dateBasis": "chat",
+      "kind": "decision",
+      "state": "recorded",
+      "delivery": "not-applicable",
+      "title": "Leave save work out of routine changes and playtests",
+      "summary": "Skip compatibility work and save or reload checks unless explicitly requested. This closes the pending slot decision from NODE-0926. Preserve existing player data.",
+      "topics": [
+        "Playtesting",
+        "Saves"
+      ],
+      "sources": [
+        "chat-current"
+      ],
+      "evidence": [
+        "AGENTS.md",
+        "docs/browser-playtest.md"
+      ],
+      "validation": "Recorded in the project instructions and browser checklist. The paused live factory was left alone."
+    },
+    {
+      "id": "NODE-0933",
+      "date": "2026-12-29",
+      "dateBasis": "chat",
+      "kind": "review",
+      "state": "recorded",
+      "delivery": "not-applicable",
+      "title": "Check Workshop readings before publication",
+      "summary": "A direct In → Out cable can block genuine Iron deliveries and makes measured inflow depend on tick frequency. The first three materials can also hide a newer active material on the field.",
+      "details": [
+        "Engine fixture with seed 137 and construction complete. In → Extractor → Out produced 24 Iron in 120 seconds and delivered 23, with 12/min over the last minute. Adding a parallel direct In → Out cable yielded 38,400/min at 100 ms ticks. The Extractor stopped with all five Iron buffered. At 200 ms ticks the direct reading halved to 19,200/min.",
+        "Using a Joint on the parallel branch kept all 24 extractions and showed 162/min combined. Single Joint, Splitter, Merger, Kiln and Extractor lines agreed across 100 and 200 ms ticks in the second minute.",
+        "With three earlier materials in a test buffer, the running Kiln's Charcoal remained fourth at 17/min behind three zero rates. Reset and Undo restored all four rows. The field displays the first three by design."
+      ],
+      "topics": [
+        "Blueprints",
+        "Playtesting",
+        "Logistics",
+        "Interface"
+      ],
+      "sources": [
+        "local-code",
+        "chat-current"
+      ],
+      "evidence": [
+        "src/simulation/devSource.ts",
+        "src/simulation/engine.ts",
+        "src/simulation/workshopCounter.ts",
+        "src/renderer/workshopReadout.ts",
+        "docs/systems/development-tools.md",
+        "docs/systems/controls-and-factory-layouts.md"
+      ],
+      "validation": "Compared source and Blueprint preview files to the December 29 release manifest. Site build passed with a chunk-size warning. Workspace tests passed 2,671 with one skipped. Additional isolated engine checks and renderer inspection only. No new browser run, gameplay fix or publication."
+    },
+    {
+      "id": "NODE-0940",
+      "date": "2026-12-29",
+      "dateBasis": "chat",
+      "kind": "changed",
+      "state": "implemented",
+      "delivery": "local",
+      "title": "Keep Workshop production measurements readable and comparable",
+      "summary": "The pink In and Out tools now require a machine or routing node between them. Out lists active deliveries first, labels first-minute estimates and supports individual or simultaneous resets. Placement keeps the camera steady. Fit view remains available.",
+      "details": [
+        "Addresses NODE-0933. Rejecting a direct cable prevents artificial Iron from filling Out ahead of an Extractor. A failed replacement leaves the original cable in place.",
+        "Reset all counters preserves stock, machines, cables and pending items. One Undo restores the group. The field and inspector receive the same estimate, arrivals and expirations.",
+        "A blank Workshop opens closer to the field. Short bot labels retain AP. Large field quantities use compact notation and Tools shows the full names and exact totals."
+      ],
+      "supersedes": [
+        "NODE-0927"
+      ],
+      "topics": [
+        "Blueprints",
+        "Interface",
+        "Logistics",
+        "Playtesting"
+      ],
+      "sources": [
+        "chat-current",
+        "local-code"
+      ],
+      "evidence": [
+        "src/simulation/connectionRules.ts",
+        "src/simulation/connectionPlanner.ts",
+        "src/simulation/devSource.ts",
+        "src/simulation/workshopCounter.ts",
+        "src/simulation/engine.ts",
+        "src/renderer/workshopReadout.ts",
+        "src/ui/BlueprintWorkshop.tsx",
+        "src/styles/workshop.css",
+        "src/simulation/blueprints.test.ts",
+        "docs/systems/controls-and-factory-layouts.md",
+        "docs/node-ui-style-guide.md",
+        "docs/typography-style-review.md",
+        "docs/playtest-build-guide.md"
+      ],
+      "validation": "Local Workshop browser checks at 320, 390, 840 and 1280 CSS px used an isolated unlocked setup and synthetic large totals. Verified manual wiring, direct rejection, steady placement, a full minute of Kiln output, pause, both resets and Undo. Engine checks confirmed 12 Iron/min at both 100 and 200 ms ticks. Site build passed with a chunk-size warning. Workspace tests passed 2,677 with one skipped. No campaign balance run or publication."
     }
   ]
 }

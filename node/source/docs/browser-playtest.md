@@ -10,7 +10,9 @@ At each new node, ask what a player can tell from the field alone. Check the ful
 
 Follow one delivery through empty, partially supplied, ready, paused and finished states. Compare the field, hover, inspector and modal against what actually moved. Check that a progress bar measures the work the player cares about, that a future price cannot look like a shortage, and that a converted node has only valid cables. Check cancel, repeat, undo and reselect for stale choices.
 
-Compare Workshop Test inputs with ordinary factory delivery before attributing odd behavior to the test tools. Record the steps, visible discrepancy, input source and any setup shortcuts. Retest fixes through the same interactions and identify any cases checked only by automated tests. A successful production total alone does not establish that the interface was usable.
+Skip save and reload checks unless the user requests them.
+
+Compare Workshop **In** with ordinary factory delivery before attributing odd behavior to the test tools. Record the steps, visible discrepancy, input source and any setup shortcuts. Retest fixes through the same interactions and identify any cases checked only by automated tests. A successful production total alone does not establish that the interface was usable.
 
 ## Published playtest target
 
