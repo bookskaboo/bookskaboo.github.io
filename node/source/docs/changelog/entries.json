@@ -16,6 +16,14 @@
   },
   "releases": [
     {
+      "id": "881c564",
+      "date": "2026-12-29",
+      "title": "Blueprint Workshop measurements",
+      "commit": "881c564325d18c9a2f974db3b58539fb3fd9b4d5",
+      "url": "https://github.com/bookskaboo/bookskaboo.github.io/commit/881c564325d18c9a2f974db3b58539fb3fd9b4d5",
+      "notes": "In and Out, per-item totals and rates, individual and group resets, stable placement and direct cable safeguards. Verified the normal live page and all 31 build assets."
+    },
+    {
       "id": "9f621a3",
       "date": "2026-12-29",
       "title": "Expeditions and Blueprints",
@@ -30530,7 +30538,8 @@
       "dateBasis": "chat",
       "kind": "changed",
       "state": "implemented",
-      "delivery": "local",
+      "delivery": "published",
+      "publishedBy": "881c564",
       "title": "Keep Workshop production measurements readable and comparable",
       "summary": "The pink In and Out tools now require a machine or routing node between them. Out lists active deliveries first, labels first-minute estimates and supports individual or simultaneous resets. Placement keeps the camera steady. Fit view remains available.",
       "details": [
@@ -30567,6 +30576,38 @@
         "docs/playtest-build-guide.md"
       ],
       "validation": "Local Workshop browser checks at 320, 390, 840 and 1280 CSS px used an isolated unlocked setup and synthetic large totals. Verified manual wiring, direct rejection, steady placement, a full minute of Kiln output, pause, both resets and Undo. Engine checks confirmed 12 Iron/min at both 100 and 200 ms ticks. Site build passed with a chunk-size warning. Workspace tests passed 2,677 with one skipped. No campaign balance run or publication."
+    },
+    {
+      "id": "NODE-0941",
+      "date": "2026-12-29",
+      "dateBasis": "chat",
+      "kind": "changed",
+      "state": "implemented",
+      "delivery": "published",
+      "publishedBy": "881c564",
+      "title": "Publish and verify Workshop measurements",
+      "summary": "Published the Workshop measurements and wiring improvements from NODE-0940 on GitHub Pages.",
+      "details": [
+        "Fast-forwarded bookskaboo/bookskaboo.github.io main from ccfbf10f236d2fa09723dc9b4c8a2d3d68785a4d to 881c564325d18c9a2f974db3b58539fb3fd9b4d5. All 46 changed paths were under node/. Retained all 230 prior runtime assets.",
+        "Verified the normal live HTML and 31 assets against both matching site builds. Also verified the preceding release’s 31 asset URLs and two deployed source files."
+      ],
+      "topics": [
+        "Publishing",
+        "Blueprints",
+        "Testing",
+        "Interface"
+      ],
+      "sources": [
+        "local-code"
+      ],
+      "evidence": [
+        "outputs/workshop-release-2026-12-29/publication-receipt.json",
+        "outputs/workshop-release-2026-12-29/build-manifest.json",
+        "outputs/workshop-release-2026-12-29/preflight-report.json",
+        "src/simulation/blueprints.test.ts",
+        "docs/systems/testing-and-publishing.md"
+      ],
+      "validation": "GitHub Pages run 52673064897 succeeded. Workspace tests passed 2,677 with one skipped. Release source passed 1,601 game and Blueprint tests. In a fresh live tab, used Dev to unlock research with the factory paused. Checked manual placement, rejection of direct In to Out wiring, a shared In feeding a Kiln and an Extractor, pause, both resets, Undo and the transition from estimates to rolling rates. Out and Tools agreed on 49 Charcoal at 49.0/min and 35 Iron at 34.0/min. The factory stayed paused on return. No browser warnings or errors observed. No campaign balance or save testing. Site build warned about chunk size."
     }
   ]
 }

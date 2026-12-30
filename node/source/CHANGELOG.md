@@ -2,17 +2,16 @@
 
 A searchable record of completed changes, design decisions, and relevant review findings. Stable NODE IDs can be cited in chats and searched in the repository.
 
-**893 records · 2026-10-12–2026-12-29 · America/Los_Angeles**
+**894 records · 2026-10-12–2026-12-29 · America/Los_Angeles**
 
 [Open searchable history](<docs/changelog/index.html>) · [How to review and maintain it](<docs/changelog/README.md>) · [Sources and coverage gaps](<docs/changelog/sources.md>)
 
 ## Local changes awaiting publication
 
-Latest confirmed game publication: [9f621a3](https://github.com/bookskaboo/bookskaboo.github.io/commit/9f621a331c0b309d9b7fb3bbdc506394a4834e0c).
+Latest confirmed game publication: [881c564](https://github.com/bookskaboo/bookskaboo.github.io/commit/881c564325d18c9a2f974db3b58539fb3fd9b4d5).
 
 | ID | Change | Topics |
 | --- | --- | --- |
-| [NODE-0940](<docs/changelog/2026-12.md#node-0940>) | Keep Workshop production measurements readable and comparable | Blueprints, Interface, Logistics, Playtesting |
 | [NODE-0858](<docs/changelog/2026-11.md#node-0858>) | Give the piano action palette gentler phrasing against the cello | Audio, Interface, Testing, Documentation |
 | [NODE-0856](<docs/changelog/2026-11.md#node-0856>) | Avoid repeated words between preview hint titles and bodies | Interface, Prototypes, Documentation, Testing |
 | [NODE-0854](<docs/changelog/2026-11.md#node-0854>) | Draft more suggestive hint titles in the implementation preview | Interface, Prototypes, Tutorials, Documentation, Testing |
@@ -158,7 +157,7 @@ Latest confirmed game publication: [9f621a3](https://github.com/bookskaboo/books
 
 ## Dated history
 
-- [2026-12](<docs/changelog/2026-12.md>) — 27 records
+- [2026-12](<docs/changelog/2026-12.md>) — 28 records
 - [2026-11](<docs/changelog/2026-11.md>) — 848 records
 - [2026-10](<docs/changelog/2026-10.md>) — 18 records
 
@@ -166,6 +165,7 @@ Latest confirmed game publication: [9f621a3](https://github.com/bookskaboo/books
 
 ## Published releases
 
+- 2026-12-29 — [881c564: Blueprint Workshop measurements](https://github.com/bookskaboo/bookskaboo.github.io/commit/881c564325d18c9a2f974db3b58539fb3fd9b4d5) — In and Out, per-item totals and rates, individual and group resets, stable placement and direct cable safeguards. Verified the normal live page and all 31 build assets.
 - 2026-12-29 — [9f621a3: Expeditions and Blueprints](https://github.com/bookskaboo/bookskaboo.github.io/commit/9f621a331c0b309d9b7fb3bbdc506394a4834e0c) — Home expeditions, scouting, blueprints and workshop, resource connections, tutorial prompts and usability fixes. Verified the normal live page and all 31 assets against the release build.
 - 2026-12-06 — [824bf2b: Expanded Mods editor and settings](https://github.com/bookskaboo/bookskaboo.github.io/commit/824bf2bacf613638a352bea009ec9f4099615813) — Reviewed eight-card Mods controls, readable review and Dev Source exclusion. All 1,811 candidate tests pass; normal live HTML and all 31 other build files match SHA-256. Previous assets retained. Local cleanup and unrelated development work excluded.
 - 2026-12-02 — [d7df3e4: Upgrade comparisons and hundredth-second recipe times](https://github.com/bookskaboo/bookskaboo.github.io/commit/d7df3e4b74726534df749a6604c961276b39c514) — NODE-only interface release. Muted browser desktop/narrow and real research-payment display checks pass; all 1,786 candidate tests pass. Normal live HTML and all 31 build assets verified by SHA-256; previous assets retained. Simulation rules unchanged.
@@ -217,7 +217,7 @@ A record marked “Published by” was known in that snapshot and may have appea
 - [Art](<docs/changelog/index.html?topic=Art>) (28)
 - [Audio](<docs/changelog/index.html?topic=Audio>) (32)
 - [Balance](<docs/changelog/index.html?topic=Balance>) (128)
-- [Blueprints](<docs/changelog/index.html?topic=Blueprints>) (4)
+- [Blueprints](<docs/changelog/index.html?topic=Blueprints>) (5)
 - [Bots](<docs/changelog/index.html?topic=Bots>) (1)
 - [Building](<docs/changelog/index.html?topic=Building>) (1)
 - [Camera](<docs/changelog/index.html?topic=Camera>) (8)
@@ -237,7 +237,7 @@ A record marked “Published by” was known in that snapshot and may have appea
 - [Endgame](<docs/changelog/index.html?topic=Endgame>) (8)
 - [Exploration](<docs/changelog/index.html?topic=Exploration>) (55)
 - [Extraction](<docs/changelog/index.html?topic=Extraction>) (1)
-- [Interface](<docs/changelog/index.html?topic=Interface>) (402)
+- [Interface](<docs/changelog/index.html?topic=Interface>) (403)
 - [Landmarks](<docs/changelog/index.html?topic=Landmarks>) (14)
 - [Logistics](<docs/changelog/index.html?topic=Logistics>) (136)
 - [Map](<docs/changelog/index.html?topic=Map>) (8)
@@ -261,7 +261,7 @@ A record marked “Published by” was known in that snapshot and may have appea
 - [Progression](<docs/changelog/index.html?topic=Progression>) (228)
 - [Prototypes](<docs/changelog/index.html?topic=Prototypes>) (30)
 - [Publication](<docs/changelog/index.html?topic=Publication>) (2)
-- [Publishing](<docs/changelog/index.html?topic=Publishing>) (31)
+- [Publishing](<docs/changelog/index.html?topic=Publishing>) (32)
 - [Recipes](<docs/changelog/index.html?topic=Recipes>) (123)
 - [Recovery](<docs/changelog/index.html?topic=Recovery>) (2)
 - [Recycling](<docs/changelog/index.html?topic=Recycling>) (3)
@@ -276,7 +276,7 @@ A record marked “Published by” was known in that snapshot and may have appea
 - [Simulation](<docs/changelog/index.html?topic=Simulation>) (8)
 - [Storage](<docs/changelog/index.html?topic=Storage>) (10)
 - [Sustainability](<docs/changelog/index.html?topic=Sustainability>) (1)
-- [Testing](<docs/changelog/index.html?topic=Testing>) (119)
+- [Testing](<docs/changelog/index.html?topic=Testing>) (120)
 - [Text](<docs/changelog/index.html?topic=Text>) (6)
 - [Tooling](<docs/changelog/index.html?topic=Tooling>) (42)
 - [Tutorials](<docs/changelog/index.html?topic=Tutorials>) (78)
